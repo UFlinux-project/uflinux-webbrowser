@@ -113,6 +113,10 @@ runs:
       with:
         path: ${{ github.workspace }}/distfiles
         key: ${{ format('distfiles-{0}', hashFiles('config/sources.lock.json')) }}
+        # Saved keys carry an arch and run id suffix (see below), so an exact
+        # match only ever happens for the very first writer. The tarballs are
+        # arch-independent, so any prefix match is a valid warm cache.
+        restore-keys: ${{ format('distfiles-{0}-', hashFiles('config/sources.lock.json')) }}
 
     - name: Download build inputs
       if: inputs.stage-in != '' || inputs.bolt-artifact != ''

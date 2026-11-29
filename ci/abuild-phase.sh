@@ -154,18 +154,30 @@ for phase in "$@"; do
 done
 
 # abuild writes apks into $REPODEST/<repo>/<arch>/, and REPODEST defaults to
-# $HOME/packages; collect them under a fixed name so the CI job does not have to
-# know the repo path.
+# $HOME/packages. The file name itself has no arch in it, so collect them under a
+# fixed tar with the arch from the directory spliced into the name: the release
+# job unpacks every arch's packages side by side, and without that they would
+# overwrite one another.
 if [ -n "${APKS_OUTPUT:-}" ]; then
+	apkstage="$artifactdir/apks-stage"
+	rm -rf "$apkstage"
+	mkdir -p "$apkstage"
 	if [ -d "$HOME/packages" ]; then
-		# busybox find has no -printf, so trim the leading "./" instead.
-		(cd "$HOME/packages" && find . -name '*.apk' | sed 's|^\./||') \
-			>"$artifactdir/apk-list" || true
-		[ -s "$artifactdir/apk-list" ] &&
-			tar -C "$HOME/packages" --create --file="$APKS_OUTPUT" \
-				-T "$artifactdir/apk-list" || true
+		# busybox find has no -printf, and the paths look like
+		# ./x86_64/uflinux-webbrowser-161.0-r0.apk once $repo is stripped.
+		find "$HOME/packages" -name '*.apk' |
+			while read -r apk; do
+				arch=$(basename "$(dirname "$apk")")
+				cp -f "$apk" "$apkstage/$(basename "$apk" .apk).$arch.apk"
+			done
 	fi
-	[ -s "${APKS_OUTPUT:-/dev/null}" ] || rm -f "${APKS_OUTPUT:-}"
+	if [ -n "$(ls -A "$apkstage")" ]; then
+		(cd "$apkstage" && tar --create --file="$APKS_OUTPUT" .)
+	else
+		APKS_OUTPUT=
+	fi
+	rm -rf "$apkstage"
+	[ -n "${APKS_OUTPUT:-}" ] && [ -s "$APKS_OUTPUT" ] || rm -f "${APKS_OUTPUT:-}"
 fi
 
 {

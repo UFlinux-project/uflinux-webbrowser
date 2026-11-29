@@ -275,6 +275,12 @@ build() {
 	ulimit -n 4096
 	unset RUSTFLAGS
 
+	# abuild's stock LDFLAGS, captured before the lld/BOLT-only additions below.
+	# The codec probe is a standalone host tool linked by the target's default
+	# linker (GNU ld on the cross arches), which rejects lld's --thinlto-jobs,
+	# so it must not inherit the mutated LDFLAGS.
+	local probe_ldflags="$LDFLAGS"
+
 	# mimalloc makes the rust frontend noticeably faster, but the preload
 	# breaks the linker on x86 and the 32-bit ARM builders.
 	case "$CARCH" in
@@ -360,7 +366,7 @@ build() {
 	# The native host manifest needs the probe binary, and the probe is small:
 	# build it once, next to the objdir, and never again.
 	if [ ! -e "$PWD"/.abuild-codec-stamp ]; then
-		make -C "$PWD"/codec-host probe CC="$CC"
+		make -C "$PWD"/codec-host probe CC="$CC" LDFLAGS="$probe_ldflags"
 		: > "$PWD"/.abuild-codec-stamp
 	fi
 
