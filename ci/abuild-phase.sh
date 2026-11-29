@@ -140,12 +140,25 @@ for phase in "$@"; do
 	# possible tree behind.
 	if [ -n "${STAGE_OUTPUT:-}" ]; then
 		tmp="$STAGE_OUTPUT.partial"
+		# A deadline stop kills the phase, but the compiler's own children can
+		# still be writing when the timeout returns, and the objdir keeps
+		# appending to its build logs. Drop the log directory (nothing needs it
+		# to resume) and accept tar's exit 1, which means exactly "a file
+		# changed while I was reading it" - a slightly stale object is fine,
+		# since the next stage relinks whatever its dependency check flags.
+		# Exit 2 is a real tar error and still stops the script.
+		tar_rc=0
 		tar -C "$aport" \
 			--exclude=./packages \
 			--exclude=./.verify'*' \
 			--exclude='./*.tar.zst' \
 			--exclude='./*.tar' \
-			--create --zstd --file="$tmp" .
+			--exclude='*/.mozbuild/logs' \
+			--create --zstd --file="$tmp" . || tar_rc=$?
+		[ "$tar_rc" -le 1 ] || {
+			echo "abuild-phase: staging failed (tar exit $tar_rc)" >&2
+			exit "$tar_rc"
+		}
 		mv "$tmp" "$STAGE_OUTPUT"
 		printf 'abuild-phase: staged %s (%s)\n' "$STAGE_OUTPUT" \
 			"$(du -h "$STAGE_OUTPUT" | cut -f1)"

@@ -502,6 +502,10 @@ jobs:
   sign:
     name: detached signatures
     needs: collect
+    # collect succeeded means release-assets exists, even if an emulated arch
+    # dropped out upstream; without this `if` GitHub skips the job whenever any
+    # ancestor (package) was skipped.
+    if: always() && needs.collect.result == 'success'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
@@ -531,7 +535,10 @@ jobs:
   release:
     name: draft release
     needs: [collect, sign]
-    if: github.event_name != 'pull_request'
+    # always(): a skipped ancestor (a staged arch that ran out of windows) must
+    # not stop the release of what did get built.
+    if: always() && github.event_name != 'pull_request' &&
+      needs.collect.result == 'success' && needs.sign.result == 'success'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
