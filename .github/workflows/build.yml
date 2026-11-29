@@ -245,7 +245,7 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: fetch unpack prepare build
           qemu: ${{ matrix.qemu }}
-          stage-out: stage-${{ matrix.arch }}
+          stage-out: stage-${{ matrix.arch }}-1
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
           window-minutes: ${{ matrix.window_minutes }}
@@ -274,8 +274,8 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: build
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}
-          stage-out: stage-${{ matrix.arch }}
+          stage-in: stage-${{ matrix.arch }}-1
+          stage-out: stage-${{ matrix.arch }}-2
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
           window-minutes: ${{ matrix.window_minutes }}
@@ -304,8 +304,8 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: build
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}
-          stage-out: stage-${{ matrix.arch }}
+          stage-in: stage-${{ matrix.arch }}-2
+          stage-out: stage-${{ matrix.arch }}-3
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
           window-minutes: ${{ matrix.window_minutes }}
@@ -334,8 +334,8 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: build
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}
-          stage-out: stage-${{ matrix.arch }}
+          stage-in: stage-${{ matrix.arch }}-3
+          stage-out: stage-${{ matrix.arch }}-4
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
           window-minutes: ${{ matrix.window_minutes }}
@@ -364,8 +364,8 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: build
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}
-          stage-out: stage-${{ matrix.arch }}
+          stage-in: stage-${{ matrix.arch }}-4
+          stage-out: stage-${{ matrix.arch }}-5
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
           window-minutes: ${{ matrix.window_minutes }}
@@ -394,8 +394,8 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: build
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}
-          stage-out: stage-${{ matrix.arch }}
+          stage-in: stage-${{ matrix.arch }}-5
+          stage-out: stage-${{ matrix.arch }}-6
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
           window-minutes: ${{ matrix.window_minutes }}
@@ -424,7 +424,7 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: rootpkg
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}
+          stage-in: stage-${{ matrix.arch }}-*
           apks-artifact: apks-${{ matrix.arch }}
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
@@ -517,6 +517,9 @@ jobs:
           path: assets
           compression-level: 0
           if-no-files-found: error
+          # collect uploaded the same name; this is the finished set (assets
+          # plus the detached signatures and SHA256SUMS), so replace it.
+          overwrite: true
 
   release:
     name: draft release
