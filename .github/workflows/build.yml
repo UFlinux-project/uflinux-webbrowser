@@ -403,10 +403,11 @@ jobs:
 
   package:
     name: package ${{ matrix.arch }}
-    needs: [matrix, resume-1, resume-6]
+    needs: [matrix, resume-1, resume-2, resume-3, resume-4, resume-5, resume-6]
     # The chain may legitimately stop early (a stage finished the build, so the
     # later ones are skipped), but a stage that *failed* means there is no tree
-    # worth packaging.
+    # worth packaging. The chain resumes from the last stage that ran, which is
+    # the highest resume-N that did not end up skipped.
     if: >-
       always() && needs.matrix.outputs.staged != '[]' &&
       !contains(needs.*.result, 'failure')
@@ -424,7 +425,13 @@ jobs:
           arch: ${{ matrix.arch }}
           phases: rootpkg
           qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}-*
+          stage-in: >-
+            ${{ needs.resume-6.result == 'success' && format('stage-{0}-6', matrix.arch) ||
+                 needs.resume-5.result == 'success' && format('stage-{0}-5', matrix.arch) ||
+                 needs.resume-4.result == 'success' && format('stage-{0}-4', matrix.arch) ||
+                 needs.resume-3.result == 'success' && format('stage-{0}-3', matrix.arch) ||
+                 needs.resume-2.result == 'success' && format('stage-{0}-2', matrix.arch) ||
+                 format('stage-{0}-1', matrix.arch) }}
           apks-artifact: apks-${{ matrix.arch }}
           bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
           profiles: ${{ matrix.pgo && matrix.arch || '' }}
