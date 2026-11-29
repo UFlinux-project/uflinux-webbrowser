@@ -434,6 +434,10 @@ build() {
 		pgo_flags="ac_add_options --enable-profile-use=cross
 ac_add_options --with-pgo-profile-path=$profiles/merged.profdata
 ac_add_options --with-pgo-jarlog=$profiles/jarlog"
+		# package() needs the same directory: the *.fdata BOLT reads lives
+		# beside the profdata, which is $PWD when we trained here but the
+		# mounted archive when a committed profile was replayed.
+		echo "$profiles" >"$PWD"/uflinux-profiles-dir
 	fi
 	export MOZ_PGO_FLAGS="$pgo_flags"
 
@@ -579,10 +583,16 @@ package() {
 	cd "$startdir"
 
 	# BOLT runs last: it rewrites the binaries that ./mach install produced.
+	# The *.fdata sits in whichever profile directory prepare() used, so it
+	# reads the path back from the stamp prepare() left there.
 	if [ -n "$UFLINUX_APORT_BOLT_DIR" ] && [ ! -e "$PWD"/.abuild-bolt-applied ]; then
 		case "$CARCH" in
 		x86_64|aarch64)
-			_bolt_optimize "$UFLINUX_APORT_BOLT_DIR" "$PWD"
+			[ -f "$PWD"/uflinux-profiles-dir ] || {
+				echo "BOLT requested but prepare() recorded no profile directory" >&2
+				return 1
+			}
+			_bolt_optimize "$UFLINUX_APORT_BOLT_DIR" "$(cat "$PWD"/uflinux-profiles-dir)"
 			: > "$PWD"/.abuild-bolt-applied
 			;;
 		esac

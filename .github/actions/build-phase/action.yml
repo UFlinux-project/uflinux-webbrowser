@@ -119,7 +119,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        mkdir -p artifacts
+        mkdir -p artifacts distfiles
 
     - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
       if: inputs.stage-in != ''
@@ -147,15 +147,36 @@ runs:
         WINDOW: ${{ inputs.window-minutes }}
       run: |
         set -euo pipefail
+        # container.sh bind-mounts artifacts/ and distfiles/ into every
+        # container, so both must exist even on a job that downloaded nothing.
+        mkdir -p artifacts distfiles .sccache
         extra=()
         rw=()
-        [ -d bolt ] && extra+=("$PWD/bolt:/bolt")
+        # A committed profile archive may be a placeholder (nothing has been
+        # trained for this arch yet) or older than the pinned Firefox. Neither
+        # is fatal: PGO is an optimisation, so say so and build without it
+        # rather than failing the release.
+        replay=0
         if [ -n "$PROFILES" ]; then
-          mkdir -p profiles-local
-          "$GITHUB_WORKSPACE/scripts/unpack-profile.sh" "$PROFILES" "$PWD/profiles-local"
-          extra+=("$PWD/profiles-local:/profiles")
+          if "$GITHUB_WORKSPACE/scripts/unpack-profile.sh" "$PROFILES" "$PWD/profiles-local"; then
+            replay=1
+            extra+=("$PWD/profiles-local:/profiles")
+          else
+            echo "::warning::no usable profile for $PROFILES (placeholder or stale) - building without PGO/BOLT"
+            PROFILES=
+          fi
         fi
-        mkdir -p .sccache
+        # The toolchain is worth mounting in two situations: replaying a
+        # profile onto the finished binaries (a release build), and instrumenting
+        # with --with-bolt so that training writes the *.fdata in the first place
+        # (refresh-profiles.yml). Without either, BOLT would only fail later.
+        bolt_dir=
+        if [ -d bolt ] && { [ "$replay" = 1 ] || [ "$PGO" = "true" ]; }; then
+          extra+=("$PWD/bolt:/bolt")
+          bolt_dir=/bolt/bin
+        elif [ "$replay" = 1 ] || [ "$PGO" = "true" ]; then
+          echo "::warning::no llvm-bolt tree for $ARCH - building without BOLT"
+        fi
         rw+=("$PWD/.sccache:/sccache")
         # ci/container.sh parses these as colon-separated host:dest pairs.
         export EXTRA_MOUNTS=$(IFS=:; printf '%s' "${extra[*]:-}")
@@ -166,9 +187,9 @@ runs:
         fi
         args=(--env "BUILD_DEADLINE=$deadline"
               --env "PHASE_ARGS=-d -F -s /distfiles"
-              --env "UFLINUX_APORT_BOLT_DIR=/bolt/bin"
+              --env "UFLINUX_APORT_BOLT_DIR=$bolt_dir"
               --env "UFLINUX_APORT_PROFILES=/profiles"
-              --env "UFLINUX_APORT_PROFILE_REPLAY=$([ -n "$PROFILES" ] && echo 1 || echo 0)"
+              --env "UFLINUX_APORT_PROFILE_REPLAY=$replay"
               --env "UFLINUX_PGO=$([ "$PGO" = "true" ] && echo 1 || echo 0)"
               --env "SCCACHE_DIR=/sccache"
               --env "CCACHE_DIR=/sccache")

@@ -133,12 +133,17 @@ jobs:
             echo "staged=$(jq -c '[.arches | to_entries[] | select(.value.stages > 1) | .key]' <<<"$chains")"
             echo "bolt=$(jq -c '[.arches | to_entries[] | select(.value.bolt) | .key]' <<<"$chains")"
             echo "timeout=$(jq -r '.build.timeout_minutes' config/arches.json)"
-            echo "native_rows=$(jq -c '[.include[] | select(.stages == 1)]' <<<"$rows")"
-            echo "package_rows=$(jq -c '[.include[] | select(.stage == 1)]' <<<"$rows")"
-            echo "bolt_rows=$(jq -c '[.include[] | select(.bolt and .stages == 1)]' <<<"$rows")"
+            echo "native_rows=$(jq -c '[.include[] | select(.native)]' <<<"$rows")"
+            # Only a staged chain needs a separate rootpkg job: a native arch
+            # finishes rootpkg inside `final`.
+            echo "package_rows=$(jq -c '[.include[] | select(.stage == 1 and (.native | not))]' <<<"$rows")"
+            echo "bolt_rows=$(jq -c '[.include[] | select(.bolt and .native)]' <<<"$rows")"
           } >>"$GITHUB_OUTPUT"
+          # resume-N drives the Nth slice of a staged chain. The native arches
+          # are listed with stage 1 too, but `final` already covers them in a
+          # single job, so they must not be built a second time here.
           for n in 1 2 3 4 5 6; do
-            echo "resume-$n=$(jq -c "[.include[] | select(.stage == $n)]" <<<"$rows")" >>"$GITHUB_OUTPUT"
+            echo "resume-$n=$(jq -c "[.include[] | select(.stage == $n and (.native | not))]" <<<"$rows")" >>"$GITHUB_OUTPUT"
           done
       - name: Show the graph
         run: python3 scripts/ci-matrix.py check ${{ github.event.inputs.arches }}
@@ -249,7 +254,10 @@ jobs:
   resume-2:
     name: build ${{ matrix.arch }} (stage 2)
     needs: [matrix, resume-1]
-    if: always() && needs.resume-1.outputs.complete != 'true' && needs.matrix.outputs.resume-2 != '[]'
+    if: >-
+      always() && needs.resume-1.result == 'success' &&
+      needs.resume-1.outputs.complete != 'true' &&
+      needs.matrix.outputs.resume-2 != '[]'
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
     outputs:
@@ -276,7 +284,10 @@ jobs:
   resume-3:
     name: build ${{ matrix.arch }} (stage 3)
     needs: [matrix, resume-2]
-    if: always() && needs.resume-2.outputs.complete != 'true' && needs.matrix.outputs.resume-3 != '[]'
+    if: >-
+      always() && needs.resume-2.result == 'success' &&
+      needs.resume-2.outputs.complete != 'true' &&
+      needs.matrix.outputs.resume-3 != '[]'
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
     outputs:
@@ -303,7 +314,10 @@ jobs:
   resume-4:
     name: build ${{ matrix.arch }} (stage 4)
     needs: [matrix, resume-3]
-    if: always() && needs.resume-3.outputs.complete != 'true' && needs.matrix.outputs.resume-4 != '[]'
+    if: >-
+      always() && needs.resume-3.result == 'success' &&
+      needs.resume-3.outputs.complete != 'true' &&
+      needs.matrix.outputs.resume-4 != '[]'
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
     outputs:
@@ -330,7 +344,10 @@ jobs:
   resume-5:
     name: build ${{ matrix.arch }} (stage 5)
     needs: [matrix, resume-4]
-    if: always() && needs.resume-4.outputs.complete != 'true' && needs.matrix.outputs.resume-5 != '[]'
+    if: >-
+      always() && needs.resume-4.result == 'success' &&
+      needs.resume-4.outputs.complete != 'true' &&
+      needs.matrix.outputs.resume-5 != '[]'
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
     outputs:
@@ -357,7 +374,10 @@ jobs:
   resume-6:
     name: build ${{ matrix.arch }} (stage 6)
     needs: [matrix, resume-5]
-    if: always() && needs.resume-5.outputs.complete != 'true' && needs.matrix.outputs.resume-6 != '[]'
+    if: >-
+      always() && needs.resume-5.result == 'success' &&
+      needs.resume-5.outputs.complete != 'true' &&
+      needs.matrix.outputs.resume-6 != '[]'
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
     outputs:
@@ -383,8 +403,13 @@ jobs:
 
   package:
     name: package ${{ matrix.arch }}
-    needs: [matrix, resume-6]
-    if: always() && needs.matrix.outputs.staged != '[]' && needs.resume-6.result != 'failure'
+    needs: [matrix, resume-1, resume-6]
+    # The chain may legitimately stop early (a stage finished the build, so the
+    # later ones are skipped), but a stage that *failed* means there is no tree
+    # worth packaging.
+    if: >-
+      always() && needs.matrix.outputs.staged != '[]' &&
+      !contains(needs.*.result, 'failure')
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
     strategy:
@@ -408,7 +433,11 @@ jobs:
   collect:
     name: sign and compress
     needs: [matrix, final, package]
-    if: always() && needs.final.result == 'success' && needs.package.result != 'failure'
+    # Release whatever was built: a chain that ran out of stages must not
+    # hold the arches that did finish hostage.
+    if: >-
+      always() && needs.matrix.result == 'success' &&
+      (needs.final.result == 'success' || needs.package.result == 'success')
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
