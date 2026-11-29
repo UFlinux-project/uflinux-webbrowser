@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  BOLT training fixture: startup + chrome + a real web page.
+
+  Loaded by scripts/train.sh as file://…/index.html in the instrumented
+  build. Keep this self-contained (no network): the training runs in a build
+  chroot with no DNS, and a page that hangs on a failed fetch changes what
+  the profile measures. The point is to cover startup, layout, the
+  urlbar/input path and JS dispatch, so the profile is not "startup only".
+-->
+<meta charset="utf-8">
+<title>Web Browser training</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; }
+  input { font: inherit; width: 100%; }
+  #out { font-variant-numeric: tabular-nums; }
+</style>
+<h1>Web Browser — BOLT training</h1>
+<p>Typed into the input below, one character per animation frame, to exercise
+the input event, editor and repaint paths.</p>
+<input id="typed" type="text" aria-label="training input">
+<p id="out">warming up</p>
+<script>
+  "use strict";
+  const input = document.getElementById("typed");
+  const out = document.getElementById("out");
+  const text = "the quick brown fox jumps over the lazy dog while the web browser lays out the page";
+  let i = 0;
+  function step() {
+    input.value = text.slice(0, ++i);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    // Cheap DOM work so layout/style recalc runs on every frame.
+    const row = document.createElement("li");
+    row.textContent = i + " " + text.slice(Math.max(0, i - 12), i);
+    out.parentNode.insertBefore(row, out);
+    out.textContent = "frame " + i;
+    if (i < text.length) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+</script>

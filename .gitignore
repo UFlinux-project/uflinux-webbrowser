@@ -1,0 +1,38 @@
+# abuild / local build artefacts
+apk/
+packages/
+src/
+pkg/
+# abuild points CARGO_HOME at $startdir/tmp, so a build leaves a cargo cache here
+tmp/
+*.apk
+*.apk.gz
+*.apk.zst
+*.sig
+*.rsa
+*.tar.gz
+
+# BOLT artefacts that are not committed profiles
+*.fdata
+*.profdata
+*.profraw
+*.bolt
+llvm-bolt/
+
+# CI / scratch
+.scratch/
+.verify*/
+*.log
+
+# python
+__pycache__/
+*.pyc
+
+# pinned upstream tarballs
+/distfiles/
+
+# container mount point for build output
+/artifacts/
+
+# committed PGO/BOLT profile archives (see profiles/README.md)
+!profiles/*.tar.gz

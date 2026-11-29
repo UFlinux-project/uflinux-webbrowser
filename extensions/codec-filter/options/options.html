@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  UFLinux codec filter - options / popup.
+  Plain HTML + vanilla JS, no build step, no external assets, no frameworks.
+  The same file is used as the browser_action popup and as a full tab
+  (manifest.json sets open_in_tab: true, so clicking the toolbar icon opens it
+  as a tab; the popup copy below is what shows if it is opened inline).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UFLinux codec filter</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --gap: 0.75rem;
+      --line: rgba(128, 128, 128, 0.35);
+    }
+    body {
+      margin: 0;
+      padding: var(--gap);
+      font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 46rem;
+    }
+    h1 {
+      font-size: 1.1rem;
+      margin: 0 0 var(--gap);
+    }
+    h2 {
+      font-size: 0.95rem;
+      margin: 1.4rem 0 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.75;
+    }
+    section, fieldset {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: var(--gap);
+      margin: 0 0 var(--gap);
+    }
+    fieldset { min-width: 0; }
+    legend { padding: 0 0.35rem; font-weight: 600; }
+    .row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      flex-wrap: wrap;
+    }
+    .row + .row { border-top: 1px solid var(--line); }
+    code, .mono {
+      font-family: ui-monospace, "Cascadia Mono", Menlo, monospace;
+      font-size: 0.9em;
+    }
+    .family-name { font-weight: 600; min-width: 5.5rem; }
+    .why { flex: 1 1 100%; opacity: 0.7; font-size: 0.85rem; margin: 0; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      opacity: 0.85;
+    }
+    .tag.hw { border-color: rgb(30 140 70); }
+    .tag.sw { border-color: rgb(190 140 20); }
+    .tag.off { opacity: 0.5; text-decoration: line-through; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.2rem 0.4rem 0.2rem 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    ul.devices { margin: 0; padding-left: 1.1rem; }
+    ul.devices li + li { margin-top: 0.2rem; }
+    #status { opacity: 0.75; font-size: 0.85rem; margin: 0.3rem 0 0; min-height: 1.2em; }
+    #status.error { color: rgb(200 60 60); opacity: 1; }
+    button { font: inherit; padding: 0.3rem 0.8rem; }
+    .hint { opacity: 0.7; font-size: 0.85rem; }
+    .allow-all-row { display: flex; align-items: center; gap: 0.5rem; }
+    .empty { opacity: 0.6; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>Hardware video codecs</h1>
+
+  <p id="status">Reading probe results…</p>
+
+  <section aria-labelledby="escape-hatch-heading">
+    <h2 id="escape-hatch-heading" style="margin-top:0">Escape hatch</h2>
+    <div class="allow-all-row">
+      <input type="checkbox" id="allow-all">
+      <label for="allow-all">
+        Allow every codec (disable filtering)
+      </label>
+    </div>
+    <p class="hint">
+      Turns the extension off without uninstalling it. Use this if a site
+      breaks, or if you know your machine decodes something the probe missed.
+      Reload the affected tab afterwards.
+    </p>
+  </section>
+
+  <section aria-labelledby="effective-heading">
+    <h2 id="effective-heading" style="margin-top:0">Advertised to web pages</h2>
+    <p id="effective" class="mono"><span class="empty">unknown</span></p>
+    <p class="hint" id="source"></p>
+  </section>
+
+  <fieldset>
+    <legend>Codec families</legend>
+    <div id="families"><p class="empty">Loading…</p></div>
+    <p class="hint">
+      A checkbox is your override. With no override, a family is allowed when
+      the probe found hardware for it, or when the built-in default says so.
+    </p>
+    <p>
+      <button type="button" id="reset-overrides">Clear my overrides</button>
+    </p>
+  </fieldset>
+
+  <section aria-labelledby="devices-heading">
+    <h2 id="devices-heading">Probed hardware</h2>
+    <div id="devices"><p class="empty">No devices found.</p></div>
+  </section>
+
+  <p>
+    <button type="button" id="reprobe">Re-probe hardware</button>
+    <span id="probed-at" class="hint"></span>
+  </p>
+
+  <script src="options.js"></script>
+</body>
+</html>

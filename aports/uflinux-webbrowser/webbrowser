@@ -1,0 +1,166 @@
+#!/bin/sh
+# UFLinux "Web Browser" launcher.
+#
+# Two jobs, and only two:
+#   1. Seed the GNOME theme into the profile that is about to be used, so the
+#      system-installed userChrome.css/userContent.css take effect without the
+#      user copying anything. Firefox only reads <profile>/chrome/*.css, so an
+#      @import seed is the only supported way to ship a theme from /usr/share.
+#   2. exec the real binary.
+#
+# This stays POSIX sh: it runs under BusyBox ash in minimal sessions and in build
+# chroots. No bashisms, no `local`.
+#
+# BZ#658850 also requires that /usr/bin/webbrowser, not the appdir binary, be the
+# visible process name, so the packaged tree symlinks firefox-bin back here.
+
+set -eu
+
+MOZAPPDIR=/usr/lib/uflinux-webbrowser
+THEME_DIR=/usr/share/uflinux-webbrowser/chrome
+APPDIR_NAME=webbrowser
+SEED_VERSION=1
+
+usage() {
+	cat <<'EOF'
+Usage: webbrowser [OPTION] [BROWSER OPTION...]
+
+  --profile DIR     Use DIR as the profile directory (it is seeded too).
+  --reset-theme     Re-write the theme seed files, overwriting local edits.
+  --no-theme        Start without seeding the system GNOME theme.
+  -h, --help        Show this help.
+
+Any other option is passed through to the browser unchanged.
+EOF
+}
+
+profile_override=""
+seed_theme=1
+reset_theme=0
+argv=""
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+	--profile)
+		shift
+		[ $# -gt 0 ] || { echo "webbrowser: --profile needs an argument" >&2; exit 2; }
+		profile_override=$1
+		# Forward the flag *and* its value; dropping the flag would hand the
+		# browser a bare path it reads as a URL.
+		argv="$argv --profile '$1'"
+		;;
+	--profile=*)
+		profile_override=${1#--profile=}
+		argv="$argv '$1'"
+		;;
+	--reset-theme)
+		reset_theme=1
+		;;
+	--no-theme)
+		seed_theme=0
+		;;
+	-h|--help)
+		usage
+		exit 0
+		;;
+	*)
+		argv="$argv '$1'"
+		;;
+	esac
+	shift
+done
+
+# Resolve the profile the same way the browser does: an explicit --profile wins,
+# then $MOZ_FIREFOX_PROFILE, then the Default profile in profiles.ini. If none of
+# those resolve we skip seeding rather than guess and create a stray directory.
+resolve_profile() {
+	if [ -n "$profile_override" ]; then
+		printf '%s\n' "$profile_override"
+		return 0
+	fi
+
+	if [ -n "${MOZ_FIREFOX_PROFILE:-}" ]; then
+		printf '%s\n' "$MOZ_FIREFOX_PROFILE"
+		return 0
+	fi
+
+	apphome=${MOZ_APP_DATA_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/$APPDIR_NAME}
+	[ -f "$apphome/profiles.ini" ] || return 1
+
+	# profiles.ini is small and line-oriented, so awk is enough. Note the two
+	# different Default= keys: [Install…] carries Default=<N> pointing at the
+	# default profile index, while Default=1 inside [ProfileN] only marks that
+	# section as the default. Prefer the Install pointer, fall back to the flag.
+	id=$(awk -F= '
+		/^\[Install/ { ininst = 1; next }
+		/^\[Profile([0-9]+)\]/ {
+			cur = $0; gsub(/[^0-9]/, "", cur); next
+		}
+		/^\[/ { ininst = 0; cur = "" }
+		ininst && $1 == "Default" { print $2; exit }
+		cur != "" && $1 == "Default" && $2 == "1" { flag = cur }
+		END { if (flag != "") print flag }' "$apphome/profiles.ini" | head -n 1)
+	[ -n "$id" ] || return 1
+
+	path=$(awk -F= -v want="Profile$id" '
+		$0 == "[" want "]" { cur = 1; next }
+		/^\[/ { cur = 0 }
+		cur && $1 == "Relative" { rel = $2 }
+		cur && $1 == "Path" { print $2; exit }' "$apphome/profiles.ini")
+	[ -n "$path" ] || return 1
+
+	case "$path" in
+	/*) printf '%s\n' "$path" ;;
+	*) printf '%s/%s\n' "$apphome" "$path" ;;
+	esac
+}
+
+seed_theme() {
+	profile=$1
+
+	[ -d "$THEME_DIR" ] || return 0
+	mkdir -p "$profile" 2>/dev/null || return 0
+
+	chrome_dir="$profile/chrome"
+	mkdir -p "$chrome_dir" 2>/dev/null || return 0
+
+	# Only re-seed when the seed format changed or the user asked, so we never
+	# clobber a hand-edited userChrome.css on every launch.
+	stamp="$chrome_dir/.uflinux-theme-seed"
+	if [ "$reset_theme" -eq 0 ] && [ -f "$stamp" ] &&
+		[ "$(cat "$stamp" 2>/dev/null)" = "$SEED_VERSION" ]; then
+		return 0
+	fi
+
+	# @import rather than a copy: the theme ships dozens of files under styles/,
+	# and a copy would go stale on every theme update. If the theme is removed the
+	# @import resolves to nothing and the browser starts unstyled, never broken.
+	if [ -f "$THEME_DIR/userChrome.css" ]; then
+		{
+			echo "/* Seeded by the $APPDIR_NAME launcher."
+			echo " * Re-seed with --reset-theme, or delete this file to opt out."
+			echo " */"
+			echo "@import url(\"file://$THEME_DIR/userChrome.css\");"
+		} > "$chrome_dir/userChrome.css"
+	fi
+
+	if [ -f "$THEME_DIR/userContent.css" ]; then
+		{
+			echo "/* Seeded by the $APPDIR_NAME launcher. */"
+			echo "@import url(\"file://$THEME_DIR/userContent.css\");"
+		} > "$chrome_dir/userContent.css"
+	fi
+
+	printf '%s\n' "$SEED_VERSION" > "$stamp"
+}
+
+if [ "$seed_theme" -eq 1 ]; then
+	if profile=$(resolve_profile 2>/dev/null); then
+		seed_theme "$profile" || true
+	fi
+fi
+
+# The collected args were single-quoted above; eval restores them as separate
+# words while keeping arguments that contain spaces intact.
+eval "set -- $argv"
+exec "$MOZAPPDIR/firefox" "$@"

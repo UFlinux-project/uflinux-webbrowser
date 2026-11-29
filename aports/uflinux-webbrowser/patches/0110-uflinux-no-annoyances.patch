@@ -1,0 +1,58 @@
+# UFLinux: drop the About:Welcome setup button and the ASRouter newtab hook
+# Why: both are unconditional entries in a BrowserGlue idle-task list, so
+#      there is no runtime off-switch at that level - AWToolbarButton.SetupButton
+#      mutates the customizable UI on first run, and ASRouterNewTabHook.
+#      createInstance is the entrypoint that boots Messaging System for newtab.
+#      Deleting the tasks means the code never loads, so nothing can appear.
+# Upstreamable: no - downstream product choice; upstream enables both for all
+#      Firefox users.
+#
+# Deliberately NOT patched, because a pref does exist (handled in vendor
+# prefs / policies.json instead):
+#   * Firefox Accounts doorhanger  -> identity.fxaccounts.enabled
+#   * Nimbus rollouts / studies    -> nimbus.rollouts.enabled,
+#                                     app.normandy.enabled,
+#                                     app.shield.optoutstudies.enabled,
+#                                     messaging-system.rsexperimentloader.enabled
+#   * DoH rollout ("Share Everything"): the doh-rollout subsystem is gone in
+#     161; what remains is the TRRRacer idle task just above these hunks,
+#     already gated on doh-rollout.trrRace.enabled, which has no default.
+#
+# ASRouter itself is not removed: browser/components/asrouter/actors/
+# ASRouterParent.sys.mjs still calls asRouterNewTabHook.createInstance() when a
+# tab actor is created, so ASRouter still initializes and the
+# "await lazy.ASRouter.waitForInitialized" later in this file keeps resolving.
+# (Lines before the first "--- " are ignored by patch.)
+
+--- a/browser/components/BrowserGlue.sys.mjs
++++ b/browser/components/BrowserGlue.sys.mjs
+@@ -1065,29 +1065,6 @@
+         },
+       },
+ 
+-      // Add the setup button if this is the first startup
+-      {
+-        name: "AWToolbarButton.SetupButton",
+-        task: async () => {
+-          if (
+-            // Not in automation: the button changes CUI state,
+-            // breaking tests. Check this first, so that the module
+-            // doesn't load if it doesn't have to.
+-            !Cu.isInAutomation &&
+-            lazy.AWToolbarButton.hasToolbarButtonEnabled
+-          ) {
+-            await lazy.AWToolbarButton.maybeAddSetupButton();
+-          }
+-        },
+-      },
+-
+-      {
+-        name: "ASRouterNewTabHook.createInstance",
+-        task: () => {
+-          lazy.ASRouterNewTabHook.createInstance(lazy.ASRouterDefaultConfig());
+-        },
+-      },
+-
+       {
+         name: "BackgroundUpdate",
+         condition: AppConstants.MOZ_UPDATE_AGENT && AppConstants.MOZ_UPDATER,

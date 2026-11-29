@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  BOLT training fixture: video / decoding.
+
+  The <video> src points at training.mp4, a ~1 s clip that CI generates next
+  to this file before training (refresh-profiles.yml:
+  `ffmpeg -f lavfi -i testsrc -t 1 -y training.mp4`). It is NOT committed — a
+  binary fixture in a patch-hashed tree is a needless review burden. When the
+  file is absent the element fires an error event and the page still
+  exercises the media element, the canvas/animation path below and WebRender
+  compositing, so training is useful either way.
+-->
+<meta charset="utf-8">
+<title>Web Browser training — video</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 1rem; background:#111; color:#eee; }
+  video { width: 480px; height: 270px; background: #000; }
+  canvas { width: 480px; height: 270px; background: #000; }
+</style>
+<h1>Video training</h1>
+<video id="v" width="480" height="270" muted autoplay playsinline
+       src="training.mp4"></video>
+<canvas id="c" width="480" height="270"></canvas>
+<script>
+  "use strict";
+  const video = document.getElementById("v");
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  video.addEventListener("error", () => {
+    // No clip in this checkout: keep the page alive so the rest of the
+    // profile (media element setup, canvas, WebRender) is still collected.
+    document.title = "Web Browser training — video (no clip)";
+  });
+  video.play().catch(() => {});
+
+  let frame = 0;
+  function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "hsl(" + (frame % 360) + " 80% 60%)";
+    ctx.beginPath();
+    ctx.arc(240 + 200 * Math.cos(frame / 12), 135 + 90 * Math.sin(frame / 7),
+            24, 0, Math.PI * 2);
+    ctx.fill();
+    frame++;
+    if (performance.now() < 20000) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+</script>

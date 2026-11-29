@@ -1,0 +1,628 @@
+# Maintainer: UFLinux Packaging <packaging@uflinux.org>
+# Contributor: Natanael Copa <ncopa@alpinelinux.org>
+# Contributor: Bart Ribbers <bribbers@disroot.org>
+# Contributor: Rasmus Thomsen <oss@cwtr.org>
+#
+# UFLinux "Web Browser" — a fork of Alpine's community/firefox recipe.
+#
+# Everything that differs from upstream Firefox lives in patches/ (branding,
+# no-annoyances, system DNS, pip-off, VAAPI codecs) and in the files that come
+# from this repository instead of $srcdir (see ${WORK} below).
+#
+# The build is driven by mozconfig.in, which is rendered with envsubst: every
+# variable it references MUST be exported by build() before envsubst runs, and
+# an empty value means "feature off". See the header of mozconfig.in.
+#
+# CI (see ci/abuild-phase.sh + .github/workflows/build.yml) does not run
+# `abuild all`. It runs the phases one by one — unpack, prepare, build (many
+# times, each under `timeout`), install, rootpkg — and tars the whole aport
+# directory between stages so an emulated build can resume where it stopped.
+# That constrains this APKBUILD:
+#   * build() must be resumable and idempotent: no `mach clobber` except at
+#     the PGO switch point, and one-shot work is guarded by stamp files.
+#   * the objdir must stay at $builddir/obj-$CONFIG_GUESS (set in mozconfig.in)
+#     and every file the next stage needs (merged.profdata, jarlog, *.fdata,
+#     the rendered *-mozconfig files) must sit at the top of $builddir, which
+#     is inside the staged directory.
+#   * the repository is mounted read-only at ${WORK:-/work}; nothing may be
+#     built in place there.
+
+pkgname=uflinux-webbrowser
+pkgver=161.0
+# Only used for the appdata/metainfo release entry. Not present in
+# config/sources.lock.json — bump it together with pkgver.
+_releasedate=2026-07-21
+pkgrel=0
+pkgdesc="Web Browser"
+url="https://www.mozilla.firefox"
+# armv7 and riscv64 are excluded by the distro (config/arches.json), not by
+# Firefox; ppc64le builds but is ThinLTO-only and runs under QEMU.
+arch="all !s390x !armhf !riscv64 !armv7 !loongarch64"
+license="MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later"
+_llvmver=22
+_mozappdir=/usr/lib/uflinux-webbrowser
+_branding=browser/branding/official
+# The upstream testsuite is huge and flaky; the distro validates the package
+# with scripts/smoke-test.sh instead.
+options="!check"
+ldpath="$_mozappdir"
+sonameprefix="$pkgname:"
+provides="webbrowser"
+replaces="firefox"
+# The source tarball unpacks to firefox-$pkgver, not $pkgname-$pkgver.
+builddir="$srcdir/firefox-$pkgver"
+
+# Runtime dependencies copied from Alpine's firefox recipe.
+#
+# abuild refuses a top-level `conflicts=` ("Explicit conflicts should be added
+# as '!pkgname' to depends"), so the clash with the distro's Firefox packages
+# is expressed as negative depends.
+#
+# -ublock and -codec-filter are listed explicitly (not install_if) so the
+# bundle really is mandatory: the browser ships with the blocker and the codec
+# filter, and a partial install is a broken browsing experience.
+#
+# The distro's uflinux-defaults package drops a compat prefs file at
+# /usr/lib/firefox/browser/defaults/preferences/firefox-defaults.js. We do not
+# ship /usr/lib/firefox, so that file is inert for us and we do not depend on
+# it: the same intent is covered by vendor-prefs.js + policies.json below.
+depends="
+	ffmpeg-libavcodec
+	pciutils-libs
+	so:libEGL.so.1
+	so:libGL.so.1
+	icu-data-full
+	!firefox
+	!firefox-esr
+	uflinux-webbrowser-ublock
+	so:libgbm.so.1
+	uflinux-webbrowser-codec-filter
+	"
+
+# Alpine's list, plus:
+#   libdrm-dev libva-dev linux-headers  -> the codec-filter native host probe
+#   aom-dev dav1d-dev pixman-dev -> the distro's media stack (--with-system-av1
+#     checks for *both* aom and dav1d via pkg-config, and the real spelling of
+#     the pixman flag is --with-system-pixman)
+#   strip-nondeterminism                -> reproducible -ublock xpi
+#   fakeroot                            -> `abuild rootpkg` in CI
+#
+# Alpine's own `opus-dev` is dropped: Firefox has no --with-system-opus, opus is
+# vendored under media/libopus and always ends up statically inside libxul.
+makedepends="
+	alsa-lib-dev
+	aom-dev
+	automake
+	bsd-compat-headers
+	cargo
+	cbindgen
+	clang$_llvmver
+	clang$_llvmver-libclang
+	compiler-rt
+	dav1d-dev
+	dbus
+	dbus-dev
+	gettext
+	gettext-envsubst
+	gtk+3.0-dev
+	hunspell-dev
+	icu-dev
+	libdrm-dev
+	libevent-dev
+	libffi-dev
+	libjpeg-turbo-dev
+	libnotify-dev
+	libogg-dev
+	libtheora-dev
+	libva-dev
+	libvorbis-dev
+	libvpx-dev
+	libwebp-dev
+	libxcomposite-dev
+	libxt-dev
+	linux-headers
+	lld$_llvmver
+	llvm
+	llvm$_llvmver-dev
+	m4
+	mesa-dev
+	mesa-dri-gallium
+	mimalloc2-insecure
+	nasm
+	nodejs
+	nspr-dev
+	nss-dev
+	patchelf
+	pciutils
+	pipewire-dev
+	pixman-dev
+	pulseaudio-dev
+	py3-mozshellutil
+	python3
+	scudo-malloc
+	sed
+	strip-nondeterminism
+	wasi-compiler-rt~$_llvmver
+	wasi-sdk
+	wireless-tools-dev
+	xvfb-run
+	zip
+	"
+
+# -ublock and -codec-filter are mandatory (see depends above); -intl is
+# optional and installed_if the ICU data package is present.
+subpackages="
+	$pkgname-ublock:ublock:noarch
+	$pkgname-codec-filter:codec_filter:noarch
+	$pkgname-intl::noarch
+	"
+# Alpine skips -dbg on the architectures where stripping is unreliable.
+case "$CARCH" in
+riscv64|x86|arm*) ;;
+*) subpackages="$subpackages $pkgname-dbg" ;;
+esac
+
+# Remote files are pinned by config/sources.lock.json; the `name::url` rename
+# is what makes the distfile name match the lock file (and $DISTDIR).
+# The in-repo files are referenced by path relative to this aport so abuild
+# can find them; the files under ${WORK} (scripts/, extensions/) are read from
+# the read-only repo mount instead of being duplicated here.
+source="
+	firefox-161.0.source.tar.xz::https://archive.mozilla.org/pub/firefox/releases/161.0/source/firefox-161.0.source.tar.xz
+	firefox-gnome-theme-157.1.tar.gz::https://github.com/rafaelmardojai/firefox-gnome-theme/archive/refs/tags/v157.1.tar.gz
+	ublock-origin-1.71.0.tar.gz::https://github.com/gorhill/uBlock/archive/refs/tags/1.71.0.tar.gz
+	uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz::https://github.com/uBlockOrigin/uAssets/archive/a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
+	uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz::https://github.com/uBlockOrigin/uAssets/archive/c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
+	mozconfig.in
+	vendor-prefs.js
+	distribution.ini
+	policies.json
+	firefox.desktop.in
+	stab.h
+	webbrowser
+	mozilla-location.keys
+	patches/abseil-cpp.patch
+	patches/fix-fortify-system-wrappers.patch
+	patches/fix-rust-target.patch
+	patches/glean-stub.patch
+	patches/lfs64.patch
+	patches/musl-no-linux-prctl.patch
+	patches/rust-lto-thin.patch
+	patches/sandbox-sched_setscheduler.patch
+	patches/sqlite-ppc.patch
+	patches/wasip1.patch
+	patches/widevine.patch
+	patches/0100-uflinux-branding.patch
+	patches/0110-uflinux-no-annoyances.patch
+	patches/0120-uflinux-system-dns.patch
+	patches/0130-uflinux-pip-off.patch
+	patches/0140-uflinux-vaapi-codecs.patch
+	"
+
+# sha512sums for the four downloaded tarballs come from config/sources.lock.json
+# (CI generates this block from the lock file; keep it in sync).
+sha512sums="
+
+d456b1cb9d514f5be90ec9b4104dc5545dfc3a4a8626e2d862fdc60b6e8c769abfb37045ffc7abd1f8afcdef4eecba67f7ab367d8496fbae374626abd756631d  firefox-161.0.source.tar.xz
+ea5f6723dcd956853c0e719193abbfe7efc33ae8eb45b5ada02af9208b63ec42d645c11f9f1f124e7ba1c183163dc7bd419815659b41f1d937dea5a2a71b578e  firefox-gnome-theme-157.1.tar.gz
+8583a6cf7ccf861232728e463527713e021371fa2b2b301e22079d25a23dee9136971a4d15ad1d4de3525b4530e075c9d5e9b0f63fbeceb1b967913e4cb1c5f9  ublock-origin-1.71.0.tar.gz
+3a26b7f97a43fffd306f6fe368f7c4ed4cec1128c3cf22ba96058d57b22abb12e204cb087d0602312d3e8f4993d141a1239038cd38b461b0316dbca8842f994c  uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
+e90a7da300566bb90c1daf44be888b8e7ece170a636b6d4458dd8c9457948fbb7fa150ef5ccb7a6f1b9a86e47b6b7929692ec98b9cf0f179e9cddded81e836f9  uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
+44fd3a6df28210b6b1e5a2f8d1b11ab231ff6aeb43dd09b31241b376a42b219294d2a6e91c592e22947529dba0e9a7f8a8850e1e378c619a2ad34c4a4c4fece4  mozconfig.in
+f54259dfa66be907f3e6d545826a3a9347a50b4fb7728b03f94f903f294f7f5a90cd2c3dd9eca9162897e533828e83814bf36100ff891046bfa80a194dc20fee  vendor-prefs.js
+e5a476b060052e25cccedd8113f1cf76af153e884d8364db94f2365133a34ba1da8679960790101922f551166a0b4ef524c1aeb2b7351929dc1cde03c86f28c7  distribution.ini
+c630c9246636bef151d3c9581fd97005e9a9dcdb5d4fa603dbe4fc5b9f5f7ef212d82da59a33c4cbf546823ecfc0a10f9cd81caf37cdb9f01419369703abcbe7  policies.json
+a4fe3255111e8600d94101333e738f76c676171123fcd4dc4a0cbdc99312fe585828348546460a49a5180cfebfef513b45ba15e477d548abdc726071b868a8ca  firefox.desktop.in
+0b3f1e4b9fdc868e4738b5c81fd6c6128ce8885b260affcb9a65ff9d164d7232626ce1291aaea70132b3e3124f5e13fef4d39326b8e7173e362a823722a85127  stab.h
+e1558efb203d2e8fc119bc0fda806753fd7774c33d68251a8efe8e94a470644927cb19fa1725241135bfc3fe25b9e77b06345e13947767ed418f7faa57127be7  webbrowser
+4473759f878d2176c6f279d7c6efb4c76d9b9d7e534a42449003d14211e395ea0d61c07d2ed13d61d4787f3ec953e284f58106553e2a850a8e1769578bf97f24  mozilla-location.keys
+2dca53d5a11b373bfaddb41335ec42917373d8041733785d52f963b538a148c78ae17f27a79e8d1fd26277e551870b361bd863184664c113281cc43ef5472774  abseil-cpp.patch
+f6f31e4447a5f778c3ed0cc3f552366b1cfed5e690488e7e895e6700ecec69354dcdec9100c5423be4ce57cdb1899c578ad2a05fff0d21ec1abb6b8bce5ca57d  fix-fortify-system-wrappers.patch
+165f5bd6bc1b14645f76254815989e1e63b759c27e82c7842afe32004c27b1316f19f584e278e99f064edb4001303137c8a8f5fcc5fcd25f0496718b6acaaa60  fix-rust-target.patch
+a510711bda42cb9fff795cf4dbdd1f60338a8935e731e8a8f362d772915fbf1b4652d0e8533bd3b2ade940a159d2dceef1d832b6d17fe9620acc1020078de777  glean-stub.patch
+96c7658545ed5b0365e717f9818c1485c08a1244cc738be829300c571e4253a05a5ac8129b7afa4127357dec47e1eee0f1d3edd067bb4669f975cb83dc6c62fc  lfs64.patch
+18c9cb2d691a1ee984e1ca22252c800c485e39971527f9d7afe74b62d4ac4efcbc67ba247357321f2de262159b2804822322e5288086ffeb7230f6be99ffa725  musl-no-linux-prctl.patch
+5c8b31653fadb69093b2517f11bbd14751cd7fd4bd81295e4687208c8cb0e1db0279e57bd469421d9e9382c2abb27fa8dbdf2b4583a76f9a014c6295c2b7e11d  rust-lto-thin.patch
+0050bac0b3c8961b2134bfff73cf1ffa716b11e4d8ed10d1a4373866935fbdb3f2fbc3f0b9f06d78a54842f1debe05fc969776ae553d8e8b60e56f1c268629e7  sandbox-sched_setscheduler.patch
+aa53b21955904a922a082578bff0a74f7fde2831b97fdd964cad4681b1f0f941a4bc6c9d80a94311efe88ee8b9e1e8df09d3c8605fc6ef8b37c2330986bd3aa5  sqlite-ppc.patch
+427f1ac358e6e330d2dbc5127fc094e09487d9364d3e48c647c0f0c351bebfd12443830e829605649f7a224183a5cfc20016b76eacc33a4873261833a869518c  wasip1.patch
+a7a7e0efe7541fe7f17cb8979bba6ed07c659c6fcd63efa1fef5a4f550c10c9c921bdcd16ec358fbc5451a8576f66fda984033a2c7c5d5f232f98086f433d92f  widevine.patch
+fa67bc3f95e3684c61aac347cdbfbf8019b5655057111c258918577194f891ba8fa4b8f9eee666e02fcf395c2b5299751ef1e728c27eba49627fc99d6b2b24ae  0100-uflinux-branding.patch
+da3af0a728428dca05a34a781d692072a5bb07ae893693e97dd168209d7f3edb1f1097991a7f6ce9bebebd3b3c555ffc728708d71665a77f74e5fc873a3cdcf1  0110-uflinux-no-annoyances.patch
+8ea2e8a81f092421d80ac49403885578348eefba9f5c5fb7bd24c2491ddf98e214afa2da599c68f5a95694a7afecdd4b0a3152a204b746bd1a988a85b78b0b07  0120-uflinux-system-dns.patch
+bbc2477dd01dc77a7d3a3968760d75fe20edda9d39cf784c10aca29f03b45f869e40a93780a275c2c47890e400331c691e8cbadb7db38b1a0bb59c776fe93f9e  0130-uflinux-pip-off.patch
+3ff6443c76830995c2574fe2de0f97edbfe310803de97640a1df185fe5c4f49870dba4c6e2cd0e6c82d21a228ae7a9d8d894b38f8005196006308eaa1d3b075c  0140-uflinux-vaapi-codecs.patch
+"
+
+# abuild applies every patch listed in $source, in order, with `patch -p1`
+# (default_prepare). Anything else that has to happen before configure goes
+# here, because build() can be re-run many times and must stay cheap.
+_clear_vendor_checksums() {
+	sed -i 's/\("files":{\)[^}]*/\1/' "third_party/rust/$1/.cargo-checksum.json"
+}
+
+prepare() {
+	default_prepare
+
+	# musl has no ELF vma entry (Alpine's stab.h, kept out-of-tree so the
+	# patch set stays clean).
+	cp "$srcdir"/stab.h toolkit/crashreporter/google-breakpad/src/
+
+	# Firefox's own build flags win over abuild's; re-export the stripped
+	# versions so build() and mach agree (and so a resumed stage sees the
+	# same flags as the first one).
+	export CFLAGS="${CFLAGS/-fstack-clash-protection/} -g0 -O2"
+	export CXXFLAGS="${CXXFLAGS/-fstack-clash-protection/} -g0 -O2 -Wno-deprecated-builtins -Wno-deprecated-declarations"
+
+	# Vendored crates.io archives that we build from source.
+	_clear_vendor_checksums audio_thread_priority
+	_clear_vendor_checksums cc
+
+	# Location API key (base64 in the aport so it is not a binary blob).
+	# mach refuses to configure without it when --with-mozilla-api-keyfile
+	# is given, so decode it here rather than in build().
+	base64 -d "$srcdir"/mozilla-location.keys > "$builddir"/mozilla-api-key
+
+	# The codec-filter native host probe is built from the repository, which
+	# is mounted read-only at ${WORK:-/work} in CI. Copy it into $builddir so
+	# the in-tree build has somewhere to write. Idempotent.
+	rm -rf "$builddir"/codec-host
+	cp -a "${WORK:-/work}/extensions/codec-filter" "$builddir"/codec-host
+}
+
+build() {
+	# Alpine's environment block, verbatim where it concerns the toolchain.
+	ulimit -n 4096
+	unset RUSTFLAGS
+
+	# mimalloc makes the rust frontend noticeably faster, but the preload
+	# breaks the linker on x86 and the 32-bit ARM builders.
+	case "$CARCH" in
+	x86)
+		export CFLAGS="$CFLAGS -latomic"
+		export CXXFLAGS="$CXXFLAGS -latomic"
+		;;
+	*)
+		export LD_PRELOAD=/usr/lib/libmimalloc-insecure.so.2
+		;;
+	esac
+
+	# ThinLTO linking firefox on aarch64 needs more RAM than the 8 GB
+	# builders have available.
+	local thinlto_jobs=0
+	case "$CARCH" in
+	aarch64) thinlto_jobs=8;;
+	esac
+
+	# Reproducible build id.
+	local build_date="$(date ${SOURCE_DATE_EPOCH:+ -d@${SOURCE_DATE_EPOCH}} "+%Y%m%d%H%M%S")"
+
+	# BOLT needs unrelocated, relocatable binaries. Packed relative relocs and
+	# BOLT are mutually exclusive, so MOZ_PRR_FLAG flips off when BOLT is on.
+	# On musl/aarch64 the runtime runs the fini array, so drop DT_FINI and let
+	# BOLT hook it (same trick as the distro's gpu-screen-recorder recipe).
+	local bolt_ldflags=""
+	local bolt_prr="--enable-packed-relative-relocs"
+	if [ -n "$UFLINUX_APORT_BOLT_DIR" ]; then
+		case "$CARCH" in
+		x86_64|aarch64)
+			bolt_ldflags="-Wl,--emit-relocs,-z,nopack-relative-relocs"
+			bolt_prr=""
+			;;
+		esac
+	fi
+
+	export SHELL=/bin/sh
+	export BUILD_OFFICIAL=1
+	export MOZILLA_OFFICIAL=1
+	export USE_SHORT_LIBNAME=1
+	export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system
+	export MOZ_APP_REMOTINGNAME=webbrowser
+	export MOZBUILD_STATE_PATH="$srcdir"/mozbuild
+	export MOZ_NOSPAM=1
+	export MOZ_BUILD_DATE="$build_date"
+	export RUST_TARGET="$CTARGET"
+	export CC=clang-$_llvmver
+	export CXX=clang++-$_llvmver
+	# Cargo defaults would fight clang/ThinLTO.
+	unset CARGO_PROFILE_RELEASE_OPT_LEVEL
+	unset CARGO_PROFILE_RELEASE_LTO
+
+	# mozconfig.in reads its flags from these; an empty value means "off".
+	# MOZ_OPT_FLAGS must contain an -O flag or configure rejects it.
+	export MOZ_OPT_FLAGS="${CFLAGS/-fstack-clash-protection/} -g0 -O2"
+	export MOZ_LDFLAGS="$LDFLAGS -Wl,-rpath,$_mozappdir"
+	export MOZ_BOLT_LDFLAGS="$bolt_ldflags"
+	# The LTO job cap and the BOLT link flags ride on LDFLAGS, and mozconfig.in
+	# exports LDFLAGS from MOZ_LDFLAGS, so they have to be final *before* the
+	# template is rendered: a later `export LDFLAGS=` here would be overwritten
+	# by the mozconfig's own export and silently lost.
+	export LDFLAGS="$MOZ_LDFLAGS $MOZ_BOLT_LDFLAGS"
+	if [ "$thinlto_jobs" -gt 0 ]; then
+		export LDFLAGS="$LDFLAGS -Wl,--thinlto-jobs=$thinlto_jobs"
+	fi
+	export MOZ_LDFLAGS="$LDFLAGS"
+	export MOZ_PRR_FLAG="$bolt_prr"
+	export MOZ_KEYFILE="$builddir/mozilla-api-key"
+	export CBUILD="$CTARGET"
+	export CHOST="$CTARGET"
+	# BOLT's instrumentation runtime is not ported to powerpc; everything the
+	# distro optimises gets PGO, the rest only ThinLTO.
+	case "$CARCH" in
+	ppc64le) export MOZ_PROFILING_FLAG="--disable-profiling";;
+	*) export MOZ_PROFILING_FLAG="";;
+	esac
+
+	# Render the mozconfig. It lives at the top of $builddir so CI stages it
+	# (the stage tarball covers the whole aport directory).
+	envsubst < "$srcdir"/mozconfig.in > "$PWD"/base-mozconfig
+
+	# The native host manifest needs the probe binary, and the probe is small:
+	# build it once, next to the objdir, and never again.
+	if [ ! -e "$PWD"/.abuild-codec-stamp ]; then
+		make -C "$PWD"/codec-host probe CC="$CC"
+		: > "$PWD"/.abuild-codec-stamp
+	fi
+
+	# ---------------------------------------------------------------- PGO ---
+	# Three modes, chosen by the environment (never by CARCH, so the same
+	# APKBUILD works on a native builder, under QEMU, and in CI replay):
+	#
+	#   UFLINUX_APORT_PROFILE_REPLAY=1  use a committed profile archive
+	#   UFLINUX_PGO=1                   train here, then use what we trained
+	#   neither                         plain ThinLTO build
+	local profiles=""
+	local pgo_flags=""
+
+	if [ "$UFLINUX_APORT_PROFILE_REPLAY" = "1" ]; then
+		profiles="$UFLINUX_APORT_PROFILES"
+		if [ -z "$profiles" ]; then
+			echo "UFLINUX_APORT_PROFILE_REPLAY=1 but UFLINUX_APORT_PROFILES is unset" >&2
+			return 1
+		fi
+		if [ ! -f "$profiles"/merged.profdata ]; then
+			# 3 = the archive was trained on a different tree, 4 = missing or
+			# malformed. Either way a silent fallback to a non-PGO build would
+			# ship a slower browser without anyone noticing.
+			if ! PROFILES_DIR="$UFLINUX_APORT_PROFILES" \
+				bash "${WORK:-/work}/scripts/unpack-profile.sh" "$CARCH" "$PWD"/profiles; then
+				rc=$?
+				if [ $rc -eq 3 ] || [ $rc -eq 4 ]; then
+					echo "profile for $CARCH is unusable (exit $rc)" >&2
+					return $rc
+				fi
+				return $rc
+			fi
+			profiles="$PWD"/profiles
+		fi
+	elif [ "$UFLINUX_PGO" = "1" ]; then
+		if [ ! -e "$PWD"/.abuild-pgo-instrumented ]; then
+			msg "PGO: instrumented pass"
+			cat > profiling-mozconfig base-mozconfig - <<-EOF
+			ac_add_options --enable-profile-generate=cross
+			EOF
+			export MOZCONFIG="$PWD"/profiling-mozconfig
+			./mach build
+			./mach package
+			# Trains on scripts/train-pages/* and writes merged.profdata,
+			# jarlog and, with --with-bolt, the *.fdata BOLT profiles. The
+			# objdir name carries the config guess, so it is globbed here.
+			local objdir
+			set -- "$PWD"/obj-*
+			[ -d "$1" ] || { echo "no objdir under $PWD" >&2; return 1; }
+			objdir=$1
+			bash "${WORK:-/work}/scripts/train.sh" \
+				--objdir "$objdir" \
+				--pkg-dist "$objdir/dist/firefox" \
+				--out "$PWD" \
+				${UFLINUX_APORT_BOLT_DIR:+--with-bolt}
+			test -s "$PWD"/merged.profdata
+			test -s "$PWD"/jarlog
+			: > "$PWD"/.abuild-pgo-instrumented
+		fi
+		# The only clobber in this recipe: the instrumented objects are
+		# useless for the final pass. Guarded so a resumed stage does not
+		# throw away the final build.
+		if [ ! -e "$PWD"/.abuild-pgo-switched ]; then
+			./mach clobber
+			: > "$PWD"/.abuild-pgo-switched
+		fi
+		profiles="$PWD"
+	fi
+
+	if [ -n "$profiles" ]; then
+		pgo_flags="ac_add_options --enable-profile-use=cross
+ac_add_options --with-pgo-profile-path=$profiles/merged.profdata
+ac_add_options --with-pgo-jarlog=$profiles/jarlog"
+	fi
+	export MOZ_PGO_FLAGS="$pgo_flags"
+
+	# Re-render: MOZ_PGO_FLAGS changed since base-mozconfig was written.
+	envsubst < "$srcdir"/mozconfig.in > "$PWD"/base-mozconfig
+	export MOZCONFIG="$PWD"/base-mozconfig
+
+	# Safe to re-run: mach continues the existing objdir.
+	./mach build
+}
+
+# Apply BOLT to the two hot binaries, using the *.fdata written by the
+# instrumented pass. Adapted from the distro's gpu-screen-recorder recipe.
+_bolt_optimize() {
+	local dir="$1"
+	local bolt="$dir/llvm-bolt"
+	local profiles="$2"
+	[ -n "$dir" ] || return 0
+	[ -x "$bolt" ] || bolt="$dir/bin/llvm-bolt"
+	[ -x "$bolt" ] || { echo "BOLT requested but no llvm-bolt in $dir" >&2; return 1; }
+
+	local name
+	for name in firefox libxul.so; do
+		local fdata="$profiles/$name.fdata"
+		[ -s "$fdata" ] || { echo "no BOLT profile for $name: $fdata" >&2; return 1; }
+		local binary=$(realpath "$pkgdir/$_mozappdir/$name")
+		msg "BOLT: $name"
+		"$bolt" "$binary" \
+			--data="$fdata" \
+			-o "$binary.optimized" \
+			--no-huge-pages \
+			--reorder-blocks=ext-tsp \
+			--reorder-functions=cdsort \
+			--update-debug-sections \
+			--dyno-stats || return 1
+		mv "$binary.optimized" "$binary"
+	done
+}
+
+package() {
+	# Everything below reads files that build() produced or that came from
+	# $srcdir: no network, no node, so `abuild rootpkg` can run in a later
+	# stage on a machine that never compiled anything.
+	#
+	# abuild runs this function in a fresh shell under fakeroot, so the
+	# environment build() exported is gone, and mach only looks for a mozconfig
+	# in $MOZCONFIG or $TOPSRCDIR/.mozconfig. With neither it falls back to
+	# guessing the object directory from the *gnu* config triple, while we built
+	# in the musl one, and `mach install` then reports an invalid context. Point
+	# mach back at the rendered mozconfig, or straight at the object directory
+	# if a resumed stage restored the tree without it.
+	set -- "$PWD"/obj-*
+	if [ -f "$PWD"/base-mozconfig ]; then
+		export MOZCONFIG="$PWD"/base-mozconfig
+	elif [ -d "$1" ] && [ -f "$1"/config.status ]; then
+		export MOZ_OBJDIR="$1"
+	else
+		echo "package: neither base-mozconfig nor an object directory found" >&2
+		echo "package: did the build phase run?" >&2
+		return 1
+	fi
+	# mach unpacks its shared state into $MOZBUILD_STATE_PATH on first use,
+	# which build() already did; reusing it saves a copy of python-sysv_ipc.
+	export MOZBUILD_STATE_PATH="$srcdir"/mozbuild
+
+	DESTDIR="$pkgdir" ./mach install
+
+	# `make install` unpacks the staged app into $(libdir)/$(MOZ_APP_NAME), and
+	# MOZ_APP_NAME is still "firefox" - only the display name is rebranded (see
+	# patches/0100), because renaming the binary would break the launcher
+	# symlink below. Move the tree to our own appdir and drop the symlink to
+	# the old path, which would dangle and collide with the real firefox
+	# package's /usr/bin/firefox. Nothing inside the tree references
+	# /usr/lib/firefox: the rpath, the desktop file and the launcher all use
+	# $_mozappdir.
+	mv "$pkgdir"/usr/lib/firefox "$pkgdir"/$_mozappdir
+	rm -f "$pkgdir"/usr/bin/firefox
+
+	# musl hardening: scudo for the sandboxed processes.
+	case "$CARCH" in
+	x86|arm*) ;;
+	*) patchelf --add-needed libscudo.so "$pkgdir"/$_mozappdir/firefox ;;
+	esac
+
+	# Icons. Upstream ships the branding PNGs; the .desktop file and the
+	# hicolor entries point at them under our own name.
+	local _png
+	for _png in "$_branding"/default*.png; do
+		local i=${_png%.png}
+		i=${i##*/default}
+		install -d "$pkgdir"/usr/share/icons/hicolor/"$i"x"$i"/apps/
+		ln -s "$_mozappdir"/browser/chrome/icons/default/default"$i".png \
+			"$pkgdir"/usr/share/icons/hicolor/"$i"x"$i"/apps/$pkgname.png
+	done
+	install -Dm644 "$_branding"/default*.png \
+		-t "$pkgdir"/$_mozappdir/browser/chrome/icons/default/
+	install -Dm644 "$_branding"/content/about-logo.png \
+		"$pkgdir"/usr/share/icons/hicolor/192x192/apps/$pkgname.png
+	install -Dm644 "$_branding"/content/about-logo@2x.png \
+		"$pkgdir"/usr/share/icons/hicolor/384x384/apps/$pkgname.png
+	install -Dm644 "$_branding"/content/about-logo.svg \
+		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/$pkgname.svg
+
+	# Name=Web Browser comes from the .desktop template.
+	install -Dm644 "$srcdir"/firefox.desktop.in \
+		"$pkgdir"/usr/share/applications/webbrowser.desktop
+
+	# Distribution policies and the vendor prefs are the whole reason this is
+	# a separate product: no nimbus, no remote downloads, no shell dialogs.
+	install -Dm644 "$srcdir"/distribution.ini \
+		-t "$pkgdir"/$_mozappdir/distribution/
+	install -Dm644 "$srcdir"/policies.json \
+		-t "$pkgdir"/$_mozappdir/distribution/
+	install -Dm644 "$srcdir"/vendor-prefs.js \
+		"$pkgdir"/$_mozappdir/browser/defaults/preferences/vendor.js
+
+	# Appstream metadata, generated from the template upstream ships.
+	mkdir -p "$pkgdir"/usr/share/metainfo/
+	export VERSION="$pkgver"
+	export DATE="$_releasedate"
+	envsubst \
+		< "$builddir"/browser/installer/linux/app/flatpak/files/share/appdata/org.mozilla.firefox.appdata.xml.in \
+		> "$pkgdir"/usr/share/metainfo/org.uflinux.webbrowser.appdata.xml
+
+	# The launcher owns the profile-migration and theme-seeding behaviour, so
+	# it is the entry point; firefox-bin becomes a symlink to it so that
+	# anything that resolves the old path still works (BZ#658850).
+	install -Dm755 "$srcdir"/webbrowser "$pkgdir"/usr/bin/webbrowser
+	rm "$pkgdir"/$_mozappdir/firefox-bin
+	ln -sfv /usr/bin/webbrowser "$pkgdir"/$_mozappdir/firefox-bin
+
+	# PaX markings: the sandbox and JIT need an executable stack + no etexec.
+	mkdir -p "$pkgdir"/usr/share/paxrelabel.d
+	echo "PEmRs $_mozappdir/firefox" > "$pkgdir"/usr/share/paxrelabel.d/$pkgname
+
+	# GTK theme, seeded into the profile by the launcher. The launcher only
+	# imports userChrome.css / userContent.css (which pull in theme/), so the
+	# upstream tarball's docs, CI metadata and 12 MB screenshot are dropped.
+	install -d "$pkgdir"/usr/share/uflinux-webbrowser/chrome
+	cp -a "$srcdir"/firefox-gnome-theme-157.1/. "$pkgdir"/usr/share/uflinux-webbrowser/chrome/
+	cd "$pkgdir"/usr/share/uflinux-webbrowser/chrome
+	rm -rf .github .gitignore README.md screenshot.png scripts
+	cd "$startdir"
+
+	# BOLT runs last: it rewrites the binaries that ./mach install produced.
+	if [ -n "$UFLINUX_APORT_BOLT_DIR" ] && [ ! -e "$PWD"/.abuild-bolt-applied ]; then
+		case "$CARCH" in
+		x86_64|aarch64)
+			_bolt_optimize "$UFLINUX_APORT_BOLT_DIR" "$PWD"
+			: > "$PWD"/.abuild-bolt-applied
+			;;
+		esac
+	fi
+}
+
+# uBlock Origin, built from the pinned source + the two pinned uAssets
+# revisions. scripts/build-ublock.sh does the node/npm work and produces a
+# byte-reproducible xpi.
+ublock() {
+	mkdir -p "$subpkgdir"
+	depends="$pkgname=$pkgver-r$pkgrel"
+	install -Dm644 /dev/null "$subpkgdir"$_mozappdir/browser/extensions/.keep
+	bash "${WORK:-/work}/scripts/build-ublock.sh" "$srcdir" \
+		"$subpkgdir"$_mozappdir/browser/extensions/uBlock0@raymondhill.net.xpi
+	rm "$subpkgdir"$_mozappdir/browser/extensions/.keep
+}
+
+# The codec filter: a webextension plus a native messaging host. The probe was
+# compiled in build() (into $builddir/codec-host); here we only assemble.
+codec_filter() {
+	# The split carries the ELF probe, so it cannot claim noarch in its
+	# subpackage line without disabling the architecture check.
+	options="!archcheck"
+	mkdir -p "$subpkgdir"
+	depends="$pkgname=$pkgver-r$pkgrel"
+	local host="$_mozappdir/bin/uflinux-codec-probe"
+
+	make -C "$builddir"/codec-host xpi OUT="$subpkgdir"$_mozappdir/browser/extensions/codec-filter@uflinux.xpi
+	install -Dm755 "$builddir"/codec-host/host/uflinux-codec-probe \
+		"$subpkgdir/$host"
+	make -C "$builddir"/codec-host install-manifest \
+		PROBE_PATH="/$host" \
+		DESTDIR="$subpkgdir" \
+		DEST=/usr/lib/mozilla/native-messaging-hosts
+}
+
+intl() {
+	pkgdesc="Internationalization support for UFLinux Web Browser"
+	depends="icu-data-full"
+	install_if="$pkgname=$pkgver-r$pkgrel icu"
+	mkdir -p "$subpkgdir"
+}

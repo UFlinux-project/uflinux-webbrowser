@@ -1,0 +1,151 @@
+#!/bin/sh
+# Run one resumable slice of the uflinux-webbrowser build inside the builder
+# container, as the `builder` user.
+#
+# Invoked by ci/container.sh, which mounts the repository at /work and the
+# shared distfiles at /distfiles. Everything written under /artifacts survives
+# the container and is picked up again by the surrounding CI job.
+#
+# Usage: abuild-phase.sh <abuild-phase>...
+#
+# abuild has no "install" phase: `fetch` downloads, `prepare` unpacks and
+# patches, `build` compiles and installs into $pkgdir, and `rootpkg` re-runs
+# `package` as root and writes the .apk files. Splitting a long build across
+# several CI jobs therefore means repeating `build` with the object directory
+# restored from the previous job, which is what the stage tarballs are for.
+#
+# Environment:
+#   APORT             aport directory (default /work/aports/uflinux-webbrowser)
+#   PHASE_ARGS        extra abuild options, e.g. "-d -F -s /distfiles"
+#                     (-s matters: abuild's SRCDEST otherwise defaults to the
+#                     aport and every job would re-download the tarballs)
+#   RESTORE_STAGE     zstd tarball to unpack into the aport before building
+#   STAGE_OUTPUT      file to write the aport object tree to after building
+#   BUILD_DEADLINE    unix time to stop by; the phase is cut short, staged, and
+#                     the run still counts as clean (default: no deadline)
+#   APKS_OUTPUT       tar to collect finished .apk files into
+#   UFLINUX_APORT_*   profile / BOLT contract, see the APKBUILD header
+#
+# PACKAGER_PRIVKEY must not be set in the environment: the builder image ships a
+# throwaway RSA key via ~/.abuild/abuild.conf, and abuild sources that file
+# before the environment. The release signature is applied afterwards, by
+# scripts/sign-apk.sh, which passes its key explicitly with -k/-p.
+
+set -eu
+set -f
+
+aport=${APORT:-/work/aports/uflinux-webbrowser}
+artifactdir=${ARTIFACTDIR:-/artifacts}
+statusfile="$artifactdir/phase-status"
+[ -d "$aport" ] || {
+	echo "abuild-phase: no aport at $aport" >&2
+	exit 1
+}
+[ $# -ge 1 ] || {
+	echo "usage: abuild-phase.sh <abuild-phase>..." >&2
+	exit 2
+}
+
+if [ -n "${PACKAGER_PRIVKEY:-}" ]; then
+	echo "abuild-phase: unset PACKAGER_PRIVKEY; the builder image provides one." >&2
+	exit 1
+fi
+
+# HOME has to be writable: abuild keeps $HOME/.abuild and stages apks below
+# $HOME/packages. Both live in the builder's home inside the image, so they are
+# writable even when the repository mount is not.
+export HOME="${HOME:-/home/builder}"
+export ABUILD_USERDIR="${ABUILD_USERDIR:-$HOME/.abuild}"
+export ARTIFACTDIR="$artifactdir"
+
+complete=1
+stopped_at=""
+deadline=${BUILD_DEADLINE:-0}
+
+remaining_seconds() {
+	[ "${deadline:-0}" -gt 0 ] || return 0
+	now=$(date +%s)
+	[ "$now" -lt "$deadline" ] || return 1
+	secs=$((deadline - now))
+	# Below a minute there is nothing worth starting.
+	[ "$secs" -gt 60 ] || return 1
+	echo "$secs"
+}
+
+# PHASE_ARGS is an option list, so it is word-split on purpose; `set -f` above
+# keeps abuild's own arguments from being globbed.
+# shellcheck disable=SC2086
+for phase in "$@"; do
+	secs=$(remaining_seconds) || {
+		complete=0
+		stopped_at=$phase
+		echo "abuild-phase: deadline reached before $phase"
+		break
+	}
+	echo "abuild-phase: running '$phase' in $aport${secs:+ for at most ${secs}s}"
+	if [ -n "${RESTORE_STAGE:-}" ] && [ -f "$RESTORE_STAGE" ]; then
+		echo "abuild-phase: restoring $RESTORE_STAGE"
+		tar -C "$aport" --no-same-owner --zstd -xf "$RESTORE_STAGE"
+		RESTORE_STAGE=
+	fi
+	rc=0
+	# abuild finds the recipe in the current directory, not in $APORT.
+	if [ -n "${secs:-}" ]; then
+		# Busybox timeout: `-s SIG` and `-k SECS` (plain integers), which is
+		# all Alpine ships by default.
+		(cd "$aport" && timeout -s TERM -k 60 "$secs" \
+			abuild ${PHASE_ARGS:-} "$phase") || rc=$?
+	else
+		(cd "$aport" && abuild ${PHASE_ARGS:-} "$phase") || rc=$?
+	fi
+	# 124 is GNU coreutils' timeout status, 143 is what busybox' timeout
+	# produces (128+SIGTERM). Alpine's base image only ships the busybox one,
+	# and a deadline is the only reason a signal would reach abuild here.
+	[ "$rc" -eq 0 ] || [ "$rc" -eq 124 ] || [ "$rc" -eq 143 ] || {
+		echo "abuild-phase: $phase failed (exit $rc)" >&2
+		exit "$rc"
+	}
+	if [ "$rc" -ne 0 ]; then
+		complete=0
+		stopped_at=$phase
+		echo "abuild-phase: deadline reached during $phase"
+	fi
+
+	# Stage after every phase, not just at the end: the point of the stage
+	# tarball is that a job which never gets to finish still leaves the newest
+	# possible tree behind.
+	if [ -n "${STAGE_OUTPUT:-}" ]; then
+		tmp="$STAGE_OUTPUT.partial"
+		tar -C "$aport" \
+			--exclude=./packages \
+			--exclude=./.verify'*' \
+			--exclude='./*.tar.zst' \
+			--exclude='./*.tar' \
+			--create --zstd --file="$tmp" .
+		mv "$tmp" "$STAGE_OUTPUT"
+		printf 'abuild-phase: staged %s (%s)\n' "$STAGE_OUTPUT" \
+			"$(du -h "$STAGE_OUTPUT" | cut -f1)"
+	fi
+	[ "$rc" -eq 0 ] || break
+done
+
+# abuild writes apks into $REPODEST/<repo>/<arch>/, and REPODEST defaults to
+# $HOME/packages; collect them under a fixed name so the CI job does not have to
+# know the repo path.
+if [ -n "${APKS_OUTPUT:-}" ]; then
+	if [ -d "$HOME/packages" ]; then
+		# busybox find has no -printf, so trim the leading "./" instead.
+		(cd "$HOME/packages" && find . -name '*.apk' | sed 's|^\./||') \
+			>"$artifactdir/apk-list" || true
+		[ -s "$artifactdir/apk-list" ] &&
+			tar -C "$HOME/packages" --create --file="$APKS_OUTPUT" \
+				-T "$artifactdir/apk-list" || true
+	fi
+	[ -s "${APKS_OUTPUT:-/dev/null}" ] || rm -f "${APKS_OUTPUT:-}"
+fi
+
+{
+	echo "complete=$complete"
+	[ -z "$stopped_at" ] || echo "stopped_at=$stopped_at"
+} >"$statusfile"
+echo "abuild-phase: done (complete=$complete)"

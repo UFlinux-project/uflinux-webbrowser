@@ -1,0 +1,55 @@
+<!doctype html>
+<!--
+  BOLT training fixture: scrolling and paint.
+
+  Long enough that the training run scrolls a real distance, and cheap enough
+  that the profile measures the compositor / paint / tile-invalidation paths
+  rather than layout thrash. Self-contained: no network, no images.
+-->
+<meta charset="utf-8">
+<title>Web Browser training — scroll</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; }
+  header { position: sticky; top: 0; background: #2b3a55; color: #fff; padding: .75rem 1rem; }
+  main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+  section { border: 1px solid #d0d0d0; border-radius: 6px; padding: 1rem; margin: 1rem 0;
+            contain: content; }
+  .bar { height: 8px; border-radius: 4px; background: linear-gradient(90deg,#3b82f6,#8b5cf6); }
+</style>
+<header>Scrolling training</header>
+<main id="main"></main>
+<script>
+  "use strict";
+  const main = document.getElementById("main");
+  const frag = document.createDocumentFragment();
+  for (let n = 0; n < 400; n++) {
+    const s = document.createElement("section");
+    const h = document.createElement("h2");
+    h.textContent = "Block " + n;
+    const p = document.createElement("p");
+    p.textContent = ("Repeating prose keeps the text run long enough to make " +
+      "line breaking, painting and tile invalidation interesting. ").repeat(3);
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.width = (20 + (n % 80)) + "%";
+    s.append(h, p, bar);
+    frag.appendChild(s);
+  }
+  main.appendChild(frag);
+
+  // Scroll the whole document in fixed steps, then back up.
+  const stepPx = 900;
+  let y = 0, up = false;
+  function tick() {
+    if (!up) {
+      y += stepPx;
+      if (y >= document.body.scrollHeight - innerHeight) up = true;
+    } else {
+      y -= stepPx * 2;
+      if (y <= 0) { y = 0; up = false; }
+    }
+    window.scrollTo({ top: y, behavior: "instant" });
+    if (performance.now() < 20000) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+</script>

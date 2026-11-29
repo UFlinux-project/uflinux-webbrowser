@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "description": "Static fallback for the UFLinux codec filter. Used when the native probe host (uflinux-codec-filter-host) is missing, fails, or reports no hardware at all. The background script turns this list plus the probe result into the effective allow-list that content scripts read from localStorage.",
+  "notes": [
+    "family: the exact string that appears in window.__uflinuxCodecAllowList and in the probe's \"codecs\" object.",
+    "mime_prefixes: RFC 6381 brand prefixes (lowercase) that identify the family inside a codecs=\"...\" parameter, plus the bare WebM container codec names.",
+    "vaapi_profile: the primary libva profile used by the probe; vaapi_profiles lists every profile that counts as this family.",
+    "v4l2_fourcc: the V4L2_PIX_FMT_* fourcc the mem2m probe looks for, as a 4-character string.",
+    "default_allowed: whether the family is allowed when no probe data exists.",
+    "allow_without_hardware: keep the family allowed even when the probe saw hardware, because software decoding it is cheap and denying it would break WebM/Ogg playback on every machine.",
+    "vp9 is special: \"vp9\" is a wildcard for all VP9 profiles; \"vp9.0\"/\"vp9.1\"/\"vp9.2\" are per-profile entries. A vp09 codec string is allowed if either its exact vp9.N entry or the vp9 wildcard is in the allow-list."
+  ],
+  "families": [
+    {
+      "family": "h264",
+      "label": "H.264 / AVC",
+      "mime_prefixes": ["avc1", "avc2", "avc3", "avc4", "avcp", "avc5", "avc7", "avc8", "avcb", "avcm", "avcs", "h264"],
+      "vaapi_profile": "VAProfileH264Main",
+      "vaapi_profiles": [
+        "VAProfileH264ConstrainedBaseline",
+        "VAProfileH264Main",
+        "VAProfileH264High",
+        "VAProfileH264MultiviewHigh",
+        "VAProfileH264StereoHigh",
+        "VAProfileH264High10",
+        "VAProfileH264High422"
+      ],
+      "v4l2_fourcc": "H264",
+      "default_allowed": true,
+      "allow_without_hardware": false,
+      "comment": "Default-allowed for every profile. H.264 decode has been in every Intel driver since GMA 4500 (i965), in r600/radeonsi and in nouveau; it is also the codec every DRM stack and conferencing service can fall back to. Denying it by default would break Netflix/Hulu/Zoom-class sites on machines where the probe simply could not talk to a driver."
+    },
+    {
+      "family": "vp8",
+      "label": "VP8",
+      "mime_prefixes": ["vp08", "vp8"],
+      "vaapi_profile": "VAProfileVP8Version0_3",
+      "vaapi_profiles": ["VAProfileVP8Version0_3"],
+      "v4l2_fourcc": "VP80",
+      "default_allowed": true,
+      "allow_without_hardware": true,
+      "comment": "Default-allowed and kept allowed even when the probe reports hardware, because VP8 is the baseline WebM codec: royalty-free, cheap to decode in software at 1080p, and denying it would break plain .webm embeds on machines with no VAAPI driver at all. VAAPI VP8 support (VAProfileVP8Version0_3) exists in i965/iHD and radeonsi."
+    },
+    {
+      "family": "vp9.0",
+      "label": "VP9 profile 0 (8-bit 4:2:0)",
+      "mime_prefixes": ["vp09", "vp9"],
+      "vaapi_profile": "VAProfileVP9Profile0",
+      "vaapi_profiles": ["VAProfileVP9Profile0"],
+      "v4l2_fourcc": "VP90",
+      "default_allowed": true,
+      "allow_without_hardware": false,
+      "comment": "Default-allowed: profile 0 is the only VP9 profile YouTube serves by default and the only one older VAAPI drivers (i965 from Skylake, radeonsi from Polaris) implement. 8-bit 4:2:0 VP9 is the safe hardware path, so allowing it keeps 1080p/1440p streams on the GPU."
+    },
+    {
+      "family": "vp9.1",
+      "label": "VP9 profile 1 (10-bit 4:2:0)",
+      "mime_prefixes": ["vp09", "vp9"],
+      "vaapi_profile": "VAProfileVP9Profile1",
+      "vaapi_profiles": ["VAProfileVP9Profile1"],
+      "v4l2_fourcc": "VP90",
+      "default_allowed": false,
+      "allow_without_hardware": false,
+      "comment": "Default-denied. VP9 profile 1 (10-bit) is missing from many older VAAPI drivers - notably i965 on Skylake/Kaby Lake/Coffee Lake, which exposes only profile 0 - and 10-bit VP9 is where the classic 4K 'stutter while the CPU pegs at 100%' failure appears. The probe re-enables it on drivers that really report VAProfileVP9Profile1."
+    },
+    {
+      "family": "vp9.2",
+      "label": "VP9 profile 2 (10/12-bit 4:4:4)",
+      "mime_prefixes": ["vp09", "vp9"],
+      "vaapi_profile": "VAProfileVP9Profile2",
+      "vaapi_profiles": ["VAProfileVP9Profile2"],
+      "v4l2_fourcc": "VP90",
+      "default_allowed": true,
+      "allow_without_hardware": false,
+      "comment": "Default-allowed as the counterpart of profile 0: drivers that expose profile 2 (iHD, newer radeonsi/crocus) also expose profile 0, so allowing it costs nothing, and screen-share/remote-desktop web apps use 4:4:4 VP9. Sites that serve profile 2 are rare enough that a wrong guess only costs a software-decode fallback."
+    },
+    {
+      "family": "av01",
+      "label": "AV1",
+      "mime_prefixes": ["av01", "av02"],
+      "vaapi_profile": "VAProfileAV1Profile0",
+      "vaapi_profiles": ["VAProfileAV1Profile0", "VAProfileAV1Profile1", "VAProfileAV1Profile2"],
+      "v4l2_fourcc": "AV1F",
+      "default_allowed": false,
+      "allow_without_hardware": false,
+      "comment": "Default-denied. AV1 hardware decode only exists from Intel Tiger Lake (iHD) and AMD RDNA2 (radeonsi) onwards; on anything older, YouTube's AV1 preference turns a 4K stream into a software-decode slideshow. The probe enables AV1 only when a driver reports VAProfileAV1Profile0 with VAEntrypointVLD, or a V4L2 mem2m device advertises V4L2_PIX_FMT_AV1_FRAME."
+    },
+    {
+      "family": "hevc",
+      "label": "HEVC / H.265",
+      "mime_prefixes": ["hvc1", "hev1", "hvc2", "hev2", "dvh1", "dvhe", "h265"],
+      "vaapi_profile": "VAProfileHEVCMain",
+      "vaapi_profiles": [
+        "VAProfileHEVCMain",
+        "VAProfileHEVCMain10",
+        "VAProfileHEVCMain12",
+        "VAProfileHEVCMain422_10",
+        "VAProfileHEVCMain444"
+      ],
+      "v4l2_fourcc": "HEVC",
+      "default_allowed": false,
+      "allow_without_hardware": false,
+      "comment": "Default-denied. HEVC support in open drivers is uneven (absent on i965, present on iHD/radeonsi from Kaby Lake/Raven onwards), it is the classic 'works on my machine' codec, and its web use is mostly 10-bit, which narrows support further. Denying it by default pushes sites to an AV1 or VP9 source; the probe re-enables it per device."
+    },
+    {
+      "family": "theora",
+      "label": "Theora",
+      "mime_prefixes": ["thea", "theora"],
+      "vaapi_profile": null,
+      "vaapi_profiles": [],
+      "v4l2_fourcc": null,
+      "default_allowed": true,
+      "allow_without_hardware": true,
+      "comment": "Default-allowed and always allowed without hardware: no VAAPI or V4L2 driver decodes Theora, yet it is the patent-free Ogg fallback used by Wikimedia and other free-content sites, and it is trivially cheap in software. Filtering it would break those embeds while saving nothing."
+    }
+  ]
+}

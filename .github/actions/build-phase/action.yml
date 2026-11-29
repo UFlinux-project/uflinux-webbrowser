@@ -1,0 +1,233 @@
+name: build-phase
+description: >
+  Run one abuild phase (or a deadline-limited slice of the build) for one arch
+  inside the Alpine builder container, and publish the stage tarball and/or the
+  finished .apk files it produced.
+
+inputs:
+  arch:
+    description: Alpine arch name
+    required: true
+  phases:
+    description: >
+      abuild phases to run in order, space separated, e.g. "fetch prepare build"
+      or "rootpkg".
+    required: true
+  qemu:
+    description: Register qemu-user binfmt (set for emulated arches)
+    required: false
+    default: "false"
+  stage-in:
+    description: >
+      Artifact holding the previous stage's tarball, unpacked into the aport
+      before the build. Empty means start from a clean tree.
+    required: false
+    default: ""
+  stage-out:
+    description: Artifact name to upload the stage tarball as (empty = no staging)
+    required: false
+    default: ""
+  apks-artifact:
+    description: Artifact name to upload finished .apk files as (empty = none)
+    required: false
+    default: ""
+  bolt-artifact:
+    description: Artifact name of the llvm-bolt tree to mount at /bolt (empty = none)
+    required: false
+    default: ""
+  profiles:
+    description: >
+      Arch name whose committed profiles/<arch>.tar.gz should be replayed
+      (empty = instrument instead, or no PGO at all).
+    required: false
+    default: ""
+  pgo:
+    description: >
+      Train the PGO (and BOLT) profiles during this build instead of replaying
+      committed ones: sets UFLINUX_PGO=1, which the APKBUILD's build() honours.
+      Used by the profile-refresh workflow; release builds replay instead.
+    required: false
+    default: "false"
+  window-minutes:
+    description: >
+      Wall-clock budget for the build itself. At the deadline the phase is
+      stopped, the tree is staged, and the job reports complete=false so the
+      next job can continue. 0 disables the deadline.
+    required: false
+    default: "0"
+  sccache:
+    description: Keep a per-arch sccache directory in the Actions cache
+    required: false
+    default: "false"
+
+outputs:
+  complete:
+    description: "true if every requested phase finished"
+    value: ${{ steps.status.outputs.complete }}
+  apks:
+    description: "true if finished .apk files were produced"
+    value: ${{ steps.status.outputs.apks }}
+
+runs:
+  using: composite
+  steps:
+    - name: Register qemu-user
+      if: inputs.qemu == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends qemu-user-binfmt binfmt-support
+        ls /proc/sys/fs/binfmt_misc
+
+    - name: Restore builder image
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      with:
+        path: ${{ github.workspace }}/.image-cache
+        key: ${{ format('image-{0}-{1}', inputs.arch, hashFiles('ci/Containerfile')) }}
+
+    - name: Ensure builder image
+      shell: bash
+      env:
+        IMAGE_CACHE: ${{ format('{0}/.image-cache/{1}.tar', github.workspace, inputs.arch) }}
+        ARCH: ${{ inputs.arch }}
+      run: $GITHUB_WORKSPACE/ci/ci-image.sh "$ARCH"
+
+    - name: Save builder image
+      if: always()
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      with:
+        path: ${{ github.workspace }}/.image-cache
+        key: ${{ format('image-{0}-{1}', inputs.arch, hashFiles('ci/Containerfile')) }}
+
+    - name: Restore sccache
+      if: inputs.sccache == 'true'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      with:
+        path: ${{ github.workspace }}/.sccache
+        key: ${{ format('sccache-{0}-{1}', inputs.arch, github.sha) }}
+        restore-keys: ${{ format('sccache-{0}-', inputs.arch) }}
+
+    - name: Restore distfiles
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      with:
+        path: ${{ github.workspace }}/distfiles
+        key: ${{ format('distfiles-{0}', hashFiles('config/sources.lock.json')) }}
+
+    - name: Download build inputs
+      if: inputs.stage-in != '' || inputs.bolt-artifact != ''
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p artifacts
+
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
+      if: inputs.stage-in != ''
+      with:
+        name: ${{ inputs.stage-in }}
+        path: ${{ github.workspace }}/stage-in
+
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
+      if: inputs.bolt-artifact != ''
+      with:
+        name: ${{ inputs.bolt-artifact }}
+        path: ${{ github.workspace }}/bolt
+
+    - name: Build
+      shell: bash
+      env:
+        ARCH: ${{ inputs.arch }}
+        PHASES: ${{ inputs.phases }}
+        STAGE_IN: ${{ inputs.stage-in }}
+        STAGE_OUT: ${{ inputs.stage-out }}
+        APKS_ARTIFACT: ${{ inputs.apks-artifact }}
+        BOLT_ARTIFACT: ${{ inputs.bolt-artifact }}
+        PROFILES: ${{ inputs.profiles }}
+        PGO: ${{ inputs.pgo }}
+        WINDOW: ${{ inputs.window-minutes }}
+      run: |
+        set -euo pipefail
+        extra=()
+        rw=()
+        [ -d bolt ] && extra+=("$PWD/bolt:/bolt")
+        if [ -n "$PROFILES" ]; then
+          mkdir -p profiles-local
+          "$GITHUB_WORKSPACE/scripts/unpack-profile.sh" "$PROFILES" "$PWD/profiles-local"
+          extra+=("$PWD/profiles-local:/profiles")
+        fi
+        mkdir -p .sccache
+        rw+=("$PWD/.sccache:/sccache")
+        # ci/container.sh parses these as colon-separated host:dest pairs.
+        export EXTRA_MOUNTS=$(IFS=:; printf '%s' "${extra[*]:-}")
+        export EXTRA_MOUNTS_RW=$(IFS=:; printf '%s' "${rw[*]:-}")
+        deadline=0
+        if [ "$WINDOW" != "0" ]; then
+          deadline=$(date -d "+$WINDOW minutes" +%s)
+        fi
+        args=(--env "BUILD_DEADLINE=$deadline"
+              --env "PHASE_ARGS=-d -F -s /distfiles"
+              --env "UFLINUX_APORT_BOLT_DIR=/bolt/bin"
+              --env "UFLINUX_APORT_PROFILES=/profiles"
+              --env "UFLINUX_APORT_PROFILE_REPLAY=$([ -n "$PROFILES" ] && echo 1 || echo 0)"
+              --env "UFLINUX_PGO=$([ "$PGO" = "true" ] && echo 1 || echo 0)"
+              --env "SCCACHE_DIR=/sccache"
+              --env "CCACHE_DIR=/sccache")
+        if [ -n "$STAGE_IN" ]; then
+          stage=$(find stage-in -name '*.tar.zst' | sort | tail -1)
+          [ -z "$stage" ] || args+=(--env "RESTORE_STAGE=/work/$stage")
+        fi
+        [ -z "$STAGE_OUT" ] ||
+          args+=(--env "STAGE_OUTPUT=/artifacts/$STAGE_OUT.tar.zst")
+        [ -z "$APKS_ARTIFACT" ] || args+=(--env "APKS_OUTPUT=/artifacts/apks.tar")
+        # shellcheck disable=SC2086
+        exec "$GITHUB_WORKSPACE/ci/container.sh" run "$ARCH" "${args[@]}" -- \
+          /work/ci/abuild-phase.sh $PHASES
+
+    - name: Save sccache
+      if: always() && inputs.sccache == 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      with:
+        path: ${{ github.workspace }}/.sccache
+        key: ${{ format('sccache-{0}-{1}', inputs.arch, github.sha) }}
+
+    - name: Save distfiles
+      if: always()
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      with:
+        path: ${{ github.workspace }}/distfiles
+        key: ${{ format('distfiles-{0}-{1}', hashFiles('config/sources.lock.json'), github.run_id) }}
+
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+      if: inputs.stage-out != ''
+      with:
+        name: ${{ inputs.stage-out }}
+        path: ${{ github.workspace }}/artifacts/*.tar.zst
+        compression-level: 0
+        if-no-files-found: error
+
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+      if: inputs.apks-artifact != ''
+      with:
+        name: ${{ inputs.apks-artifact }}
+        path: ${{ github.workspace }}/artifacts/apks.tar
+        compression-level: 0
+        if-no-files-found: error
+
+    - name: Report
+      id: status
+      shell: bash
+      run: |
+        set -euo pipefail
+        complete=false
+        stopped=
+        if [ -f artifacts/phase-status ]; then
+          complete=$(sed -n 's/^complete=//p' artifacts/phase-status)
+          stopped=$(sed -n 's/^stopped_at=//p' artifacts/phase-status || true)
+        fi
+        apks=false
+        [ -f artifacts/apks.tar ] && apks=true
+        echo "complete=$complete" >>"$GITHUB_OUTPUT"
+        echo "apks=$apks" >>"$GITHUB_OUTPUT"
+        if [ -n "$stopped" ]; then
+          echo "Build stopped at $stopped; the next stage continues." >>"$GITHUB_STEP_SUMMARY"
+        fi

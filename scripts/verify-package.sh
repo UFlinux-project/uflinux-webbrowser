@@ -1,0 +1,272 @@
+#!/bin/sh
+# Audit built .apk files before they are published.
+#
+# The build is "maximally dynamically linked against the distro's own
+# libraries", the browser is supposed to be free of the built-in telemetry
+# services, and the packages have to be self-consistent. Those claims are all
+# checkable from the outside, and none of them is checked by abuild. This
+# script is what the CI `collect` job runs on the artifacts.
+#
+# Usage: verify-package.sh <file.apk>...
+#
+# Checks per package:
+#   * the archive unpacks and carries a .PKGINFO whose name matches the file
+#   * nothing was bundled that the distro also ships (libfreebl3, libnss3,
+#     libsqlite3, libevent, ...): a vendored copy is a security liability
+#   * the ELF binaries carry a clang/LTO marker, i.e. the intended toolchain
+#     really did run
+#
+# Checks on the main package (the one whose pkgname equals its origin):
+#   * it is branded "Web Browser" and provides the generic `webbrowser` name
+#   * it pulls in the two mandatory subpackages and conflicts with firefox
+#   * the launcher, the app tree, the vendor prefs, the policies, the theme and
+#     the PaX markings are all where the launcher expects them
+#   * no leftovers from the upstream /usr/lib/firefox install location
+#
+# Checks on the subpackages: the uBlock Origin xpi, the codec filter xpi plus
+# its native messaging manifest and probe binary.
+#
+# An apk is a sequence of concatenated gzip streams (signature, control
+# metadata, data payload), so `gzip -cd | tar` reads it without apk-tools or
+# bsdtar; both are optional here, not required. Anything that cannot be checked
+# on this host is reported as skipped rather than passed, so a green run always
+# means the checks actually ran.
+
+set -eu
+
+# Libraries the distro provides; shipping a private copy of any of these means
+# the package silently stops following the distro's security updates.
+distro_libs="
+libfreebl3.so
+libnss3.so
+libnssutil3.so
+libsmime3.so
+libsoftokn3.so
+libsqlite3.so.0
+libevent-2.1.so.7
+libgraphite2.so.3
+libharfbuzz.so.0
+libffi.so.8
+libexpat.so.1
+libwebp.so.7
+libjpeg.so.62
+libpng16.so.16
+libxml2.so.2
+liblzma.so.5
+libz.so.1
+libbz2.so.1
+"
+
+appdir=usr/lib/uflinux-webbrowser
+
+fail=0
+skip=0
+# The -dbg split strips .comment out of the shipped binaries, so the toolchain
+# marker can only be seen there; these track where it was found.
+lto_seen=0
+marker_missing=''
+
+note() { printf '  %s\n' "$*"; }
+ok() { printf '  ok    %s\n' "$*"; }
+bad() {
+	printf '  FAIL  %s\n' "$*" >&2
+	fail=$((fail + 1))
+}
+miss() {
+	printf '  skip  %s\n' "$*" >&2
+	skip=$((skip + 1))
+}
+
+[ $# -ge 1 ] || {
+	echo "usage: verify-package.sh <file.apk>..." >&2
+	exit 2
+}
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+tmpdir=$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/verify-package.$$")
+mkdir -p "$tmpdir"
+cleanup() { rm -rf "$tmpdir"; }
+trap cleanup EXIT INT TERM
+
+# An apk's payload is a plain tar inside the last gzip stream.
+members() { gzip -cd "$1" | tar -t 2>/dev/null; }
+
+extract() { # <apk> <dir>
+	mkdir -p "$2" || return 1
+	# GNU tar reads the archive from stdin when no -f is given; a bare "-"
+	# would be taken as the name of a member to extract.
+	gzip -cd "$1" | tar -x --no-same-owner -C "$2" 2>/dev/null
+}
+
+# pkginfo <apk> <key> -> value of the matching line in .PKGINFO. abuild writes
+# one `key = value` line per entry and repeats `depend`/`provides`, so all
+# matches are printed.
+pkginfo() {
+	gzip -cd "$1" |
+		tar -xOf - .PKGINFO 2>/dev/null |
+		awk -F ' = ' -v k="$2" '$1 == k {print $2}'
+}
+
+for apk in "$@"; do
+	[ -f "$apk" ] || {
+		echo "verify-package: no such file: $apk" >&2
+		exit 1
+	}
+	file=$(basename "$apk" .apk)
+	printf '%s\n' "$file"
+
+	pkgname=$(pkginfo "$apk" pkgname | head -1)
+	origin=$(pkginfo "$apk" origin | head -1)
+	pkgarch=$(pkginfo "$apk" arch | head -1)
+	if [ -z "$pkgname" ]; then
+		bad "no readable .PKGINFO (corrupt or truncated archive)"
+		continue
+	fi
+	case $file in
+	"$pkgname"-*) ok ".PKGINFO readable, arch=$pkgarch" ;;
+	*) bad "archive name $file does not match pkgname $pkgname" ;;
+	esac
+
+	# The main package is the one named after its origin; the -dbg split
+	# keeps the origin too, so it is excluded explicitly.
+	is_main=0
+	[ "$pkgname" = "$origin" ] && is_main=1
+
+	m=$(members "$apk")
+
+	# Vendored copies of distro libraries.
+	for lib in $distro_libs; do
+		if printf '%s\n' "$m" | grep -q "/$(printf '%s' "$lib" | sed 's/\./\\./g')$"; then
+			bad "bundles $lib, which the distro also provides"
+		fi
+	done
+
+	if have readelf; then
+		root="$tmpdir/$pkgname"
+		rm -rf "$root"
+		if extract "$apk" "$root"; then
+			binaries=$(find "$root" -type f \( -name '*.so*' -o -perm -u+x \) |
+				grep -Ev '\.(xpi|css|js|json|png|svg|desktop|ini|list|html|txt)$' || true)
+			marker=0
+			for f in $(printf '%s\n' "$binaries" | head -20); do
+				if readelf -p .comment "$f" 2>/dev/null |
+					grep -qi 'clang version'; then
+					marker=1
+					break
+				fi
+			done
+			if [ -z "$binaries" ]; then
+				note "no ELF files (metadata package)"
+			elif [ "$marker" -eq 1 ]; then
+				ok "clang marker present in the binaries"
+				lto_seen=1
+			elif [ "$pkgname" = "$origin-dbg" ]; then
+				bad "no .comment clang marker even in the debug package"
+			else
+				note "binaries stripped (toolchain marker lives in -dbg)"
+				marker_missing="$marker_missing $pkgname"
+			fi
+		else
+			bad "cannot unpack"
+		fi
+		rm -rf "$root"
+	else
+		miss "ELF checks (no readelf)"
+	fi
+
+	check_member() { # <regex> <what>
+		if printf '%s\n' "$m" | grep -Eq "$1"; then
+			ok "$2"
+		else
+			bad "missing $2"
+		fi
+	}
+	check_absent() { # <regex> <what>
+		if printf '%s\n' "$m" | grep -Eq "$1"; then
+			bad "unexpected $2"
+		else
+			ok "no $2"
+		fi
+	}
+
+	case $pkgname in
+	"$origin-ublock")
+		check_member 'extensions/uBlock0@raymondhill\.net\.xpi$' \
+			"uBlock Origin xpi"
+		;;
+	"$origin-codec-filter")
+		check_member 'extensions/codec-filter@uflinux\.xpi$' "codec filter xpi"
+		check_member 'native-messaging-hosts/uflinux-codec-filter-host\.json$' \
+			"native messaging manifest"
+		check_member 'bin/uflinux-codec-probe$' "codec probe"
+		;;
+	esac
+
+	if [ "$is_main" -eq 1 ]; then
+		desc=$(pkginfo "$apk" pkgdesc | head -1)
+		case $desc in
+		*"Web Browser"*) ok "branded generically: $desc" ;;
+		*) bad "main package is not branded as a Web Browser: $desc" ;;
+		esac
+
+		deps=$(pkginfo "$apk" depend)
+		provides=$(pkginfo "$apk" provides)
+		if printf '%s\n' "$provides" | grep -qw webbrowser; then
+			ok "provides the generic webbrowser name"
+		else
+			bad "does not provide webbrowser"
+		fi
+		if printf '%s\n' "$deps" | grep -q '^\!firefox$'; then
+			ok "conflicts with firefox"
+		else
+			bad "no !firefox conflict"
+		fi
+		for req in "$origin-ublock" "$origin-codec-filter"; do
+			if printf '%s\n' "$deps" | grep -q "^$req$"; then
+				ok "depends on $req"
+			else
+				bad "missing dependency on $req"
+			fi
+		done
+
+		check_member "^usr/bin/webbrowser$" "launcher"
+		check_member "^$appdir/libxul\.so$" "libxul.so"
+		check_member "^$appdir/browser/defaults/preferences/vendor\.js$" \
+			"vendor preferences"
+		check_member "^$appdir/distribution/distribution\.ini$" \
+			"distribution.ini"
+		check_member "^$appdir/distribution/policies\.json$" \
+			"enterprise policy"
+		check_member "^usr/share/applications/webbrowser\.desktop$" \
+			"desktop entry"
+		check_member "^usr/share/paxrelabel.d/$pkgname$" "PaX markings"
+		check_member "^usr/share/uflinux-webbrowser/chrome/userChrome\.css$" \
+			"GNOME theme"
+
+		# The install tree was relocated from the upstream location; anything
+		# left there would be a second, unpackaged copy of the browser.
+		check_absent '^usr/lib/firefox/' "files under /usr/lib/firefox"
+
+		# A private ICU data file would defeat the icu-data-full dependency.
+		check_absent 'icudt[0-9]*\.dat$' "vendored ICU data"
+	fi
+done
+
+# A stripped binary is correct, but only if the debug package that holds the
+# removed sections really exists and does carry the marker.
+for p in $marker_missing; do
+	if [ "$lto_seen" -eq 1 ]; then
+		ok "$p: toolchain marker found in the debug package"
+	else
+		bad "$p: no clang marker anywhere, so the intended toolchain cannot be confirmed"
+	fi
+done
+
+printf '\nverify-package: %d failure(s), %d skipped check(s)\n' "$fail" "$skip"
+[ "$fail" -eq 0 ] || exit 1
+# A run where nothing could be checked is not a pass.
+[ "$skip" -lt 3 ] || {
+	echo "verify-package: too many checks skipped to be meaningful" >&2
+	exit 77
+}

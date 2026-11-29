@@ -1,0 +1,65 @@
+{
+  "$comment": "Drives scripts/ci-matrix.py and the APKBUILD arch flags. runner/qemu_user/machine mirror UFLinux's own config/architectures.json. pgo and bolt are only honoured on native runners: BOLT cannot sample under qemu-user (the distro's musl-bolt.py boots a full system guest for exactly that reason) and upstream BOLT in the pinned 22.1.3 build supports only X86 and AArch64. riscv64 is kept here, disabled, so re-enabling it is a one-line change: Alpine excludes Firefox there ('slop machine does not build').",
+  "build": {
+    "$comment": "stage_window_minutes is the `timeout` given to each chained ppc64le/riscv64 build job: the job exits cleanly at that point, tars the objdir and hands off to the next stage. Kept well under the 360 min Actions hard limit so the handoff itself cannot be truncated. min_total_window_minutes is the floor ci-matrix.py checks the stage cap against.",
+    "stage_window_minutes": 240,
+    "timeout_minutes": 350,
+    "min_total_window_minutes": 960
+  },
+  "arches": {
+    "x86_64": {
+      "enabled": true,
+      "runner": "ubuntu-26.04",
+      "native": true,
+      "qemu_user": "x86_64",
+      "jobs": 4,
+      "thinlto_jobs": 0,
+      "pgo": true,
+      "bolt": true,
+      "bolt_target": "X86",
+      "stages": 1
+    },
+    "aarch64": {
+      "enabled": true,
+      "runner": "ubuntu-26.04-arm",
+      "native": true,
+      "qemu_user": "aarch64",
+      "machine": "virt",
+      "jobs": 4,
+      "thinlto_jobs": 8,
+      "pgo": true,
+      "bolt": true,
+      "bolt_target": "AArch64",
+      "stages": 1
+    },
+    "ppc64le": {
+      "enabled": true,
+      "runner": "ubuntu-26.04",
+      "native": false,
+      "qemu_user": "ppc64le",
+      "machine": "pseries",
+      "jobs": 2,
+      "thinlto_jobs": 0,
+      "pgo": false,
+      "bolt": false,
+      "bolt_target": null,
+      "use_sccache": true,
+      "stages": 6,
+      "$comment_stages": "Chained-resume stage cap. Each stage runs `timeout 240 ./mach build` incrementally and re-tars the objdir; the package job fails loudly if the cap is reached instead of silently timing out."
+    },
+    "riscv64": {
+      "enabled": false,
+      "runner": "ubuntu-26.04",
+      "native": false,
+      "qemu_user": "riscv64",
+      "machine": "virt",
+      "jobs": 2,
+      "thinlto_jobs": 0,
+      "pgo": false,
+      "bolt": false,
+      "bolt_target": null,
+      "use_sccache": true,
+      "stages": 8
+    }
+  }
+}

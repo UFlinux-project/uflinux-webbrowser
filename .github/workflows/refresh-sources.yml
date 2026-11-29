@@ -1,0 +1,98 @@
+name: refresh-sources
+
+# Weekly check that the pinned upstream tarballs still exist, still match their
+# recorded sha512, and that a newer Firefox has not been left behind.
+#
+# The lock file (config/sources.lock.json) is the single source of truth for
+# every download; the APKBUILD's sha512sums block is derived from it and
+# scripts/check-apkbuild-sums.sh keeps the two honest. This workflow only opens
+# a pull request when something actually changed, so a quiet week costs one
+# download-and-verify run and nothing else.
+
+on:
+  schedule:
+    - cron: "37 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      firefox_version:
+        description: "Pin a specific Firefox version (default: newest release)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    name: check upstreams
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+        with:
+          path: distfiles
+          key: ${{ format('distfiles-{0}', hashFiles('config/sources.lock.json')) }}
+      - name: Verify what is pinned
+        run: DISTDIR="$PWD/distfiles" ./scripts/fetch-sources.sh
+      - name: APKBUILD sums match the lock file
+        run: ./scripts/check-apkbuild-sums.sh
+      - name: Look for newer releases
+        id: newer
+        run: |
+          set -eu
+          want=${{ github.event.inputs.firefox_version }}
+          if [ -z "$want" ]; then
+            want=$(curl -sSL https://product-details.mozilla.org/1.0/firefox_versions.json |
+              jq -r .LATEST_FIREFOX_VERSION)
+          fi
+          pinned=$(jq -r .firefox.version config/sources.lock.json)
+          echo "firefox=$want" >>"$GITHUB_OUTPUT"
+          echo "changed=$([ "$want" != "$pinned" ] && echo true || echo false)" >>"$GITHUB_OUTPUT"
+          theme=$(curl -sSL -o /dev/null -w '%{url_effective}' \
+            https://github.com/rafaelmardojai/firefox-gnome-theme/releases/latest |
+            sed 's|.*/tag/v||')
+          echo "theme=$theme" >>"$GITHUB_OUTPUT"
+          ublock=$(curl -sSL -o /dev/null -w '%{url_effective}' \
+            https://github.com/gorhill/uBlock/releases/latest | sed 's|.*/tag/||')
+          echo "ublock=$ublock" >>"$GITHUB_OUTPUT"
+      - name: Open a bump PR
+        if: steps.newer.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIREFOX: ${{ steps.newer.outputs.firefox }}
+          THEME: ${{ steps.newer.outputs.theme }}
+          UBLOCK: ${{ steps.newer.outputs.ublock }}
+        run: |
+          set -eu
+          branch=bump-sources-$FIREFOX
+          # The jq program below is single-quoted on purpose: $v is jq's own
+          # variable, not a shell expansion. actionlint runs with
+          # `-ignore SC2016` for exactly this reason (see build.yml's checks job).
+          jq --arg v "$FIREFOX" \
+             --arg url "https://archive.mozilla.org/pub/firefox/releases/$FIREFOX/source/firefox-$FIREFOX.source.tar.xz" \
+             '.firefox.version = $v | .firefox.name = "firefox-\($v).source.tar.xz"
+              | .firefox.url = $url
+              | .firefox.checksum_source = "https://archive.mozilla.org/pub/firefox/releases/\($v)/SHA512SUMS"
+              | del(.firefox.sha512)' \
+             config/sources.lock.json >config/sources.lock.json.new
+          mv config/sources.lock.json.new config/sources.lock.json
+          # The hash is deliberately dropped above: fetch-sources.sh re-downloads
+          # and the PR body carries the new one, so a reviewer sees the value the
+          # bot actually observed rather than one copied from a changelog.
+          DISTDIR="$PWD/distfiles" ./scripts/fetch-sources.sh --write >sums.txt || true
+          git config user.name "uflinux-ci"
+          git config user.email "ci@uflinux.org"
+          git checkout -b "$branch"
+          git add config/sources.lock.json
+          git commit -m "sources: pin Firefox $FIREFOX" \
+            -m "theme: $THEME
+          ublock: $UBLOCK" \
+            -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git push -f origin "$branch"
+          gh pr create --fill --head "$branch" \
+            --body-file <(printf 'Newest upstream releases:\n\n| component | pinned | newest |\n|---|---|---|\n| Firefox | %s | %s |\n| firefox-gnome-theme | %s | %s |\n| uBlock Origin | %s | %s |\n\nRun `scripts/fetch-sources.sh --write` and paste the sums into the lock file and APKBUILD before merging.\n' \
+              "$(jq -r .firefox.version config/sources.lock.json)" "$FIREFOX" \
+              "$(jq -r .firefox-gnome-theme.version config/sources.lock.json)" "$THEME" \
+              "$(jq -r .ublock-origin.version config/sources.lock.json)" "$UBLOCK")

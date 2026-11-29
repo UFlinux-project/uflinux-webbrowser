@@ -1,0 +1,196 @@
+#!/usr/bin/env bash
+#
+# container.sh — run the build inside a pinned Alpine environment.
+#
+# The .apk has to be built against the distro's libc, toolchain and library
+# sonames, so it is built inside a container rather than on the runner's Ubuntu.
+# One image per architecture: `build ppc64le` asks for the ppc64le base image and
+# the host's qemu-user binfmt runs it, which is how ppc64le (and riscv64) are
+# built on x86_64 runners.
+#
+# Usage:
+#   container.sh build ARCH              build/refresh the image for ARCH
+#   container.sh run ARCH [-- env=V]... -- CMD...
+#                                        run CMD with the repo at /work,
+#                                        $DISTDIR at /distfiles and /artifacts
+#                                        for output
+#   container.sh save ARCH FILE          write the image to FILE as an OCI
+#                                        archive, so CI can cache it
+#   container.sh load ARCH FILE          load the image back from such a file
+#   container.sh name ARCH               print the image tag
+#   container.sh shell ARCH              interactive shell (local development)
+#
+# Env:
+#   OCI           container CLI (default: podman, then docker)
+#   BASE_IMAGE    base image (default: alpine:3.24)
+#   ARTIFACTS     host directory mounted at /artifacts (default: ./artifacts)
+#   DISTDIR       host directory mounted at /distfiles (default: ./distfiles)
+#   EXTRA_MOUNTS  colon-separated host:dest pairs mounted read-only, e.g.
+#                 "$PWD/bolt:/bolt:$PWD/profiles:/profiles"
+#
+# The image tag embeds the sha256 of ci/Containerfile, so editing the Containerfile
+# invalidates the cache on its own and CI can key actions/cache on the same string.
+
+set -euo pipefail
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+containerfile=$root/ci/Containerfile
+
+die() {
+	echo "container.sh: $*" >&2
+	exit 1
+}
+
+oci=${OCI:-}
+if [ -z "$oci" ]; then
+	for candidate in podman docker; do
+		if command -v "$candidate" >/dev/null 2>&1; then
+			oci=$candidate
+			break
+		fi
+	done
+fi
+[ -n "$oci" ] || die "no container CLI found (set OCI=...)"
+
+image_tag() {
+	local arch=$1 sum
+	sum=$(sha256sum "$containerfile" | cut -d' ' -f1 | cut -c1-16)
+	printf 'uflinux-webbrowser-builder:%s-%s' "$arch" "$sum"
+}
+
+base_image=${BASE_IMAGE:-alpine:3.24}
+
+[ -f "$containerfile" ] || die "missing $containerfile"
+
+# podman and docker disagree on the flags that matter here: podman selects the
+# target architecture with --arch and can only verify an image with "exists",
+# docker wants --platform and has neither. Keep the differences in one place.
+if [ "$oci" = podman ]; then
+	arch_flag=--arch
+	exists_cmd=(image exists)
+	save_flags=(--format oci-archive)
+	run_ns=(--userns=keep-id --security-opt label=disable)
+else
+	arch_flag=--platform
+	exists_cmd=(inspect -f '{{.Id}}')
+	save_flags=()
+	run_ns=(--security-opt label=disable)
+fi
+podman_arch() {
+	case "$1" in
+		aarch64) printf 'arm64\n' ;;
+		*) printf '%s\n' "$1" ;;
+	esac
+}
+# Full "--arch=VALUE" / "--platform=VALUE" argument for the chosen CLI.
+arch_arg() {
+	if [ "$oci" = podman ]; then
+		printf -- '%s=%s\n' "$arch_flag" "$1"
+	else
+		printf -- '%s=linux/%s\n' "$arch_flag" "$(podman_arch "$1")"
+	fi
+}
+image_present() {
+	"$oci" "${exists_cmd[@]}" "$1" >/dev/null 2>&1
+}
+
+cmd=${1:-}
+arch=${2:-}
+
+case $cmd in
+name)
+	[ -n "$arch" ] || die "name needs an arch"
+	image_tag "$arch"
+	;;
+build)
+	[ -n "$arch" ] || die "build needs an arch"
+	tag=$(image_tag "$arch")
+	echo "container.sh: building $tag (base $base_image, arch $arch)"
+	exec "$oci" build \
+		"$(arch_arg "$arch")" \
+		--build-arg "BASE_IMAGE=$base_image" \
+		--file "$containerfile" \
+		--tag "$tag" \
+		"$root/ci"
+	;;
+save)
+	[ -n "$arch" ] || die "save needs an arch"
+	[ -n "${3:-}" ] || die "save needs an output file"
+	tag=$(image_tag "$arch")
+	image_present "$tag" || die "image $tag not built"
+	echo "container.sh: writing $tag -> $3"
+	exec "$oci" save ${save_flags[@]+"${save_flags[@]}"} -o "$3" "$tag"
+	;;
+load)
+	[ -n "$arch" ] || die "load needs an arch"
+	[ -n "${3:-}" ] || die "load needs an input file"
+	[ -f "$3" ] || die "no image archive at $3"
+	tag=$(image_tag "$arch")
+	echo "container.sh: loading $3 -> $tag"
+	exec "$oci" load -i "$3"
+	;;
+run | shell)
+	[ -n "$arch" ] || die "$cmd needs an arch"
+	tag=$(image_tag "$arch")
+	shift 2
+	envargs=()
+	while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do
+		case $1 in
+		-e | --env)
+			[ $# -ge 2 ] || die "$cmd: $1 needs a value"
+			envargs+=(-e "$2")
+			shift 2
+			;;
+		env=*)
+			envargs+=(-e "${1#env=}")
+			shift
+			;;
+		*) break ;;
+		esac
+	done
+	if [ "$cmd" = shell ]; then
+		set -- bash
+	elif [ "${1:-}" = "--" ]; then
+		shift
+		[ "$#" -gt 0 ] || die "run needs a command after --"
+	fi
+	if ! image_present "$tag"; then
+		echo "container.sh: $tag missing, building it now"
+		"$oci" build "$(arch_arg "$arch")" \
+			--build-arg "BASE_IMAGE=$base_image" \
+			--file "$containerfile" --tag "$tag" "$root/ci" >/dev/null
+	fi
+	mounts=()
+	add_mounts() { # $1: var content, $2: mount suffix
+		local -a pairs
+		[ -n "$1" ] || return 0
+		IFS=: read -r -a pairs <<<"$1"
+		[ $((${#pairs[@]} % 2)) -eq 0 ] ||
+			die "$3 must be host:dest pairs"
+		for ((i = 0; i < ${#pairs[@]}; i += 2)); do
+			mounts+=(-v "${pairs[i]}:${pairs[i + 1]}$2")
+		done
+	}
+	add_mounts "${EXTRA_MOUNTS:-}" :ro EXTRA_MOUNTS
+	add_mounts "${EXTRA_MOUNTS_RW:-}" "" EXTRA_MOUNTS_RW
+	exec "$oci" run --rm \
+		"$(arch_arg "$arch")" \
+		${run_ns[@]+"${run_ns[@]}"} \
+		--user 1000:1000 \
+		--workdir /work \
+		-v "$root:/work" \
+		-v "${DISTDIR:-$root/distfiles}:/distfiles" \
+		-v "${ARTIFACTS:-$root/artifacts}:/artifacts" \
+		-e DISTDIR=/distfiles \
+		-e ARTIFACTDIR=/artifacts \
+		${envargs[@]+"${envargs[@]}"} \
+		${mounts[@]+"${mounts[@]}"} \
+		"$tag" "$@"
+	;;
+-h | --help | '')
+	sed -n '3,40p' "$0" | sed 's/^# \{0,1\}//'
+	;;
+*)
+	die "unknown command '$cmd' (try --help)"
+	;;
+esac

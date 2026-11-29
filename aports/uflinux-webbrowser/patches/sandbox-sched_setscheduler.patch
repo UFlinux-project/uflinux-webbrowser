@@ -1,0 +1,41 @@
+# UFLinux: forked from Alpine aports community/firefox at commit
+# 3db0a46d5ef507f6faaa9c0c0fc52181a277e9b7 (musl compatibility series) and
+# re-rolled against Firefox 161.0, whose upstream context had moved.
+upstream bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1657849
+--- a/security/sandbox/linux/SandboxFilter.cpp
++++ b/security/sandbox/linux/SandboxFilter.cpp
+@@ -1922,13 +1922,16 @@
+         return Allow();
+       case __NR_sched_get_priority_min:
+       case __NR_sched_get_priority_max:
++      // sched_setscheduler gets special treatment here (bug 1657849): the
++      // sandboxed plugin may only retune the current thread, which is what
++      // Allow() below permits.
++      case __NR_sched_setscheduler:
+         return Allow();
+       // The OpenH264 plugin needs sched_getaffinity() in multithreaded mode;
+       // bug 2071378.
+       case __NR_sched_getaffinity:
+       case __NR_sched_getparam:
+-      case __NR_sched_getscheduler:
+-      case __NR_sched_setscheduler: {
++      case __NR_sched_getscheduler: {
+         Arg<pid_t> pid(0);
+         return If(pid == 0, Allow()).Else(Trap(SchedTrap, nullptr));
+       }
+@@ -2235,12 +2238,14 @@
+       case __NR_sched_getparam:
+       case __NR_sched_setparam:
+       case __NR_sched_getscheduler:
+-      case __NR_sched_setscheduler:
+       case __NR_sched_getattr:
+       case __NR_sched_setattr: {
+         Arg<pid_t> pid(0);
+         return If(pid == 0, Allow()).Else(Trap(SchedTrap, nullptr));
+       }
++      // sched_setscheduler gets special treatment here (bug 1657849):
++      case __NR_sched_setscheduler:
++        return Allow();
+ 
+         // The priority bounds are also used, sometimes (bug 1838675):
+       case __NR_sched_get_priority_min:

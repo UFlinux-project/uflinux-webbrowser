@@ -1,0 +1,13 @@
+# UFLinux: forked unmodified from Alpine aports community/firefox at commit
+# 3db0a46d5ef507f6faaa9c0c0fc52181a277e9b7 (musl compatibility series).
+The wrapper features.h gets pulled in by system headers causing thigns to
+break. We work around it by simply not wrap features.h
+
+diff --git a/config/system-headers.mozbuild b/config/system-headers.mozbuild
+index 07d48e7..d2ce2b2 100644
+--- a/config/system-headers.mozbuild
++++ b/config/system-headers.mozbuild
+@@ -227,3 +227,2 @@ system_headers = [
+     "fcntl.h",
+-    "features.h",
+     "fenv.h",

@@ -1,0 +1,54 @@
+# UFLinux: product display name is "Web Browser"
+# Why: branding is baked in at build time (MOZ_APP_DISPLAYNAME is consumed by
+#      configure; brand.ftl/brand.properties are packaged resources), so no
+#      pref or enterprise policy can rename the product in the About dialog,
+#      taskbar, desktop entry or application registry.
+# Upstreamable: no - downstream rebranding, same mechanism as distro rebadging.
+#
+# We patch browser/branding/official in place rather than adding a
+# browser/branding/uflinux/ set: the APKBUILD already builds with
+# --with-branding=browser/branding/official, so this needs no extra moz.build
+# or configure plumbing. -vendor-short-name and trademarkInfo are left alone:
+# the code is still Firefox and the trademark statement stays true.
+# (Lines before the first "--- " are ignored by patch.)
+
+--- a/browser/branding/official/configure.sh
++++ b/browser/branding/official/configure.sh
+@@ -2,4 +2,4 @@
+ # License, v. 2.0. If a copy of the MPL was not distributed with this
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+-MOZ_APP_DISPLAYNAME=Firefox
++MOZ_APP_DISPLAYNAME=Web Browser
+--- a/browser/branding/official/locales/en-US/brand.properties
++++ b/browser/branding/official/locales/en-US/brand.properties
+@@ -2,6 +2,6 @@
+ # License, v. 2.0. If a copy of the MPL was not distributed with this
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+-brandShorterName=Firefox
+-brandShortName=Firefox
+-brandFullName=Mozilla Firefox
++brandShorterName=Web Browser
++brandShortName=Web Browser
++brandFullName=UFLinux Web Browser
+--- a/browser/branding/official/locales/en-US/brand.ftl
++++ b/browser/branding/official/locales/en-US/brand.ftl
+@@ -16,12 +16,12 @@
+ ## For further details, consult:
+ ## https://mozilla-l10n.github.io/styleguides/mozilla_general/#brands-copyright-and-trademark
+ 
+--brand-shorter-name = Firefox
+--brand-short-name = Firefox
+--brand-shortcut-name = Firefox
+--brand-full-name = Mozilla Firefox
++-brand-shorter-name = Web Browser
++-brand-short-name = Web Browser
++-brand-shortcut-name = Web Browser
++-brand-full-name = UFLinux Web Browser
+ # This brand name can be used in messages where the product name needs to
+ # remain unchanged across different versions (Nightly, Beta, etc.).
+--brand-product-name = Firefox
++-brand-product-name = Web Browser
+ -vendor-short-name = Mozilla
+ trademarkInfo = Firefox and the Firefox logos are trademarks of the Mozilla Foundation.

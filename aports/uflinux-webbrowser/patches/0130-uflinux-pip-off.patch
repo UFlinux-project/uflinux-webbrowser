@@ -1,0 +1,64 @@
+# UFLinux: remove Picture-in-Picture UI (video toggle, urlbar button, keyboard)
+# Why: the PiP system add-on is built unconditionally and its entry points are
+#      build-graph and markup, not prefs - media.videocontrols.picture-in-
+#      picture.video-toggle.enabled only hides the hover toggle but leaves the
+#      urlbar button, the keyboard shortcut and the overlay actor loaded.
+#      Dropping the add-on from browser/extensions/moz.build removes the whole
+#      component instead of hiding it.
+# Upstreamable: no - product decision; upstream ships PiP in every build.
+#
+# Notes:
+#  * browser/themes/shared/screenshots.inc.xhtml (suggested in the plan) no
+#    longer exists in 161; the urlbar button lives in
+#    browser/base/content/navigator-toolbox.inc.xhtml instead.
+#  * The pictureInPictureToggle/pictureInPictureOverlay markup in
+#    videocontrols.js is kept: the widget JS dereferences those elements
+#    unconditionally and would throw if they were removed. Forcing the desktop
+#    pipToggleEnabled getter to false means the toggle is never created.
+#  * navigator-toolbox.js still references #picture-in-picture-button; with the
+#    hbox gone those lookups are harmless no-ops.
+# (Lines before the first "--- " are ignored by patch.)
+
+--- a/browser/extensions/moz.build
++++ b/browser/extensions/moz.build
+@@ -6,7 +6,6 @@
+     "formautofill",
+     "ipp-activator",
+     "webcompat",
+-    "pictureinpicture",
+     "search-detection",
+     "newtab",
+ ]
+--- a/browser/base/content/navigator-toolbox.inc.xhtml
++++ b/browser/base/content/navigator-toolbox.inc.xhtml
+@@ -370,13 +370,6 @@
+               <image id="reader-mode-button-icon"
+                       class="urlbar-icon"/>
+             </hbox>
+-            <hbox id="picture-in-picture-button"
+-                  class="urlbar-page-action"
+-                  role="button"
+-                  hidden="true">
+-              <image id="picture-in-picture-button-icon"
+-                      class="urlbar-icon"/>
+-            </hbox>
+             <hbox id="taskbar-tabs-button"
+                   class="urlbar-page-action"
+                   role="button"
+--- a/toolkit/content/widgets/videocontrols.js
++++ b/toolkit/content/widgets/videocontrols.js
+@@ -2500,11 +2500,9 @@
+       },
+ 
+       get pipToggleEnabled() {
+-        return (
+-          this.prefs[
+-            "media.videocontrols.picture-in-picture.video-toggle.enabled"
+-          ] && this.prefs["media.videocontrols.picture-in-picture.enabled"]
+-        );
++        // UFLinux: PiP is removed from this build (0130-uflinux-pip-off.patch);
++        // keep the getter so the widget code that reads it still works.
++        return false;
+       },
+ 
+       get positionDurationBox() {

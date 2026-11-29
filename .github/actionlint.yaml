@@ -1,0 +1,8 @@
+# actionlint keeps a hardcoded list of GitHub-hosted runner labels, and the
+# pinned version in the lint job (v1.7.7) predates the Ubuntu 26.04 images.
+# Declaring them here keeps `actionlint -ignore SC2016` from failing on every
+# job while still checking everything else.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
+    - ubuntu-26.04-arm

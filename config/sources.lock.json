@@ -1,0 +1,52 @@
+{
+  "$comment": "Every upstream input is pinned by URL + sha512. scripts/fetch-sources.sh downloads and verifies these; the APKBUILD sha512sums block is generated from the same values. Bump one entry, run scripts/fetch-sources.sh --write, and abuild checksum.",
+  "aports": {
+    "$comment": "Alpine aports commit our APKBUILD and musl patch series are forked from. UFLinux pins Alpine 3.24.4.",
+    "alpine_release": "3.24.4",
+    "commit": "3db0a46d5ef507f6faaa9c0c0fc52181a277e9b7",
+    "browser_pkgver": "151.0.3"
+  },
+  "firefox": {
+    "version": "161.0",
+    "name": "firefox-161.0.source.tar.xz",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/161.0/source/firefox-161.0.source.tar.xz",
+    "sha512": "d456b1cb9d514f5be90ec9b4104dc5545dfc3a4a8626e2d862fdc60b6e8c769abfb37045ffc7abd1f8afcdef4eecba67f7ab367d8496fbae374626abd756631d",
+    "checksum_source": "https://archive.mozilla.org/pub/firefox/releases/161.0/SHA512SUMS"
+  },
+  "firefox-gnome-theme": {
+    "version": "157.1",
+    "name": "firefox-gnome-theme-157.1.tar.gz",
+    "url": "https://github.com/rafaelmardojai/firefox-gnome-theme/archive/refs/tags/v157.1.tar.gz",
+    "sha512": "ea5f6723dcd956853c0e719193abbfe7efc33ae8eb45b5ada02af9208b63ec42d645c11f9f1f124e7ba1c183163dc7bd419815659b41f1d937dea5a2a71b578e",
+    "$comment_skew": "Theme majors track Firefox majors; v157.1 against Firefox 161 may partially not apply. It is shipped behind an @import seed so a broken theme never blocks startup."
+  },
+  "ublock-origin": {
+    "version": "1.71.0",
+    "name": "ublock-origin-1.71.0.tar.gz",
+    "url": "https://github.com/gorhill/uBlock/archive/refs/tags/1.71.0.tar.gz",
+    "sha512": "8583a6cf7ccf861232728e463527713e021371fa2b2b301e22079d25a23dee9136971a4d15ad1d4de3525b4530e075c9d5e9b0f63fbeceb1b967913e4cb1c5f9"
+  },
+  "uassets-main": {
+    "commit": "a7eae63c91c85d60d10ccb3533b50b74138734f8",
+    "name": "uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz",
+    "url": "https://github.com/uBlockOrigin/uAssets/archive/a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz",
+    "sha512": "3a26b7f97a43fffd306f6fe368f7c4ed4cec1128c3cf22ba96058d57b22abb12e204cb087d0602312d3e8f4993d141a1239038cd38b461b0316dbca8842f994c"
+  },
+  "uassets-ghpages": {
+    "commit": "c57b0eb90ef63e102044709b7398e5691b84c6af",
+    "name": "uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz",
+    "url": "https://github.com/uBlockOrigin/uAssets/archive/c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz",
+    "sha512": "e90a7da300566bb90c1daf44be888b8e7ece170a636b6d4458dd8c9457948fbb7fa150ef5ccb7a6f1b9a86e47b6b7929692ec98b9cf0f179e9cddded81e836f9"
+  },
+  "llvm-bolt": {
+    "$comment": "Source for llvm-bolt/merge-fdata. Alpine's 'bolt' package is the Thunderbolt device manager, not LLVM BOLT, so the tool is built from this tarball by scripts/build-bolt.sh. sha512 is the one UFLinux already pins in its own sources.lock.json.",
+    "version": "22.1.3",
+    "name": "llvm-project-22.1.3.src.tar.xz",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.3/llvm-project-22.1.3.src.tar.xz",
+    "sha512": "3557a955d55471671ae2f7b9c809affd59a29a6fb1e70a2a5d040dc1c6376246deb0635be8ca36cae09112981760e9afb128c822e5554bd722589fb8dee3f0df",
+    "bolt_targets": {
+      "x86_64": "X86",
+      "aarch64": "AArch64"
+    }
+  }
+}

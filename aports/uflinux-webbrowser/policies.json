@@ -1,0 +1,135 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mozilla/policy-templates/master/.schema-watch/policies-schema.json",
+
+  "_comment": [
+    "UFLinux Web Browser - enterprise policies.",
+    "Installed as $_mozappdir/distribution/policies.json.",
+    "Every policy name and every property below was checked against the policy",
+    "schema shipped in the Firefox 161 sources,",
+    "browser/components/enterprisepolicies/schemas/policies-schema.json.",
+    "The plan's OverrideQuickSuggestSearchProviders is not a real policy; the",
+    "real one is FirefoxSuggest. Policies are the only way to *lock* a value",
+    "here: vendor-prefs.js can only set defaults."
+  ],
+
+  "policies": {
+    "NetworkPrediction": false,
+
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+
+    "Preferences": {
+      "network.trr.mode": {
+        "Value": 0,
+        "Status": "locked",
+        "Type": "number"
+      }
+    },
+
+    "PictureInPicture": {
+      "Enabled": false,
+      "Locked": true
+    },
+
+    "NoDefaultBookmarks": true,
+
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisableRemoteImprovements": true,
+
+    "UserMessaging": {
+      "WhatsNew": false,
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": true,
+      "FirefoxLabs": false,
+      "Locked": false
+    },
+
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "OnlineEnabled": false,
+      "ImproveSuggest": false,
+      "Locked": false
+    },
+
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": true,
+      "Stories": false,
+      "SponsoredStories": false,
+      "Weather": false,
+      "Snippets": false,
+      "Locked": false
+    },
+
+    "AIControls": {
+      "Default": {
+        "Value": "blocked",
+        "Locked": false
+      }
+    },
+    "GenerativeAI": {
+      "Enabled": false,
+      "Chatbot": false,
+      "LinkPreviews": false,
+      "TabGroups": false,
+      "SmartWindow": false,
+      "Locked": false
+    },
+    "TranslateEnabled": false,
+    "VisualSearchEnabled": false,
+
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "DisableProfileImport": true,
+    "DisableFeedbackCommands": true,
+
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Locked": false,
+      "Cryptomining": true,
+      "Fingerprinting": true,
+      "EmailTracking": true,
+      "Category": "standard"
+    },
+
+    "HttpsOnlyMode": "enabled",
+
+    "EncryptedMediaExtensions": {
+      "Enabled": true,
+      "Locked": false
+    },
+
+    "OfferToSaveLogins": false,
+    "OfferToSaveLoginsDefault": false,
+    "DisableFormHistory": true,
+
+    "PromptForDownloadLocation": true,
+
+    "HardwareAcceleration": true,
+
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "force_installed",
+        "install_url": "file:///usr/lib/uflinux-webbrowser/browser/extensions/uBlock0@raymondhill.net.xpi",
+        "updates_disabled": true
+      },
+      "codec-filter@uflinux": {
+        "installation_mode": "force_installed",
+        "install_url": "file:///usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi",
+        "updates_disabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# UFLinux: forked from Alpine aports community/firefox at commit
+# 3db0a46d5ef507f6faaa9c0c0fc52181a277e9b7 (musl compatibility series) and
+# re-rolled against Firefox 161.0, whose upstream context had moved.
+set rust crate lto to thin; fat LTO for the crates intermittently fails and
+cross-language ThinLTO already covers the whole program.
+
+additionally, disable lto on riscv64 altogether
+
+--- a/python/mozbuild/mozbuild/rust_commands.py
++++ b/python/mozbuild/mozbuild/rust_commands.py
+@@ -423,9 +423,13 @@
+ 
+     Release builds enable link time optimization unless the library opted out.
+     """
+-    return bool(
++    if not (
+         kind == "library" and _cargo_config(substs).get("RUST_LTO_ELIGIBLE") and lto
+-    )
++    ):
++        return False
++    # UFLinux: rustc's LTO is unreliable on riscv64, so build those crates
++    # without any form of LTO instead of with thin LTO.
++    return "riscv64" not in _cargo_config(substs).get("RUST_TARGET")
+ 
+ 
+ def _rustc_flags(cmd, substs, invocation):
+@@ -440,7 +444,10 @@
+         flags += substs.get("MOZ_RUST_LIBRARY_RUSTCFLAGS")
+ 
+     if applies_library_lto(cmd.kind, cmd.lto, substs):
+-        flags.append("-Clto")
++        # UFLinux: fat LTO for the rust crates intermittently fails and costs
++        # a lot of memory; cross-language ThinLTO already covers the whole
++        # program, so ask for thin LTO here.
++        flags.append("-Clto=thin")
+ 
+     flags += invocation.cargo_rustcflags
+ 

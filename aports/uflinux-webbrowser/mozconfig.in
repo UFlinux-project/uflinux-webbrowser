@@ -1,0 +1,295 @@
+# mozconfig.in — mozconfig template for the UFLinux "Web Browser" (Firefox 161).
+#
+# The APKBUILD renders this file with (from the unpacked source dir, into the
+# build dir, before configure/mach is invoked):
+#
+#     envsubst < mozconfig.in > base-mozconfig
+#     export MOZCONFIG=<build-dir>/base-mozconfig     # or a per-variant wrapper
+#
+# Note that comments are fed through envsubst too, so no dollar sign may appear
+# anywhere in this file outside an actual substituted variable reference — a
+# stray one silently becomes empty text in the rendered mozconfig.
+#
+# i.e. it is a plain envsubst template using the shell substitution form, not
+# autoconf's @VAR@ form. Two consequences the APKBUILD author must respect:
+#
+#   1. GNU envsubst substitutes EVERY variable reference, and an UNDEFINED
+#      variable expands to the empty string. So every variable used below must
+#      be exported (exporting an empty string is fine and is exactly how a knob
+#      is switched "off"), and no literal dollar sign may appear anywhere that
+#      has to survive verbatim.
+#   2. @TOPSRCDIR@ and @CONFIG_GUESS@ contain no dollar sign, so envsubst leaves
+#      them alone; they are mozconfig-native placeholders expanded later by
+#      python/mozbuild/mozbuild/mozconfig.py (_expand) and
+#      python/mozbuild/mozbuild/base.py (resolve_config_guess).
+#
+# ---------------------------------------------------------------------------
+# VARIABLES THE APKBUILD MUST EXPORT BEFORE RUNNING envsubst
+# ---------------------------------------------------------------------------
+#   CC                 C compiler command              e.g. clang-22
+#   CXX                C++ compiler command            e.g. clang++-22
+#                     (same LLVM major version as the recipe's _llvmver; lld
+#                     must be the same version or newer than clang)
+#
+#   MOZ_OPT_FLAGS      value for --enable-optimize=.  MUST be non-empty and MUST
+#                     contain an -O flag: configure dies with
+#                     "Optimization enabled through --enable-optimize but no
+#                     optimization flag found" otherwise. Use abuild's CFLAGS
+#                     with -fstack-clash-protection removed (unsupported by the
+#                     ppc64le qemu gcc/clang combo and pointless under ThinLTO)
+#                     plus -g0 -O2.
+#
+#   MOZ_LDFLAGS        the complete target LDFLAGS: abuild's LDFLAGS, plus
+#                     -Wl,--thinlto-jobs=N (cap at 8 on aarch64 — ThinLTO
+#                     backend jobs otherwise OOM the 16 GB builders), plus
+#                     -Wl,-rpath,/usr/lib/uflinux-webbrowser, plus
+#                     MOZ_BOLT_LDFLAGS. Consumed via `export LDFLAGS=` below,
+#                     which is the documented way of feeding env options from a
+#                     mozconfig (moz.configure reads LDFLAGS from the
+#                     environment; `mk_add_options LDFLAGS=` would only reach
+#                     make, not configure).
+#
+#   MOZ_BOLT_LDFLAGS   empty on non-BOLT arches; on x86_64/aarch64 when
+#                     bolt=true: -Wl,--emit-relocs,-z,nopack-relative-relocs,
+#                     and on aarch64 additionally -Wl,-fini,0.
+#
+#   MOZ_PGO_FLAGS      either empty, or a multi-line fragment of complete
+#                     mozconfig lines, e.g.
+#                         ac_add_options --enable-profile-use=cross
+#                         ac_add_options --with-pgo-profile-path=/abs/merged.profdata
+#                         ac_add_options --with-pgo-jarlog=/abs/jarlog
+#                     (--with-pgo-profile-path must be an absolute path). The
+#                     instrumented pass does NOT come from this template: the
+#                     APKBUILD adds --enable-profile-generate=cross to its own
+#                     fragment so the two passes get separate MOZCONFIGs.
+#
+#   MOZ_PROFILING_FLAG empty on x86_64/aarch64/ppc64le-with-profiling arches;
+#                     --disable-profiling where the profiler is unsupported or
+#                     unwanted (ppc64le under qemu-user, riscv64).
+#
+#   MOZ_PRR_FLAG       --enable-packed-relative-relocs on non-BOLT arches, empty
+#                     on the BOLT arches (BOLT rewrites the binary and needs
+#                     -z nopack-relative-relocs, so the two are mutually
+#                     exclusive). The option is itself only defined
+#                     when=target_has_linux_kernel, so it is safe on every arch
+#                     we build.
+#
+#   CBUILD             build triple  -> --host=  (Alpine convention: --host is
+#                     the *build* triple in Mozilla's autoconf-derived CLI)
+#   CHOST              target triple -> --target=
+#
+#   MOZ_KEYFILE        absolute path to the decoded Mozilla location API key
+#                     file (prepare(): base64 -d mozilla-location.keys > ...).
+#                     Must be an absolute path; it cannot be derived inside the
+#                     mozconfig because envsubst has already run by then.
+#
+# Env the APKBUILD still has to set for the build itself (not substituted here,
+# listed so the render step and the build step stay in sync):
+#   BUILD_OFFICIAL=1 MOZILLA_OFFICIAL=1 MOZ_APP_REMOTINGNAME=webbrowser
+#   MOZ_BUILD_DATE=yyyymmddHHMMSS USE_SHORT_LIBNAME=1 MOZ_NOSPAM=1
+#   SHELL=/bin/sh MOZBUILD_STATE_PATH=some-dir RUST_TARGET=CTARGET
+#   unset RUSTFLAGS; unset CARGO_PROFILE_RELEASE_OPT_LEVEL
+#   unset CARGO_PROFILE_RELEASE_LTO
+#   LD_PRELOAD=/usr/lib/libmimalloc-insecure.so.2 (every arch but x86)
+#   ulimit -n 4096
+# ---------------------------------------------------------------------------
+
+
+# Toolchain: Clang + lld + ThinLTO
+# ===========================================================================
+# CC/CXX need no line here: moz.configure reads them as environment options, and
+# the APKBUILD already exports CC=clang-22 / CXX=clang++-22 (the recipe's
+# _llvmver) before envsubst, which is what makes the whole build clang.
+#
+# lld is required for ThinLTO and for the PGO call-graph profile sort; it is
+# also the only linker whose -z nopack-relative-relocs we rely on under BOLT.
+ac_add_options --enable-linker=lld
+
+# Cross-language (C/C++/Rust) ThinLTO. The mode is spelled out on purpose:
+# bare `--enable-lto=cross` only says "cross-language" and lets configure pick
+# the mode, which resolves to *full* LTO whenever MOZ_AUTOMATION + PGO + Linux
+# x86_64 line up (build/moz.configure/lto-pgo.configure, lto()). Full LTO needs
+# ~2x the peak link memory of ThinLTO and is far slower on the qemu-emulated
+# builders, so pin `thin` and keep `cross` for the Rust/C++ bitcode merge.
+ac_add_options --enable-lto=thin,cross
+
+# bindgen needs libclang at configure time; Alpine ships it in /usr/lib.
+ac_add_options --with-libclang-path=/usr/lib
+
+# Never let the build bootstrap its own toolchain (must be reproducible from
+# the APK index, and the bootstrap download has no network in the build chroot).
+ac_add_options --disable-bootstrap
+
+# Cargo incremental compilation caches are pure build-time bloat and defeat
+# reproducible object paths.
+ac_add_options --disable-cargo-incremental
+
+# Full flag sets come from the APKBUILD so abuild's hardening defaults, the
+# ThinLTO job cap, the rpath and the BOLT link flags stay in one place.
+export LDFLAGS="$MOZ_LDFLAGS"
+ac_add_options --enable-optimize="$MOZ_OPT_FLAGS"
+
+
+# Hardening, release and branding
+# ===========================================================================
+# Explicit hardening: PIE/relro are already abuild defaults, this adds the
+# compiler-side protections (-fstack-protector-strong, _FORTIFY_SOURCE=2, ...).
+ac_add_options --enable-hardening
+
+# Release optimisations + non-DEBUG build, and the official Firefox marks
+# (telemetry off is a runtime pref, not a build flag).
+ac_add_options --enable-release
+ac_add_options --enable-official-branding
+ac_add_options --enable-update-channel=release
+
+# Packed relative relocations: smaller, faster-to-relocate binary. Dropped on
+# the BOLT arches (see MOZ_PRR_FLAG above).
+ac_add_options $MOZ_PRR_FLAG
+
+
+# Identity
+# ===========================================================================
+# Profile directory under ~/.mozilla (and the flatpak/snap-style name the
+# launcher and the desktop file advertise).
+ac_add_options --with-user-appdir=webbrowser
+
+# Written into the built app so GMP/Crash reports/telemetry attribute to us.
+ac_add_options --with-distribution-id=org.uflinux
+
+
+# Extensions
+# ===========================================================================
+# -ublock and -codec-filter ship as system/distribution addons.
+ac_add_options --allow-addon-sideload
+ac_add_options --with-unsigned-addon-scopes=app,system
+
+
+# Platform integration
+# ===========================================================================
+# GTK3 + Wayland: XWayland-free windowing on the desktop image.
+ac_add_options --enable-default-toolkit=cairo-gtk3-wayland
+
+# Audio: ALSA output plus PulseAudio (PipeWire speaks the PulseAudio API, and
+# the PipeWire *headers* are used via --with-system-pipewire below; there is no
+# --enable-pipewire option — keeping both backends means a plain ALSA setup
+# still works).
+ac_add_options --enable-alsa
+ac_add_options --enable-pulseaudio
+
+# DBus for the portal/PROXY/Screen Manager integration.
+ac_add_options --enable-dbus
+
+# Geolocation via the wifi scan API (wireless-tools-dev).
+ac_add_options --enable-necko-wifi
+
+
+# System libraries — the complete set Firefox can link dynamically
+# ===========================================================================
+# Every --with-system-* option Firefox 161 actually defines. Anything not on
+# this list is vendored in-tree and CANNOT be switched to a shared library:
+# there is no --with-system-{bz2,zstd,harfbuzz,freetype,graphite,dav1d,sqlite,
+# opus,vorbis,ogg} in the Firefox build system at all (verified against
+# toolkit/moz.configure, js/moz.configure, js/ffi.configure and
+# build/moz.configure/*). Opus in particular is vendored under
+# media/libopus and always linked into libxul, which is why Alpine's
+# `opus-dev` build dependency buys nothing. That is the hard ceiling on "all
+# possible libraries dynamically linked" — the rest of those libs are pulled
+# in statically into libxul by design.
+ac_add_options --with-system-av1
+ac_add_options --with-system-gbm
+ac_add_options --with-system-jpeg
+ac_add_options --with-system-libdrm
+ac_add_options --with-system-libevent
+ac_add_options --with-system-libvpx
+ac_add_options --with-system-pipewire
+ac_add_options --with-system-pixman
+ac_add_options --with-system-png
+ac_add_options --with-system-webp
+ac_add_options --with-system-ffi
+ac_add_options --with-system-icu
+ac_add_options --with-system-nspr
+ac_add_options --with-system-nss
+ac_add_options --with-system-zlib
+
+# Notes on two lines that differ from Alpine's mozconfig:
+#  * Alpine passes `--enable-system-pixman`, which is not an option Firefox
+#    defines (silently ignored); the real spelling is --with-system-pixman.
+#  * Alpine/plan §3 mention `--enable-ffmpeg`: that option no longer exists —
+#    MOZ_FFMPEG is derived from the target OS (toolkit/moz.configure), so
+#    ffmpeg support is on for desktop and ffmpeg is only a *runtime* dependency.
+
+
+# Debug, symbols and stripping
+# ===========================================================================
+# abuild strips in package() and splits -dbg itself; letting the build strip
+# too would throw away the symbols the -dbg subpackage needs.
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-strip
+ac_add_options --disable-install-strip
+
+
+# Things we deliberately do not ship
+# ===========================================================================
+# Crash reporter: no Mozilla crash volume, and it phones home.
+ac_add_options --disable-crashreporter
+
+# No in-app updater: updates arrive through the APK index.
+ac_add_options --disable-updater
+
+# Background tasks agent (Mozilla VPN/relay scheduling) — not wanted.
+ac_add_options --disable-backgroundtasks
+
+# Startup cache (JS byte-code cache built at first run): skip it so the profile
+# is pristine and there is no cache to invalidate across APK upgrades.
+ac_add_options --disable-startupcache
+
+# Don't create legacy (pre-74) profile migration artefacts.
+ac_add_options --disable-legacy-profile-creation
+
+# Parental controls is a Windows/macOS feature we neither want nor ship.
+ac_add_options --disable-parental-controls
+
+# Dropped from plan §3 on purpose: --disable-maintenance-service is defined
+# only when=target_is_windows (build/moz.configure/update-programs.configure),
+# and moz.configure raises "InvalidOptionError: --disable-maintenance-service
+# is not available in this configuration" for an explicitly-passed option whose
+# `when` is false. Passing it on Linux would abort configure.
+
+# musl: use the libc allocator (jemalloc is a glibc/BSD-era fit here, and
+# Alpine does the same).
+ac_add_options --disable-jemalloc
+
+# No test binaries: halves the link time and drops a pile of unused ELF files.
+ac_add_options --disable-tests
+
+
+# Profiling / PGO knobs (substituted, never hardcoded)
+# ===========================================================================
+# Empty on arches where the built-in profiler is fine, --disable-profiling on
+# the qemu-emulated / unsupported arches.
+ac_add_options $MOZ_PROFILING_FLAG
+
+# Empty for a plain ThinLTO build, or a fragment of `ac_add_options ...` lines
+# that switch on cross-PGO profile use (see the header).
+$MOZ_PGO_FLAGS
+
+
+# Install layout and misc
+# ===========================================================================
+ac_add_options --prefix=/usr
+
+# Mozilla's CLI keeps the autoconf meanings swapped relative to CHOST:
+# --host is the *build* machine, --target is what we produce.
+ac_add_options --host=$CBUILD
+ac_add_options --target=$CHOST
+
+# WASM sandboxing sysroot (wasi-sdk).
+ac_add_options --with-wasi-sysroot=/usr/share/wasi-sysroot
+
+# Mozilla location services key (see MOZ_KEYFILE in the header).
+ac_add_options --with-mozilla-api-keyfile=$MOZ_KEYFILE
+
+# Separate objdir per config guess so a cross/native mix-up cannot reuse
+# stale objects. Expanded by mozconfig.py / base.py, not by envsubst.
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-@CONFIG_GUESS@

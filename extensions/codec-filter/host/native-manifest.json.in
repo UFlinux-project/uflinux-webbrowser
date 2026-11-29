@@ -1,0 +1,8 @@
+{
+  "name": "uflinux-codec-filter-host",
+  "description": "Reports which video codecs this machine can decode in hardware.",
+  "path": "${PROBE_PATH}",
+  "type": "stdio",
+  "allowed_extensions": ["codec-filter@uflinux"],
+  "_comment": "Template, not a usable manifest until the path is substituted. The APKBUILD envsubst's PROBE_PATH (=/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe) into this file and installs the result as /usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json. `make install-manifest PROBE_PATH=... MANIFESTDIR=...` does the same substitution with sed. Firefox ignores the unknown _comment key."
+}

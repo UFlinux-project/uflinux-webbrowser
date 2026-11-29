@@ -1,0 +1,13 @@
+# UFLinux: forked unmodified from Alpine aports community/firefox at commit
+# 3db0a46d5ef507f6faaa9c0c0fc52181a277e9b7 (musl compatibility series).
+--- a/build/moz.configure/toolchain.configure
++++ b/build/moz.configure/toolchain.configure
+@@ -1112,7 +1112,7 @@
+ 
+ @dependable
+ def wasm():
+-    return split_triplet("wasm32-wasi", allow_wasi=True)
++    return split_triplet("wasm32-wasip1", allow_wasi=True)
+ 
+ 
+ @template

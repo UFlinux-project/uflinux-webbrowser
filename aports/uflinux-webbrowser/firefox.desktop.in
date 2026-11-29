@@ -1,0 +1,44 @@
+# UFLinux Web Browser - menu entry.
+#
+# Template: the APKBUILD runs it through envsubst and installs the result as
+# usr/share/applications/webbrowser.desktop. envsubst expands every shell
+# variable reference, so this file deliberately contains no dollar sign at
+# all - the field codes below use the desktop-entry percent forms, which
+# envsubst leaves alone.
+#
+# Name/GenericName are the translated, human strings; the package is called
+# uflinux-webbrowser and the binary webbrowser, but users should see
+# "Web Browser" (the same neutral wording the distro uses for its own
+# firefox-defaults), not a Mozilla brand we are not shipping.
+#
+# StartupWMClass must match the WM_CLASS the binary actually sets. Firefox
+# derives it from the program name, and the launcher is called webbrowser,
+# so "webbrowser" is the only value that makes taskbar grouping work.
+
+[Desktop Entry]
+Name=Web Browser
+GenericName=Web Browser
+Comment=Browse the World Wide Web
+Keywords=Internet;WWW;Browser;Web;Explorer
+Exec=webbrowser %U
+TryExec=webbrowser
+Terminal=false
+NoDisplay=false
+X-MultipleArgs=false
+Type=Application
+Icon=webbrowser
+Categories=Network;WebBrowser;
+# The handler set upstream Firefox advertises, so http/https/html/xml/xhtml
+# keep routing to us and nothing regresses to "no application handles this".
+MimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;text/mml;x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=webbrowser
+StartupNotify=true
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=webbrowser --new-window %U
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=webbrowser --private-window %U

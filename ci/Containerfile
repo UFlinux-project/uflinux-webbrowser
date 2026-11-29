@@ -1,0 +1,173 @@
+# Builder image for the uflinux-webbrowser aport.
+#
+# One image per architecture: `ci/container.sh build x86_64` runs
+# `podman build --arch=<arch>`, which resolves the base image for that
+# architecture (the host's qemu-user binfmt handles the emulation). Everything
+# the APKBUILD's makedepends wants is installed here, so a build job never needs
+# `apk add` and never depends on a mirror being healthy at 3 a.m.
+#
+# The build runs as the unprivileged `builder` user: abuild refuses to build as
+# root, and unprivileged means a stray `rm -rf` cannot reach outside the mounted
+# workspace.
+#
+# BASE_IMAGE can point at the distro's own builder image once it publishes one;
+# plain Alpine is the same package set, since UFLinux forks Alpine 3.24.4.
+
+ARG BASE_IMAGE=alpine:3.24
+FROM ${BASE_IMAGE}
+
+# Toolchain. Firefox pins clang/lld/llvm to one major version (Alpine's recipe
+# uses _llvmver=22 and calls clang-22); both the unversioned and the -22 names
+# are installed so either spelling resolves. `apk update` first because a base
+# image with an empty or stale index reports valid packages as "no such
+# package".
+RUN apk update && apk add --no-cache \
+      abuild \
+      apk-tools \
+      bash \
+      build-base \
+      bzip2 \
+      cpio \
+      curl \
+      file \
+      git \
+      gzip \
+      mercurial \
+      patch \
+      sed \
+      tar \
+      unzip \
+      which \
+      xz \
+      zip \
+      zstd \
+      clang \
+      clang22 \
+      clang22-libclang \
+      lld \
+      lld22 \
+      llvm \
+      llvm22 \
+      llvm22-dev \
+      compiler-rt \
+      wasi-sdk \
+      wasi-compiler-rt \
+      cmake \
+      meson \
+      ninja \
+      nasm \
+      m4 \
+      automake \
+      libtool \
+      pkgconf \
+      python3 \
+      py3-pip \
+      py3-mozshellutil \
+      # Emulated arches resume across jobs; sccache keeps compiler/rustc results
+      # alive across the objdir round-trip so a resumed stage does not recompile.
+      sccache \
+      nodejs \
+      npm \
+      cargo \
+      rust \
+      cbindgen \
+      gettext \
+      gettext-envsubst \
+      desktop-file-utils \
+      patchelf \
+      # Firefox links these against the system copy; each missing -dev package
+      # makes the build vendor the library instead, which is the opposite of
+      # what this packaging wants (see docs/packaging.md).
+      alsa-lib-dev \
+      # Alpine 3.24 merged atk and at-spi2-atk into at-spi2-core; that one -dev
+      # package ships atk.pc, atk-bridge-2.0.pc and atspi-2.pc.
+      at-spi2-core-dev \
+      bsd-compat-headers \
+      cairo-dev \
+      dbus \
+      dbus-dev \
+      dbus-glib-dev \
+      ffmpeg-dev \
+      fontconfig-dev \
+      freetype-dev \
+      fribidi-dev \
+      glib-dev \
+      gtk+3.0-dev \
+      harfbuzz-dev \
+      hunspell-dev \
+      icu-dev \
+      libdrm-dev \
+      libepoxy-dev \
+      libevent-dev \
+      libffi-dev \
+      libjpeg-turbo-dev \
+      libnotify-dev \
+      libogg-dev \
+      libpng-dev \
+      libsm-dev \
+      libtheora-dev \
+      libvorbis-dev \
+      libvpx-dev \
+      libwebp-dev \
+      libxcomposite-dev \
+      libxkbcommon-dev \
+      libxshmfence-dev \
+      libxt-dev \
+      mesa-dev \
+      mesa-dri-gallium \
+      musl-dev \
+      nspr-dev \
+      nss-dev \
+      opus-dev \
+      pciutils \
+      pipewire-dev \
+      pixman-dev \
+      pulseaudio-dev \
+      # `abuild rootpkg` always wraps packaging in fakeroot, and the -dev
+      # packages below back the --with-system-av1 / --with-system-gbm configure
+      # flags: without them the library gets vendored instead. gbm.pc lives in
+      # mesa-dev; mesa-gbm is the runtime library the .apk depends on.
+      fakeroot \
+      aom-dev \
+      dav1d-dev \
+      # makes the generated uBlock Origin xpi byte-reproducible
+      strip-nondeterminism \
+      scudo-malloc \
+      mimalloc2-insecure \
+      wayland-dev \
+      wayland-protocols \
+      wireless-tools-dev \
+      # the codec-filter native probe (extensions/codec-filter/host)
+      libva-dev \
+      linux-headers \
+      xvfb-run \
+      # Alpine 3.24 renamed xorg-server-xvfb to xvfb; it provides /usr/bin/Xvfb.
+      xvfb \
+      && true
+
+# The PGO profileserver and the BOLT training runs need an X socket, a session
+# bus and a writable /tmp.
+RUN mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+
+RUN adduser -D -u 1000 -h /home/builder builder \
+      && mkdir -p /home/builder/.abuild /work /distfiles /artifacts \
+      && chown -R builder:builder /home/builder /work /distfiles /artifacts
+
+# abuild refuses to build without a maintainer and wants a packager string for
+# the .apk metadata, so both are supplied here and no job has to write them.
+#
+# abuild also unconditionally runs `abuild-sign` on control.tar.gz, so packaging
+# needs *a* RSA key; abuild-keygen -a points PACKAGER_PRIVKEY at the one
+# generated here. It is a throwaway: the signature that matters is the EC P-384
+# detached signature added by scripts/sign-apk.sh, which replaces this one.
+RUN printf '%s\n' \
+      'PACKAGER="UFLinux <packager@uflinux.org>"' \
+      'USE_SYSTEM_APK=1' \
+      > /home/builder/.abuild/abuild.conf \
+      && su -s /bin/sh -c 'abuild-keygen -a -n -q' builder \
+      && chown -R builder:builder /home/builder/.abuild
+
+USER builder
+ENV HOME=/home/builder
+ENV ABUILD_USERDIR=/home/builder/.abuild
+WORKDIR /work

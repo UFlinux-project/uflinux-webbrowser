@@ -1,0 +1,116 @@
+#!/bin/sh
+# Assert that the sha512sums block in the APKBUILD still matches
+# config/sources.lock.json.
+#
+# abuild verifies distfiles against the APKBUILD, and scripts/fetch-sources.sh
+# verifies them against the lock file. Both are useful, but only if they cannot
+# drift: a bump that updates one of the two and not the other either fails late
+# (in the build job, after the container has been pulled) or, worse, silently
+# builds a different tarball than the one CI just audited.
+#
+# Usage: check-apkbuild-sums.sh
+# Exit status is non-zero on any mismatch or missing entry.
+
+set -eu
+
+scriptdir=$(cd -- "$(dirname -- "$0")/.." && pwd)
+lockfile=$scriptdir/config/sources.lock.json
+apkbld=$scriptdir/aports/uflinux-webbrowser/APKBUILD
+
+[ -f "$apkbld" ] || {
+	echo "check-apkbuild-sums: no APKBUILD at $apkbld" >&2
+	exit 1
+}
+
+python3 - "$lockfile" "$apkbld" <<'PY'
+import json, re, sys
+
+lock_path, apk_path = sys.argv[1], sys.argv[2]
+lock = json.load(open(lock_path))
+text = open(apk_path).read()
+
+# abuild writes the block as sha512sums=" ... " terminated by a quote on its own
+# line; some recipes use a brace-delimited list. Accept both.
+m = re.search(r'^sha512sums=([\'"])(.*?)^[ \t]*\1$', text, re.M | re.S)
+if not m:
+    m = re.search(r'^sha512sums=(\{)(.*?)^\}$', text, re.M | re.S)
+    closer = '}'
+if not m:
+    sys.exit("check-apkbuild-sums: APKBUILD has no sha512sums block")
+recorded = {}
+for line in m.group(2).splitlines():
+    line = line.strip()
+    if not line or line.startswith("#"):
+        continue
+    digest, _, name = line.partition(" ")
+    recorded[name.strip().strip('"').strip("'")] = digest.lower()
+
+# The source= block, as a set of distfile names (the left side of `name::url`,
+# or the basename for a bare url).
+ms = re.search(r'^source=([\'"])(.*?)^[ \t]*\1$', text, re.M | re.S)
+if not ms:
+    sys.exit("check-apkbuild-sums: APKBUILD has no source block")
+sources = set()
+for line in ms.group(2).splitlines():
+    line = line.strip().strip('"').strip("'")
+    if not line or line.startswith("#"):
+        continue
+    sources.add(line.split("::")[0].split("/")[-1])
+
+# Entries that are upstream tarballs, i.e. everything with a url+sha512 pair.
+# A pinned entry the APKBUILD does not download (the LLVM source, which only CI
+# unpacks to build llvm-bolt) is checked against the lock file by
+# fetch-sources.sh alone, so it is reported rather than required here.
+expected = {}
+skipped = []
+for key, val in lock.items():
+    if not isinstance(val, dict) or "sha512" not in val or "name" not in val:
+        continue
+    if val["name"] not in sources:
+        skipped.append(val["name"])
+        continue
+    expected[val["name"]] = val["sha512"].lower()
+
+bad = 0
+for name, digest in sorted(expected.items()):
+    if name not in recorded:
+        print(f"missing from APKBUILD sha512sums: {name}")
+        bad += 1
+    elif recorded[name] != digest:
+        print(f"sha512 mismatch for {name}: APKBUILD has {recorded[name][:16]}..., "
+              f"lock file has {digest[:16]}...")
+        bad += 1
+
+# Anything the APKBUILD lists that the lock file does not know about should be a
+# local file (patches, prefs, the launcher). Those sums are just as easy to get
+# wrong as a pinned one, and abuild only notices at unpack time, so check them
+# against the tree here.
+import hashlib, os
+aport = os.path.dirname(apk_path)
+locals_ = sorted(set(recorded) - set(expected))
+for name in locals_:
+    for cand in (name, os.path.join("patches", name)):
+        path = os.path.join(aport, cand)
+        if os.path.isfile(path):
+            digest = hashlib.sha512(open(path, "rb").read()).hexdigest()
+            if digest != recorded[name]:
+                print(f"sha512 mismatch for local file {cand}: APKBUILD has "
+                      f"{recorded[name][:16]}..., file has {digest[:16]}...")
+                bad += 1
+            break
+    else:
+        print(f"sha512sums lists {name}, but the aport has no such file")
+        bad += 1
+
+print(f"check-apkbuild-sums: {len(expected)} pinned tarball(s) and "
+      f"{len(locals_)} local file(s) verified")
+
+# Every entry in source= must have a sum, or abuild warns and the file is
+# unverified.
+for name in sorted(sources - set(recorded)):
+    print(f"source= entry has no sha512sums entry: {name}")
+    bad += 1
+if skipped:
+    print(f"check-apkbuild-sums: not fetched by the APKBUILD: {', '.join(skipped)}")
+sys.exit(1 if bad else 0)
+PY

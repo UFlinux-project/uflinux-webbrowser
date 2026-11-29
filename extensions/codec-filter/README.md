@@ -1,0 +1,275 @@
+# UFLinux Codec Filter
+
+An h264ify-style WebExtension that makes web pages see **only the video codecs
+this machine can actually decode**, according to the local VAAPI drivers and V4L2
+mem2m devices. Players that ask `MediaSource.isTypeSupported()` /
+`canPlayType()` / `RTCRtpSender.getCapabilities()` about an unsupported family
+get a negative answer and fall back to a format that works, instead of selecting
+e.g. AV1 and then stalling on a black rectangle.
+
+Everything here lives under `extensions/codec-filter/`. The extension id is
+`codec-filter@uflinux`; the native host is `uflinux-codec-filter-host`.
+
+## Layout
+
+```
+manifest.json                  Manifest V2, content scripts in the MAIN world
+codecs.json                    static fallback table + documented defaults
+background.js                  probe, prefs, effective allow-list, localStorage push
+content/bootstrap.js           reads localStorage -> window.__uflinuxCodecAllowList
+content/mediacapabilities.js   codec/MIME parser + capability API patches
+content/sdp.js                 setLocal/RemoteDescription m=video payload filter
+options/options.html|.js       hardware report, per-family toggles, escape hatch
+Makefile                       xpi packaging + probe/manifest install targets
+host/uflinux-codec-probe.c     the native probe (libdrm + libva + V4L2, no GLib)
+host/Makefile                  build / selftest / install
+host/native-manifest.json.in   native-messaging manifest template
+```
+
+Only the files above (minus `host/` and the Makefiles) go inside the xpi.
+
+## How the pieces talk to each other
+
+```mermaid
+sequenceDiagram
+    participant B as background.js
+    participant H as uflinux-codec-probe (native host)
+    participant S as browser.storage.local
+    participant T as tab (origin localStorage)
+    participant P as page scripts (MAIN world)
+    B->>H: sendNativeMessage("uflinux-codec-filter-host", {probe:true})
+    H-->>B: {"devices":[...],"codecs":{...},"probed_at":N}
+    B->>B: fall back to codecs.json if the host is missing/fails
+    B->>S: cache probe + prefs (allowAll, per-family overrides)
+    B->>B: computeEffective() -> allow-list
+    B->>T: tabs.executeScript(localStorage.setItem(...))
+    T->>P: bootstrap.js -> window.__uflinuxCodecAllowList
+    P->>P: patched isTypeSupported / canPlayType / getCapabilities / SDP
+```
+
+1. **Probe.** On startup `background.js` calls the native host with a 4 s
+   timeout. The host opens each DRM render node, initialises the matching
+   `*_drv_video.so`, and queries VAAPI profiles/entrypoints; it also enumerates
+   `/dev/video*` for mem2m devices and their coded-format fourccs. Any failure
+   degrades to an empty device list and exit 0 — the probe never breaks a
+   browser session.
+2. **Fallback.** If the host is absent, times out, or answers with garbage, the
+   bundled `codecs.json` defaults are used (`source: "bundled"`). Families
+   flagged `allow_without_hardware` (VP8, Theora — always software-decodable)
+   stay allowed in every mode, so a failed probe can never break plain video.
+3. **Prefs.** The options page stores `allowAll` (the escape hatch) and
+   per-family manual overrides in `browser.storage.local`. `computeEffective()`
+   combines probe + defaults + overrides; `allowAll` short-circuits everything.
+4. **Crossing into the page.** Main-world content scripts have no `browser.*`
+   access, so the bridge is `localStorage`, which is synchronous and available
+   at `document_start`. The background writes key `uflinux.codecfilter.allow`
+   with `{"allow":[...],"allowAll":bool,"probedAt":N,"source":"native"|"bundled"|"none"}`
+   into every tab via `tabs.executeScript` (on startup, on `tabs.onUpdated`, and
+   on each top-level `webRequest.onCompleted`), and `content/bootstrap.js`
+   turns it into `window.__uflinuxCodecAllowList`. A missing, unparseable or
+   `allowAll` value yields `null`, which means *do not filter* — fail open.
+5. **Filtering.** `mediacapabilities.js` and `sdp.js` re-read
+   `window.__uflinuxCodecAllowList` on every call, so a re-probe takes effect as
+   soon as the page's copy of the allow-list changes. The background rewrites
+   that copy on every navigation, and `bootstrap.js` additionally re-reads it on
+   the `storage` event, which Firefox fires for sibling tabs of the same origin
+   (it does not have to fire it for the document whose own isolated world did
+   the write) — so a re-probe applies live in other tabs and on the next load in
+   the current one.
+
+### What is patched
+
+| API | Behaviour for a disallowed video family |
+| --- | --- |
+| `MediaSource.isTypeSupported`, `ManagedMediaSource.isTypeSupported` | `false` |
+| `HTMLMediaElement.prototype.canPlayType` | `""` (the "maybe/empty" answer) |
+| `RTCRtpSender/RTCRtpReceiver.getCapabilities("video")` | matching entries spliced out of `answer.codecs` |
+| `RTCPeerConnection.setLocalDescription` / `setRemoteDescription` | `m=video` format list rewritten, dead `a=rtpmap:`/`a=fmtp:`/`a=rtcp-fb:` lines dropped |
+| `navigator.mediaDevices.getUserMedia` | untouched — this is about decode, not capture |
+
+Audio-only codec strings (`mp4a.*`, `opus`, `vorbis`, `fLaC`, …) are always
+passed through unchanged. Each patch is guarded (only installed if the API
+exists), idempotent (a flag per patched function), and never throws where the
+original wouldn't.
+
+### Codec vocabulary
+
+Families: `h264`, `vp8`, `vp9` (wildcard for any profile), `vp9.0`, `vp9.1`,
+`vp9.2`, `av01`, `hevc`, `theora`. The parser in `mediacapabilities.js` handles
+`video/mp4; codecs="avc1.42E01E,mp4a.40.2"`, RFC 6381-style `codecs=avc1.640028`
+without quotes, multiple comma-separated codecs (a container string is allowed
+only if *every* video codec in it is allowed), `vp09.00.10.08` profile extraction
+from the third field, and the `av01.00.04.0` profile byte. Prefix map:
+`avc1`/`avc3`→h264, `hev1`/`hvc1`→hevc, `vp08`→vp8, `vp09`→vp9 (+profile),
+`vp9`/`vp9.2`→vp9, `av01`→av01, `thea`→theora.
+
+## Threat model
+
+**This is a compatibility shim, not a security boundary.** The patches run in
+the page's own JavaScript realm:
+
+* A site can read the original function back (`document.createElement("video")`
+  via an iframe of its own, `contentWindow` snapshots, or simply re-deriving
+  behaviour from `HTMLMediaElement.prototype` in a fresh same-origin iframe),
+  and it can always detect the patch because `Function.prototype.toString()` of
+  a patched method shows our wrapper.
+* Fingerprinting scripts can therefore infer both that the filter exists and
+  what the underlying hardware supports — the filter changes *which* codecs are
+  advertised, not how much the page can learn.
+* Sites that ignore capability probing entirely (play AV1 and hope) are
+  unaffected by anything here; the real protection in that case is the
+  platform's own software-decode fallback.
+* The native host is read-only and answers exactly one request shape; it never
+  reads a request payload, never spawns anything, and cannot be coaxed into
+  acting on page-supplied data, because only the extension talks to it
+  (`allowed_extensions` is pinned to `codec-filter@uflinux`).
+
+The one thing it *is* trusted for: making the failure mode of an unsupported
+codec a clean player fallback rather than a stalled pipeline.
+
+## Defaults
+
+`codecs.json` carries the reasoning per family. In short: default-allow H.264
+(all profiles), VP8, VP9 profile 0 and 2, Theora; default-deny HEVC, AV1 and
+VP9 profile 1, because those are the families most commonly missing from older
+VAAPI drivers (pre-Mesa-20 AMD, Bay Trail/Haswell-era Intel, most `nouveau`)
+while being the ones modern players most eagerly pick.
+
+## Install layout
+
+The `uflinux-webbrowser-codec-filter` subpackage installs three things; the
+top-level `Makefile` has a target for each:
+
+| path | produced by |
+| --- | --- |
+| `/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` | `make xpi OUT=$pkgdir/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` |
+| `/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe` | `make install-probe PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir` |
+| `/usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json` | `make install-manifest DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgdir` |
+
+The extension is shipped **packed**, not as an unpacked directory:
+`aports/uflinux-webbrowser/policies.json` force-installs it through
+
+```json
+"ExtensionSettings": {
+  "codec-filter@uflinux": {
+    "installation_mode": "force_installed",
+    "install_url": "file:///usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi",
+    "updates_disabled": true
+  }
+}
+```
+
+so the file name must be exactly `codec-filter@uflinux.xpi` (it is also the
+`browser_specific_settings.gecko.id`, which is what Firefox keys the install
+on). `make install-manifest` renders `host/native-manifest.json.in` with
+`PROBE_PATH` defaulting to `/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe`,
+which is why the probe path and the manifest must move together.
+
+## Building and testing
+
+```sh
+make xpi                     # -> ./codec-filter@uflinux.xpi
+make xpi OUT=$pkgdir/…/codec-filter@uflinux.xpi SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
+make check-xpi               # unzip + verify MV2 manifest, id, member list
+make probe                   # delegates to host/Makefile
+make selftest-probe          # ./uflinux-codec-probe --selftest | python3 -m json.tool
+make install-probe    PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir
+make install-manifest DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgdir
+make clean
+```
+
+`make xpi` stages the nine content files under `build/xpi-stage/`, stamps them
+with `SOURCE_DATE_EPOCH` when set (Info-ZIP 3.0 ignores the variable itself),
+and feeds a `LC_ALL=C`-sorted file list to `zip -X -9 … -@`, which stores
+exactly those names and no directory entries. Two runs of the same tree with
+the same epoch are byte-identical.
+
+The probe itself can also be built standalone from `host/`:
+
+```sh
+cd host
+make            # pkg-config libdrm libva, plus -lva-drm (see note below)
+make selftest
+make install PREFIX=/usr/lib/uflinux-webbrowser
+make install-manifest PROBE_PATH=/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe
+```
+
+`--selftest` prints the JSON it would advertise and always exits 0, so CI can
+compile and run the probe on a machine with no GPU at all (it will report
+`"devices": []`). Without arguments the binary speaks native messaging instead:
+a 4-byte little-endian length prefix plus JSON on stdin, same framing out.
+
+### CI container recipe
+
+Verified in `alpine:3.24` (linux/x86_64) with:
+
+```sh
+apk add --no-cache build-base libdrm-dev libva-dev linux-headers pkgconf make python3 zip
+```
+
+That set compiles the probe warning-free, and `--selftest` in the container
+(no `/dev/dri`, no `/dev/video*`) exits 0 with `"devices": []` — the fail-open
+path, not a crash. `python3` and `zip` are only needed for the `selftest` /
+`xpi` targets and the JSON checks, not for the compile.
+
+Notes for whoever packages this:
+
+* **`-lva-drm` is required.** `vaGetDisplayDRM()` lives in `libva-drm.so`, not
+  `libva.so`; `pkg-config --libs libva` alone produces an undefined reference.
+  Alpine ships a `libva-drm.pc` module (not `va-drm`), but the Makefile passes
+  `-lva-drm` explicitly so it links either way.
+* `makedepends` needs `libdrm-dev libva-dev linux-headers`.
+* The linked binary depends on nothing beyond `libdrm`, `libva`, `libva-drm`
+  and libc — verified with `ldd` in the Alpine container.
+* There is no public libdrm "list capable devices" flag set: `drmGetDevices2()`
+  is called with `flags = 0` and the results are filtered on
+  `available_nodes & (1 << DRM_NODE_RENDER)`.
+* There is no `V4L2_CAP_M2M` macro in `linux/videodev2.h`; mem2m is detected as
+  (`V4L2_CAP_VIDEO_CAPTURE` or `_MPLANE`) **and** (`V4L2_CAP_VIDEO_OUTPUT` or
+  `_MPLANE`) **and** `V4L2_CAP_STREAMING`. Emulated formats
+  (`V4L2_FMT_FLAG_EMULATED`) are skipped.
+* The libva symbols are `VAProfileVP8Version0_3` (not `..._0_4`),
+  `VAEntrypointVLD` (there is no `VAEntrypointVideoDec`/`VAEntrypointSLicedata`),
+  and `vaGetDisplayDRM()` + `vaSetDriverName()` + `vaInitialize()`.
+* Driver candidates are globbed from the usual `dri` directories and sorted so
+  vendor drivers (`iHD`, `i965`, `radeonsi`, `amdgpu`, `nouveau`, `r600`,
+  `vmwgfx`) win over generic ones.
+
+## Validating without a build
+
+```sh
+python3 -m json.tool manifest.json codecs.json
+python3 -m json.tool <(sed 's|\${PROBE_PATH}|/usr/bin/true|' host/native-manifest.json.in)
+node --check background.js content/bootstrap.js content/mediacapabilities.js \
+              content/sdp.js options/options.js
+```
+
+## Manifest notes
+
+`content_scripts[].world: "MAIN"` was checked against MDN's
+`manifest.json/content_scripts` page and `mdn/browser-compat-data`: it is
+supported in Firefox 128+, so it is safe for the Firefox 161 we ship, and
+`strict_min_version` is still 115 because nothing else in the manifest needs
+more (below 128 the scripts simply run isolated and the patches stop applying to
+the page — the extension degrades to "filters nothing" rather than breaking).
+`tabs.executeScript()` has **no** `world` option in Firefox, so the background's
+injection runs in the extension's isolated world; that is still correct, because
+`localStorage` is per-origin and shared by both worlds of the same tab.
+
+`host/native-manifest.json.in` is a template, so validate it after substituting
+`${PROBE_PATH}` (the APKBUILD uses `envsubst`; the Makefile's `manifest` target
+uses `sed`). The extra `description` and `_comment` keys are ignored by Firefox.
+
+## Manual smoke test
+
+1. Load the unpacked directory as a temporary add-on (`about:debugging`).
+2. Open <https://webmproject.org/webm/vp9/> or YouTube and check the options
+   page shows the probed device list.
+3. In the page console:
+   `MediaSource.isTypeSupported('video/mp4; codecs="av01.00.05.00"')` should be
+   `false` on a machine without AV1 decode, and
+   `MediaSource.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"')`
+   should stay `true`.
+4. Toggle "allow all codecs" in the options page and re-check — the first call
+   must become `true` again after the tab's localStorage is rewritten (reload
+   the tab if it was already open).
