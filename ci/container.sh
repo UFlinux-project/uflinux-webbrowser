@@ -27,6 +27,20 @@
 #   DISTDIR       host directory mounted at /distfiles (default: ./distfiles)
 #   EXTRA_MOUNTS  colon-separated host:dest pairs mounted read-only, e.g.
 #                 "$PWD/bolt:/bolt:$PWD/profiles:/profiles"
+#   CONTAINER_UID / CONTAINER_GID
+#                 identity to run as (default: the caller's own uid/gid)
+#
+# The container runs as the caller's uid/gid rather than a fixed one, because
+# everything the build writes goes into bind mounts of the caller's own
+# directories. A fixed uid only works on the machine the image was written on:
+# GitHub's runners check a repository out as uid 1001, so a container pinned to
+# 1000 comes in with no write access to /work and abuild cannot even create its
+# src directory. Running as the caller makes the permission story a no-op - the
+# files the container creates are exactly the ones the caller already owns.
+#
+# The cost is that the image's own $HOME (/home/builder, owned by uid 1000) is
+# then not writable, so callers must point HOME at a bind-mounted directory;
+# ci/abuild-phase.sh does that and bootstraps the abuild config it needs.
 #
 # The image tag embeds the sha256 of ci/Containerfile, so editing the Containerfile
 # invalidates the cache on its own and CI can key actions/cache on the same string.
@@ -173,16 +187,26 @@ run | shell)
 	}
 	add_mounts "${EXTRA_MOUNTS:-}" :ro EXTRA_MOUNTS
 	add_mounts "${EXTRA_MOUNTS_RW:-}" "" EXTRA_MOUNTS_RW
+	# $HOME inside the image belongs to the image's `builder` user, so it is not
+	# writable for an arbitrary uid. Use a directory under the artifacts mount
+	# instead: it is bind-mounted, caller-owned, and survives the container, so
+	# abuild's config, keys and $REPODEST are all reusable between jobs.
+	host_artifacts=${ARTIFACTS:-$root/artifacts}
+	mkdir -p "$host_artifacts/home"
+	uid=${CONTAINER_UID:-$(id -u)}
+	gid=${CONTAINER_GID:-$(id -g)}
 	exec "$oci" run --rm \
 		"$(arch_arg "$arch")" \
 		${run_ns[@]+"${run_ns[@]}"} \
-		--user 1000:1000 \
+		--user "$uid:$gid" \
 		--workdir /work \
 		-v "$root:/work" \
 		-v "${DISTDIR:-$root/distfiles}:/distfiles" \
-		-v "${ARTIFACTS:-$root/artifacts}:/artifacts" \
+		-v "$host_artifacts:/artifacts" \
 		-e DISTDIR=/distfiles \
 		-e ARTIFACTDIR=/artifacts \
+		-e HOME=/artifacts/home \
+		-e ABUILD_USERDIR=/artifacts/home/.abuild \
 		${envargs[@]+"${envargs[@]}"} \
 		${mounts[@]+"${mounts[@]}"} \
 		"$tag" "$@"

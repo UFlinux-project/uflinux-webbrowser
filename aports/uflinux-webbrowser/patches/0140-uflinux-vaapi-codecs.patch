@@ -30,7 +30,7 @@
 +- name: media.ffmpeg.codec-filter.allow-list
 +  type: String
 +  value: "h264,vp8,vp9.0,vp9.2,theora"
-+  mirror: always
++  mirror: never
 +
  #ifdef MOZ_FFMPEG
  -   name: media.ffmpeg.enabled

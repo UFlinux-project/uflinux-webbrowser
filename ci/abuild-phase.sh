@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run one resumable slice of the uflinux-webbrowser build inside the builder
-# container, as the `builder` user.
+# container, as an unprivileged user.
 #
 # Invoked by ci/container.sh, which mounts the repository at /work and the
 # shared distfiles at /distfiles. Everything written under /artifacts survives
@@ -26,9 +26,9 @@
 #   APKS_OUTPUT       tar to collect finished .apk files into
 #   UFLINUX_APORT_*   profile / BOLT contract, see the APKBUILD header
 #
-# PACKAGER_PRIVKEY must not be set in the environment: the builder image ships a
-# throwaway RSA key via ~/.abuild/abuild.conf, and abuild sources that file
-# before the environment. The release signature is applied afterwards, by
+# PACKAGER_PRIVKEY must not be set in the environment: this script writes its own
+# throwaway key into $ABUILD_USERDIR (see below), and abuild sources the config
+# file that points at it. The release signature is applied afterwards, by
 # scripts/sign-apk.sh, which passes its key explicitly with -k/-p.
 
 set -eu
@@ -51,12 +51,36 @@ if [ -n "${PACKAGER_PRIVKEY:-}" ]; then
 	exit 1
 fi
 
-# HOME has to be writable: abuild keeps $HOME/.abuild and stages apks below
-# $HOME/packages. Both live in the builder's home inside the image, so they are
-# writable even when the repository mount is not.
+# HOME has to be writable: abuild keeps $HOME/.abuild (config, packager key) and
+# writes finished apks into $REPODEST, which defaults to $HOME/packages.
+# ci/container.sh points HOME at a directory under the artifacts mount for that
+# reason; the fallback here covers a caller that runs this script some other way.
 export HOME="${HOME:-/home/builder}"
 export ABUILD_USERDIR="${ABUILD_USERDIR:-$HOME/.abuild}"
 export ARTIFACTDIR="$artifactdir"
+
+# The builder image ships a maintainer string and a throwaway signing key in
+# /home/builder/.abuild. Once HOME moves, that file is out of reach, and abuild
+# needs both: it refuses to build without PACKAGER, and it unconditionally runs
+# `abuild-sign` on control.tar.gz. Recreate them on demand, which also makes the
+# script usable with a bare Alpine container.
+#
+# The key is throwaway for the same reason as the image's: the signature that
+# matters is the EC P-384 one applied afterwards by scripts/sign-apk.sh.
+if [ ! -f "$ABUILD_USERDIR/abuild.conf" ]; then
+	mkdir -p "$ABUILD_USERDIR"
+	printf '%s\n' \
+		'PACKAGER="UFLinux <packager@uflinux.org>"' \
+		'USE_SYSTEM_APK=1' \
+		>"$ABUILD_USERDIR/abuild.conf"
+	# -a appends PACKAGER_PRIVKEY to the config just written, -n skips the
+	# passphrase prompt, -q keeps the noise down.
+	abuild-keygen -a -n -q || {
+		echo "abuild-phase: could not create a packager key in $ABUILD_USERDIR" >&2
+		exit 1
+	}
+	echo "abuild-phase: bootstrapped abuild config in $ABUILD_USERDIR"
+fi
 
 complete=1
 stopped_at=""
