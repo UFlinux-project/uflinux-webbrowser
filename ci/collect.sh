@@ -56,11 +56,12 @@ else
 	env_args+=(--env "UFLINUX_APK_SIGNING_KEY=$UFLINUX_APK_SIGNING_KEY")
 fi
 
-# shellcheck disable=SC2086
+# ZSTD_ARGS contains spaces, and a quoted ${VAR:+...} expansion stays one word,
+# so pass it as its own --env pair.
+[ -z "${ZSTD_ARGS:-}" ] || env_args+=(--env "ZSTD_ARGS=$ZSTD_ARGS")
 exec "$scriptdir/container.sh" run "$arch" \
 	"${env_args[@]}" \
 	--env "APKS_IN=/artifacts/in" \
 	--env "ASSETS_OUT=/artifacts/out" \
 	--env "KEYS_DIR=/tmp/apk-keys" \
-	${ZSTD_ARGS:+"--env=ZSTD_ARGS=$ZSTD_ARGS"} \
 	-- /work/ci/collect-phase.sh

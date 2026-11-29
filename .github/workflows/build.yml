@@ -452,11 +452,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/in
+          # Each arch's tar is flat, so unpack it into a directory named after
+          # the artifact; the names already carry the arch, so flattening them
+          # side by side cannot collide.
           for tar in apks/*/apks.tar; do
-            tar -C artifacts/in -f "$tar" -x
+            dest=artifacts/in/$(basename -- "$(dirname -- "$tar")")
+            mkdir -p "$dest"
+            tar -C "$dest" -f "$tar" -x
           done
-          find artifacts/in -name '*.apk' -exec mv -t artifacts/in {} +
-          find artifacts/in -mindepth 1 -type d -delete
+          find artifacts/in -mindepth 2 -name '*.apk' -exec mv -t artifacts/in {} +
+          # Only leftovers (or nothing) remain in the per-arch subdirectories.
+          find artifacts/in -mindepth 1 -type d -exec rm -rf {} +
           ls -l artifacts/in
       # abuild-sign and `apk verify` are not packaged for Ubuntu, so the audit,
       # the signing and the verification run inside the Alpine builder image.
