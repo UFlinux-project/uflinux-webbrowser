@@ -103,5 +103,6 @@ ThinLTO-only (no PGO, no BOLT) rather than failing.
 
 x86_64 and aarch64 are native GitHub runners and get the full treatment:
 Clang + ThinLTO, PGO, and BOLT. ppc64le and riscv64 are cross-compiled under
-QEMU, which is why the pipeline is split into resumable phases. riscv64 is
-currently held back — see [docs/ci.md](docs/ci.md).
+QEMU, which is why the pipeline is split into resumable phases. Both are
+currently disabled, so a release ships x86_64 and aarch64 — see
+[docs/ci.md](docs/ci.md).

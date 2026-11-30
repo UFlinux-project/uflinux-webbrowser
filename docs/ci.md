@@ -1,9 +1,10 @@
 # CI pipeline
 
-`.github/workflows/build.yml` builds the aport for **x86_64**, **aarch64** and
-**ppc64le** with Clang + ThinLTO, and publishes zstd-compressed `.apk`s with an
-EC P-384 signature on the release. `riscv64` is configured but disabled — see
-below.
+`.github/workflows/build.yml` builds the aport for **x86_64** and **aarch64**
+with Clang + ThinLTO, and publishes zstd-compressed `.apk`s with an EC P-384
+signature on the release. `ppc64le` and `riscv64` are configured but disabled —
+see below — so the jobs that exist only to serve an emulated arch (the
+`resume-N` chain and `package`) are skipped.
 
 ```mermaid
 flowchart LR
@@ -25,7 +26,7 @@ flowchart LR
 | `sources` | x86_64 | downloads and verifies every pinned tarball, runs `check-apkbuild-sums.sh`, caches `distfiles/` |
 | `build-bolt` | x86_64 | builds `llvm-bolt` + `merge-fdata` from the pinned LLVM source once, per BOLT-capable arch |
 | `final` | native | the whole build in one job, for arches that fit the budget (x86_64, aarch64) |
-| `resume-1..6` | x86_64 | the ppc64le chain: one job per phase group, each resuming from the previous objdir |
+| `resume-1..6` | x86_64 | the emulated-arch chain: one job per phase group, each resuming from the previous objdir. Skipped while every enabled arch is native |
 | `package` | per arch | runs `rootpkg` for the split subpackages and collects the `.apk`s |
 | `collect` | x86_64 | audits every apk with `verify-package.sh`, signs in-package, `zstd -19 --long=27`; runs in the Alpine image via `ci/collect.sh`, since `abuild-sign` and `apk` are not packaged for Ubuntu |
 | `sign` | x86_64 | detached `.sig` per `.apk.zst` + `SHA256SUMS` |
@@ -33,21 +34,29 @@ flowchart LR
 
 ## Splitting around the 6-hour limit
 
-GitHub's limit is per job, and a `ppc64le` Firefox under qemu-user emulation
-does not fit in one job. GitHub also has no native `riscv64` or `ppc64le`
-runner, so those arches build inside the Alpine image under binfmt emulation,
-which costs roughly an order of magnitude in wall-clock time.
+GitHub's limit is per job, and a Firefox under qemu-user emulation does not fit
+in one job. GitHub also has no native `riscv64` or `ppc64le` runner, so those
+arches build inside the Alpine image under binfmt emulation, which costs roughly
+an order of magnitude in wall-clock time. That is the whole reason for the
+split; while only native arches are enabled the chain stays dormant and every
+`resume-N` job is skipped.
 
 `scripts/ci-matrix.py` decides the split, per arch, from a measured cost model
-and a 240-minute safety window:
+and a 240-minute safety window. It only speaks about enabled arches, so a
+disabled one is simply absent:
 
 ```console
-$ ./scripts/ci-matrix.py stages x86_64     # jobs needed to reach a finished build
+$ ./scripts/ci-matrix.py list             # what builds today
+x86_64
+aarch64
+$ ./scripts/ci-matrix.py stages x86_64    # jobs needed to reach a finished build
 1
 $ ./scripts/ci-matrix.py stages ppc64le
-6
-$ ./scripts/ci-matrix.py json ppc64le
-{"enabled": true, "runner": "ubuntu-26.04", "stages": 6, "last_build_job": "resume-6", ...}
+ci-matrix: unknown or disabled arch ppc64le
+$ ./scripts/ci-matrix.py check
+ci-matrix: x86_64: build-bolt -> final (packaged in final, 1 stage(s), 240 min/stage)
+ci-matrix: aarch64: build-bolt -> final (packaged in final, 1 stage(s), 240 min/stage)
+ci-matrix: config/arches.json is valid (2 enabled arch(es))
 ```
 
 `build.yml` cannot compute `needs:` dynamically, so the chain is written out by
@@ -83,7 +92,7 @@ they can be trained:
 |---|---|---|---|
 | x86_64 | yes | replay | yes |
 | aarch64 | `-j8` | replay | yes |
-| ppc64le | yes | no | no |
+| ppc64le (disabled) | yes | no | no |
 
 aarch64 caps ThinLTO at 8 jobs because the 4-core ARM runner OOMs otherwise.
 BOLT is not packaged in Alpine (the `bolt` package is the Thunderbolt daemon),
@@ -107,19 +116,30 @@ recipe falls back to a ThinLTO-only build with no PGO and no BOLT. Run
 to carry the optimisations; the first such run also replaces the blobs with
 profiles whose `patchset_sha256` matches the tree.
 
-## riscv64
+## Emulated arches: ppc64le and riscv64
 
-Configured in `config/arches.json` with `"enabled": false`. Two blockers, both
-upstream of this repo:
+Both are configured in `config/arches.json` with `"enabled": false`, so a release
+is x86_64 and aarch64 only. The jobs that would serve them stay in the workflow:
+an empty matrix means GitHub skips them, which costs nothing, and re-enabling an
+arch is one flag rather than a rewrite.
+
+**ppc64le** builds — the chain reached stage 4 of 6 with nothing wrong but
+speed — but each stage burns the full 240-minute window, so the arch holds
+`collect`, `sign` and `release` hostage for most of a day after the native apks
+have been finished for two hours. It is off until that chain runs on a runner
+with real ppc64le hardware.
+
+**riscv64** has two blockers, both upstream of this repo:
 
 1. Alpine does not ship a `riscv64` community Firefox, so there is no reference
    build to compare against, and
 2. qemu-user emulation of a 6-hour workload does not fit the pipeline even when
    split into six jobs, and BOLT has no RISC-V backend at all.
 
-Enabling it is a one-line config change plus a larger `stage_minutes` budget;
-`ci-matrix.py` picks the arch up automatically and `check-workflow` then requires
-a seventh `resume-7` job.
+Enabling either is a one-line config change plus a larger `stage_minutes` budget;
+`ci-matrix.py` picks the arch up automatically. `check-workflow` then wants one
+job per declared stage, so riscv64 (8 stages) additionally needs `resume-7` and
+`resume-8` written out in `build.yml`.
 
 ## Running a build locally
 

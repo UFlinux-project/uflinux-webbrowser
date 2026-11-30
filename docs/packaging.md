@@ -51,8 +51,9 @@ sha256 prefix>`), builds the image if it is missing, and bind-mounts the repo at
 
 ## Resumable builds
 
-A `ppc64le` build under emulation does not fit GitHub's 6-hour job limit, so the
-build is split into phases and the objdir is handed from one job to the next:
+A build under qemu-user emulation (`ppc64le`, and `riscv64` if it were enabled)
+does not fit GitHub's 6-hour job limit, so the build is split into phases and the
+objdir is handed from one job to the next:
 
 ```
 fetch -> unpack -> prepare -> build -> rootpkg
@@ -71,12 +72,13 @@ the previous one stopped. `scripts/ci-matrix.py` is the authority on how many
 stages an arch needs:
 
 ```console
-$ ./scripts/ci-matrix.py stages ppc64le
-6
+$ ./scripts/ci-matrix.py stages x86_64
+1
 ```
 
-`check` asserts that the workflow file has one job per stage, so the matrix and
-the pipeline cannot drift apart silently.
+A native arch needs one job. An emulated arch declares one stage per window it
+needs (`ppc64le` declares 6), and `check-workflow` asserts that the workflow file
+has one job per stage, so the matrix and the pipeline cannot drift apart silently.
 
 ## Dynamic linking
 
