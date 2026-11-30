@@ -5,7 +5,8 @@
 #   1. Seed the GNOME theme into the profile that is about to be used, so the
 #      system-installed userChrome.css/userContent.css take effect without the
 #      user copying anything. Firefox only reads <profile>/chrome/*.css, so an
-#      @import seed is the only supported way to ship a theme from /usr/share.
+#      @import seed is the only supported way to ship a theme from /usr/share,
+#      and resolve_profile below is what knows which profile that is.
 #   2. exec the real binary.
 #
 # This stays POSIX sh: it runs under BusyBox ash in minimal sessions and in build
@@ -16,10 +17,16 @@
 
 set -eu
 
-MOZAPPDIR=/usr/lib/uflinux-webbrowser
-THEME_DIR=/usr/share/uflinux-webbrowser/chrome
+# Where the browser and the theme live. Both can be pointed elsewhere for
+# scripts/test-launcher.sh, which runs this file against a stub binary and a
+# theme tree in a temporary directory; nothing else sets them.
+MOZAPPDIR=${UFLINUX_WEBBROWSER_APPDIR:-/usr/lib/uflinux-webbrowser}
+THEME_DIR=${UFLINUX_WEBBROWSER_THEME_DIR:-/usr/share/uflinux-webbrowser/chrome}
 APPDIR_NAME=webbrowser
 SEED_VERSION=1
+# Directory name of the profile created on a first launch, before the browser has
+# picked its own random one. See resolve_profile.
+FIRST_RUN_PROFILE=default-release
 
 usage() {
 	cat <<'EOF'
@@ -35,6 +42,8 @@ EOF
 }
 
 profile_override=""
+# Set when the browser has to be told which profile to use, see resolve_profile.
+pass_profile=""
 seed_theme=1
 reset_theme=0
 argv=""
@@ -70,49 +79,143 @@ while [ $# -gt 0 ]; do
 	shift
 done
 
-# Resolve the profile the same way the browser does: an explicit --profile wins,
-# then $MOZ_FIREFOX_PROFILE, then the Default profile in profiles.ini. If none of
-# those resolve we skip seeding rather than guess and create a stray directory.
-resolve_profile() {
-	if [ -n "$profile_override" ]; then
-		printf '%s\n' "$profile_override"
-		return 0
-	fi
+# Whether the profiles.ini in $1 records which profile this installation uses.
+# Firefox writes that [Install<hex>] section itself, once, for an install it has
+# run; its absence is what tells a registry we made from one the browser owns.
+registry_has_pointer() {
+	awk '
+		/^\[/ { ininstall = ($0 ~ /^\[Install/) }
+		ininstall && /^[ \t]*Default[ \t]*=/ { found = 1; exit }
+		END { exit !found }' "$1/profiles.ini"
+}
 
-	if [ -n "${MOZ_FIREFOX_PROFILE:-}" ]; then
-		printf '%s\n' "$MOZ_FIREFOX_PROFILE"
-		return 0
-	fi
+# Print the default profile of the profiles.ini in $1, as an absolute path.
+#
+# profiles.ini is small and line-oriented, so awk is enough, but it has three
+# generations of "which one is the default" and a real file mixes them:
+# Version=2 writes Default=<path> under [Install<hex>], older files write
+# Default=<N> naming a [ProfileN] section there, and a file from before that
+# marks the section itself with Default=1. With no pointer at all,
+# [General] StartWithLastProfile=1 makes the last [ProfileN] the default.
+profile_from_ini() {
+	root=$1
+	[ -f "$root/profiles.ini" ] || return 1
 
-	apphome=${MOZ_APP_DATA_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/$APPDIR_NAME}
-	[ -f "$apphome/profiles.ini" ] || return 1
-
-	# profiles.ini is small and line-oriented, so awk is enough. Note the two
-	# different Default= keys: [Install…] carries Default=<N> pointing at the
-	# default profile index, while Default=1 inside [ProfileN] only marks that
-	# section as the default. Prefer the Install pointer, fall back to the flag.
-	id=$(awk -F= '
-		/^\[Install/ { ininst = 1; next }
-		/^\[Profile([0-9]+)\]/ {
-			cur = $0; gsub(/[^0-9]/, "", cur); next
+	profile=$(awk -v root="$root" '
+		function trim(text) {
+			sub(/^[ \t]+/, "", text)
+			sub(/[ \t\r]+$/, "", text)
+			return text
 		}
-		/^\[/ { ininst = 0; cur = "" }
-		ininst && $1 == "Default" { print $2; exit }
-		cur != "" && $1 == "Default" && $2 == "1" { flag = cur }
-		END { if (flag != "") print flag }' "$apphome/profiles.ini" | head -n 1)
-	[ -n "$id" ] || return 1
+		/^[ \t]*[#;]/ { next }
+		{ sub(/\r$/, "") }
+		/^\[/ {
+			section = substr($0, 2, length($0) - 2)
+			id = section
+			sub(/^Profile/, "", id)
+			inprofile = (id ~ /^[0-9]+$/ && section == "Profile" id) ? id : ""
+			next
+		}
+		{
+			at = index($0, "=")
+			if (at == 0) next
+			key = trim(substr($0, 1, at - 1))
+			value = trim(substr($0, at + 1))
+		}
+		section == "General" && key == "StartWithLastProfile" { startlast = (value == "1") }
+		inprofile != "" && key == "Path" { path[inprofile] = value; lastid = inprofile }
+		inprofile != "" && key == "Default" && value == "1" { flagged = inprofile }
+		section ~ /^Install/ && key == "Default" { install = value }
+		END {
+			chosen = ""
+			if (install != "")
+				chosen = (install ~ /^[0-9]+$/) ? path[install] : install
+			else if (flagged != "") chosen = path[flagged]
+			else if (startlast && lastid != "") chosen = path[lastid]
+			if (chosen == "") exit 1
+			if (chosen ~ /^\//) print chosen
+			else print root "/" chosen
+		}' "$root/profiles.ini")
 
-	path=$(awk -F= -v want="Profile$id" '
-		$0 == "[" want "]" { cur = 1; next }
-		/^\[/ { cur = 0 }
-		cur && $1 == "Relative" { rel = $2 }
-		cur && $1 == "Path" { print $2; exit }' "$apphome/profiles.ini")
-	[ -n "$path" ] || return 1
+	[ -n "$profile" ] || return 1
+	printf '%s\n' "$profile"
+}
 
-	case "$path" in
-	/*) printf '%s\n' "$path" ;;
-	*) printf '%s/%s\n' "$apphome" "$path" ;;
-	esac
+# Resolve the profile the browser is about to use: an explicit --profile wins,
+# then the variables the browser itself honours, then the default profile of the
+# first profiles.ini that exists. A first launch gets a registry of our own, so
+# the theme has somewhere to go before the browser picks a random directory;
+# anything else that fails to resolve skips seeding rather than guessing next to
+# somebody's data.
+#
+# Which roots exist is the build's decision, not ours. This one sets
+# --with-user-appdir=webbrowser, and that option only renames the root a
+# *dedicated* profile uses: a plain launch still shares ~/.mozilla/firefox with
+# any other Firefox. Read off the packaged binary with an empty HOME rather than
+# off the wiki, which documents both layouts.
+#
+# Sets resolved_profile to the profile to seed and pass_profile to a profile the
+# browser has to be told to use; prints nothing, because a command substitution
+# would run it in a subshell and throw those two away.
+resolve_profile() {
+	resolved_profile=""
+
+	if [ -n "$profile_override" ]; then
+		resolved_profile=$profile_override
+		return 0
+	fi
+
+	# Ours: the desktop entry and the tests point at a profile by path.
+	if [ -n "${MOZ_FIREFOX_PROFILE:-}" ]; then
+		resolved_profile=$MOZ_FIREFOX_PROFILE
+		return 0
+	fi
+
+	# The browser's own override: a name under ~/.mozilla, or a path whenever it
+	# has a slash in it.
+	if [ -n "${MOZ_APP_PROFILE:-}" ]; then
+		case "$MOZ_APP_PROFILE" in
+		*/*) resolved_profile=$MOZ_APP_PROFILE ;;
+		*) resolved_profile=$HOME/.mozilla/$MOZ_APP_PROFILE ;;
+		esac
+		return 0
+	fi
+
+	for root in "$HOME/.mozilla/firefox" \
+		"$HOME/.mozilla-$APPDIR_NAME" \
+		"${XDG_CONFIG_HOME:-$HOME/.config}/$APPDIR_NAME"; do
+		if profile=$(profile_from_ini "$root"); then
+			resolved_profile=$profile
+			# A registry with no [Install…] pointer is one the browser has not
+			# claimed yet: on this launch it would pick its own default and may
+			# create a fresh profile next to the one we just seeded. Pinning the
+			# seeded one is what keeps the theme where the user can see it.
+			registry_has_pointer "$root" || pass_profile=$profile
+			return 0
+		fi
+	done
+
+	# Nothing exists, so this is the first launch. The browser would create the
+	# root, profiles.ini and a profile whose directory name starts with six random
+	# characters it only picks at that moment, and the theme would land on the
+	# *second* run. Writing the registry first, with a profile that has no random
+	# prefix, gives it a default to keep; pass_profile then points the browser at
+	# it, so the theme is there from the first window onwards.
+	root="$HOME/.mozilla/firefox"
+	mkdir -p "$root" 2>/dev/null || return 1
+	if [ ! -e "$root/profiles.ini" ]; then
+		printf '%s\n' \
+			'[General]' 'StartWithLastProfile=1' 'Version=2' '' \
+			'[Profile0]' 'Name=default-release' 'IsRelative=1' \
+			"Path=$FIRST_RUN_PROFILE" > "$root/profiles.ini" 2>/dev/null || return 1
+	fi
+
+	if profile=$(profile_from_ini "$root"); then
+		resolved_profile=$profile
+		pass_profile=$profile
+		return 0
+	fi
+	return 1
 }
 
 seed_theme() {
@@ -154,13 +257,15 @@ seed_theme() {
 	printf '%s\n' "$SEED_VERSION" > "$stamp"
 }
 
-if [ "$seed_theme" -eq 1 ]; then
-	if profile=$(resolve_profile 2>/dev/null); then
-		seed_theme "$profile" || true
-	fi
+if [ "$seed_theme" -eq 1 ] && resolve_profile 2>/dev/null; then
+	seed_theme "$resolved_profile" || true
 fi
 
 # The collected args were single-quoted above; eval restores them as separate
 # words while keeping arguments that contain spaces intact.
-eval "set -- $argv"
+if [ -n "$pass_profile" ]; then
+	eval "set -- --profile '$pass_profile' $argv"
+else
+	eval "set -- $argv"
+fi
 exec "$MOZAPPDIR/firefox" "$@"

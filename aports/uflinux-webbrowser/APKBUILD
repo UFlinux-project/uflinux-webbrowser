@@ -32,7 +32,11 @@ pkgver=161.0
 # Only used for the appdata/metainfo release entry. Not present in
 # config/sources.lock.json — bump it together with pkgver.
 _releasedate=2026-07-21
-pkgrel=0
+# r1: the launcher looked for profiles in a directory this build never uses and
+# read profiles.ini in a format it no longer writes, so the theme seed went
+# somewhere the browser never looked. Nothing in the compiled browser changed,
+# which is why this is a revision rather than a version.
+pkgrel=1
 pkgdesc="Web Browser"
 url="https://www.mozilla.firefox"
 # armv7 and riscv64 are excluded by the distro (config/arches.json), not by
@@ -214,7 +218,7 @@ e5a476b060052e25cccedd8113f1cf76af153e884d8364db94f2365133a34ba1da86799607901019
 c630c9246636bef151d3c9581fd97005e9a9dcdb5d4fa603dbe4fc5b9f5f7ef212d82da59a33c4cbf546823ecfc0a10f9cd81caf37cdb9f01419369703abcbe7  policies.json
 a4fe3255111e8600d94101333e738f76c676171123fcd4dc4a0cbdc99312fe585828348546460a49a5180cfebfef513b45ba15e477d548abdc726071b868a8ca  firefox.desktop.in
 0b3f1e4b9fdc868e4738b5c81fd6c6128ce8885b260affcb9a65ff9d164d7232626ce1291aaea70132b3e3124f5e13fef4d39326b8e7173e362a823722a85127  stab.h
-e1558efb203d2e8fc119bc0fda806753fd7774c33d68251a8efe8e94a470644927cb19fa1725241135bfc3fe25b9e77b06345e13947767ed418f7faa57127be7  webbrowser
+e798fc86d3f006104b97774b10c1ee5d0274b81c19314fef0e91c66c6657bd7774e6a3ec5766734ad7380fe83a0fa1c29d80528c46d76cb126c03cec21e1e848  webbrowser
 4473759f878d2176c6f279d7c6efb4c76d9b9d7e534a42449003d14211e395ea0d61c07d2ed13d61d4787f3ec953e284f58106553e2a850a8e1769578bf97f24  mozilla-location.keys
 2dca53d5a11b373bfaddb41335ec42917373d8041733785d52f963b538a148c78ae17f27a79e8d1fd26277e551870b361bd863184664c113281cc43ef5472774  abseil-cpp.patch
 f6f31e4447a5f778c3ed0cc3f552366b1cfed5e690488e7e895e6700ecec69354dcdec9100c5423be4ce57cdb1899c578ad2a05fff0d21ec1abb6b8bce5ca57d  fix-fortify-system-wrappers.patch

@@ -105,3 +105,41 @@ Alpine-aware.
 runtime, so `ffmpeg-libs` is a runtime dependency. That is what makes the codec
 filter meaningful -- the decoder that plays a video is Alpine's, and Alpine's
 ffmpeg is the one built against VAAPI.
+
+## The launcher and the theme
+
+Firefox reads `userChrome.css` and `userContent.css` from the profile and from
+nowhere else, so a theme that ships in `/usr/share` reaches the browser only if
+something writes an `@import` into `<profile>/chrome/` first. That is the
+launcher's one job, and it is the reason `/usr/bin/webbrowser` rather than the
+appdir binary is the entry point.
+
+Which profile that is, is the build's decision: `--with-user-appdir=webbrowser`
+renames only the root a *dedicated* profile uses, so a plain launch shares
+`~/.mozilla/firefox` with any other Firefox. The launcher reads that root, plus
+`~/.mozilla-webbrowser` and `$XDG_CONFIG_HOME/webbrowser` for the layouts that do
+use them, and resolves the default profile out of `profiles.ini` in all three of
+the formats that file has ever had: the `[Install…] Default=<path>` pointer of
+today's files, `Default=<N>` naming a section in yesterday's, and `Default=1`
+inside the section itself before that.
+
+On a first launch there is no `profiles.ini` yet, and the profile the browser
+would create has a random prefix in its name that nobody can predict before it
+starts. So the launcher writes a registry with a fixed profile name and points the
+browser at it with `--profile`; the theme is in place for the first window rather
+than the second. Once the browser has written its own `[Install…]` pointer the
+launcher stops pinning and follows that pointer, which is also how a profile the
+user picks later gets the theme.
+
+`--no-theme` skips all of it and creates nothing, `--reset-theme` overwrites a
+seed the user has edited, and `MOZ_FIREFOX_PROFILE` names a profile to seed by
+path. None of this needs a browser to test: `scripts/test-launcher.sh` runs the
+packaged launcher against a stub binary and a set of synthetic homes, and
+`scripts/verify-package.sh` runs it on every built apk.
+
+The theme itself is [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme)
+at its newest release, 157.1, against Firefox 161: its majors track Firefox
+majors, so parts of it may stop applying between the two. The seed is an
+`@import`, which costs nothing when a stylesheet stops matching, so the browser
+starts unstyled rather than broken, and `userChrome.css` in the profile stays the
+way to override it.

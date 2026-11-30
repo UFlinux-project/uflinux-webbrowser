@@ -84,6 +84,9 @@ miss() {
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
+# This script's own directory, so it can find the launcher test next to it.
+scriptdir=$(cd -- "$(dirname -- "$0")" && pwd)
+
 tmpdir=$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/verify-package.$$")
 mkdir -p "$tmpdir"
 cleanup() { rm -rf "$tmpdir"; }
@@ -231,6 +234,28 @@ for apk in "$@"; do
 		done
 
 		check_member "^usr/bin/webbrowser$" "launcher"
+
+		# The launcher is the only shipped file with logic in it, and the one thing
+		# it does - seed the profile the browser is about to use - stays invisible
+		# until the theme is missing. Run the packaged copy against a stub binary;
+		# it needs no browser and no chroot, only sh and awk.
+		stub="$tmpdir/$pkgname-launcher"
+		# The payload holds the member under exactly this name; if a future abuild
+		# prefixes it, the read comes out empty and the check reports itself skipped
+		# rather than passing on a file it never saw.
+		if gzip -cd "$apk" |
+			tar -x -O --no-same-owner -f - usr/bin/webbrowser 2>/dev/null >"$stub" &&
+			[ -s "$stub" ]; then
+			chmod +x "$stub"
+			if "$scriptdir/test-launcher.sh" "$stub"; then
+				ok "launcher seeds the profile the browser will use"
+			else
+				bad "launcher does not seed the profile the browser will use"
+			fi
+			rm -f "$stub"
+		else
+			miss "launcher behaviour (could not read usr/bin/webbrowser)"
+		fi
 		check_member "^$appdir/libxul\.so$" "libxul.so"
 		check_member "^$appdir/browser/defaults/preferences/vendor\.js$" \
 			"vendor preferences"
