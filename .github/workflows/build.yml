@@ -33,7 +33,7 @@ on:
         required: false
         default: ""
       draft_release:
-        description: "Publish a draft release"
+        description: "Force a draft release (a tag run publishes for real; a push always updates the nightly draft)"
         type: boolean
         required: false
         default: true
@@ -551,17 +551,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
+          # Only set for a workflow_dispatch run; empty for a push, where the ref
+          # alone decides (see below).
+          WANT_DRAFT: ${{ github.event.inputs.draft_release }}
         run: |
           set -eu
           tag="$TAG"
           case $tag in
-          v*) ;;
-          *) tag="nightly" ;;
+          v*) real=yes ;;
+          *) tag="nightly"; real=no ;;
           esac
+          # A version tag is a release, so publish it: the apps repository
+          # downloads these assets from a recipe, and GitHub hides a draft
+          # release's assets from anyone without a token (HTTP 404), which makes a
+          # draft unusable as an upstream source. Everything else is the rolling
+          # nightly build and stays a draft, so nothing resolves `nightly` to a
+          # half-finished set. A manual run can force a draft even for a tag.
+          draft='--draft'
+          if [ "$real" = yes ] && [ "$WANT_DRAFT" != true ]; then
+            draft=
+          fi
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --draft --title "$tag" --notes-file <(
-              printf 'APk builds of the UFLinux Web Browser (Firefox %s).\n\n' \
+            # shellcheck disable=SC2086
+            gh release create "$tag" $draft --title "$tag" --notes-file <(
+              printf 'APK builds of the UFLinux Web Browser (Firefox %s).\n\n' \
                 "$(jq -r .firefox.version config/sources.lock.json)"
               printf 'Verify a download with:\n\n    openssl dgst -sha384 -verify keys/uflinux-webbrowser.ec384.pub -signature <asset>.sig <asset>\n')
+          elif [ -z "$draft" ]; then
+            # A re-run publishes the release an earlier run left as a draft.
+            gh release edit "$tag" --draft=false
           fi
           gh release upload "$tag" assets/* --clobber

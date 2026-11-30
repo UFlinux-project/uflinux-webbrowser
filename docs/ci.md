@@ -32,6 +32,16 @@ flowchart LR
 | `sign` | x86_64 | detached `.sig` per `.apk.zst` + `SHA256SUMS` |
 | `release` | x86_64 | `gh release create` / `gh release upload` |
 
+## What a run publishes
+
+A `v*` tag publishes a real release under its own tag, and that is the only thing
+the tag is good for: GitHub hides a draft release's assets from anyone without a
+token (HTTP 404), so a draft cannot be another repository's download source. A
+push or a manual run instead updates the rolling `nightly` draft, so a build can
+be looked at before anything depends on it; `workflow_dispatch`'s
+`draft_release` input forces a draft even for a tag. The apps repository
+(`UFlinux-project/apps`) pins a tag, not `nightly`.
+
 ## Splitting around the 6-hour limit
 
 GitHub's limit is per job, and a Firefox under qemu-user emulation does not fit
