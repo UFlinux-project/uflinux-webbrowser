@@ -5,10 +5,16 @@ deliberately: a **policy** is forced and cannot be changed in the UI, a **pref**
 is a default the user may change, and a **patch** removes something that has
 neither.
 
-## `vendor-prefs.js` — 87 defaults
+## `vendor-prefs.js` — 91 defaults
 
 Compiled into the binary, applied once on first run, and changeable afterwards.
 Grouped by what they are for:
+
+Every name in the file is checked against the pinned source tree by
+`scripts/check-prefs.sh <firefox-source-dir>`, which fails on a name this Firefox
+does not define. That matters more than it sounds: an unknown default is not an
+error at runtime, it is a silent nothing, and a "feature is off" default that
+stopped existing reads as "feature is on" the moment the base moves.
 
 **Behaviour the request asked for**
 - `browser.tabs.unloadOnLowMemory = true` — discard background tabs under memory
@@ -37,16 +43,28 @@ personalisation), `browser.vpn_promo.enabled`, `sidebar.revamp`,
 `dom.security.https_only_mode`, `geo.enabled`.
 
 **Platform integration**
-`network.prefetch-next`, `network.dns.disablePrefetch`, `network.predictor.enabled`,
+`network.prefetch-next`, `network.dns.disablePrefetch`,
 `network.captive-portal-service.enabled`, `network.http.referer.*`,
 `media.autoplay.*` (2), `media.gmp.*`, `media.eme.*`, `media.av1.enabled`,
 `media.peerconnection.*`, `media.hardwaremediakeys.enabled` (2),
-`widget.dmabuf.force_enabled`, `gfx.webrender.all`, `toolkit.legacyUserProfileCustomizations.stylesheets`
-(true, so the GNOME theme's `userChrome.css` applies), `dom.webnotifications.*`,
+`widget.dmabuf.force-enabled`, `gfx.webrender.all`, `dom.webnotifications.*`,
 `identity.fxaccounts.*`, `browser.shell.*`, `browser.taskbar.*`,
 `browser.toolbars.*`, `browser.download.*`, `browser.safebrowsing.*` (2).
+`network.predictor.enabled` is gone from this Firefox; the equivalent is
+`NetworkPrediction` in `policies.json`, which is forced rather than defaulted.
 
-## `policies.json` — 30 enterprise policies
+**The GNOME theme**
+`svg.context-properties.content.enabled` and
+`toolkit.legacyUserProfileCustomizations.stylesheets` decide whether the theme's
+chrome CSS is read at all and whether its icons can be recoloured — without the
+first, every icon the theme tints falls back to the black fill written in the SVG
+file, on any desktop, in either mode. Plus the theme's own metrics:
+`browser.uidensity`, `browser.theme.dark-private-windows`,
+`widget.gtk.rounded-bottom-corners.enabled`. These are defaults, not profile state,
+so a profile created later gets them and about:config can still change them; see
+the comment block in `vendor-prefs.js`.
+
+## `policies.json` — 29 enterprise policies
 
 Deployed to the system `distribution/` directory, so they win over anything the
 user or a sync sets. `DisableTelemetry`, `DisableFirefoxStudies`,
@@ -57,8 +75,15 @@ values), `PictureInPicture`, `NoDefaultBookmarks`, `DontCheckDefaultBrowser`,
 `DisableProfileImport`, `DisableFeedbackCommands`, `OverrideFirstRunPage`,
 `OverridePostUpdatePage`, `EnableTrackingProtection`, `HttpsOnlyMode`,
 `EncryptedMediaExtensions`, `OfferToSaveLogins`, `OfferToSaveLoginsDefault`,
-`DisableFormHistory`, `PromptForDownloadLocation`, `HardwareAcceleration`,
-`ExtensionSettings` (pins uBlock Origin as force-installed and non-removable).
+`DisableFormHistory`, `PromptForDownloadLocation`, `HardwareAcceleration`.
+
+There is no `ExtensionSettings` stanza, and that is a decision rather than an
+omission: a policy install lands in the *profile* scope, which
+`--with-unsigned-addon-scopes=app,system` does not exempt from signing, so the
+unsigned xpis we ship would fail with `SIGNEDSTATE_REQUIRED` and — because the
+profile location outranks the application one — shadow the working builtin copies.
+Both add-ons ship once, in `browser/extensions/`. The reasoning is in
+`extensions/codec-filter/README.md`.
 
 Policies are used rather than prefs wherever the difference matters: a forced
 policy cannot be silently flipped by a Nimbus rollout delivered from Mozilla's
@@ -67,8 +92,10 @@ about.
 
 ## `distribution.ini`
 
-Sets the product name shown in the UI and registers the bundled extensions for
-first-run installation.
+Sets the product name shown in the UI and turns the profile migrator off. It does
+*not* install the bundled add-ons: the modern distribution parser has no
+`[Addon:n]` sections, and the add-ons are application-scoped anyway. See the
+comments in the file.
 
 ## The UFLinux patch series
 
@@ -82,7 +109,14 @@ rather than quietly reintroducing an annoyance.
 | `0110-uflinux-no-annoyances` | the About:Welcome setup button and the ASRouter newtab hook — unconditional entries in a BrowserGlue idle-task list, so there is no runtime off-switch at that level. |
 | `0120-uflinux-system-dns` | `network.trr.default_provider_uri` is a static pref that lets TRRService auto-configure Cloudflare DoH; the patch deletes it, so nothing can reach a resolver the system does not know about. |
 | `0130-uflinux-pip-off` | the PiP UI: video toggle, urlbar button, keyboard shortcut. The PiP system add-on is built unconditionally and its entry points are build-graph and markup, not prefs. |
-| `0140-uflinux-vaapi-codecs` | adds the string pref `media.ffmpeg.codec-filter.allow-list`, the allow-list the package ships as its default (see `extensions/codec-filter/codecs.json` for the same list in JSON form). It is `mirror: never` because `String` static prefs have no C++ mirror type; it stays readable and overridable through the pref service. |
+
+There is no patch for the codec allow-list, and there was one. `0140-uflinux-vaapi-codecs`
+added a `media.ffmpeg.codec-filter.allow-list` string pref holding the shipped
+default, which reads correctly and does nothing: a WebExtension cannot read a
+Firefox preference, and the probe that decides the real answer is a C program with
+no pref service. The list now lives in exactly one place,
+`extensions/codec-filter/codecs.json`, with the content script's fallback derived
+from it and `make check-xpi` asserting the two agree.
 
 The remaining eleven patches (`abseil-cpp.patch`, `fix-rust-target.patch`,
 `lfs64.patch`, `musl-no-linux-prctl.patch`, `rust-lto-thin.patch`,

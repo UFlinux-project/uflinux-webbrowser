@@ -6,10 +6,12 @@
  * user must not be able to flip a value (system DNS mode) the lock comes from
  * distribution/policies.json, which is applied on the locked branch.
  *
- * Every pref name below was verified against the Firefox 161.0 sources
+ * Every pref name below was verified against the Firefox 153.8.0 ESR sources
  * (browser/app/profile/firefox.js, modules/libpref/init/all.js and
- * modules/libpref/init/StaticPrefList.yaml). Plan-listed names that do not
- * exist in 161 are called out inline where they would have gone.
+ * modules/libpref/init/StaticPrefList.yaml) with scripts/check-prefs.sh, which
+ * re-runs that check for both this file and policies.json against an unpacked
+ * source tree. Names that do not exist in this major are called out inline where
+ * they would have gone.
  */
 
 /* =====================================================================
@@ -28,7 +30,7 @@ pref("browser.tabs.unloadOnLowMemory", true);
 
 /* LibreWolf leaves PiP on; we want the feature gone, not merely hidden (see
  * patches/0007-pip-off.patch, which removes the UI). Every switch in the
- * media.videocontrols.picture-in-picture.* tree that exists in 161 is set, so
+ * media.videocontrols.picture-in-picture.* tree that exists in 153 is set, so
  * neither the video hover button, the audio toggle, the urlbar button, the
  * keyboard route, a tab switch nor an occlusion window can pop a PiP player. */
 pref("media.videocontrols.picture-in-picture.enabled", false);
@@ -51,7 +53,12 @@ pref("media.videocontrols.picture-in-picture.respect-disablePictureInPicture", t
 pref("media.videocontrols.picture-in-picture.video-toggle.has-used", true);
 
 /* DROPPED: media.videocontrols.picture-in-picture.show-picture-in-picture-prompt
- * no longer exists in 161 (the PiP confirmation prompt was removed upstream). */
+ * does not exist in 153 (the PiP confirmation prompt was removed upstream).
+ * Two names above this comment are newer-Firefox spellings that 153 does not
+ * define (the occlusion and playback-speed switches). They are kept because an
+ * unknown default costs nothing and they take effect the moment the base moves,
+ * and scripts/check-prefs.sh lists them as deliberately absent rather than
+ * letting them pass as real. */
 
 /* =====================================================================
  * 3. System DNS only — explicit user ask
@@ -73,7 +80,7 @@ pref("network.trr.mode", 0);
 pref("network.dns.disablePrefetch", true);
 pref("network.prefetch-next", false);
 pref("network.http.speculative-parallel-limit", 0);
-/* REPLACED: the plan's network.predictor.enabled is gone in 161; the only
+/* REPLACED: the plan's network.predictor.enabled is gone in 153; the only
  * remaining predictor knob is the hover-on-SSL trigger. The predictor itself
  * is disabled from policies.json via the NetworkPrediction policy. */
 pref("network.predictor.enable-hover-on-ssl", false);
@@ -83,14 +90,14 @@ pref("network.predictor.enable-hover-on-ssl", false);
 pref("network.captive-portal-service.enabled", true);
 
 /* =====================================================================
- * 4. Annoyances — LibreWolf "annoyances" set, 161 spellings
+ * 4. Annoyances — LibreWolf "annoyances" set, 153 spellings
  * ===================================================================== */
 
 /* No sponsored content or recommendation surface. LibreWolf disables Pocket via
- * extensions.pocket.enabled; Pocket was removed from the browser in 161, so the
+ * extensions.pocket.enabled; Pocket was removed from the browser before 153, so the
  * equivalents are the unified-ads/discoverystream knobs and the FirefoxHome +
  * UserMessaging policies in policies.json.
- * DROPPED (no longer exist in 161): extensions.pocket.enabled,
+ * DROPPED (no longer exist in 153): extensions.pocket.enabled,
  *   browser.newtabpage.activity-stream.{showSponsored,showSponsoredTopSites},
  *   browser.newtabpage.activity-stream.systemtick,
  *   browser.newtabpage.activity-stream.feeds.{telemetry,snippets},
@@ -107,7 +114,7 @@ pref("browser.newtabpage.activity-stream.discoverystream.spocs-endpoint", "");
 
 /* Firefox Suggest / urlbar suggestions. REPLACED: the plan's underscored
  * browser.urlbar.suggest.quicksuggest_{nonsponsored,sponsored} are dotted in
- * 161. browser.urlbar.merino.enabled does not exist — Merino (the backend) is
+ * 153. browser.urlbar.merino.enabled does not exist — Merino (the backend) is
  * switched off by emptying its endpoint and provider list instead. */
 pref("browser.urlbar.quicksuggest.enabled", false);
 pref("browser.urlbar.quicksuggest.online.enabled", false);
@@ -198,7 +205,7 @@ pref("browser.formfill.enable", false);
 pref("browser.privatebrowsing.autostart", false);
 
 /* DROPPED: privacy.partition.always_partition_third_party_non_cookie_storage
- * and privacy.partition.network_state.ocsp_cache are not in the 161 corpus;
+ * and privacy.partition.network_state.ocsp_cache are not in the 153 corpus;
  * the remaining privacy.partition.* knobs are left at upstream defaults. */
 
 /* =====================================================================
@@ -233,25 +240,30 @@ pref("media.hardware-video-decoding.force-enabled", true);
 /* AV1 in software is expensive; keep it available but the codec-filter
  * extension hides profiles the hardware cannot decode. */
 pref("media.av1.enabled", true);
-/* DROPPED: media.ffmpeg.vaapi.enabled no longer exists in 161 (VAAPI is no
+/* DROPPED: media.ffmpeg.vaapi.enabled does not exist in 153 (VAAPI is no
  * longer gated behind a pref; only media.ffmpeg.vaapi.force-surface-zero-copy
  * remains and is left at its default). media.hwdec.* never existed. Hardware
- * decode is forced through media.hardware-video-decoding.force-enabled above
- * and the shipped default allow-list is the static pref added by
- * patches/0140-uflinux-vaapi-codecs.patch. */
+ * decode is forced through media.hardware-video-decoding.force-enabled above;
+ * which families a given machine may advertise is decided at runtime by the
+ * codec-filter extension and its native probe, from
+ * extensions/codec-filter/codecs.json. There is deliberately no pref for that
+ * list: a WebExtension cannot read a Firefox preference, so a compiled-in
+ * default would be read by nobody, and the same list would then live in two
+ * places that can disagree. */
 
 /* =====================================================================
  * 8. Bundle plumbing
  * ===================================================================== */
 
-/* Scopes NOT auto-disabled: APP(4) | SYSTEM(8) minus... = 11 (USE_ADDONS_MGR(1)
- * | APP(4) | SYSTEM(8) is not the point — 11 keeps the app-scoped uBlock xpi
- * and the app-scoped codec-filter extension enabled without the user having to
- * confirm anything). */
+/* Add-ons we ship are auto-disabled in the scopes a value of 11 covers:
+ * SCOPE_PROFILE(1) | SCOPE_USER(2) | SCOPE_SYSTEM(8). The two xpis in the
+ * -ublock and -codec-filter subpackages sit in the application directory, which
+ * is SCOPE_APPLICATION(4) and deliberately *not* in this mask, so they come up
+ * enabled on the first run without the user having to confirm anything, and a
+ * hand-dropped xpi in a profile still lands disabled rather than trusted.
+ * (The constants are in AddonManager.sys.mjs: PROFILE 1, USER 2, APPLICATION 4,
+ * SYSTEM 8, TEMPORARY 16. Application scope is 4, so 11 excludes it by design.) */
 pref("extensions.autoDisableScopes", 11);
-/* The GNOME theme is a userChrome.css/userContent.css bundle seeded into the
- * profile by the launcher; without this, 161 ignores profile chrome styles. */
-pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 /* Language packs are shipped from the -intl subpackage unsigned by us. */
 pref("extensions.langpacks.signatures.required", false);
 /* No "what's new / welcome" page on first run or after an update.
@@ -261,14 +273,56 @@ pref("extensions.langpacks.signatures.required", false);
 pref("datareporting.policy.firstRunURL", "");
 
 /* =====================================================================
+ * 9. The GNOME theme
+ * ===================================================================== */
+
+/* The theme is a bundle of chrome CSS under
+ * /usr/share/uflinux-webbrowser/chrome, which the launcher reaches by writing a
+ * userChrome.css/userContent.css pair of @imports into the profile. Chrome CSS
+ * alone is not enough: two preferences decide whether it has any effect at all,
+ * and neither is on by default. They come from the theme's own
+ * configuration/user.js, and they are set here — on the default branch, not as a
+ * profile user.js — because a default covers profiles the user creates later and
+ * profiles that already exist, and stays an editable default in about:config
+ * instead of becoming profile state the launcher would have to keep rewriting.
+ *
+ *  * svg.context-properties.content.enabled
+ *      An SVG loaded as an image may only read the CSS `fill` of the element it
+ *      is painted into when this is on, because a page could otherwise read back
+ *      theme state. Off, every icon the theme recolours falls back to the fill
+ *      written in the file, which is black — so a correctly installed theme on a
+ *      dark desktop shows black icons on black, and looks broken in a way that
+ *      points at the theme rather than at this one pref. This is the documented
+ *      requirement in the theme's README ("otherwise you will get black icons
+ *      everywhere") and it was simply never set.
+ *  * toolkit.legacyUserProfileCustomizations.stylesheets
+ *      Off, the profile's chrome/ is not read and the theme is not loaded.
+ *
+ * Dark mode itself needs nothing here: the desktop ships
+ * /etc/gtk-3.0/settings.ini with gtk-application-prefer-dark-theme=true and this
+ * build is GTK3, so prefers-color-scheme in chrome follows the system, which is
+ * what the theme's colors/dark.css keys off. */
+pref("svg.context-properties.content.enabled", true);
+pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+
+/* The rest of the theme's user.js, for the same reason: the theme's metrics and
+ * private-window colours are written against these. browser.uidensity 0 is
+ * already the upstream default; setting it means a user who switched to a compact
+ * toolbar does not silently lose the geometry the theme assumes. */
+pref("browser.uidensity", 0);
+pref("browser.theme.dark-private-windows", false);
+pref("widget.gtk.rounded-bottom-corners.enabled", true);
+
+/* =====================================================================
  * 9. Mirrored from the distro's aports/uflinux/firefox-defaults.js
  * ===================================================================== */
 
-/* Shipped verbatim so the two files cannot disagree. NOTE: as of Firefox 161
- * browser.tabs.firefox-view and browser.tabs.vertical are no longer read by
- * the browser (the tab-view/vertical-tabs prefs moved to browser.firefox-view.*
- * and sidebar.verticalTabs); they are kept for parity with the distro file and
- * because setting an unknown default is harmless. */
+/* Shipped verbatim so the two files cannot disagree. NOTE: browser.tabs.firefox-view
+ * and browser.tabs.vertical are not read by this browser either (the tab-view and
+ * vertical-tabs knobs live in browser.firefox-view.* and sidebar.verticalTabs);
+ * they are kept for parity with the distro file and because setting an unknown
+ * default is harmless. scripts/check-prefs.sh reports both as kept-although-absent
+ * rather than letting them pass as real. */
 pref("browser.tabs.firefox-view", false);
 pref("browser.tabs.vertical", false);
 pref("sidebar.revamp", false);

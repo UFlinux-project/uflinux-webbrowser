@@ -15,7 +15,7 @@
 #                                     app.shield.optoutstudies.enabled,
 #                                     messaging-system.rsexperimentloader.enabled
 #   * DoH rollout ("Share Everything"): the doh-rollout subsystem is gone in
-#     161; what remains is the TRRRacer idle task just above these hunks,
+#     153; what remains is the TRRRacer idle task just above these hunks,
 #     already gated on doh-rollout.trrRace.enabled, which has no default.
 #
 # ASRouter itself is not removed: browser/components/asrouter/actors/

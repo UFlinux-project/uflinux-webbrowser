@@ -28,15 +28,24 @@
 #     built in place there.
 
 pkgname=uflinux-webbrowser
-pkgver=161.0
+# ESR, deliberately. The latest release was tried first (161.0) and the desktop
+# could not tell the difference except through breakage: the theme's UI selectors
+# and the enterprise policy schema move every four weeks on the fast train, so
+# anything written against one release is stale against the next. An ESR major
+# keeps its markup, its policy schema and its preference names for a year, which
+# is what the theme, policies.json and vendor-prefs.js are all written against.
+# See docs/packaging.md ("Why ESR").
+pkgver=153.8.0
 # Only used for the appdata/metainfo release entry. Not present in
 # config/sources.lock.json — bump it together with pkgver.
-_releasedate=2026-07-21
-# r1: the launcher looked for profiles in a directory this build never uses and
-# read profiles.ini in a format it no longer writes, so the theme seed went
-# somewhere the browser never looked. Nothing in the compiled browser changed,
-# which is why this is a revision rather than a version.
-pkgrel=1
+_releasedate=2026-12-01
+# The upstream major changed, so this is a version, not a revision. Note that
+# 153.8.0 sorts *below* the 161.0 that was released from this repository: an
+# installed 161.0 sees the ESR as a downgrade, and `apk add` needs --allow-downgrades
+# (or a remove + add). There is no way to keep both properties — a monotonic
+# version and an ESR base — without inventing a version scheme the index would
+# not sort sanely.
+pkgrel=0
 pkgdesc="Web Browser"
 url="https://www.mozilla.firefox"
 # armv7 and riscv64 are excluded by the distro (config/arches.json), not by
@@ -46,6 +55,16 @@ license="MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later"
 _llvmver=22
 _mozappdir=/usr/lib/uflinux-webbrowser
 _branding=browser/branding/official
+# The GNOME theme is pinned to an upstream *commit*, not a tag, and the commit is
+# chosen to match the Firefox major above rather than to be the newest thing
+# there is. config/sources.lock.json explains why; GitHub names an archive
+# snapshot after the full commit, so both the distfile name and the directory it
+# unpacks to are derived from it.
+_themecommit=652f1272e887ebcd0e8a41a8043511dde7e1ae85
+_themesrc=firefox-gnome-theme-$_themecommit
+# The icon name the desktop entry asks for (Icon=webbrowser). Install the hicolor
+# entries under this name; see the install() block.
+_iconname=webbrowser
 # The upstream testsuite is huge and flaky; the distro validates the package
 # with scripts/smoke-test.sh instead.
 options="!check"
@@ -53,7 +72,9 @@ ldpath="$_mozappdir"
 sonameprefix="$pkgname:"
 provides="webbrowser"
 replaces="firefox"
-# The source tarball unpacks to firefox-$pkgver, not $pkgname-$pkgver.
+# The source tarball unpacks to firefox-$pkgver, not $pkgname-$pkgver. The channel
+# suffix the distfile carries (firefox-153.8.0esr.source.tar.xz) is not part of the
+# directory name, so this stays $pkgver without it.
 builddir="$srcdir/firefox-$pkgver"
 
 # Runtime dependencies copied from Alpine's firefox recipe.
@@ -172,8 +193,13 @@ esac
 # can find them; the files under ${WORK} (scripts/, extensions/) are read from
 # the read-only repo mount instead of being duplicated here.
 source="
-	firefox-161.0.source.tar.xz::https://archive.mozilla.org/pub/firefox/releases/161.0/source/firefox-161.0.source.tar.xz
-	firefox-gnome-theme-157.1.tar.gz::https://github.com/rafaelmardojai/firefox-gnome-theme/archive/refs/tags/v157.1.tar.gz
+	# Literal names here, not $pkgver-derived ones: the left side of `name::url`
+	# is the distfile name, and config/sources.lock.json records the same literal
+	# name. scripts/check-apkbuild-sums.sh compares the two without evaluating the
+	# APKBUILD, so a variable here reads as an unknown source and the pin stops
+	# being verified. Bumping the version means editing both, which is the point.
+	firefox-153.8.0esr.source.tar.xz::https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/source/firefox-153.8.0esr.source.tar.xz
+	firefox-gnome-theme-652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz::https://github.com/rafaelmardojai/firefox-gnome-theme/archive/652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz
 	ublock-origin-1.71.0.tar.gz::https://github.com/gorhill/uBlock/archive/refs/tags/1.71.0.tar.gz
 	uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz::https://github.com/uBlockOrigin/uAssets/archive/a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
 	uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz::https://github.com/uBlockOrigin/uAssets/archive/c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
@@ -200,42 +226,40 @@ source="
 	patches/0110-uflinux-no-annoyances.patch
 	patches/0120-uflinux-system-dns.patch
 	patches/0130-uflinux-pip-off.patch
-	patches/0140-uflinux-vaapi-codecs.patch
 	"
 
 # sha512sums for the four downloaded tarballs come from config/sources.lock.json
 # (CI generates this block from the lock file; keep it in sync).
 sha512sums="
 
-d456b1cb9d514f5be90ec9b4104dc5545dfc3a4a8626e2d862fdc60b6e8c769abfb37045ffc7abd1f8afcdef4eecba67f7ab367d8496fbae374626abd756631d  firefox-161.0.source.tar.xz
-ea5f6723dcd956853c0e719193abbfe7efc33ae8eb45b5ada02af9208b63ec42d645c11f9f1f124e7ba1c183163dc7bd419815659b41f1d937dea5a2a71b578e  firefox-gnome-theme-157.1.tar.gz
+b6991b55e4a0bff7320ac5f3db1330ce63e274a9f77c6e7e623713ec05aca8d7433a9acdf3f6e12aa1b2878cd2d2b81e6fe78100a68a5384a2f327e8de5a02ce  firefox-153.8.0esr.source.tar.xz
+d5e5e4a61129f2e9d6d9e84877d7aeb2d47f247aba87800eff4684b437352c35479df54e04a5003cc447d15dd01f34eddd138df68ff74cb899bfdd9effb3f3b6  firefox-gnome-theme-652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz
 8583a6cf7ccf861232728e463527713e021371fa2b2b301e22079d25a23dee9136971a4d15ad1d4de3525b4530e075c9d5e9b0f63fbeceb1b967913e4cb1c5f9  ublock-origin-1.71.0.tar.gz
 3a26b7f97a43fffd306f6fe368f7c4ed4cec1128c3cf22ba96058d57b22abb12e204cb087d0602312d3e8f4993d141a1239038cd38b461b0316dbca8842f994c  uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
 e90a7da300566bb90c1daf44be888b8e7ece170a636b6d4458dd8c9457948fbb7fa150ef5ccb7a6f1b9a86e47b6b7929692ec98b9cf0f179e9cddded81e836f9  uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
-44fd3a6df28210b6b1e5a2f8d1b11ab231ff6aeb43dd09b31241b376a42b219294d2a6e91c592e22947529dba0e9a7f8a8850e1e378c619a2ad34c4a4c4fece4  mozconfig.in
-f54259dfa66be907f3e6d545826a3a9347a50b4fb7728b03f94f903f294f7f5a90cd2c3dd9eca9162897e533828e83814bf36100ff891046bfa80a194dc20fee  vendor-prefs.js
-e5a476b060052e25cccedd8113f1cf76af153e884d8364db94f2365133a34ba1da8679960790101922f551166a0b4ef524c1aeb2b7351929dc1cde03c86f28c7  distribution.ini
-c630c9246636bef151d3c9581fd97005e9a9dcdb5d4fa603dbe4fc5b9f5f7ef212d82da59a33c4cbf546823ecfc0a10f9cd81caf37cdb9f01419369703abcbe7  policies.json
+9cd78586032b9d8655aae25028b0f8b30011e2b81b4bb2e43bd4f62178813a6354aacadff1e88fa17fb4ff3a2b873863b3279ebae82c08db6802f0e0041886ea  mozconfig.in
+50db5bba4a994c0ccfc863b0d17f49b42b087bcb5d8f7962843ed0de55108c790e5ef9628825ce96d5757a7e68eee0d951ed8cc88f39ae92081211ea7573fcb2  vendor-prefs.js
+ea5c159a6785c106ee0238fef848d0820462277ec8326ecc1737cb64bf9662e798be417600e83044dedad255d60ea7df74ee5e6103211272b04e74bda10b6275  distribution.ini
+e98b12e0527453c15700d751dae587f175a714909be02098b519353e65f42af3ba5d0287a5f8e63fa072be73207a158e1911d0309cb03cbbe0b117c94596ff94  policies.json
 a4fe3255111e8600d94101333e738f76c676171123fcd4dc4a0cbdc99312fe585828348546460a49a5180cfebfef513b45ba15e477d548abdc726071b868a8ca  firefox.desktop.in
 0b3f1e4b9fdc868e4738b5c81fd6c6128ce8885b260affcb9a65ff9d164d7232626ce1291aaea70132b3e3124f5e13fef4d39326b8e7173e362a823722a85127  stab.h
 e798fc86d3f006104b97774b10c1ee5d0274b81c19314fef0e91c66c6657bd7774e6a3ec5766734ad7380fe83a0fa1c29d80528c46d76cb126c03cec21e1e848  webbrowser
 4473759f878d2176c6f279d7c6efb4c76d9b9d7e534a42449003d14211e395ea0d61c07d2ed13d61d4787f3ec953e284f58106553e2a850a8e1769578bf97f24  mozilla-location.keys
 2dca53d5a11b373bfaddb41335ec42917373d8041733785d52f963b538a148c78ae17f27a79e8d1fd26277e551870b361bd863184664c113281cc43ef5472774  abseil-cpp.patch
 f6f31e4447a5f778c3ed0cc3f552366b1cfed5e690488e7e895e6700ecec69354dcdec9100c5423be4ce57cdb1899c578ad2a05fff0d21ec1abb6b8bce5ca57d  fix-fortify-system-wrappers.patch
-165f5bd6bc1b14645f76254815989e1e63b759c27e82c7842afe32004c27b1316f19f584e278e99f064edb4001303137c8a8f5fcc5fcd25f0496718b6acaaa60  fix-rust-target.patch
+5949ec90d224a22485d15d6e25af1b6b4bfdcf9aa9267f01c55594716127900d1e5daeeddb73efc719fa53fde7537be393939cd591c3a37144fafbfe3b9d8e15  fix-rust-target.patch
 a510711bda42cb9fff795cf4dbdd1f60338a8935e731e8a8f362d772915fbf1b4652d0e8533bd3b2ade940a159d2dceef1d832b6d17fe9620acc1020078de777  glean-stub.patch
-96c7658545ed5b0365e717f9818c1485c08a1244cc738be829300c571e4253a05a5ac8129b7afa4127357dec47e1eee0f1d3edd067bb4669f975cb83dc6c62fc  lfs64.patch
+9fb8b6ced0feb6509bbb00e2d2b5afedf46b87805f2be9be0655d434bbf90cce5bec928357ac9bafc854b5cc3857fbc7e6a17b9117078d6abb6fa651d2b45158  lfs64.patch
 18c9cb2d691a1ee984e1ca22252c800c485e39971527f9d7afe74b62d4ac4efcbc67ba247357321f2de262159b2804822322e5288086ffeb7230f6be99ffa725  musl-no-linux-prctl.patch
-5c8b31653fadb69093b2517f11bbd14751cd7fd4bd81295e4687208c8cb0e1db0279e57bd469421d9e9382c2abb27fa8dbdf2b4583a76f9a014c6295c2b7e11d  rust-lto-thin.patch
-0050bac0b3c8961b2134bfff73cf1ffa716b11e4d8ed10d1a4373866935fbdb3f2fbc3f0b9f06d78a54842f1debe05fc969776ae553d8e8b60e56f1c268629e7  sandbox-sched_setscheduler.patch
+eceabfc9c7c900e65c727656936f01151b21e8b00829019e90008322560d9d1e4f1b4c75e0e12cafe2bf06cafba2a7314b6504a4838702917a0ce9ef8df8a872  rust-lto-thin.patch
+ec6b1a96f7cd630488f34207086ac6b4695f5540d073ef0846480310e3cb812a7acb80e48d92edcdd4b8ae815aad4c2b99b73b0f565bf27abda695a49318891a  sandbox-sched_setscheduler.patch
 aa53b21955904a922a082578bff0a74f7fde2831b97fdd964cad4681b1f0f941a4bc6c9d80a94311efe88ee8b9e1e8df09d3c8605fc6ef8b37c2330986bd3aa5  sqlite-ppc.patch
 427f1ac358e6e330d2dbc5127fc094e09487d9364d3e48c647c0f0c351bebfd12443830e829605649f7a224183a5cfc20016b76eacc33a4873261833a869518c  wasip1.patch
 a7a7e0efe7541fe7f17cb8979bba6ed07c659c6fcd63efa1fef5a4f550c10c9c921bdcd16ec358fbc5451a8576f66fda984033a2c7c5d5f232f98086f433d92f  widevine.patch
 fa67bc3f95e3684c61aac347cdbfbf8019b5655057111c258918577194f891ba8fa4b8f9eee666e02fcf395c2b5299751ef1e728c27eba49627fc99d6b2b24ae  0100-uflinux-branding.patch
-da3af0a728428dca05a34a781d692072a5bb07ae893693e97dd168209d7f3edb1f1097991a7f6ce9bebebd3b3c555ffc728708d71665a77f74e5fc873a3cdcf1  0110-uflinux-no-annoyances.patch
-8ea2e8a81f092421d80ac49403885578348eefba9f5c5fb7bd24c2491ddf98e214afa2da599c68f5a95694a7afecdd4b0a3152a204b746bd1a988a85b78b0b07  0120-uflinux-system-dns.patch
-bbc2477dd01dc77a7d3a3968760d75fe20edda9d39cf784c10aca29f03b45f869e40a93780a275c2c47890e400331c691e8cbadb7db38b1a0bb59c776fe93f9e  0130-uflinux-pip-off.patch
-b724d14b7e9d077cf016ccc15cf34aeabed4b1e29c52fd1d62dd804b4dc4d29d1dc2a116f711daa85f223a2799a865b83869d220b1ae7e89bcccdde2497ed6c8  0140-uflinux-vaapi-codecs.patch
+75965dcc01b4cbeea8d2e8376e1815576063edb60093d5154ffc608eb358a7c32cf2c07e8bd8d6a3ae3c83cf28e9baaf86fd34b096d2a4b2eb6d1ce1684f4f8f  0110-uflinux-no-annoyances.patch
+2329b9664c827f5c44fe7cf3caf36cede1bfed040b202fb6a07fb4d6e012473b09a39a68935e3172d41364f26d9a5e799090d5d5d6f6c1a47147653dc5e397c6  0120-uflinux-system-dns.patch
+92a64e19d52ca6d58687a9663a22c46f79973f32972f8dd5a9b574238c8f997f7d80df06988be81360574d59466494b2c810b994c16dc5303955fe44b4302576  0130-uflinux-pip-off.patch
 "
 
 # abuild applies every patch listed in $source, in order, with `patch -p1`
@@ -369,8 +393,15 @@ build() {
 
 	# The native host manifest needs the probe binary, and the probe is small:
 	# build it once, next to the objdir, and never again.
+	#
+	# The selftest is part of building it: the probe speaks native messaging's
+	# 4-byte-length framing and emits JSON by hand, and a probe that emits broken
+	# JSON is not a build failure, it is a browser that quietly stops filtering.
+	# --selftest needs no GPU (it prints what it would advertise, and the JSON is
+	# parsed by python), so it runs on every arch including the emulated ones.
 	if [ ! -e "$PWD"/.abuild-codec-stamp ]; then
 		make -C "$PWD"/codec-host probe CC="$CC" LDFLAGS="$probe_ldflags"
+		make -C "$PWD"/codec-host selftest-probe
 		: > "$PWD"/.abuild-codec-stamp
 	fi
 
@@ -532,23 +563,38 @@ package() {
 	*) patchelf --add-needed libscudo.so "$pkgdir"/$_mozappdir/firefox ;;
 	esac
 
-	# Icons. Upstream ships the branding PNGs; the .desktop file and the
-	# hicolor entries point at them under our own name.
+	# Icons. Upstream ships the branding PNGs; the hicolor entries point at them.
+	#
+	# The name is $_iconname, not $pkgname, and that is the whole point: an icon
+	# theme lookup takes the literal string from the desktop entry's Icon= field
+	# and never learns the package name, so installing these as
+	# uflinux-webbrowser.png while the desktop entry asks for Icon=webbrowser made
+	# every lookup miss and the menu show the generic fallback. Both names are
+	# installed — the alias costs three symlinks and covers the tools that guess
+	# by package name.
 	local _png
 	for _png in "$_branding"/default*.png; do
 		local i=${_png%.png}
 		i=${i##*/default}
 		install -d "$pkgdir"/usr/share/icons/hicolor/"$i"x"$i"/apps/
 		ln -s "$_mozappdir"/browser/chrome/icons/default/default"$i".png \
+			"$pkgdir"/usr/share/icons/hicolor/"$i"x"$i"/apps/$_iconname.png
+		ln -s $_iconname.png \
 			"$pkgdir"/usr/share/icons/hicolor/"$i"x"$i"/apps/$pkgname.png
 	done
 	install -Dm644 "$_branding"/default*.png \
 		-t "$pkgdir"/$_mozappdir/browser/chrome/icons/default/
 	install -Dm644 "$_branding"/content/about-logo.png \
-		"$pkgdir"/usr/share/icons/hicolor/192x192/apps/$pkgname.png
+		"$pkgdir"/usr/share/icons/hicolor/192x192/apps/$_iconname.png
 	install -Dm644 "$_branding"/content/about-logo@2x.png \
-		"$pkgdir"/usr/share/icons/hicolor/384x384/apps/$pkgname.png
+		"$pkgdir"/usr/share/icons/hicolor/384x384/apps/$_iconname.png
 	install -Dm644 "$_branding"/content/about-logo.svg \
+		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/$_iconname.svg
+	ln -s $_iconname.png \
+		"$pkgdir"/usr/share/icons/hicolor/192x192/apps/$pkgname.png
+	ln -s $_iconname.png \
+		"$pkgdir"/usr/share/icons/hicolor/384x384/apps/$pkgname.png
+	ln -s $_iconname.svg \
 		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/$pkgname.svg
 
 	# Name=Web Browser comes from the .desktop template.
@@ -583,13 +629,18 @@ package() {
 	mkdir -p "$pkgdir"/usr/share/paxrelabel.d
 	echo "PEmRs $_mozappdir/firefox" > "$pkgdir"/usr/share/paxrelabel.d/$pkgname
 
-	# GTK theme, seeded into the profile by the launcher. The launcher only
+	# The GNOME theme, seeded into the profile by the launcher. The launcher only
 	# imports userChrome.css / userContent.css (which pull in theme/), so the
-	# upstream tarball's docs, CI metadata and 12 MB screenshot are dropped.
+	# upstream tarball's docs, CI metadata and 12 MB screenshot are dropped, and so
+	# is configuration/user.js: its five preferences are the theme's requirements
+	# (SVG context properties, chrome-CSS loading, density, private-window colours,
+	# rounded corners) and they ship in vendor-prefs.js instead, where they cover
+	# profiles that already exist and stay editable in about:config rather than
+	# becoming profile state the launcher has to keep rewriting.
 	install -d "$pkgdir"/usr/share/uflinux-webbrowser/chrome
-	cp -a "$srcdir"/firefox-gnome-theme-157.1/. "$pkgdir"/usr/share/uflinux-webbrowser/chrome/
+	cp -a "$srcdir"/$_themesrc/. "$pkgdir"/usr/share/uflinux-webbrowser/chrome/
 	cd "$pkgdir"/usr/share/uflinux-webbrowser/chrome
-	rm -rf .github .gitignore README.md screenshot.png scripts
+	rm -rf .github .gitignore README.md screenshot.png scripts configuration
 	cd "$startdir"
 
 	# BOLT runs last: it rewrites the binaries that ./mach install produced.
@@ -629,15 +680,30 @@ codec_filter() {
 	options="!archcheck"
 	mkdir -p "$subpkgdir"
 	depends="$pkgname=$pkgver-r$pkgrel"
-	local host="$_mozappdir/bin/uflinux-codec-probe"
 
-	make -C "$builddir"/codec-host xpi OUT="$subpkgdir"$_mozappdir/browser/extensions/codec-filter@uflinux.xpi
-	install -Dm755 "$builddir"/codec-host/host/uflinux-codec-probe \
-		"$subpkgdir/$host"
+	make -C "$builddir"/codec-host check-xpi \
+		OUT="$subpkgdir"$_mozappdir/browser/extensions/codec-filter@uflinux.xpi
+	# Both installs go through the extension's own Makefile, which derives the
+	# probe path from PREFIX: the manifest's "path" and the installed binary are
+	# then the same string by construction. Passing PROBE_PATH by hand here is
+	# how the manifest ended up naming "//usr/lib/…" (a leading slash on top of
+	# an absolute path) while the binary sat at /usr/lib/… — Linux resolved it,
+	# but nothing verified it.
+	make -C "$builddir"/codec-host install-probe \
+		PREFIX=$_mozappdir \
+		DESTDIR="$subpkgdir"
 	make -C "$builddir"/codec-host install-manifest \
-		PROBE_PATH="/$host" \
+		PREFIX=$_mozappdir \
 		DESTDIR="$subpkgdir" \
 		DEST=/usr/lib/mozilla/native-messaging-hosts
+	# The manifest must name the binary this package actually ships, or Firefox
+	# spawns nothing and the filter silently does nothing.
+	[ "$(sed -n 's/.*"path": *"\([^"]*\)".*/\1/p' \
+		"$subpkgdir"/usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json)" = \
+		"$_mozappdir/bin/uflinux-codec-probe" ] || {
+		echo "codec-filter host manifest does not name $_mozappdir/bin/uflinux-codec-probe" >&2
+		return 1
+	}
 }
 
 intl() {

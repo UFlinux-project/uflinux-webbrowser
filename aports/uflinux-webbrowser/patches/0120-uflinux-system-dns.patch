@@ -1,24 +1,25 @@
 # UFLinux: system resolver is authoritative - no built-in DoH provider
 # Why: network.trr.default_provider_uri is compiled into the static pref list
 #      and is what lets TRRService auto-configure Cloudflare DoH as soon as the
-#      OS reports a trusted network. Blanking the built-in value keeps DNS on
-#      the system resolver even before vendor prefs load and removes the only
+#      OS reports a trusted network. Blanking the built-in value keeps DNS on the
+#      system resolver even before vendor prefs load and removes the only
 #      hard-coded third-party DNS endpoint from the binary.
 # Upstreamable: no - distro policy; other distributions carry equivalent
 #      changes to this default.
 #
 # Notes:
-#  * network.trr.mode already defaults to 0 in 161 (StaticPrefList.yaml, just
+#  * network.trr.mode already defaults to 0 in ESR 153 (StaticPrefList.yaml, just
 #    above the first hunk), so no mode change is needed or fabricated here.
 #  * The "network.dns.nativeDNSWhenUnavailable" pref named in the design plan
-#    does not exist in 161 - nothing to patch.
+#    does not exist - nothing to patch.
 #  * network.dns.echconfig.enabled is ECH (TLS), not DoH - left untouched.
-#  * Runtime belt-and-braces (network.trr.mode=5 etc.) lives in vendor prefs.
+#  * Runtime belt-and-braces (network.trr.mode=0, locked from policies.json)
+#    lives in the vendor prefs.
 # (Lines before the first "--- " are ignored by patch.)
 
 --- a/modules/libpref/init/StaticPrefList.yaml
 +++ b/modules/libpref/init/StaticPrefList.yaml
-@@ -16461,7 +16461,7 @@
+@@ -15679,7 +15679,7 @@
  # Default global TRR provider
  - name: network.trr.default_provider_uri
    type: String
@@ -29,12 +30,11 @@
  # If true, retry TRR for recoverable errors once.
 --- a/modules/libpref/init/all.js
 +++ b/modules/libpref/init/all.js
-@@ -3237,7 +3237,7 @@
+@@ -3257,7 +3257,7 @@
  pref("network.connectivity-service.enabled", true);
  pref("network.connectivity-service.DNSv4.domain", "example.org");
  pref("network.connectivity-service.DNSv6.domain", "example.org");
 -pref("network.connectivity-service.DNS_HTTPS.domain", "cloudflare-dns.com");
 +pref("network.connectivity-service.DNS_HTTPS.domain", "");
- pref("network.connectivity-service.IPv4.url", "http://firefox-portal-detection.com/success.txt?ipv4");
- pref("network.connectivity-service.IPv6.url", "http://firefox-portal-detection.com/success.txt?ipv6");
- 
+ pref("network.connectivity-service.IPv4.url", "http://detectportal.firefox.com/success.txt?ipv4");
+ pref("network.connectivity-service.IPv6.url", "http://detectportal.firefox.com/success.txt?ipv6");

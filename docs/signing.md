@@ -55,10 +55,10 @@ one; the sums file is itself covered by the release tag.
 ## Verifying
 
 ```console
-$ apk add ./uflinux-webbrowser-161.0-r0.apk   # after installing the pubkey
+$ apk add ./uflinux-webbrowser-153.8.0-r0.apk   # after installing the pubkey
 $ openssl dgst -sha384 -verify keys/uflinux-webbrowser.ec384.pub \
-    -signature uflinux-webbrowser-161.0-r0.apk.zst.sig \
-    uflinux-webbrowser-161.0-r0.apk.zst
+    -signature uflinux-webbrowser-153.8.0-r0.apk.zst.sig \
+    uflinux-webbrowser-153.8.0-r0.apk.zst
 Verified OK
 ```
 

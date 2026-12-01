@@ -4,12 +4,13 @@
   "_comment": [
     "UFLinux Web Browser - enterprise policies.",
     "Installed as $_mozappdir/distribution/policies.json.",
-    "Every policy name and every property below was checked against the policy",
-    "schema shipped in the Firefox 161 sources,",
-    "browser/components/enterprisepolicies/schemas/policies-schema.json.",
-    "The plan's OverrideQuickSuggestSearchProviders is not a real policy; the",
-    "real one is FirefoxSuggest. Policies are the only way to *lock* a value",
-    "here: vendor-prefs.js can only set defaults."
+    "Every policy name below was checked against the policy schema shipped in the",
+    "Firefox 153.8.0 ESR sources,",
+    "browser/components/enterprisepolicies/schemas/policies-schema.json, and",
+    "scripts/check-prefs.sh re-runs that check against an unpacked tree. Policies",
+    "are the only way to *lock* a value here: vendor-prefs.js can only set",
+    "defaults. The plan's OverrideQuickSuggestSearchProviders is not a real",
+    "policy; the real one is FirefoxSuggest."
   ],
 
   "policies": {
@@ -119,17 +120,20 @@
 
     "HardwareAcceleration": true,
 
-    "ExtensionSettings": {
-      "uBlock0@raymondhill.net": {
-        "installation_mode": "force_installed",
-        "install_url": "file:///usr/lib/uflinux-webbrowser/browser/extensions/uBlock0@raymondhill.net.xpi",
-        "updates_disabled": true
-      },
-      "codec-filter@uflinux": {
-        "installation_mode": "force_installed",
-        "install_url": "file:///usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi",
-        "updates_disabled": true
-      }
-    }
+    "_comment_addons": [
+      "No ExtensionSettings stanza, deliberately.",
+      "Both shipped add-ons (uBlock Origin in -ublock, the codec filter in",
+      "-codec-filter) ship as application-scoped add-ons in",
+      "browser/extensions/, which is the one scope",
+      "--with-unsigned-addon-scopes=app,system exempts from the signing",
+      "requirement. An ExtensionSettings force_installed install lands in the",
+      "profile scope instead, which is not exempt, so the same unsigned xpi fails",
+      "with SIGNEDSTATE_REQUIRED on every startup - and because the profile",
+      "location outranks the application one, that failed copy shadows the working",
+      "builtin. Shipping an add-on twice, once in a scope where it cannot load,",
+      "is how the codec filter ended up doing nothing.",
+      "Keys the policy engine does not know are ignored here (the schema sets no",
+      "additionalProperties), which is what makes a note like this possible."
+    ]
   }
 }

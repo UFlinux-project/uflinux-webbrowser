@@ -3,6 +3,38 @@
 Firefox is built as the Alpine package **uflinux-webbrowser**, installed as a
 generic "Web Browser": no vendor branding anywhere the user can see it.
 
+## Why ESR
+
+The base is the Extended Support Release, currently 153.8.0, and not the newest
+release. This was decided by being wrong first: 161.0 was built and shipped, and
+the desktop it produced looked broken in four unrelated ways, three of which were
+the *version*, not the packaging.
+
+Everything this package adds on top of upstream is written against a particular
+Firefox: the theme's selectors are markup, `policies.json` is a schema,
+`vendor-prefs.js` is a list of names, and the codec filter's `world: "MAIN"` is an
+API version. On the fast train all four move every four weeks, and nothing in a
+build detects the drift — a preference name that stopped existing is not an error,
+it is a silent default that no longer says what it said, and a CSS rule whose
+element was deleted is a rule that matches nothing. An ESR major keeps its markup,
+its policy schema and its preference names for about a year, which turns every one
+of those files from a race into a statement that stays true.
+
+Two costs, both accepted:
+
+* **The version goes down.** 153.8.0 sorts below the 161.0 released from this
+  repository, so an installed 161.0 sees the ESR as a downgrade and `apk add`
+  wants `--allow-downgrades` (or a remove and re-add). A monotonic version and an
+  ESR base cannot both be kept without inventing a version scheme the index would
+  not sort sanely, and the browser being correct matters more than the version
+  going up.
+* **Security fixes arrive as point releases.** 153.8.0 → 153.9.0 rather than the
+  newest major. `refresh-sources.yml` opens the bump; the same ESR base means the
+  patch series and the prefs almost always still apply, which is the point.
+
+The theme is pinned to an upstream *commit* chosen to match the ESR major, not to
+a tag: see the `$comment` on that entry in `config/sources.lock.json`.
+
 ## Layout
 
 | path | contents |
@@ -20,7 +52,7 @@ generic "Web Browser": no vendor branding anywhere the user can see it.
 | package | contents |
 |---|---|
 | `uflinux-webbrowser` | the browser, the GNOME theme, `vendor-prefs.js`, `policies.json`, `distribution.ini`, the launcher and the desktop entry |
-| `uflinux-webbrowser-ublock` | uBlock Origin, as an unpacked `distribution/extensions` entry (noarch) |
+| `uflinux-webbrowser-ublock` | uBlock Origin, as an application-scoped xpi in `browser/extensions` (noarch) |
 | `uflinux-webbrowser-codec-filter` | the codec-filter xpi, its native messaging host, and `uflinux-codec-probe` (arch-specific: the probe is compiled) |
 | `uflinux-webbrowser-intl` | the locale packs, split out so a minimal install stays small |
 | `uflinux-webbrowser-dbg` | debug symbols, split by abuild |
@@ -82,7 +114,7 @@ has one job per stage, so the matrix and the pipeline cannot drift apart silentl
 
 ## Dynamic linking
 
-`mozconfig.in` turns on every `--with-system-*` Firefox 161 actually defines:
+`mozconfig.in` turns on every `--with-system-*` Firefox 153.8.0 ESR actually defines:
 `av1 gbm jpeg libdrm libevent libvpx pipewire pixman png webp ffi icu nspr nss
 zlib`. Anything else on such a list is a lie -- there is no
 `--with-system-{opus,bz2,zstd,harfbuzz,freetype,graphite,dav1d,sqlite,vorbis,ogg}`
@@ -137,9 +169,19 @@ path. None of this needs a browser to test: `scripts/test-launcher.sh` runs the
 packaged launcher against a stub binary and a set of synthetic homes, and
 `scripts/verify-package.sh` runs it on every built apk.
 
-The theme itself is [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme)
-at its newest release, 157.1, against Firefox 161: its majors track Firefox
-majors, so parts of it may stop applying between the two. The seed is an
+The theme itself is [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme),
+pinned to a commit rather than a tag, and to an *older* commit than the newest
+one: its majors track Firefox majors, and the releases after the one matching ESR
+153 delete the rules for markup 156/157 removed, which on this browser is an
+unstyled urlbar — a transparent search field, not a missing colour. The pinned
+commit is the newest theme state written against 153-era UI;
+`config/sources.lock.json` carries the reasoning and the date. The seed is an
 `@import`, which costs nothing when a stylesheet stops matching, so the browser
 starts unstyled rather than broken, and `userChrome.css` in the profile stays the
 way to override it.
+
+Two preferences decide whether chrome CSS is read and whether its icons can be
+recoloured at all. They are set in `vendor-prefs.js`, not by the launcher: see the
+comment in that file, and note that without
+`svg.context-properties.content.enabled` a correctly installed theme shows black
+icons on a dark desktop, which looks exactly like a broken theme.

@@ -1,4 +1,4 @@
-# mozconfig.in — mozconfig template for the UFLinux "Web Browser" (Firefox 161).
+# mozconfig.in — mozconfig template for the UFLinux "Web Browser" (Firefox 153.8.0 ESR).
 #
 # The APKBUILD renders this file with (from the unpacked source dir, into the
 # build dir, before configure/mach is invoked):
@@ -185,7 +185,7 @@ ac_add_options --enable-necko-wifi
 
 # System libraries — the complete set Firefox can link dynamically
 # ===========================================================================
-# Every --with-system-* option Firefox 161 actually defines. Anything not on
+# Every --with-system-* option Firefox 153.8.0 ESR actually defines. Anything not on
 # this list is vendored in-tree and CANNOT be switched to a shared library:
 # there is no --with-system-{bz2,zstd,harfbuzz,freetype,graphite,dav1d,sqlite,
 # opus,vorbis,ogg} in the Firefox build system at all (verified against

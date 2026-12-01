@@ -9,7 +9,7 @@
 #
 # Notes:
 #  * browser/themes/shared/screenshots.inc.xhtml (suggested in the plan) no
-#    longer exists in 161; the urlbar button lives in
+#    longer exists in 153; the urlbar button lives in
 #    browser/base/content/navigator-toolbox.inc.xhtml instead.
 #  * The pictureInPictureToggle/pictureInPictureOverlay markup in
 #    videocontrols.js is kept: the widget JS dereferences those elements
