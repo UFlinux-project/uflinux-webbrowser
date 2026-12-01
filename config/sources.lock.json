@@ -16,13 +16,13 @@
     "checksum_source": "https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/SHA512SUMS"
   },
   "firefox-gnome-theme": {
-    "$comment": "Pinned to a commit, not a tag. Theme releases track Firefox majors, and this upstream published nothing between v149.1 (Firefox 149) and v157: the fixes for 150-156 live only on master. ESR 153 therefore has no tag to point at, and the newest *release* is worse in both directions — v149.1 predates four majors of markup, v157 is written against markup 156/157 removed (its own commits: 'remove rules for elements gone in 156', 'follow the breakout -> open rename in 157'), which is what leaves the urlbar unstyled on an older browser. So: the last master commit before that 156/157 rework, i.e. the newest theme state written against 153-era UI. Bump by picking the newest master commit that still matches the Firefox version above; scripts/fetch-sources.sh treats this like any other pinned distfile.",
-    "version": "153.0+652f127",
-    "commit": "652f1272e887ebcd0e8a41a8043511dde7e1ae85",
-    "commit_date": "2026-07-12",
-    "name": "firefox-gnome-theme-652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz",
-    "url": "https://github.com/rafaelmardojai/firefox-gnome-theme/archive/652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz",
-    "sha512": "d5e5e4a61129f2e9d6d9e84877d7aeb2d47f247aba87800eff4684b437352c35479df54e04a5003cc447d15dd01f34eddd138df68ff74cb899bfdd9effb3f3b6"
+    "$comment": "Pinned to the upstream tag named after the Firefox major above. Upstream versions the theme after the browser it is painted against and keeps older releases as tags for exactly this purpose, so v153 is the theme for Firefox 153. Nothing else is a good choice: master and the newest tag (v157) are written against markup that 156 and 157 changed (their own commits say 'remove rules for elements gone in 156', 'follow the breakout -> open rename in 157'), and chrome CSS that no longer matches does not fail, it stops applying, so the shipped symptom is a browser that looks unstyled. An older tag is the same mistake in the other direction. Bump by moving to the tag that matches the new Firefox major; scripts/check-theme.sh enforces that agreement, and scripts/fetch-sources.sh treats this like any other pinned distfile.",
+    "version": "153",
+    "tag": "v153",
+    "commit": "981bd332015397fb1ca033fa982bd61635160c78",
+    "name": "firefox-gnome-theme-153.tar.gz",
+    "url": "https://github.com/rafaelmardojai/firefox-gnome-theme/archive/refs/tags/v153.tar.gz",
+    "sha512": "ff5bb7b923a8d30c0a4c9c9cf8372e18475a03973e2879491e1019952bf03ae1d4f2bc9cea60ed332392a2c2625cd2879d55aa3b9853bd5177b613d7883ab6d3"
   },
   "ublock-origin": {
     "version": "1.71.0",

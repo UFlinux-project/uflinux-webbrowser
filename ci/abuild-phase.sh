@@ -149,11 +149,12 @@ for phase in "$@"; do
 	# already here and python3 is already installed for the build, so this costs
 	# one walk of the pref lists.
 	#
-	# `set -f` is on, so the tree is found with find rather than a glob.
+	# `set -f` is on for the phases, so each tree is looked for with a glob inside a
+	# region that lifts it.
 	if [ "$phase" = prepare ] && [ "$rc" -eq 0 ]; then
 		# Which of the unpacked directories is the browser. `-name 'firefox-*'
 		# -print -quit` was the first answer and it is wrong: the theme unpacks
-		# beside the source as firefox-gnome-theme-<commit>, matches the same
+		# beside the source as firefox-gnome-theme-<version>, matches the same
 		# name, and find reports entries in directory order rather than sorted,
 		# so the same recipe passed on one architecture and failed on another.
 		# The marker file is what makes a Firefox tree, so that is the question
@@ -177,6 +178,29 @@ for phase in "$@"; do
 			}
 		else
 			echo "abuild-phase: no unpacked tree after prepare, prefs not checked" >&2
+		fi
+
+		# The theme gets the same treatment one tree over: it is pinned by a
+		# version number that has to agree with the Firefox above, and the way it
+		# disagrees is silence. Found by its own marker rather than by name for the
+		# same reason as the browser tree: the theme unpacks as
+		# firefox-gnome-theme-<version>, which is a firefox-* name too.
+		theme=
+		set +f
+		for candidate in "$aport"/src/*; do
+			if [ -f "$candidate/theme/gnome-theme.css" ]; then
+				theme=$candidate
+				break
+			fi
+		done
+		set -f
+		if [ -n "$theme" ] && [ -n "$src" ]; then
+			"$repo/scripts/check-theme.sh" "$src" "$theme" || {
+				echo "abuild-phase: the pinned theme does not match this Firefox" >&2
+				exit 1
+			}
+		elif [ -z "$theme" ]; then
+			echo "abuild-phase: no unpacked theme tree, the theme was not checked" >&2
 		fi
 	fi
 
@@ -222,7 +246,7 @@ if [ -n "${APKS_OUTPUT:-}" ]; then
 	mkdir -p "$apkstage"
 	if [ -d "$HOME/packages" ]; then
 		# busybox find has no -printf, and the paths look like
-		# ./x86_64/uflinux-webbrowser-153.8.0-r0.apk once $repo is stripped.
+		# ./x86_64/uflinux-webbrowser-153.8.0-r1.apk once $repo is stripped.
 		find "$HOME/packages" -name '*.apk' |
 			while read -r apk; do
 				arch=$(basename "$(dirname "$apk")")

@@ -5,7 +5,7 @@ deliberately: a **policy** is forced and cannot be changed in the UI, a **pref**
 is a default the user may change, and a **patch** removes something that has
 neither.
 
-## `vendor-prefs.js` — 91 defaults
+## `vendor-prefs.js` — 94 defaults
 
 Compiled into the binary, applied once on first run, and changeable afterwards.
 Grouped by what they are for:
@@ -62,7 +62,30 @@ file, on any desktop, in either mode. Plus the theme's own metrics:
 `browser.uidensity`, `browser.theme.dark-private-windows`,
 `widget.gtk.rounded-bottom-corners.enabled`. These are defaults, not profile state,
 so a profile created later gets them and about:config can still change them; see
-the comment block in `vendor-prefs.js`.
+the comment block in `vendor-prefs.js`. `scripts/check-theme.sh` compares that list
+against the theme's own `configuration/user.js` on every build, so an upstream
+requirement we do not ship fails the build instead of shipping as a defect.
+
+**The theme's options, and two widgets**
+- `gnomeTheme.hideSingleTab = true` — one of the theme's own options, which are
+  ordinary preferences guarded by `@media -moz-pref(...)` in its CSS. With one tab
+  open the strip becomes the title bar and the page title, rather than 100% chrome
+  over a single page.
+- `browser.uflinux.showFirefoxView = false` — hides the Firefox View button. This
+  one is not a Firefox name and never was: 153 gates that button on nothing at all
+  (it is a plain `removable="true"` toolbarbutton), and the pref that used to control
+  it is no longer read by anything, so the hiding is done by a rule in
+  `chrome/uflinux-chrome.css` and this pref is the switch for it.
+- `identity.fxaccounts.enabled = false` — no account button, no Sync UI. This is
+  what the `DisableFirefoxAccounts` policy does (`Policies.sys.mjs` calls
+  `setAndLockPref` on this one pref and nothing else), taken as a default instead of
+  a lock so that a user who wants Sync turns it on rather than editing a root-owned
+  file and finding it greyed out.
+
+The first and second are names this Firefox has never heard of, which
+`scripts/check-prefs.sh` reports as *kept-although-absent* rather than letting them
+pass as real: chrome CSS matches `@media -moz-pref(...)` on an undefined name exactly
+as well as on a defined one, so the check would otherwise be blind to them.
 
 ## `policies.json` — 29 enterprise policies
 
@@ -84,6 +107,17 @@ unsigned xpis we ship would fail with `SIGNEDSTATE_REQUIRED` and — because the
 profile location outranks the application one — shadow the working builtin copies.
 Both add-ons ship once, in `browser/extensions/`. The reasoning is in
 `extensions/codec-filter/README.md`.
+
+Neither one arrives pinned to the toolbar. uBlock Origin's own manifest asks for
+`"default_area": "navbar"`, and Firefox reads that as the widget's initial placement
+(`ExtensionActions.sys.mjs`: the ExtensionSettings policy value, then the manifest's,
+then `menupanel`), so `scripts/build-ublock.sh` rewrites that one value to
+`menupanel` in the built xpi. The blocker is then behind the puzzle-piece button with
+its badge intact, which is also the placement a user can choose per window; what the
+rewrite changes is only the default, and it changes it in the direction of not taking
+toolbar space from a chrome themed to look like GNOME. The script fails the build if
+the manifest it patched does not look like the one it expected, so an upstream change
+to that key is noticed rather than quietly unpinned.
 
 Policies are used rather than prefs wherever the difference matters: a forced
 policy cannot be silently flipped by a Nimbus rollout delivered from Mozilla's

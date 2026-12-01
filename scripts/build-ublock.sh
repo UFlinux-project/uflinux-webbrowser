@@ -84,6 +84,57 @@ if [ -z "$epoch" ]; then
 	[ -n "$epoch" ] || epoch=0
 fi
 
+# uBlock's own manifest asks for its button on the toolbar:
+# "browser_action": {"default_area": "navbar", …}. Firefox reads that key as the
+# widget's initial placement — ExtensionActions.sys.mjs takes the ExtensionSettings
+# policy value, then the manifest's, then "menupanel" — so on a fresh profile the
+# blocker arrives pinned, taking toolbar space from a chrome themed to look like
+# GNOME. The distro's answer is one string: place it in the Add-ons panel behind the
+# puzzle-piece button instead. The badge still counts blocked requests there and the
+# popup is one click away; unpinned is also what CustomizableUI lets the user choose
+# per window, so nothing is taken away, only the default.
+#
+# Rewritten as text, not by re-serialising the JSON, so the file keeps upstream's own
+# formatting and the only bytes that change are the value. Done before
+# strip-nondeterminism so the zip's timestamps are still normalised afterwards.
+python3 - "$built" "$epoch" <<'PY'
+import json
+import re
+import sys
+import time
+import zipfile
+
+path, epoch = sys.argv[1], int(sys.argv[2])
+# zip stores MS-DOS timestamps, which have no meaning before 1980; epoch falls back
+# to 0 in this script when nothing else gives a date, and zipfile refuses outright
+# rather than clamping.
+date_time = max(time.gmtime(epoch)[:6], (1980, 1, 1, 0, 0, 0))
+
+with zipfile.ZipFile(path) as archive:
+    members = [(info, archive.read(info.filename)) for info in archive.infolist()]
+
+raw = next(data for info, data in members if info.filename == "manifest.json")
+text = raw.decode("utf-8")
+patched, count = re.subn(r'("default_area"\s*:\s*)"navbar"', r'\1"menupanel"', text)
+if count != 1:
+    sys.exit("build-ublock: manifest.json carries no single "
+             "\"default_area\": \"navbar\"; this rewrite is the reason the add-on "
+             "does not pin itself to the toolbar, so a manifest that changed shape "
+             "has to be looked at rather than quietly skipped")
+manifest = json.loads(patched)
+if manifest.get("browser_action", {}).get("default_area") != "menupanel":
+    sys.exit("build-ublock: manifest.json did not end up asking for the menu panel")
+patched = patched.encode("utf-8")
+
+with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+    for info, data in members:
+        if info.filename == "manifest.json":
+            data = patched
+        info.date_time = date_time
+        archive.writestr(info, data)
+print("build-ublock: manifest.json asks for the add-on panel, not the toolbar")
+PY
+
 if command -v strip-nondeterminism >/dev/null 2>&1; then
 	strip-nondeterminism -t zip -T "$epoch" "$built"
 else
@@ -96,7 +147,10 @@ install -Dm644 "$built" "$out"
 # unsigned xpi still loads under our --allow-addon-sideload +
 # --with-unsigned-addon-scopes=app,system flags, but a truncated one does not.
 python3 - "$out" <<'PY'
-import sys, zipfile
+import json
+import sys
+import zipfile
+
 path = sys.argv[1]
 with zipfile.ZipFile(path) as z:
     names = set(z.namelist())
@@ -110,5 +164,12 @@ with zipfile.ZipFile(path) as z:
     manifest = z.read("manifest.json").decode()
 if '"uBlock0@raymondhill.net"' not in manifest and "uBlock0" not in manifest:
     sys.exit("build-ublock: manifest.json does not look like uBlock Origin")
+# Re-checked here, on the installed file, because strip-nondeterminism rewrites the
+# archive after the patch: an xpi that arrives at the package still has to be the one
+# that asks for the menu panel.
+area = (json.loads(manifest).get("browser_action") or {}).get("default_area")
+if area != "menupanel":
+    sys.exit("build-ublock: the shipped xpi does not ask for the add-on panel "
+             f"(browser_action.default_area={area!r})")
 print(f"build-ublock: {path} ok ({len(names)} entries)")
 PY

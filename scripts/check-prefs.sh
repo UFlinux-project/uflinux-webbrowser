@@ -56,6 +56,12 @@ KNOWN_ABSENT = {
     # the base moves to a major that has them.
     "media.videocontrols.picture-in-picture.enable-when-occluded.enabled": "newer-Firefox name, kept for forward compatibility",
     "media.videocontrols.picture-in-picture.playback-speed.enabled": "newer-Firefox name, kept for forward compatibility",
+    # Not Firefox's names at all, and that is the point of them: a pref Firefox has
+    # never heard of is how a theme option and a distro switch are expressed on the
+    # default branch. Both are read by chrome CSS (@media -moz-pref), which matches
+    # a name Firefox does not define exactly as well as one it does.
+    "gnomeTheme.hideSingleTab": "the theme's own option, guarded by @media -moz-pref in its tabsbar.css",
+    "browser.uflinux.showFirefoxView": "our own switch, read only by uflinux-chrome.css",
 }
 
 # ---------------------------------------------------------------- prefs -----

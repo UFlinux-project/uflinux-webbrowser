@@ -269,17 +269,23 @@ for apk in "$@"; do
 		check_member "^usr/share/uflinux-webbrowser/chrome/userChrome\.css$" \
 			"GNOME theme"
 
-		# Two checks that read the *contents* of the packaged files, because both
-		# are defects that ship as a perfectly installable package:
+		# Four checks that read the *contents* of the packaged files, because each
+		# is a defect that ships as a perfectly installable package:
 		#
 		#  * The desktop entry asks for its icon by name, and an icon-theme lookup
 		#    never learns the package name — installing the hicolor entries as
 		#    uflinux-webbrowser.png while the entry says Icon=webbrowser made every
 		#    lookup miss, so the menu showed the generic fallback.
+		#  * That icon has to be this distribution's own. It used to be a symlink
+		#    into $appdir/browser/chrome/icons, which is Mozilla's fox, on a desktop
+		#    whose entry says "Web Browser" under a name that is not Firefox.
 		#  * The GNOME theme is chrome CSS, and chrome CSS needs two preferences to
 		#    have any effect. Without svg.context-properties.content.enabled every
 		#    icon the theme tints falls back to the black fill in the SVG, which
 		#    reads as "the theme is broken" rather than "a pref is missing".
+		#  * The theme's entry point has to import our own rules, or the widgets we
+		#    hide come back for the one class of user who cannot fix it: someone
+		#    whose profile was seeded by an earlier package.
 		desktop=$(gzip -cd "$apk" |
 			tar -xOf - usr/share/applications/webbrowser.desktop 2>/dev/null)
 		icon=$(printf '%s\n' "$desktop" | awk -F= '/^Icon=/{print $2; exit}')
@@ -292,24 +298,64 @@ for apk in "$@"; do
 			else
 				bad "desktop entry Icon=$icon has no hicolor entry in this package"
 			fi
+			# Member types, not just names: the same set of paths, symlinked into the
+			# application directory, would still satisfy the check above while
+			# painting Mozilla's brand in the menu.
+			kinds=$(gzip -cd "$apk" | tar -tvzf - 2>/dev/null |
+				awk -v i="$icon" '
+					$0 ~ ("usr/share/icons/hicolor/[^/]+/apps/" i "\\.(png|svg)") {
+						print substr($1, 1, 1)
+					}')
+			case $kinds in
+			*l*) bad "the hicolor app icon is a symlink into the application tree" ;;
+			*-*) ok "the hicolor app icon is packaged artwork, not a branding symlink" ;;
+			*)   miss "the hicolor app icon's file type could not be read" ;;
+			esac
 			;;
 		esac
+
+		chrome_css=$(gzip -cd "$apk" |
+			tar -xOf - usr/share/uflinux-webbrowser/chrome/userChrome.css 2>/dev/null)
+		if printf '%s\n' "$m" |
+			grep -q '^usr/share/uflinux-webbrowser/chrome/uflinux-chrome\.css$' &&
+			printf '%s\n' "$chrome_css" | grep -q 'uflinux-chrome\.css'; then
+			ok "the packaged theme entry point imports our own chrome rules"
+		else
+			bad "chrome/uflinux-chrome.css is missing or not imported, so hidden
+       widgets would reappear for every profile seeded by an earlier package"
+		fi
 
 		vendorjs=$(gzip -cd "$apk" |
 			tar -xOf - "$appdir/browser/defaults/preferences/vendor.js" 2>/dev/null)
 		if [ -z "$vendorjs" ]; then
 			miss "vendor preferences (could not read vendor.js)"
 		else
-			for p in svg.context-properties.content.enabled \
-				toolkit.legacyUserProfileCustomizations.stylesheets; do
+			for spec in \
+				"svg.context-properties.content.enabled=true" \
+				"toolkit.legacyUserProfileCustomizations.stylesheets=true" \
+				"browser.uidensity=0" \
+				"browser.theme.dark-private-windows=false" \
+				"widget.gtk.rounded-bottom-corners.enabled=true" \
+				"gnomeTheme.hideSingleTab=true" \
+				"identity.fxaccounts.enabled=false" \
+				"browser.uflinux.showFirefoxView=false"; do
+				p=${spec%=*}
+				v=${spec#*=}
 				if printf '%s\n' "$vendorjs" |
-					grep -Eq "pref\(\"$p\",[[:space:]]*true\)"; then
-					ok "theme prerequisite $p is on by default"
+					grep -Eq "pref\(\"$p\",[[:space:]]*$v\)"; then
+					ok "packaged default $p=$v"
 				else
-					bad "theme prerequisite $p is not set to true in vendor.js"
+					bad "packaged default $p=$v is missing or has another value"
 				fi
 			done
 		fi
+
+		# The theme ships a user.js with these five prefs in it. Packaged, it would
+		# be a second copy of the same requirements, in a place nothing reads (the
+		# launcher seeds @imports, not a user.js), so its absence is the evidence
+		# that the prefs above are the only source of them.
+		check_absent 'configuration/user\.js$' \
+			"the theme's own user.js (its prefs are vendor defaults)"
 
 		# The install tree was relocated from the upstream location; anything
 		# left there would be a second, unpackaged copy of the browser.

@@ -313,16 +313,56 @@ pref("browser.uidensity", 0);
 pref("browser.theme.dark-private-windows", false);
 pref("widget.gtk.rounded-bottom-corners.enabled", true);
 
+/* The theme's own options, on by default. They are ordinary preferences, not
+ * patched CSS: the theme guards each optional behaviour with
+ * `@media -moz-pref("gnomeTheme.…")`, so shipping a default is the supported way
+ * to choose one, and about:config remains the way to change it.
+ *
+ *  * gnomeTheme.hideSingleTab
+ *      One tab is the normal state of a browser used for reading, and a strip that
+ *      is 100% chrome over one tab is wasted height. With this on the theme shows
+ *      the page title in the title bar instead and drops the strip; the + button
+ *      moves there too, so nothing becomes unreachable. Listed in the theme's
+ *      README under Options. */
+pref("gnomeTheme.hideSingleTab", true);
+
+/* Chrome widgets this build hides, and the switch for bringing each back.
+ *
+ *  * browser.uflinux.showFirefoxView
+ *      Firefox View (the button left of the first tab) has no visibility pref in
+ *      this major: it is a plain <toolbarbutton id="firefox-view-button"> in
+ *      navigator-toolbox.inc.xhtml, `removable="true"` but always placed on a fresh
+ *      profile, and browser.tabs.firefox-view, the pref that used to control it, is
+ *      no longer read by anything. browser.firefox-view.* exists but holds only the
+ *      tour state, the click counter and the virtual list. So the button is hidden
+ *      by a rule in uflinux-chrome.css, gated on this pref to keep it a preference
+ *      rather than a fact about the install. */
+pref("browser.uflinux.showFirefoxView", false);
+
+/*  * identity.fxaccounts.enabled
+ *      The account button (and with it Sync, the menu's account row, and the
+ *      send-tab views) is off. This is exactly what the DisableFirefoxAccounts
+ *      enterprise policy does — Policies.sys.mjs calls
+ *      setAndLockPref("identity.fxaccounts.enabled", false) and nothing else —
+ *      taken as a default instead of a lock: FxAccounts.sys.mjs caches this pref as
+ *      FXA_ENABLED and the whole UI keys off that, so the visible result is the
+ *      same, and a user who does want Sync can turn it on in about:config instead of
+ *      editing a root-owned policies.json and being told it is locked. */
+pref("identity.fxaccounts.enabled", false);
+
 /* =====================================================================
  * 9. Mirrored from the distro's aports/uflinux/firefox-defaults.js
  * ===================================================================== */
 
 /* Shipped verbatim so the two files cannot disagree. NOTE: browser.tabs.firefox-view
- * and browser.tabs.vertical are not read by this browser either (the tab-view and
- * vertical-tabs knobs live in browser.firefox-view.* and sidebar.verticalTabs);
- * they are kept for parity with the distro file and because setting an unknown
- * default is harmless. scripts/check-prefs.sh reports both as kept-although-absent
- * rather than letting them pass as real. */
+ * and browser.tabs.vertical are not read by this browser either. Neither has a
+ * direct replacement pref for the widget itself: the vertical-tabs switch moved to
+ * sidebar.verticalTabs, and Firefox View has no visibility pref at all in this
+ * major (browser.firefox-view.* holds only its tour state), which is why
+ * uflinux-chrome.css hides the button and browser.uflinux.showFirefoxView is the
+ * switch for it. Both names above are kept for parity with the distro file and
+ * because setting an unknown default is harmless; scripts/check-prefs.sh reports
+ * them as kept-although-absent rather than letting them pass as real. */
 pref("browser.tabs.firefox-view", false);
 pref("browser.tabs.vertical", false);
 pref("sidebar.revamp", false);

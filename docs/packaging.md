@@ -171,18 +171,54 @@ packaged launcher against a stub binary and a set of synthetic homes, and
 `scripts/verify-package.sh` runs it on every built apk.
 
 The theme itself is [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme),
-pinned to a commit rather than a tag, and to an *older* commit than the newest
-one: its majors track Firefox majors, and the releases after the one matching ESR
-153 delete the rules for markup 156/157 removed, which on this browser is an
-unstyled urlbar — a transparent search field, not a missing colour. The pinned
-commit is the newest theme state written against 153-era UI;
-`config/sources.lock.json` carries the reasoning and the date. The seed is an
-`@import`, which costs nothing when a stylesheet stops matching, so the browser
-starts unstyled rather than broken, and `userChrome.css` in the profile stays the
-way to override it.
+pinned to the tag named after the Firefox major it is painted against: `v153` for
+this build. Upstream versions the theme after the browser, and keeps older releases
+as tags for exactly this. Nothing else is a good choice. The newest tag is written
+against markup that 156 and 157 changed — their own commit messages read "remove
+rules for elements gone in 156" and "follow the breakout -> open rename in 157" —
+and chrome CSS that no longer matches does not fail, it stops applying: the browser
+comes out with a transparent, unstyled-looking urlbar and reports nothing. An older
+tag is the same mistake pointing the other way. `config/sources.lock.json` carries
+the reasoning, and `scripts/check-theme.sh` enforces the agreement between the two
+versions on every build, because the failure it prevents is silent.
+
+That script checks two more things about the theme's two entry points. They must
+contain nothing but comments and `@import` statements, because the recipe appends an
+`@import` of its own and CSS ignores an `@import` that follows a rule; and every
+preference the theme declares in its `configuration/user.js` must be a default in
+`vendor-prefs.js`, because that file is deliberately not packaged (see below).
+
+`userChrome.css` in the profile stays the way to override it.
+
+The recipe's own rules are in `chrome/uflinux-chrome.css`, imported from the
+packaged `userChrome.css` rather than seeded into the profile beside it. A rule
+written into the profile at first run is frozen there for every user who ran an
+older package, and a rule shipped in `/usr/share` reaches them on the next upgrade.
+It holds only decisions about which widgets exist, each gated on a preference, so
+that changing one means about:config rather than editing a root-owned stylesheet.
 
 Two preferences decide whether chrome CSS is read and whether its icons can be
 recoloured at all. They are set in `vendor-prefs.js`, not by the launcher: see the
 comment in that file, and note that without
 `svg.context-properties.content.enabled` a correctly installed theme shows black
-icons on a dark desktop, which looks exactly like a broken theme.
+icons on a dark desktop, which looks exactly like a broken theme. The theme's own
+`configuration/user.js` carries five such requirements and is not packaged: a
+`user.js` becomes profile state, and a pref already written into a profile outranks
+whatever a later package decides, so the same five ship as defaults instead.
+
+## The application icon
+
+The system icon is a generic globe on a charcoal tile, drawn by
+`scripts/make-generic-icon.py` at build time. It used to be Mozilla's: the hicolor
+entries were symlinks into `browser/branding/official`, so the menu painted a fox
+under a desktop entry that says "Web Browser", which contradicts the first line of
+this document. The Firefox artwork is still installed, into the application
+directory, where it is the browser's own identity: about:addons, the window icon
+under X11, the in-app logo. The desktop entry's icon is the distribution's.
+
+The generator is pure Python and writes PNGs with its own encoder. The build
+container has no rasteriser — no rsvg-convert, no ImageMagick, no Pillow — and
+pulling one in to produce eleven fixed images is a heavy makedepend for the job; the
+output is also byte-identical run to run, so nothing has to be committed as a binary
+blob or carried in `sha512sums`. `--svg` writes the same geometry as a scalable file,
+derived from the same constants, which is why the two cannot drift apart.

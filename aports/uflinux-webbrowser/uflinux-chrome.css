@@ -1,0 +1,37 @@
+/* UFLinux Web Browser — chrome rules of our own.
+ *
+ * Imported from the packaged /usr/share/uflinux-webbrowser/chrome/userChrome.css,
+ * which is the file the profile's own one-line @import points at. That is why this
+ * exists as a separate file that is @imported rather than as rules appended to the
+ * theme's CSS or seeded into the profile: a rule shipped here reaches profiles that
+ * already exist, and a rule written into the profile at first run never changes
+ * again.
+ *
+ * The look is the GNOME theme's business. Everything in this file is about which
+ * widgets are present, and each one is gated on a preference, so that changing a
+ * default here means editing about:config rather than a root-owned stylesheet.
+ */
+
+/* Firefox View, the button left of the first tab.
+ *
+ * In Firefox 153 this widget is gated on nothing: it is a plain
+ * <toolbarbutton id="firefox-view-button" removable="true"> in
+ * navigator-toolbox.inc.xhtml, placed on the tab strip by CustomizableUI's defaults
+ * on every fresh profile. The pref that used to control it, browser.tabs.firefox-view,
+ * still exists but is no longer read by anything, and browser.firefox-view.* holds
+ * only the tour state, a click counter and the virtual list. Hiding it is therefore a
+ * chrome-CSS job, and the pref keeps it a choice: set
+ * browser.uflinux.showFirefoxView to true and it is back, still removable by
+ * customising the toolbar if you want it gone again for one window set.
+ *
+ * The button is not merely hidden from view: display: none removes it from the tab
+ * strip's layout, so the first tab starts where the window edge is, which is the
+ * point of hiding it rather than making it invisible. Nothing else in the theme
+ * competes for its display property — the theme's only rule for this id repaints its
+ * icon (parts/icons.css, `list-style-image`) — so no specificity trick is needed
+ * beyond !important. */
+@media not -moz-pref("browser.uflinux.showFirefoxView") {
+  #firefox-view-button {
+    display: none !important;
+  }
+}
