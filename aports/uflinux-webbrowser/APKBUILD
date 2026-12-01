@@ -236,6 +236,7 @@ source="
 	patches/0110-uflinux-no-annoyances.patch
 	patches/0120-uflinux-system-dns.patch
 	patches/0130-uflinux-pip-off.patch
+	patches/0140-uflinux-gkcodecs-system-av1.patch
 	"
 
 # sha512sums for the four downloaded tarballs come from config/sources.lock.json
@@ -270,6 +271,7 @@ fa67bc3f95e3684c61aac347cdbfbf8019b5655057111c258918577194f891ba8fa4b8f9eee666e0
 75965dcc01b4cbeea8d2e8376e1815576063edb60093d5154ffc608eb358a7c32cf2c07e8bd8d6a3ae3c83cf28e9baaf86fd34b096d2a4b2eb6d1ce1684f4f8f  0110-uflinux-no-annoyances.patch
 2329b9664c827f5c44fe7cf3caf36cede1bfed040b202fb6a07fb4d6e012473b09a39a68935e3172d41364f26d9a5e799090d5d5d6f6c1a47147653dc5e397c6  0120-uflinux-system-dns.patch
 92a64e19d52ca6d58687a9663a22c46f79973f32972f8dd5a9b574238c8f997f7d80df06988be81360574d59466494b2c810b994c16dc5303955fe44b4302576  0130-uflinux-pip-off.patch
+5617a62e2297e8e9c4523f8e2512b0c065922abe7b45bb9b4a1c4cd21336dc77a77ec399b76199871e39e3f87c010dcd71f3530cd85b640f098f7a2483280cc6  0140-uflinux-gkcodecs-system-av1.patch
 "
 
 # abuild applies every patch listed in $source, in order, with `patch -p1`

@@ -1,0 +1,48 @@
+# Make libgkcodecs.so's exported-symbol list agree with what is in the library
+# when AV1 comes from the system.
+#
+# config/external/gkcodecs/gkcodecs.symbols names every libaom symbol
+# unconditionally, while config/external/moz.build leaves media/libaom out of
+# the build entirely under --with-system-av1. GNU ld treats a version script
+# that names an absent symbol as a warning, which is why Alpine's own build
+# never notices; ld.lld treats it as an error, and this recipe links with lld
+# (thin LTO and llvm-bolt both want it). Every aom_* and av1_* line then
+# becomes a link failure:
+#
+#   ld.lld: error: version script assignment of 'libgkcodecs.so' to symbol
+#   'aom_codec_av1_cx' failed: symbol not defined
+#
+# The file already carries the answer for libvpx, which is guarded by
+# MOZ_SYSTEM_LIBVPX - a define config/external/gkcodecs/moz.build sets from the
+# configure result. This does the same for AV1: the same option that drops the
+# sources drops the names, so the two cannot drift apart. Nothing is lost at
+# runtime: with a system aom those symbols were never in this library to
+# export, and the code that wants them is pointed at the system library by
+# MOZ_SYSTEM_LIBAOM_{CFLAGS,LIBS} (media/ffvpx/libavcodec/moz.build does
+# exactly that).
+#
+# Applies to 153.8.0esr. Upstream: the guard belongs in gkcodecs/moz.build and
+# gkcodecs.symbols; worth sending to firefox-builders.
+--- a/config/external/gkcodecs/gkcodecs.symbols
++++ b/config/external/gkcodecs/gkcodecs.symbols
+@@ -1,3 +1,4 @@
++#ifndef MOZ_SYSTEM_AV1
+ # libaom symbols
+ aom_codec_av1_cx
+ aom_codec_av1_dx
+@@ -51,6 +52,7 @@
+ av1_set_internal_size
+ av1_set_reference_enc
+ av1_use_as_reference
++#endif
+ # libogg symbols
+ ogg_calloc_func
+ ogg_free_func
+--- a/config/external/gkcodecs/moz.build
++++ b/config/external/gkcodecs/moz.build
+@@ -14,3 +14,5 @@
+ SYMBOLS_FILE = "gkcodecs.symbols"
+ if CONFIG["MOZ_SYSTEM_LIBVPX"]:
+     DEFINES["MOZ_SYSTEM_LIBVPX"] = True
++if CONFIG["MOZ_SYSTEM_AV1"]:
++    DEFINES["MOZ_SYSTEM_AV1"] = True

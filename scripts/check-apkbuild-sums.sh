@@ -144,12 +144,29 @@ for name in locals_:
         print(f"sha512sums lists {name}, but the aport has no such file")
         bad += 1
 
-if changed:
+# A source= entry with no line in sha512sums at all: usually a patch that was
+# just added. Only a local file can be summed here - a pinned tarball's digest
+# comes from the lock file, which is a human edit - so the local ones are what
+# --write appends, which is the half of `abuild checksum` that adding a file
+# needs. The rest is still reported.
+added = {}
+missing_file = []
+for name in sorted(sources - set(recorded) - set(expected)):
+    for cand in (name, os.path.join("patches", name)):
+        path = os.path.join(aport, cand)
+        if os.path.isfile(path):
+            added[name] = hashlib.sha512(open(path, "rb").read()).hexdigest()
+            break
+    else:
+        missing_file.append(name)
+
+if changed or (added and write_mode):
     # Rewrite only the lines whose file changed, in place, keeping the block's
     # own indentation and line endings: a --write run should produce a diff of
     # exactly the digests that moved.
     start, end = m.span(2)
     out = []
+    indent, eol = "\t", "\n"
     for line in text[start:end].splitlines(keepends=True):
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -157,24 +174,32 @@ if changed:
             continue
         _, _, fname = stripped.partition(" ")
         key = fname.strip().strip('"').strip("'")
+        indent = line[:len(line) - len(line.lstrip())]
+        eol = "\r\n" if line.endswith("\r\n") else "\n"
         if key in changed:
-            indent = line[:len(line) - len(line.lstrip())]
-            eol = "\r\n" if line.endswith("\r\n") else "\n"
             out.append(f"{indent}{changed[key]}  {key}{eol}")
         else:
             out.append(line)
+    for name, digest in sorted(added.items()):
+        out.append(f"{indent}{digest}  {name}{eol}")
     with open(apk_path, "w", newline="") as fh:
         fh.write(text[:start] + "".join(out) + text[end:])
-    print(f"check-apkbuild-sums: rewrote {len(changed)} local digest(s)")
+    print(f"check-apkbuild-sums: rewrote {len(changed)} and added {len(added)} "
+          f"local digest(s)")
 
 print(f"check-apkbuild-sums: {len(expected)} pinned tarball(s) and "
-      f"{len(locals_)} local file(s) verified")
+      f"{len(locals_) + len(added)} local file(s) verified")
 
 # Every entry in source= must have a sum, or abuild warns and the file is
-# unverified.
-for name in sorted(sources - set(recorded)):
-    print(f"source= entry has no sha512sums entry: {name}")
-    bad += 1
+# unverified. A pinned entry missing its line was reported above, and anything
+# --write just appended is by definition accounted for.
+for name in sorted(sources - set(recorded) - set(expected) - set(added if write_mode else ())):
+    if name in missing_file:
+        print(f"source= lists {name}, but the aport has no such file")
+        bad += 1
+    elif not write_mode:
+        print(f"source= entry has no sha512sums entry: {name}")
+        bad += 1
 if skipped:
     print(f"check-apkbuild-sums: not fetched by the APKBUILD: {', '.join(skipped)}")
 sys.exit(1 if bad else 0)

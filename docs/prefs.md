@@ -110,8 +110,20 @@ rather than quietly reintroducing an annoyance.
 | `0120-uflinux-system-dns` | `network.trr.default_provider_uri` is a static pref that lets TRRService auto-configure Cloudflare DoH; the patch deletes it, so nothing can reach a resolver the system does not know about. |
 | `0130-uflinux-pip-off` | the PiP UI: video toggle, urlbar button, keyboard shortcut. The PiP system add-on is built unconditionally and its entry points are build-graph and markup, not prefs. |
 
-There is no patch for the codec allow-list, and there was one. `0140-uflinux-vaapi-codecs`
-added a `media.ffmpeg.codec-filter.allow-list` string pref holding the shipped
+`0140-uflinux-gkcodecs-system-av1` is the odd one out: it removes nothing and is a
+build fix rather than a policy. `--with-system-av1` leaves `media/libaom` out of the
+build, while `config/external/gkcodecs/gkcodecs.symbols` still names every `aom_*`
+and `av1_*` symbol in its version script. GNU ld calls that a warning, which is why
+Alpine's own build never sees it; ld.lld calls it an error, and this recipe links
+with lld because thin LTO and llvm-bolt both want it. The patch guards the block with
+`MOZ_SYSTEM_AV1`, exactly as the file already guards the libvpx block with
+`MOZ_SYSTEM_LIBVPX`, and sets that define from the configure result the way the file
+already does for libvpx. Nothing is lost at runtime: with a system aom those symbols
+were never in the library to export.
+
+There is no patch for the codec allow-list, and there was one. The number is now
+reused, but `0140-uflinux-vaapi-codecs` once added a
+`media.ffmpeg.codec-filter.allow-list` string pref holding the shipped
 default, which reads correctly and does nothing: a WebExtension cannot read a
 Firefox preference, and the probe that decides the real answer is a C program with
 no pref service. The list now lives in exactly one place,

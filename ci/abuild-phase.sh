@@ -151,7 +151,25 @@ for phase in "$@"; do
 	#
 	# `set -f` is on, so the tree is found with find rather than a glob.
 	if [ "$phase" = prepare ] && [ "$rc" -eq 0 ]; then
-		src=$(find "$aport/src" -maxdepth 1 -type d -name 'firefox-*' -print -quit 2>/dev/null || true)
+		# Which of the unpacked directories is the browser. `-name 'firefox-*'
+		# -print -quit` was the first answer and it is wrong: the theme unpacks
+		# beside the source as firefox-gnome-theme-<commit>, matches the same
+		# name, and find reports entries in directory order rather than sorted,
+		# so the same recipe passed on one architecture and failed on another.
+		# The marker file is what makes a Firefox tree, so that is the question
+		# each candidate is asked. Globbed rather than found, and this is the one
+		# place the `set -f` above is lifted: a for-loop over find's output
+		# breaks on a space in a path, and a srcdir path has no business
+		# containing one but that is a rule about someone else's tooling.
+		src=
+		set +f
+		for candidate in "$aport"/src/*; do
+			if [ -f "$candidate/modules/libpref/init/StaticPrefList.yaml" ]; then
+				src=$candidate
+				break
+			fi
+		done
+		set -f
 		if [ -n "$src" ]; then
 			"$repo/scripts/check-prefs.sh" "$src" || {
 				echo "abuild-phase: vendored prefs or policies name things this Firefox does not define" >&2
