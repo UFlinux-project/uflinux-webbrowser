@@ -27,9 +27,10 @@ Makefile                       xpi packaging + probe/manifest install targets
 host/uflinux-codec-probe.c     the native probe (libdrm + libva + V4L2, no GLib)
 host/Makefile                  build / selftest / install
 host/native-manifest.json.in   native-messaging manifest template
+test/startup.js                background.js against stubbed WebExtension APIs
 ```
 
-Only the files above (minus `host/` and the Makefiles) go inside the xpi.
+Only the files above (minus `host/`, `test/` and the Makefiles) go inside the xpi.
 
 ## How the pieces talk to each other
 
@@ -50,7 +51,8 @@ sequenceDiagram
     P->>P: patched isTypeSupported / canPlayType / getCapabilities / SDP
 ```
 
-1. **Probe.** On startup `background.js` calls the native host with a 15 s ceiling.
+1. **Probe.** `background.js` asks the native host once per session start, with a
+   15 s ceiling (see [Startup and its cost](#startup-and-its-cost)).
    The host opens each DRM render node, initialises the matching `*_drv_video.so`,
    and queries VAAPI profiles/entrypoints; it also walks `/dev/video*` for mem2m
    devices and enumerates each one's **OUTPUT** queue for coded-format fourccs (that
@@ -59,17 +61,23 @@ sequenceDiagram
    machine needs: a timeout is not a neutral outcome, it means "no probe data", which
    denies every family that needs hardware. Any failure inside the probe degrades to
    an empty device list and exit 0 — the probe never breaks a browser session.
-2. **Fallback.** If the host is absent, times out, or answers with garbage, the
-   bundled `codecs.json` defaults are used (`source: "bundled"`). Families
+2. **Fallback, in order of trust.** The host is optional, so each session starts
+   with the best of what exists: this session's probe answer (`source: "native"`), the
+   last answer this machine gave, kept in `browser.storage.local` for a day
+   (`source: "snapshot"`), or the bundled `codecs.json` defaults
+   (`source: "bundled"`). Families
    flagged `allow_without_hardware` (VP8, Theora — always software-decodable)
-   stay allowed in every mode, so a failed probe can never break plain video.
+   stay allowed in every mode, so a failed probe can never break plain video. A probe
+   that is deliberately not run — "allow all codecs" is on, so nothing would be
+   filtered anyway — reports `source: "skipped"` with the reason, instead of letting
+   the options page imply the host failed.
 3. **Prefs.** The options page stores `allowAll` (the escape hatch) and
    per-family manual overrides in `browser.storage.local`. `computeEffective()`
    combines probe + defaults + overrides; `allowAll` short-circuits everything.
 4. **Crossing into the page.** Main-world content scripts have no `browser.*`
    access, so the bridge is `localStorage`, which is synchronous and available
    at `document_start`. The background writes key `uflinux.codecfilter.allow`
-   with `{"allow":[...],"allowAll":bool,"probedAt":N,"source":"native"|"bundled"|"none"}`
+   with `{"allow":[...],"allowAll":bool,"probedAt":N,"source":"native"|"snapshot"|"skipped"|"bundled"|"none"}`
    into every tab via `tabs.executeScript` (on startup, on `tabs.onUpdated`, and
    on each top-level `webRequest.onCompleted`), and `content/bootstrap.js`
    turns it into `window.__uflinuxCodecAllowList`. Three states, deliberately
@@ -120,6 +128,53 @@ only if *every* video codec in it is allowed), `vp09.00.10.08` profile extractio
 from the third field, and the `av01.00.04.0` profile byte. Prefix map:
 `avc1`/`avc3`→h264, `hev1`/`hvc1`→hevc, `vp08`→vp8, `vp09`→vp9 (+profile),
 `vp9`/`vp9.2`→vp9, `av01`→av01, `thea`→theora.
+
+## Startup and its cost
+
+What one session start does, in the order it does it:
+
+| step | cost |
+| --- | --- |
+| read `prefs` and the stored probe out of `browser.storage.local` | one storage read |
+| fetch `codecs.json` | one read of a file inside the add-on, memoised for the life of the worker |
+| publish an allow-list from the stored probe | no probe needed; this is what the session's first document sees |
+| spawn the native host, once | one fork, one pass over `/dev/dri` and `/dev/video*` |
+| write the allow-list into every open tab | one `tabs.executeScript` per tab, per frame |
+
+Three properties of that sequence are worth defending, and `test/startup.js`
+(`make check-startup`) is what defends them:
+
+* **One probe per start.** It used to be three. The script's own body,
+  `runtime.onStartup` and `runtime.onInstalled` each ran the whole path, each
+  re-fetching the catalogue, and only a shared in-flight promise hid the duplication —
+  and on an add-on update, where `onInstalled` forced, not even that. `onStartup` is
+  not observed any more: the script body *is* the startup hook, and a background
+  script is loaded once per session.
+* **The stored answer goes out first.** `snapshot` in `browser.storage.local` holds
+  the previous session's reply and is trusted for a day. Without it every cold start
+  spends its first seconds advertising the bundled defaults — which deny AV1 and HEVC
+  — on a machine that may have both, and a single-page app that loads inside that
+  window keeps the answer it got. A probe that fails with a snapshot in hand keeps the
+  snapshot and reports the failure, because the hardware has not changed since the
+  answer was taken.
+* **Do not ask what cannot matter.** With "allow all codecs" on, nothing is filtered,
+  so the host is not started until the option is turned off; the options page says
+  "Probe not run" and why rather than implying the host failed. An add-on update drops
+  the snapshot — a codec vocabulary that changed between versions is exactly what a
+  snapshot cannot survive — but does not re-probe, because the probe that already ran
+  used the new files.
+
+Each phase logs the milliseconds since the worker started to the add-on's own console,
+so "it is slow to start" is answerable from `about:debugging` instead of arguable.
+
+What is *not* startup work: `content/bootstrap.js` runs once per document per frame,
+which is what a per-document decision costs. It reads one `localStorage` key and parses
+one small object, and an idempotence flag keeps a re-injection from doing it twice.
+
+Finally, the browser's own startup cache has to be on for any of this to be cheap: it
+is what keeps the main-world scripts from being re-parsed per process.
+`aports/uflinux-webbrowser/mozconfig.in` used to pass `--disable-startupcache`; the
+comment there says why it no longer does.
 
 ## Threat model
 
@@ -224,8 +279,13 @@ to name `//usr/lib/…` for a while.)
 make xpi                     # -> ./codec-filter@uflinux.xpi
 make xpi OUT=$pkgdir/…/codec-filter@uflinux.xpi SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
 make check-xpi               # build + verify zip, MV2 manifest, id, member list,
-                             # webRequest permission vs world:MAIN, and the shipped
-                             # default allow-list vs codecs.json
+                             # webRequest permission vs world:MAIN, the shipped
+                             # default allow-list vs codecs.json, and the native host
+                             # name against what Firefox accepts and what the template
+                             # and the package say
+make check-startup           # background.js in a stubbed browser: one probe per
+                             # start, one catalogue read, and what a page is told
+                             # before the probe answers (needs node)
 make probe                   # delegates to host/Makefile
 make selftest-probe          # ./uflinux-codec-probe --selftest | python3 -m json.tool
 make install-probe    PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir
@@ -374,6 +434,9 @@ template — so the name can only drift by changing one of them and never buildi
 3. Open <https://webmproject.org/webm/vp9/> or YouTube and check the options page
    shows the probed device list and reports "Live probe from
    uflinux_codec_filter_host" — not "built-in defaults", which means step 2 failed.
+   "…from an earlier session" is fine and means the probe has not answered yet (or
+   failed this time, which the same line says); "Probe not run" is only right with
+   "allow all codecs" on.
 4. In the page console:
    `MediaSource.isTypeSupported('video/mp4; codecs="av01.00.05.00"')` should be
    `false` on a machine without AV1 decode, and

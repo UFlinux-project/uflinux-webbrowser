@@ -80,6 +80,12 @@
     var message;
     if (latest.source === "native") {
       message = "Live probe from uflinux_codec_filter_host";
+    } else if (latest.source === "snapshot") {
+      /* The host has not answered *this* session, or tried and failed: what is being
+       * filtered with is the last answer this machine gave, from the same hardware. */
+      message = "Last probe from uflinux_codec_filter_host, from an earlier session";
+    } else if (latest.source === "skipped") {
+      message = "Probe not run";
     } else if (latest.source === "bundled") {
       message = "Built-in defaults - the native probe host was unavailable";
     } else {
@@ -271,8 +277,7 @@
     return browser.runtime.sendMessage({
       type: "save-prefs",
       allowAll: el.allowAll.checked === true,
-      overrides: overrides,
-      keepProbe: true
+      overrides: overrides
     }).then(function (reply) {
       if (!reply || !reply.ok) {
         throw new Error((reply && reply.error) || "rejected");

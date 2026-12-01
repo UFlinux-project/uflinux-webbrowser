@@ -240,9 +240,29 @@ ac_add_options --disable-updater
 # Background tasks agent (Mozilla VPN/relay scheduling) — not wanted.
 ac_add_options --disable-backgroundtasks
 
-# Startup cache (JS byte-code cache built at first run): skip it so the profile
-# is pristine and there is no cache to invalidate across APK upgrades.
-ac_add_options --disable-startupcache
+# The startup cache is deliberately left ON, which is also the upstream default.
+# It used to be disabled here "so the profile is pristine and there is no cache to
+# invalidate across APK upgrades", and neither half of that reason holds:
+#
+#   * The cache is <profile>/startupCache/startupCache.8.little, inside a profile that
+#     Firefox creates itself on first run. What this package ships around the profile
+#     is distribution.ini, vendor-prefs.js and the launcher's theme seed, and
+#     none of that is touched by the cache. The flag therefore cannot keep a shipped
+#     profile pristine; it only decides whether the profile grows a cache directory
+#     later, which is what a cache is for.
+#   * An upgrade needs no invalidation from us either. This package ships
+#     --disable-updater, so an APK upgrade does swap the binary under a cache written
+#     by the previous one and nothing broadcasts startupcache-invalidate. That is
+#     fine: every entry is serialised byte-code carrying the engine's own XDR header,
+#     and an artefact that does not match this build is rejected and recompiled. A
+#     cache left over from another build costs one slow start, never wrong code.
+#
+# What the flag actually bought was therefore a slower start for everyone, on a
+# browser whose whole point is starting fast. It matters more here than upstream: the
+# codec filter runs at document_start in the main world of every frame, and a page's
+# first MSE call goes through a patched MediaSource that is otherwise re-parsed every
+# process. See extensions/codec-filter/README.md for what that add-on does at startup.
+ac_add_options --enable-startupcache
 
 # Don't create legacy (pre-74) profile migration artefacts.
 ac_add_options --disable-legacy-profile-creation

@@ -1,12 +1,16 @@
 # Packaging Makefile for the UFLinux codec-filter extension.
 #
-# Plain make + Info-ZIP + POSIX shell. No node and no build step: the
-# extension itself is already plain HTML/CSS/JS, so "building" it means
-# zipping a fixed set of files into a deterministic archive.
+# Plain make + Info-ZIP + POSIX shell. No build step: the extension itself is
+# already plain HTML/CSS/JS, so "building" it means zipping a fixed set of files
+# into a deterministic archive. `check-xpi` needs only python3; `check-startup`
+# is the one target that needs node, and nothing that builds or installs the
+# add-on runs it (the lint job does).
 #
 # Targets
 #   make xpi               build a deterministic codec-filter@uflinux.xpi
 #   make check-xpi         build it and verify the archive + manifest
+#   make check-startup     run the background script's startup behaviour against
+#                          stubbed WebExtension APIs (needs node)
 #   make probe             build the native probe (delegates to host/)
 #   make selftest-probe    compile and run the probe's --selftest
 #   make install-probe     install the probe binary
@@ -36,6 +40,7 @@ PROBE_PATH  ?= $(PREFIX)/bin/uflinux-codec-probe
 DEST        ?= /usr/lib/mozilla/native-messaging-hosts
 OUT         ?= $(CURDIR)/codec-filter@uflinux.xpi
 PYTHON      ?= python3
+NODE        ?= node
 MAKEFLAGS   += --no-print-directory
 
 EXT_ID    := codec-filter@uflinux
@@ -44,7 +49,8 @@ STAGE     := $(BUILD)/xpi-stage
 PROBE_DIR := host
 
 # Everything that belongs inside the xpi. host/ (the C probe and the native
-# manifest template) and this Makefile are packaging inputs, not content.
+# manifest template), test/ (the node harness) and this Makefile are packaging
+# inputs, not content.
 XPI_FILES := manifest.json codecs.json README.md background.js \
              content/bootstrap.js content/mediacapabilities.js content/sdp.js \
              options/options.html options/options.js
@@ -143,6 +149,16 @@ check-xpi: xpi
 	assert data['type']=='stdio', 'native manifest type %r is not stdio' % data['type']; \
 	assert '$(EXT_ID)' in data.get('allowed_extensions',[]), 'native manifest does not allow $(EXT_ID)'; \
 	print('ok: native host %s is named the same everywhere and Firefox would load it' % host)"
+
+# ----------------------------------------------------------- behaviour ------
+# What background.js does on a session start, against stubbed WebExtension APIs:
+# how many times the host is spawned, how often codecs.json is read, and what is
+# published before the probe answers. A missing node is an error rather than a
+# silent skip, because these are the checks no browser is going to run for us.
+check-startup:
+	@command -v $(NODE) >/dev/null 2>&1 || { \
+		echo "check-startup: $(NODE) not found; test/startup.js needs it" >&2; exit 1; }; \
+	$(NODE) test/startup.js
 
 # -------------------------------------------------------------- probe ------
 probe:

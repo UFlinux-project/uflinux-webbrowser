@@ -93,6 +93,13 @@ jobs:
         # mistake is a 30-second lint failure instead of a three-hour build that
         # produced a useless add-on.
         run: make -C extensions/codec-filter check-xpi
+      - name: codec-filter startup behaviour
+        # How many times a session start spawns the probe, and what a page is told
+        # before it answers. The probe is a forked process that opens every DRM node
+        # and the add-on used to start it three times per boot, so the count is a
+        # property worth pinning, and only a stubbed browser can observe it from a
+        # checkout. node comes from the validators step above.
+        run: make -C extensions/codec-filter check-startup
       - name: matrix and workflow agree
         run: |
           set -e

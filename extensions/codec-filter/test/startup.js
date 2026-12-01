@@ -1,0 +1,220 @@
+/*
+ * UFLinux codec filter - what a session start actually does.
+ *
+ * background.js has no runtime that can be run here, so this loads it into a vm
+ * context with the WebExtension APIs stubbed and counts the calls. What is pinned
+ * down is the number of times the host is spawned and codecs.json is read, because
+ * both used to happen three times per start: the script's own body, runtime.onStartup
+ * and runtime.onInstalled each ran the whole startup path, and each re-fetched the
+ * catalogue. A probe is a forked process that opens every DRM node, so "three" is not
+ * free, and on an add-on update the coalescing that hid it did not even apply.
+ *
+ * Everything else here is the part a stub can prove: the order the answers are
+ * published in (a snapshot from the last session has to reach the tabs before the
+ * probe answers, or the point of keeping one is lost), and that every failure path
+ * still produces an allow-list and an explanation rather than silence.
+ *
+ * Run with `make check-startup`, or node test/startup.js from this directory.
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const DIR = __dirname.replace(/\/test$/, "");
+const SRC = fs.readFileSync(path.join(DIR, "background.js"), "utf8");
+const CATALOGUE = JSON.parse(fs.readFileSync(path.join(DIR, "codecs.json"), "utf8"));
+
+const PROBE_OK = {
+  devices: [{ driver: "i965", node: "/dev/dri/renderD128" }],
+  codecs: { h264: true, vp8: true, "vp9.0": true, av01: true },
+  probed_at: 1796159000
+};
+const PROBE_FAIL = { devices: [], codecs: {}, probed_at: 1796159000, error: "no DRM render node" };
+const SNAPSHOT = { probed_at: 1796159000, devices: [{ driver: "i965" }], codecs: { h264: true, hevc: true } };
+
+function load(opts) {
+  const o = opts || {};
+  const env = {
+    native: 0,
+    catalogueFetches: 0,
+    writes: [],
+    onStartupListeners: 0,
+    storage: Object.assign({}, o.storage),
+    messageListeners: [],
+    installedListeners: []
+  };
+
+  const browser = {
+    storage: {
+      local: {
+        get: function (keys) {
+          const out = {};
+          for (const k of [].concat(keys)) {
+            if (k in env.storage) out[k] = env.storage[k];
+          }
+          return Promise.resolve(out);
+        },
+        set: function (obj) { Object.assign(env.storage, obj); return Promise.resolve(); },
+        remove: function (key) { delete env.storage[key]; return Promise.resolve(); }
+      }
+    },
+    runtime: {
+      getURL: (p) => "moz-extension://x/" + p,
+      sendNativeMessage: function (host) {
+        env.nativeHost = host;
+        env.native++;
+        return o.probeFails ? Promise.reject(new Error("Application not found"))
+          : Promise.resolve(o.reply === undefined ? PROBE_OK : o.reply);
+      },
+      onMessage: { addListener: (f) => env.messageListeners.push(f) },
+      onStartup: { addListener: () => { env.onStartupListeners++; } },
+      onInstalled: { addListener: (f) => env.installedListeners.push(f) }
+    },
+    tabs: {
+      query: () => Promise.resolve([{ id: 1 }, { id: 2 }]),
+      executeScript: function (tabId, details) {
+        const m = /localStorage\.setItem\("([^"]*)","((?:[^"\\]|\\.)*)"\)/.exec(details.code);
+        env.writes.push({ tab: tabId, payload: JSON.parse(JSON.parse('"' + m[2] + '"')) });
+        return Promise.resolve();
+      },
+      onUpdated: { addListener: () => {} }
+    },
+    webRequest: { onCompleted: { addListener: () => {} } }
+  };
+
+  const sandbox = {
+    browser: browser,
+    console: { log: (...a) => { if (process.env.VERBOSE) console.log(...a); } },
+    setTimeout: setTimeout,
+    clearTimeout: clearTimeout,
+    Date: Date,
+    JSON: JSON,
+    Promise: Promise,
+    Math: Math,
+    Array: Array,
+    Object: Object,
+    Number: Number,
+    String: String,
+    Error: Error,
+    isNaN: isNaN,
+    fetch: function () {
+      env.catalogueFetches++;
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve(o.catalogueGone ? { nope: 1 } : CATALOGUE)
+      });
+    }
+  };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(SRC, sandbox);
+  env.browser = browser;
+  return env;
+}
+
+async function settle() {
+  for (let i = 0; i < 40; i++) {
+    await new Promise((r) => setImmediate(r));
+  }
+}
+
+let failures = 0;
+function check(label, ok, detail) {
+  console.log((ok ? "ok   " : "FAIL ") + label + (ok || !detail ? "" : " -> " + JSON.stringify(detail)));
+  if (!ok) failures++;
+}
+function allowOf(env, index) {
+  const w = env.writes[index === undefined ? env.writes.length - 1 : index];
+  return w ? w.payload.allow : null;
+}
+function stateOf(env) {
+  return env.messageListeners[0]({ type: "get-state" }).then((r) => r.state);
+}
+
+(async function () {
+  // 1. Fresh profile: one probe, one catalogue read, defaults published.
+  let e = load({});
+  await settle();
+  check("fresh start probes exactly once", e.native === 1, e.native);
+  check("fresh start reads codecs.json exactly once", e.catalogueFetches === 1, e.catalogueFetches);
+  check("fresh start does not listen for onStartup", e.onStartupListeners === 0);
+  check("fresh start writes the allow-list to every open tab", e.writes.length === 2, e.writes.length);
+  const st = await stateOf(e);
+  check("fresh start reports source native", st.source === "native", st.source);
+  check("snapshot persisted for the next session", !!e.storage.snapshot, Object.keys(e.storage));
+
+  // 2. Snapshot present: published before the probe answers, and no second probe.
+  e = load({ storage: { snapshot: SNAPSHOT } });
+  await settle();
+  const snapshotWrite = allowOf(e, 0);
+  check("snapshot answer is the first thing published",
+    !!snapshotWrite && snapshotWrite.indexOf("hevc") !== -1 && snapshotWrite.indexOf("av01") === -1,
+    snapshotWrite);
+  check("snapshot start still probes exactly once", e.native === 1, e.native);
+  const after = allowOf(e);
+  check("probe answer replaces the snapshot answer",
+    !!after && after.indexOf("av01") !== -1 && after.indexOf("hevc") === -1, after);
+
+  // 3. allow-all on: no probe at all, and the reason is reported rather than hidden.
+  e = load({ storage: { prefs: { allowAll: true, overrides: {} } } });
+  await settle();
+  check("allow-all does not probe", e.native === 0, e.native);
+  const skipped = await stateOf(e);
+  check("allow-all reports source skipped", skipped.source === "skipped", skipped.source);
+  check("allow-all reports why", /allow/.test(skipped.error), skipped.error);
+  check("allow-all filters nothing", skipped.allow === null, skipped.allow);
+  await e.messageListeners[0]({ type: "save-prefs", allowAll: false, overrides: {} });
+  await settle();
+  check("turning allow-all off starts the probe", e.native === 1, e.native);
+  const afterAllowAll = await stateOf(e);
+  check("and the list is computed afterwards",
+    !!afterAllowAll.allow && afterAllowAll.allow.length > 0 && afterAllowAll.source === "native",
+    { source: afterAllowAll.source, allow: afterAllowAll.allow });
+
+  // 4. Host missing: bundled defaults, and the failure is visible.
+  e = load({ probeFails: true });
+  await settle();
+  const failed = await stateOf(e);
+  check("a missing host still probes once", e.native === 1, e.native);
+  check("a missing host falls back to the catalogue defaults",
+    !!failed.allow && failed.allow.indexOf("av01") === -1 && failed.allow.indexOf("h264") !== -1, failed.allow);
+  check("a missing host is reported", /Application not found/.test(failed.error), failed.error);
+
+  // 5. Host missing but a snapshot exists: keep the answer, say the probe failed.
+  e = load({ storage: { snapshot: SNAPSHOT }, reply: PROBE_FAIL });
+  await settle();
+  const kept = await stateOf(e);
+  check("a failed probe keeps the snapshot's answer",
+    !!kept.allow && kept.allow.indexOf("hevc") !== -1, kept.allow);
+  check("and reports this session's failure", /probe failed this session/.test(kept.error), kept.error);
+
+  // 6. Add-on update: no second probe, stale snapshot dropped.
+  e = load({ storage: { snapshot: SNAPSHOT }, reply: PROBE_FAIL });
+  await settle();
+  e.installedListeners[0]({ reason: "update" });
+  await settle();
+  check("an update does not probe again", e.native === 1, e.native);
+  const updated = await stateOf(e);
+  check("an update drops a snapshot the new version cannot trust",
+    !e.storage.snapshot && updated.source === "bundled" && updated.allow.indexOf("hevc") === -1,
+    { snapshot: e.storage.snapshot, source: updated.source, allow: updated.allow });
+
+  // 7. Explicit re-probe: exactly one more probe.
+  e = load({});
+  await settle();
+  await e.messageListeners[0]({ type: "re-probe" });
+  await settle();
+  check("re-probe spawns exactly one more probe", e.native === 2, e.native);
+
+  // 8. A broken catalogue is fetched once, not once per save.
+  e = load({ catalogueGone: true });
+  await settle();
+  await e.messageListeners[0]({ type: "save-prefs", allowAll: false, overrides: { av01: true } });
+  await settle();
+  check("codecs.json is not re-fetched on save", e.catalogueFetches === 1, e.catalogueFetches);
+  const broken = await stateOf(e);
+  check("a broken catalogue still yields a list", broken.allow.length > 0 && broken.source === "none", broken.source);
+
+  console.log(failures === 0 ? "\nall harness checks passed" : "\n" + failures + " harness check(s) failed");
+  process.exit(failures === 0 ? 0 : 1);
+})();
