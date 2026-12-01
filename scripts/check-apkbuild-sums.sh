@@ -12,10 +12,11 @@
 # Exit status is non-zero on any mismatch or missing entry.
 #
 # --write rewrites the digests of the *local* entries (patches, prefs, the
-# launcher) in place, which is what `abuild checksum` does; the pinned tarballs
-# are never rewritten from here, because their sums come from the lock file and
-# the lock file is what a human bumps. Useful after editing a patch, on a machine
-# with no Alpine.
+# launcher) and keeps the block in the order of source=, which is what `abuild
+# checksum` produces and what abuild requires: it pairs the two lists by
+# position. The pinned tarballs are never rewritten from here, because their sums
+# come from the lock file and the lock file is what a human bumps. Useful after
+# editing a patch, on a machine with no Alpine.
 
 set -eu
 
@@ -45,12 +46,17 @@ if not m:
 if not m:
     sys.exit("check-apkbuild-sums: APKBUILD has no sha512sums block")
 recorded = {}
-for line in m.group(2).splitlines():
-    line = line.strip()
-    if not line or line.startswith("#"):
+recorded_lines = {}
+recorded_order = []
+for line in m.group(2).splitlines(keepends=True):
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#"):
         continue
-    digest, _, name = line.partition(" ")
-    recorded[name.strip().strip('"').strip("'")] = digest.lower()
+    digest, _, name = stripped.partition(" ")
+    name = name.strip().strip('"').strip("'")
+    recorded[name] = digest.lower()
+    recorded_lines[name] = line
+    recorded_order.append(name)
 
 # The source= block, as a set of distfile names (the left side of `name::url`,
 # or the basename for a bare url).
@@ -58,11 +64,15 @@ ms = re.search(r'^source=([\'"])(.*?)^[ \t]*\1$', text, re.M | re.S)
 if not ms:
     sys.exit("check-apkbuild-sums: APKBUILD has no source block")
 sources = set()
+source_order = []
 for line in ms.group(2).splitlines():
     line = line.strip().strip('"').strip("'")
     if not line or line.startswith("#"):
         continue
-    sources.add(line.split("::")[0].split("/")[-1])
+    name = line.split("::")[0].split("/")[-1]
+    sources.add(name)
+    if name not in source_order:
+        source_order.append(name)
 
 bad = 0
 
@@ -90,11 +100,46 @@ probe = subprocess.run(
 if probe.returncode != 0:
     sys.exit("check-apkbuild-sums: the APKBUILD does not source cleanly "
              "(abuild would fail the same way):\n" + probe.stderr.strip())
-evaluated = {line.split("::")[0].split("/")[-1]
-             for line in probe.stdout.split("\n") if line.strip()}
+evaluated = set()
+probe_order = []
+for line in probe.stdout.split("\n"):
+    name = line.split("::")[0].split("/")[-1].strip()
+    if not name:
+        continue
+    evaluated.add(name)
+    if name not in probe_order:
+        probe_order.append(name)
 for name in sorted(evaluated ^ sources):
     print(f"source= evaluates differently than it reads: {name}")
     bad += 1
+
+# The order of the two lists, not just their contents.
+#
+# abuild's default_fetch() walks $source and consumes one digest from
+# $sha512sums per entry: the lists are paired *by position*, and it also dies
+# unless the counts agree. A block that is complete and correct but merely
+# reordered therefore passes every name-based check in this script and fails in
+# the build job on whichever file lands in the wrong slot - which is what happened
+# to the revision that added uflinux-chrome.css: --write appended its digest at the
+# end of the block, the source list puts it third among the local files, and the
+# build died comparing distribution.ini's digest against our stylesheet.
+wanted_order = probe_order or source_order
+fixing = ", rewriting the block in source order" if write_mode else ""
+if len(recorded_order) != len(wanted_order):
+    print(f"sha512sums has {len(recorded_order)} entries for "
+          f"{len(wanted_order)} source entries; abuild requires the same"
+          f" number{fixing}")
+    if not write_mode:
+        bad += 1
+else:
+    for pos, (have, want) in enumerate(zip(recorded_order, wanted_order)):
+        if have != want:
+            print(f"sha512sums entry {pos + 1} is for {have}, but source= entry "
+                  f"{pos + 1} is {want}: abuild pairs the two lists by position, "
+                  "so a reordered block verifies the wrong file")
+            if not write_mode:
+                bad += 1
+            break
 
 # Entries that are upstream tarballs, i.e. everything with a url+sha512 pair.
 # A pinned entry the APKBUILD does not download (the LLVM source, which only CI
@@ -160,32 +205,39 @@ for name in sorted(sources - set(recorded) - set(expected)):
     else:
         missing_file.append(name)
 
-if changed or (added and write_mode):
-    # Rewrite only the lines whose file changed, in place, keeping the block's
-    # own indentation and line endings: a --write run should produce a diff of
-    # exactly the digests that moved.
+misordered = recorded_order != wanted_order
+if write_mode and (changed or added or misordered):
+    # Rebuild the block in source order, keeping each surviving line's own text.
+    # The order is part of the block's correctness, not a style choice: abuild
+    # pairs the two lists by position. Appending a new digest, which is what
+    # `abuild checksum` does and what this script used to do, leaves the next
+    # build hashing the wrong file and reporting it as a corrupt source.
+    digests = dict(recorded)
+    digests.update(expected)
+    digests.update(changed)
+    digests.update(added)
     start, end = m.span(2)
-    out = []
+    block = text[start:end]
+    lead = block[:len(block) - len(block.lstrip("\n"))]
     indent, eol = "\t", "\n"
-    for line in text[start:end].splitlines(keepends=True):
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            out.append(line)
-            continue
-        _, _, fname = stripped.partition(" ")
-        key = fname.strip().strip('"').strip("'")
+    for line in recorded_lines.values():
         indent = line[:len(line) - len(line.lstrip())]
         eol = "\r\n" if line.endswith("\r\n") else "\n"
-        if key in changed:
-            out.append(f"{indent}{changed[key]}  {key}{eol}")
+        break
+    out = [lead]
+    for name in wanted_order:
+        if name in changed:
+            out.append(f"{indent}{changed[name]}  {name}{eol}")
+        elif name in recorded_lines:
+            out.append(recorded_lines[name])
         else:
-            out.append(line)
-    for name, digest in sorted(added.items()):
-        out.append(f"{indent}{digest}  {name}{eol}")
+            out.append(f"{indent}{digests[name]}  {name}{eol}")
+    text = text[:start] + "".join(out) + text[end:]
     with open(apk_path, "w", newline="") as fh:
-        fh.write(text[:start] + "".join(out) + text[end:])
+        fh.write(text)
     print(f"check-apkbuild-sums: rewrote {len(changed)} and added {len(added)} "
-          f"local digest(s)")
+          f"local digest(s)"
+          + (", in source order" if misordered else ""))
 
 print(f"check-apkbuild-sums: {len(expected)} pinned tarball(s) and "
       f"{len(locals_) + len(added)} local file(s) verified")

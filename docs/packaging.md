@@ -48,6 +48,26 @@ a tag: see the `$comment` on that entry in `config/sources.lock.json`.
 | `ci/` | builder `Containerfile`, container wrapper, phase runner |
 | `scripts/` | fetch, build, sign, verify and matrix helpers |
 
+## Digests
+
+Every entry in `source=` is verified. The pinned tarballs take their digests from
+`config/sources.lock.json`, which is what a version bump edits; the local files
+(patches, prefs, the launcher, the chrome stylesheet) are summed from the tree by
+`scripts/check-apkbuild-sums.sh --write`, which is the half of `abuild checksum`
+that works without Alpine. The script checks the two against each other so a bump
+that moves one and not the other fails in the `sources` job rather than in a build
+job after the container has been pulled.
+
+One rule there is not obvious and cost a release attempt: **abuild pairs `source=`
+with `sha512sums=` by position, not by name.** `default_fetch()` walks the source
+list and consumes one digest per entry, so a block that is complete and correct but
+merely reordered verifies the wrong file, and says so with the words "Use 'abuild
+checksum'". Appending a new digest at the end of the block — what `abuild checksum`
+itself does, and what this script used to do — is therefore only safe when the new
+file is also last in `source=`. The block is kept in source order, and the script
+reports the first position where the two lists disagree, which is the same thing
+abuild discovers.
+
 ## Packages produced
 
 | package | contents |
