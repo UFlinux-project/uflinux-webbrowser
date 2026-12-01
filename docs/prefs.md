@@ -130,6 +130,13 @@ no pref service. The list now lives in exactly one place,
 `extensions/codec-filter/codecs.json`, with the content script's fallback derived
 from it and `make check-xpi` asserting the two agree.
 
+Two things about that add-on are known and carried rather than fixed, because each
+is one line and a rebuild of this recipe is two hours per architecture: the manifest
+declares `browserSettings`, which no shipped script references, and the installed
+native-messaging manifest still carries the template's `_comment`, which describes a
+path substitution that has already happened. Both belong to the next ESR point
+release, where CI runs over them anyway.
+
 The remaining eleven patches (`abseil-cpp.patch`, `fix-rust-target.patch`,
 `lfs64.patch`, `musl-no-linux-prctl.patch`, `rust-lto-thin.patch`,
 `sandbox-sched_setscheduler.patch`, `sqlite-ppc.patch`, `wasip1.patch`, …) are
