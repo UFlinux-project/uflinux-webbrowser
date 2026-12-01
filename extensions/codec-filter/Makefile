@@ -11,6 +11,8 @@
 #   make check-xpi         build it and verify the archive + manifest
 #   make check-startup     run the background script's startup behaviour against
 #                          stubbed WebExtension APIs (needs node)
+#   make check-fallback    run the playback monitor's software-fallback decisions
+#                          against a stubbed DOM (needs node)
 #   make probe             build the native probe (delegates to host/)
 #   make selftest-probe    compile and run the probe's --selftest
 #   make install-probe     install the probe binary
@@ -53,6 +55,7 @@ PROBE_DIR := host
 # inputs, not content.
 XPI_FILES := manifest.json codecs.json README.md background.js \
              content/bootstrap.js content/mediacapabilities.js content/sdp.js \
+             content/playback.js content/fallback-relay.js \
              options/options.html options/options.js
 
 all: xpi
@@ -149,6 +152,26 @@ check-xpi: xpi
 	assert data['type']=='stdio', 'native manifest type %r is not stdio' % data['type']; \
 	assert '$(EXT_ID)' in data.get('allowed_extensions',[]), 'native manifest does not allow $(EXT_ID)'; \
 	print('ok: native host %s is named the same everywhere and Firefox would load it' % host)"
+	# Two more mistakes that are invisible at runtime: a content script the manifest
+	# names but the archive does not carry (the add-on installs, looks enabled, and
+	# that piece never runs), and the localStorage key drifting apart between the
+	# bootstrap that reads it and the playback monitor that writes a fallback into
+	# it, which would leave a fallback writing a key nobody on the other end looks
+	# at. Both worlds have to be present too: the monitor cannot reach browser.* and
+	# the relay cannot see the page's answers, so either one alone filters nothing.
+	@$(PYTHON) -c "import json,re,zipfile; \
+	z=zipfile.ZipFile('$(OUT)'); \
+	names=set(z.namelist()); \
+	m=json.loads(z.read('manifest.json')); \
+	scripts=[js for cs in m['content_scripts'] for js in cs['js']]; \
+	missing=[s for s in scripts if s not in names]; \
+	assert not missing, 'manifest content scripts missing from the archive: %s' % missing; \
+	found=[re.search(r'STORAGE_KEY = \"([^\"]+)\"', z.read(f).decode('utf-8')) for f in ('content/bootstrap.js','content/playback.js')]; \
+	assert all(found), 'STORAGE_KEY constant not found in both content/bootstrap.js and content/playback.js'; \
+	assert len(set(g.group(1) for g in found))==1, 'the bootstrap and the playback monitor disagree about the localStorage key'; \
+	worlds=set(cs.get('world','ISOLATED') for cs in m['content_scripts']); \
+	assert worlds==set(['MAIN','ISOLATED']), 'the fallback needs a MAIN-world monitor and an ISOLATED-world uplink, got %s' % sorted(worlds); \
+	print('ok: %d content scripts ship across %s, and the localStorage key agrees' % (len(scripts), '/'.join(sorted(worlds))))"
 
 # ----------------------------------------------------------- behaviour ------
 # What background.js does on a session start, against stubbed WebExtension APIs:
@@ -159,6 +182,18 @@ check-startup:
 	@command -v $(NODE) >/dev/null 2>&1 || { \
 		echo "check-startup: $(NODE) not found; test/startup.js needs it" >&2; exit 1; }; \
 	$(NODE) test/startup.js
+
+# ------------------------------------------------------------- fallback ------
+# What content/playback.js does when a player fails, against a stubbed DOM: which
+# failures it reacts to and which it deliberately leaves alone (a hidden document, a
+# network error, a DRM session, an unrendered preview), that it widens a codec list
+# at most once per element, and that it asks for a reload at most once. A fallback
+# that misfires is worse than no fallback at all, because the symptom the user sees
+# is a page reloading for a reason nothing in the interface explains.
+check-fallback:
+	@command -v $(NODE) >/dev/null 2>&1 || { \
+		echo "check-fallback: $(NODE) not found; test/fallback.js needs it" >&2; exit 1; }; \
+	$(NODE) test/fallback.js
 
 # -------------------------------------------------------------- probe ------
 probe:
@@ -184,4 +219,5 @@ clean:
 	rm -rf $(BUILD)
 	rm -f $(OUT)
 
-.PHONY: all xpi check-xpi probe selftest-probe install-probe install-manifest clean
+.PHONY: all xpi check-xpi check-startup check-fallback probe selftest-probe \
+	install-probe install-manifest clean

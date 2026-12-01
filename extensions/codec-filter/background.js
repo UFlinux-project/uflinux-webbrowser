@@ -7,6 +7,9 @@
  *      catalogue (codecs.json) into an "effective allow-list".
  *   3. Mirror that list into every tab's localStorage under LOCAL_KEY, where the
  *      MAIN-world bootstrap script can read it synchronously.
+ *   4. Keep the software fallbacks: when a page reports that it could not play
+ *      something with that list and the codec it wanted is one Firefox itself
+ *      claims to decode, give it back for that origin and say so.
  *
  * The native host is optional: a machine without the uflinux-webbrowser-codec-filter
  * subpackage must still browse, so every failure path here degrades to the bundled
@@ -39,6 +42,28 @@ var LOCAL_KEY = "uflinux.codecfilter.allow";
  * probe runs at every startup anyway, so this is only ever a stopgap. */
 var SNAPSHOT = "snapshot";
 var SNAPSHOT_MAX_AGE_S = 86400;
+/*
+ * Origins that failed to play something with the filtered list and were given back a
+ * codec Firefox itself said it could decode. Keyed by origin rather than global on
+ * purpose: "youtube.com needs software AV1" is a fact about youtube.com, and a
+ * fallback that applied everywhere is a filter that has quietly stopped being one.
+ * It travels to the pages inside the same localStorage payload as the allow-list,
+ * because that is the one channel a document_start script can read synchronously.
+ */
+var RELAX = "relax";
+var RELAX_MAX_AGE_S = 1209600; // two weeks: long enough to stop paying for the same failure every session
+var RELAX_MAX_ATTEMPTS = 3;    // after this the origin is left alone, widened but not retried
+
+/* strict: never react to a failing player. adaptive: the default, react once per
+ * site. unrestricted: the old "allow all codecs" escape hatch, which is what an
+ * existing stored `allowAll: true` means. */
+var MODES = ["strict", "adaptive", "unrestricted"];
+
+/* Tabs that have already been reloaded to let a widened list take effect, keyed
+ * "<tabId>|<origin>". In memory only, and deliberately not in storage: the point is
+ * that one reload is enough to prove whether the fallback worked, and a guard that
+ * survived a restart would let a site fail once per browser session forever. */
+var reloadGuard = {};
 
 /*
  * Ceiling on one probe, not an expected duration: the host writes its reply as soon
@@ -59,6 +84,7 @@ var ALWAYS_OK_FALLBACK = ["vp8", "theora"];
 var state = {
   allow: null, // null => do not filter
   allowAll: false,
+  mode: "adaptive",
   probedAt: 0,
   source: "none", // "native" | "snapshot" | "bundled" | "skipped" | "none"
   devices: [],
@@ -72,8 +98,12 @@ var state = {
  * startup() before anything computes an allow-list; `cataloguePromise` is memoised
  * because a save from the options page used to re-fetch codecs.json, which is a file
  * inside the add-on and cannot change while it runs. */
-var prefs = { allowAll: false, overrides: {} };
+var prefs = { mode: "adaptive", allowAll: false, overrides: {} };
 var cataloguePromise = null;
+
+/* origin -> {families, reason, at, until, attempts}. The software fallbacks this
+ * machine has earned; see RELAX above for why it is per-origin. */
+var relaxations = {};
 
 /* What the allow-list is currently computed from: this session's probe reply, or a
  * snapshot from the last one. Also the "we already have hardware data" test, which
@@ -196,10 +226,226 @@ function probeHost() {
 
 function normalisePrefs(stored) {
   var p = (stored && typeof stored === "object") ? stored : {};
+  /* An older stored prefs object has `allowAll` and no `mode`; a hand-edited one can
+   * have a mode that is not one of the three. Both have to land somewhere sane,
+   * because every other decision in this file reads `allowAll` off the result. */
+  var mode = MODES.indexOf(p.mode) !== -1
+    ? p.mode
+    : (p.allowAll === true ? "unrestricted" : "adaptive");
   return {
-    allowAll: p.allowAll === true,
+    mode: mode,
+    allowAll: mode === "unrestricted",
     overrides: (p.overrides && typeof p.overrides === "object") ? p.overrides : {}
   };
+}
+
+/* ------------------------------------------------------------------- fallbacks */
+
+/* Family names this add-on knows. A relaxation is only ever stored for one of them:
+ * a page (or a forged message) that asks for "av99" gets nothing, rather than a
+ * family name the content scripts have no parser for. */
+function knownFamilies(catalogue) {
+  var source = Array.isArray(state.families) ? state.families : [];
+  if (catalogue && Array.isArray(catalogue.families)) {
+    source = catalogue.families; // Startup runs before state.families is filled.
+  }
+  var names = [];
+  for (var i = 0; i < source.length; i++) {
+    if (source[i] && typeof source[i].family === "string") {
+      names.push(source[i].family);
+    }
+  }
+  if (names.length) {
+    return names;
+  }
+  return ["h264", "vp8", "vp9.0", "vp9.1", "vp9.2", "av01", "hevc", "theora"];
+}
+
+function originOf(url) {
+  var match = /^(?:https?|wss?|file|moz-extension):\/\/[^\/]*/i.exec(String(url || ""));
+  return match ? match[0] : "";
+}
+
+function normaliseRelaxations(stored, catalogue) {
+  var out = {};
+  if (!stored || typeof stored !== "object") {
+    return out;
+  }
+  var now = nowSeconds();
+  var known = knownFamilies(catalogue);
+  for (var origin in stored) {
+    if (!Object.prototype.hasOwnProperty.call(stored, origin)) {
+      continue;
+    }
+    var entry = stored[origin];
+    if (!entry || typeof entry !== "object" || !Array.isArray(entry.families)) {
+      continue;
+    }
+    var until = Number(entry.until) || 0;
+    if (!(until > now)) {
+      continue; // Expired, or a value that never said when it ends.
+    }
+    var families = [];
+    for (var i = 0; i < entry.families.length; i++) {
+      var family = entry.families[i];
+      if (typeof family === "string" && known.indexOf(family) !== -1 &&
+          families.indexOf(family) === -1) {
+        families.push(family);
+      }
+    }
+    if (!families.length) {
+      continue;
+    }
+    out[origin] = {
+      families: families,
+      reason: String(entry.reason || ""),
+      at: Number(entry.at) || 0,
+      until: until,
+      attempts: Math.min(Number(entry.attempts) || 1, RELAX_MAX_ATTEMPTS)
+    };
+  }
+  return out;
+}
+
+/* What a page is told about fallbacks: the live set, with anything expired gone. */
+function liveRelaxations() {
+  var now = nowSeconds();
+  var out = {};
+  var dirty = false;
+  for (var origin in relaxations) {
+    if (!Object.prototype.hasOwnProperty.call(relaxations, origin)) {
+      continue;
+    }
+    if (relaxations[origin].until > now) {
+      out[origin] = relaxations[origin];
+    } else {
+      dirty = true;
+    }
+  }
+  if (dirty) {
+    // Pruning has to reach storage too, or a site that failed once is exempt forever.
+    browser.storage.local.set(makeEntry(RELAX, out)).catch(function () {
+      return null;
+    });
+  }
+  return out;
+}
+
+/*
+ * One page failed with the filtered list. Record what the platform said it could
+ * decode, so the next document from this origin is filtered with that back in.
+ *
+ * `attempts` counts every report, including one that added nothing new: a site that
+ * was given AV1 back and still cannot play has now proven the fallback did not help,
+ * and the third report stops both the widening and the reloading. Without that the
+ * adaptive mode would be a mechanism that retries the same failure once per page
+ * view, forever.
+ */
+function recordRelaxation(origin, families, reason) {
+  var known = knownFamilies();
+  var entry = Object.prototype.hasOwnProperty.call(relaxations, origin)
+    ? relaxations[origin]
+    : null;
+  if (!entry) {
+    entry = { families: [], reason: "", at: 0, until: 0, attempts: 0 };
+    relaxations[origin] = entry;
+  }
+  if (entry.attempts >= RELAX_MAX_ATTEMPTS) {
+    return { accepted: false, families: entry.families, attempts: entry.attempts };
+  }
+  var added = [];
+  var list = Array.isArray(families) ? families : [];
+  for (var i = 0; i < list.length; i++) {
+    var family = list[i];
+    if (typeof family !== "string" || known.indexOf(family) === -1) {
+      continue;
+    }
+    if (entry.families.indexOf(family) === -1) {
+      entry.families.push(family);
+      added.push(family);
+    }
+  }
+  if (!entry.families.length) {
+    delete relaxations[origin]; // Nothing recognisable: do not keep an empty entry.
+    return { accepted: false, families: [], attempts: entry.attempts };
+  }
+  entry.attempts = Math.min(entry.attempts + 1, RELAX_MAX_ATTEMPTS);
+  entry.reason = String(reason || "");
+  entry.at = nowSeconds();
+  entry.until = entry.at + RELAX_MAX_AGE_S;
+  return {
+    accepted: true,
+    added: added,
+    families: entry.families,
+    attempts: entry.attempts,
+    exhausted: entry.attempts >= RELAX_MAX_ATTEMPTS
+  };
+}
+
+function clearRelaxations() {
+  relaxations = {};
+  reloadGuard = {};
+  return browser.storage.local.remove(RELAX).catch(function () {
+    return null;
+  });
+}
+
+/* A reload is the only thing that reliably makes an MSE player ask again, and it is
+ * also the only part of this feature a user can notice, so it is allowed exactly once
+ * per tab per origin and only where a fallback was actually recorded. */
+function requestReload(tabId, origin) {
+  if (prefs.mode !== "adaptive") {
+    return { reloaded: false, ignored: "mode" };
+  }
+  if (typeof tabId !== "number" || !origin) {
+    return { reloaded: false, ignored: "no tab" };
+  }
+  if (!Object.prototype.hasOwnProperty.call(relaxations, origin)) {
+    return { reloaded: false, ignored: "no fallback for this site" };
+  }
+  var key = tabId + "|" + origin;
+  if (reloadGuard[key]) {
+    return { reloaded: false, ignored: "already reloaded once in this tab" };
+  }
+  if (!browser.tabs || !browser.tabs.reload) {
+    return { reloaded: false, ignored: "no tabs API" };
+  }
+  reloadGuard[key] = true;
+  log("reloading tab", tabId, "once, so the widened codec list takes effect");
+  return Promise.resolve(browser.tabs.reload(tabId)).then(function () {
+    return { reloaded: true };
+  }, function (err) {
+    delete reloadGuard[key];
+    return { reloaded: false, ignored: String((err && err.message) || err) };
+  });
+}
+
+/* One global badge, not a per-tab one: what it says is "this add-on gave a site
+ * something back", which is a property of the session, and a per-tab badge can go
+ * stale in three ways (a reload, a navigation, a mode change) that all have to be
+ * chased to keep it honest. It is here so that a tab which reloaded itself has an
+ * explanation the user can find without opening a console. */
+function updateBadge() {
+  if (!browser.browserAction || typeof browser.browserAction.setBadgeText !== "function") {
+    return;
+  }
+  var on = prefs.mode === "adaptive" &&
+    Object.keys(liveRelaxations()).length > 0;
+  try {
+    browser.browserAction.setBadgeText({ text: on ? "SW" : "" });
+    if (on && typeof browser.browserAction.setBadgeBackgroundColor === "function") {
+      browser.browserAction.setBadgeBackgroundColor({ color: "#b4690e" });
+    }
+    if (typeof browser.browserAction.setTitle === "function") {
+      browser.browserAction.setTitle({
+        title: on
+          ? "UFLinux Codec Filter - software decoding enabled for at least one site"
+          : "UFLinux Codec Filter"
+      });
+    }
+  } catch (err) {
+    // A badge is never worth breaking the pipeline over.
+  }
 }
 
 /*
@@ -263,6 +509,7 @@ function computeEffective(catalogue, probe, prefs) {
 function applyProbeResult(result, source, keepError) {
   return getCatalogue().then(function (catalogue) {
     state.allowAll = prefs.allowAll === true;
+    state.mode = prefs.mode;
     state.overrides = prefs.overrides;
 
     if (!catalogue) {
@@ -365,6 +612,7 @@ function dropSnapshot() {
 
 function publishToLocal() {
   var payload = currentPayload();
+  updateBadge();
   return browser.storage.local.set(makeEntry(PROBE_CACHE, {
     at: state.probedAt,
     source: state.source,
@@ -372,7 +620,9 @@ function publishToLocal() {
     codecs: state.codecs || {},
     error: state.error,
     allow: state.allow,
-    allowAll: state.allowAll
+    allowAll: state.allowAll,
+    mode: state.mode,
+    relaxed: payload.relaxed
   })).then(function () {
     return writeLocalToAllTabs(payload);
   });
@@ -408,11 +658,17 @@ function writeLocalToTab(tabId) {
 }
 
 function currentPayload() {
+  /* Strict mode sends an empty relaxation map rather than a filtered one: a stored
+   * fallback the user has just switched off must not keep reaching pages, and one
+   * decision point here is what keeps `mode` and `relaxed` from ever disagreeing
+   * inside a single payload. */
   return {
     allow: state.allow,
     allowAll: state.allowAll,
+    mode: state.mode,
     probedAt: state.probedAt,
-    source: state.source
+    source: state.source,
+    relaxed: state.mode === "adaptive" ? liveRelaxations() : {}
   };
 }
 
@@ -459,12 +715,16 @@ function writeLocalToAllTabs(payload) {
 function startup() {
   phase("worker started");
   return Promise.all([
-    browser.storage.local.get([PREFS, SNAPSHOT]),
+    browser.storage.local.get([PREFS, SNAPSHOT, RELAX]),
     getCatalogue()
   ]).then(
     function (results) {
       var stored = results[0] || {};
       prefs = normalisePrefs(stored[PREFS]);
+      /* Before the first allow-list is published: a page that loads in the first
+       * second of a session has to be filtered with the fallbacks it has already
+       * earned, or every session starts by paying for the same failure again. */
+      relaxations = normaliseRelaxations(stored[RELAX], results[1]);
       phase("storage read");
 
       /* A snapshot first, before the probe: the point is that the first document of
@@ -534,13 +794,15 @@ function onMessage(message, sender) {
       state: {
         allow: state.allow,
         allowAll: state.allowAll,
+        mode: state.mode,
         probedAt: state.probedAt,
         source: state.source,
         error: state.error,
         devices: state.devices,
         codecs: state.codecs || {},
         families: state.families,
-        overrides: state.overrides
+        overrides: state.overrides,
+        relax: liveRelaxations()
       }
     });
   }
@@ -559,13 +821,74 @@ function onMessage(message, sender) {
 
   if (type === "save-prefs") {
     prefs = normalisePrefs({
+      mode: message.mode,
       allowAll: message.allowAll === true,
       overrides: message.overrides || {}
     });
     return browser.storage.local.set(makeEntry(PREFS, prefs)).then(function () {
       return refreshAfterPrefsChange();
     }).then(function () {
-      return { ok: true, allow: state.allow, allowAll: state.allowAll };
+      return { ok: true, allow: state.allow, allowAll: state.allowAll, mode: state.mode };
+    });
+  }
+
+  /*
+   * A page failed to play something and the monitor in its document worked out that
+   * the codec it needed was one we hid. The document has already widened its own
+   * copy of the allow-list; what it cannot do from the page's realm is remember, so
+   * this is where the decision becomes per-origin state and reaches the other tabs.
+   */
+  if (type === "playback-fallback") {
+    var origin = sender && typeof sender.url === "string" ? originOf(sender.url) : "";
+    var tab = sender && sender.tab;
+    if (prefs.mode !== "adaptive") {
+      return Promise.resolve({ ok: true, accepted: false, ignored: "mode" });
+    }
+    if (!origin) {
+      return Promise.resolve({ ok: true, accepted: false, ignored: "no usable origin" });
+    }
+    var outcome = recordRelaxation(origin, message.families, message.reason);
+    var reply = {
+      ok: true,
+      accepted: outcome.accepted,
+      families: outcome.families,
+      attempts: outcome.attempts
+    };
+    if (!outcome.accepted) {
+      return Promise.resolve(reply);
+    }
+    log("software fallback for", origin, ":", outcome.families.join(", "),
+      "(" + (message.reason || "unspecified") + ")");
+    return browser.storage.local.set(makeEntry(RELAX, relaxations)).then(
+      function () {
+        return publishToLocal();
+      },
+      function (err) {
+        log("fallback not persisted:", err && err.message);
+        return publishToLocal();
+      }
+    ).then(function () {
+      if (outcome.exhausted && tab && typeof tab.id === "number") {
+        /* The widened list stays - the platform can decode those codecs, so keeping
+         * them advertised costs nothing - but this site has now failed with them
+         * twice, and a third reload would be the extension retrying its own guess. */
+        reloadGuard[tab.id + "|" + origin] = true;
+      }
+      return reply;
+    });
+  }
+
+  if (type === "playback-reload") {
+    var asked = sender && sender.tab;
+    return Promise.resolve(requestReload(asked && asked.id,
+      sender && typeof sender.url === "string" ? originOf(sender.url) : ""));
+  }
+
+  if (type === "clear-relaxations") {
+    return clearRelaxations().then(function () {
+      return publishToLocal();
+    }).then(function () {
+      return { ok: true };
     });
   }
 
@@ -612,6 +935,21 @@ browser.runtime.onInstalled.addListener(function (details) {
 browser.tabs.onUpdated.addListener(function (tabId, changeInfo) {
   if (changeInfo.status === "complete" || changeInfo.status === "loading") {
     writeLocalToTab(tabId);
+  }
+});
+
+/*
+ * The fallback reload guard is per tab, so a closed tab has to give its entries
+ * back: Firefox reuses tab ids across a session, and an entry left behind could
+ * suppress a legitimate one-reload in a tab that has nothing to do with the site
+ * that earned it.
+ */
+browser.tabs.onRemoved.addListener(function (tabId) {
+  for (var key in reloadGuard) {
+    if (Object.prototype.hasOwnProperty.call(reloadGuard, key) &&
+        String(key).indexOf(tabId + "|") === 0) {
+      delete reloadGuard[key];
+    }
   }
 });
 

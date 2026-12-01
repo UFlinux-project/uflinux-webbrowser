@@ -246,10 +246,11 @@ pref("media.av1.enabled", true);
  * decode is forced through media.hardware-video-decoding.force-enabled above;
  * which families a given machine may advertise is decided at runtime by the
  * codec-filter extension and its native probe, from
- * extensions/codec-filter/codecs.json. There is deliberately no pref for that
- * list: a WebExtension cannot read a Firefox preference, so a compiled-in
- * default would be read by nobody, and the same list would then live in two
- * places that can disagree. */
+ * extensions/codec-filter/codecs.json, and in adaptive mode that extension can
+ * also hand one of them back to the single site that proves it cannot play
+ * without it. There is deliberately no pref for that list: a WebExtension cannot
+ * read a Firefox preference, so a compiled-in default would be read by nobody, and
+ * the same list would then live in two places that can disagree. */
 
 /* =====================================================================
  * 8. Bundle plumbing

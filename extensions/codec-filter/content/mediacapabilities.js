@@ -157,6 +157,142 @@
     return value === undefined ? null : value.trim();
   }
 
+  // ------------------------------------------------------------ query accounting
+
+  /*
+   * Every capability question a page asks is recorded, and the recording is what
+   * makes a software fallback possible at all: noteQuery() runs with the platform's
+   * own answer in hand, so the extension can tell "Firefox cannot decode AV1" apart
+   * from "Firefox could, and we said no". Only the second one is a fallback
+   * candidate, and the difference is not recoverable after the answer is given.
+   *
+   * hidden: family -> {asks, strong}. `strong` counts the answers that mean the
+   * platform can genuinely decode it - isTypeSupported(true), canPlayType("probably"),
+   * decodingInfo({supported:true}), a codec present in getCapabilities() - and only
+   * those make a family a candidate. A bare "maybe" is the platform hedging, and
+   * re-advertising on a hedge is how a compatibility shim starts causing failures
+   * rather than fixing them.
+   *
+   * containers: container type -> {denied, allowed, hidden}. A container that got
+   * nothing but our denials, where at least one of those was something the platform
+   * would have played, is a page that has already decided this browser cannot play
+   * its video. That is visible before any media element exists, which is the only
+   * failure class the patch layer can catch on its own.
+   */
+  var hidden = {};
+  var containers = {};
+  var allowedAnyFamily = false;
+
+  function hasOwn(owner, key) {
+    return Object.prototype.hasOwnProperty.call(owner, key);
+  }
+
+  function countKeys(obj) {
+    var n = 0;
+    for (var key in obj) {
+      if (hasOwn(obj, key)) {
+        n++;
+      }
+    }
+    return n;
+  }
+
+  function noteHidden(family, strength) {
+    var record = hasOwn(hidden, family) ? hidden[family]
+      : (hidden[family] = { asks: 0, strong: 0 });
+    record.asks++;
+    if (strength === "strong") {
+      record.strong++;
+    }
+  }
+
+  function containerOf(mime) {
+    var text = String(mime);
+    var semi = text.indexOf(";");
+    return (semi === -1 ? text : text.slice(0, semi)).trim().toLowerCase();
+  }
+
+  /* `strength` is what the *platform* said, before any patching: "strong", "weak"
+   * ("maybe") or "no" (it refused on its own). */
+  function noteQuery(mime, strength) {
+    if (allowList() === null || typeof mime !== "string" || mime.length === 0) {
+      return;
+    }
+    var codecs = codecParamOf(mime);
+    if (codecs === null) {
+      return;
+    }
+    var tokens = codecs.split(",");
+    var denied = null;
+    var allowed = null;
+    for (var i = 0; i < tokens.length; i++) {
+      var entry = classifyCodec(tokens[i]);
+      if (entry.family === null) {
+        continue; // Audio, or a family this extension does not touch.
+      }
+      if (entry.allow) {
+        allowed = allowed || {};
+        allowed[entry.family] = 1;
+        allowedAnyFamily = true;
+      } else {
+        denied = denied || {};
+        denied[entry.family] = 1;
+        noteHidden(entry.family, strength);
+      }
+    }
+    if (!denied && !allowed) {
+      return;
+    }
+    var key = containerOf(mime);
+    var state = hasOwn(containers, key) ? containers[key]
+      : (containers[key] = { denied: {}, allowed: {}, hidden: false });
+    var family;
+    for (family in denied) {
+      if (hasOwn(denied, family)) {
+        state.denied[family] = 1;
+        /* The platform may have approved this family on an earlier question even if
+         * it hedged on this one, so the flag asks the record rather than the
+         * argument. */
+        if (hasOwn(hidden, family) && hidden[family].strong > 0) {
+          state.hidden = true;
+        }
+      }
+    }
+    for (family in allowed) {
+      if (hasOwn(allowed, family)) {
+        state.allowed[family] = 1;
+      }
+    }
+  }
+
+  // ------------------------------------------------------------- fallback reports
+
+  function hiddenFamilies() {
+    var out = [];
+    for (var family in hidden) {
+      if (hasOwn(hidden, family) && hidden[family].strong > 0) {
+        out.push(family);
+      }
+    }
+    return out;
+  }
+
+  /* Containers where the page was told nothing but "no", at least one of those "no"
+   * was ours, and the platform would have said yes. */
+  function starvedContainers() {
+    var out = [];
+    for (var key in containers) {
+      if (!hasOwn(containers, key)) {
+        continue;
+      }
+      var state = containers[key];
+      if (state.hidden && countKeys(state.denied) > 0 && countKeys(state.allowed) === 0) {
+        out.push(key);
+      }
+    }
+    return out;
+  }
+
   /*
    * The heart of the extension: given a mime string, decide whether the page
    * may be told "yes".
@@ -220,6 +356,10 @@
   }
 
   function mimeFilter(answer, args) {
+    /* Recorded before the decision, with the platform's answer as given: this is the
+     * one place that knows both halves of "Firefox said yes, we said no". */
+    noteQuery(args[0], answer === true || answer === "probably" ? "strong"
+      : answer === "maybe" ? "weak" : "no");
     if (answer === false || answer === "" || answer === "no") {
       return answer; // Already unsupported; nothing to do.
     }
@@ -279,6 +419,9 @@
       }
       if (family !== null && !isFamilyAllowed(list, family)) {
         answer.codecs.splice(i, 1);
+        /* A codec in the platform's own capability list is the strongest possible
+         * "Firefox can decode this", so a spliced entry is always a candidate. */
+        noteHidden(family, "strong");
       }
     }
     return answer;
@@ -310,10 +453,19 @@
     var descriptor = args[0];
     var video = descriptor && descriptor.video;
     if (!video || typeof video.contentType !== "string" ||
-        video.contentType.length === 0 || mimeAllowed(video.contentType)) {
+        video.contentType.length === 0) {
+      return answer;
+    }
+    if (mimeAllowed(video.contentType)) {
+      /* Every video family in the string survived the filter, so all this can
+       * record is that the container got a yes - which is what decides whether a
+       * page has anything to serve. The platform's own verdict is still in flight
+       * here, so nothing stronger can be claimed. */
+      noteQuery(video.contentType, "weak");
       return answer;
     }
     return answer.then(function (info) {
+      noteQuery(video.contentType, info && info.supported !== false ? "strong" : "no");
       if (!info || info.supported === false) {
         return info; // Already unsupported by the platform itself.
       }
@@ -368,11 +520,23 @@
   // --------------------------------------------------------------- public bits
 
   window[NS] = {
-    version: 1,
+    version: 2,
     mimeAllowed: mimeAllowed,
     classifyCodec: classifyCodec,
     codecParamOf: codecParamOf,
     isFamilyAllowed: isFamilyAllowed,
+    /* What content/playback.js asks to decide a fallback: which families the
+     * platform approved and we hid, which containers got nothing but our denials,
+     * and whether the page was told yes to anything at all. */
+    hiddenFamilies: hiddenFamilies,
+    starvedContainers: starvedContainers,
+    allowedAnyFamily: function () {
+      return allowedAnyFamily;
+    },
+    noteHidden: noteHidden,
+    hiddenRecord: function () {
+      return JSON.parse(JSON.stringify(hidden));
+    },
     sdpFamilyForName: function (name) {
       var key = String(name).toLowerCase().trim();
       return Object.prototype.hasOwnProperty.call(SDP_NAME_TO_FAMILY, key)

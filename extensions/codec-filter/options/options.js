@@ -12,7 +12,9 @@
     source: document.getElementById("source"),
     families: document.getElementById("families"),
     devices: document.getElementById("devices"),
-    allowAll: document.getElementById("allow-all"),
+    relax: document.getElementById("relax"),
+    modes: Array.prototype.slice.call(document.querySelectorAll("input[name=mode]")),
+    clearRelax: document.getElementById("clear-relax"),
     reprobe: document.getElementById("reprobe"),
     probedAt: document.getElementById("probed-at"),
     resetOverrides: document.getElementById("reset-overrides")
@@ -20,6 +22,32 @@
 
   var latest = null; // last state received from the background page
   var overrides = {}; // family -> true | false, absent = auto
+
+  function selectedMode() {
+    for (var i = 0; i < el.modes.length; i++) {
+      if (el.modes[i].checked) {
+        return el.modes[i].value;
+      }
+    }
+    return "adaptive";
+  }
+
+  function relaxedFamilies() {
+    var out = [];
+    var relax = (latest && latest.relax) || {};
+    for (var origin in relax) {
+      if (!Object.prototype.hasOwnProperty.call(relax, origin)) {
+        continue;
+      }
+      var families = (relax[origin] && relax[origin].families) || [];
+      for (var i = 0; i < families.length; i++) {
+        if (out.indexOf(families[i]) === -1) {
+          out.push(families[i]);
+        }
+      }
+    }
+    return out;
+  }
 
   function setStatus(text, isError) {
     el.status.textContent = text || "";
@@ -66,11 +94,60 @@
       text(el.effective, "all codecs (filtering disabled)");
       return;
     }
-    if (!latest.allow.length) {
-      text(el.effective, "none");
+    /* What a page is filtered with is the computed list plus whatever adaptive mode
+     * has given back, so this line has to show both or it is not the answer to the
+     * question the section asks. */
+    var list = latest.allow.slice();
+    var relaxed = relaxedFamilies();
+    for (var i = 0; i < relaxed.length; i++) {
+      if (list.indexOf(relaxed[i]) === -1) {
+        list.push(relaxed[i]);
+      }
+    }
+    text(el.effective, list.length ? list.sort().join(", ") : "none");
+  }
+
+  function renderRelax() {
+    var relax = (latest && latest.relax) || {};
+    var origins = Object.keys(relax).sort();
+    while (el.relax.firstChild) {
+      el.relax.removeChild(el.relax.firstChild);
+    }
+    if (!origins.length) {
+      var none = document.createElement("p");
+      none.className = "empty";
+      none.textContent = latest && latest.mode === "strict"
+        ? "Strict mode: no codec is ever given back."
+        : "No site has needed a fallback.";
+      el.relax.appendChild(none);
       return;
     }
-    text(el.effective, latest.allow.slice().sort().join(", "));
+    var list = document.createElement("ul");
+    list.className = "relax";
+    origins.forEach(function (origin) {
+      var entry = relax[origin] || {};
+      var item = document.createElement("li");
+      var name = document.createElement("span");
+      name.className = "mono";
+      name.textContent = origin;
+      item.appendChild(name);
+      var bits = [];
+      (entry.families || []).forEach(function (family) {
+        bits.push(tag(family, "sw-on"));
+      });
+      var line = document.createElement("div");
+      line.className = "hint mono";
+      line.textContent = (entry.reason ? entry.reason + " · " : "") +
+        "attempt " + (entry.attempts || 1) + " · until " + formatWhen(entry.until);
+      var row = document.createElement("div");
+      bits.push(line);
+      bits.forEach(function (bit) {
+        row.appendChild(bit);
+      });
+      item.appendChild(row);
+      list.appendChild(item);
+    });
+    el.relax.appendChild(list);
   }
 
   function renderSource() {
@@ -108,6 +185,7 @@
     }
 
     var hardware = latest.codecs || {};
+    var relaxed = relaxedFamilies();
 
     latest.families.forEach(function (entry) {
       var family = entry.family;
@@ -149,7 +227,15 @@
         box.appendChild(row("no hardware", "off"));
       }
 
-      var allowed = latest.allow === null || latest.allow.indexOf(family) !== -1;
+      var givenBack = relaxed.indexOf(family) !== -1;
+      if (givenBack) {
+        box.appendChild(row("software fallback", "sw"));
+      }
+
+      /* A family adaptive mode gave back is advertised even though the computed list
+       * denies it, so it must not be reported as hidden from pages. */
+      var allowed = latest.allow === null || latest.allow.indexOf(family) !== -1 ||
+        givenBack;
       if (!allowed) {
         box.appendChild(row("hidden from pages", "off"));
       }
@@ -236,6 +322,7 @@
   function renderAll() {
     renderEffective();
     renderSource();
+    renderRelax();
     renderFamilies();
     renderDevices();
   }
@@ -245,7 +332,11 @@
   function applyState(state) {
     latest = state;
     overrides = state.overrides ? JSON.parse(JSON.stringify(state.overrides)) : {};
-    el.allowAll.checked = state.allowAll === true;
+    var mode = state.mode || (state.allowAll === true ? "unrestricted" : "adaptive");
+    el.modes.forEach(function (radio) {
+      radio.checked = radio.value === mode;
+    });
+    el.clearRelax.disabled = !Object.keys(state.relax || {}).length;
     renderAll();
     setStatus("");
   }
@@ -273,10 +364,12 @@
   }
 
   function save() {
+    var mode = selectedMode();
     setStatus("Saving…");
     return browser.runtime.sendMessage({
       type: "save-prefs",
-      allowAll: el.allowAll.checked === true,
+      mode: mode,
+      allowAll: mode === "unrestricted", // What a pre-1.1 background reads.
       overrides: overrides
     }).then(function (reply) {
       if (!reply || !reply.ok) {
@@ -288,7 +381,27 @@
     });
   }
 
-  el.allowAll.addEventListener("change", save);
+  el.modes.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      if (radio.checked) {
+        save();
+      }
+    });
+  });
+
+  el.clearRelax.addEventListener("click", function () {
+    setStatus("Forgetting fallbacks…");
+    el.clearRelax.disabled = true;
+    browser.runtime.sendMessage({ type: "clear-relaxations" }).then(function (reply) {
+      if (!reply || !reply.ok) {
+        throw new Error((reply && reply.error) || "rejected");
+      }
+      return fetchState(0);
+    }, function (err) {
+      el.clearRelax.disabled = false;
+      setStatus("Could not forget fallbacks: " + ((err && err.message) || err), true);
+    });
+  });
 
   el.reprobe.addEventListener("click", function () {
     setStatus("Probing…");

@@ -100,6 +100,12 @@ jobs:
         # property worth pinning, and only a stubbed browser can observe it from a
         # checkout. node comes from the validators step above.
         run: make -C extensions/codec-filter check-startup
+      - name: codec-filter software fallback
+        # Which playback failures the monitor reacts to and which it leaves alone, and
+        # that it widens a codec list and asks for a reload at most once each. The
+        # negatives are the point: a fallback that misfires on a throttled tab or a
+        # network error shows up as a page reloading for no reason the user can see.
+        run: make -C extensions/codec-filter check-fallback
       - name: matrix and workflow agree
         run: |
           set -e

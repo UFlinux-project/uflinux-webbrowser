@@ -7,7 +7,18 @@
  * background.js `writeToTab`) and publishes it as
  *
  *   window.__uflinuxCodecAllowList   null            -> do not filter anything
- *                                      array of str  -> codec families to expose
+ *                                      array of str  -> codec families to expose,
+ *                                                       including any this origin
+ *                                                       earned back by failing
+ *   window.__uflinuxCodecFilterRelaxed  the families of that list that came from a
+ *                                       software fallback rather than the probe, so
+ *                                       the playback monitor does not offer them a
+ *                                       second time
+ *   window.__uflinuxCodecFilterMode     "strict" | "adaptive" | "unrestricted"
+ *
+ * It is also the single merge point for a relaxation: the monitor writes the
+ * storage key and calls the publish hook below, so a `storage` event and a
+ * hand-written widening go through exactly the same arithmetic.
  *
  * localStorage (rather than browser.storage) is used because it is the only
  * storage a document_start MAIN-world script can read synchronously; the
@@ -116,11 +127,97 @@
     return out.length > 0 ? out : DEFAULT_ALLOW_LIST.slice();
   }
 
+  /* This document's own origin, which is the key a software fallback is stored
+   * under. "null" (an opaque origin) is treated as no origin: a relaxation learned
+   * in one sandboxed iframe must not silently apply to every other one. */
+  function originOf() {
+    try {
+      var origin = window.location.origin;
+      return typeof origin === "string" && origin.length > 0 && origin !== "null" ? origin : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function nowSeconds() {
+    return Math.floor(Date.now() / 1000);
+  }
+
+  /*
+   * Families the background script (or this document's own playback monitor, which
+   * writes the same key) has relaxed back for *this* origin, after a player failed
+   * with the filtered list. They are merged into the allow-list rather than
+   * replacing it, and an expired entry is dropped here as well as in the background,
+   * because this is the copy a page is actually filtered with.
+   */
+  function relaxedOf(cfg) {
+    if (cfg === UNREADABLE || cfg === ABSENT || !cfg || typeof cfg !== "object") {
+      return [];
+    }
+    if (cfg.allowAll === true) {
+      return []; // Nothing is filtered, so nothing needed relaxing.
+    }
+    var origin = originOf();
+    if (!origin || !cfg.relaxed || typeof cfg.relaxed !== "object") {
+      return [];
+    }
+    var entry = cfg.relaxed[origin];
+    if (!entry || typeof entry !== "object" || !Array.isArray(entry.families)) {
+      return [];
+    }
+    if (!(Number(entry.until) > nowSeconds())) {
+      return []; // Expired, or a value that never said when it ends.
+    }
+    var out = [];
+    for (var i = 0; i < entry.families.length; i++) {
+      var family = entry.families[i];
+      if (typeof family === "string" && family.length > 0 && out.indexOf(family) === -1) {
+        out.push(family);
+      }
+    }
+    return out;
+  }
+
+  /* The filtering mode, as the options page set it. `allowAll` is the pre-1.1 name
+   * for "unrestricted" and is still what an older stored value says, so the two are
+   * read here rather than in two places. A document that has seen no value at all
+   * uses the shipped default, which is adaptive: the mode that can recover a broken
+   * player, and the one whose failure mode is only ever a busier CPU. */
+  var MODES = ["strict", "adaptive", "unrestricted"];
+
+  function modeOf(cfg) {
+    if (cfg === UNREADABLE || cfg === ABSENT || !cfg || typeof cfg !== "object") {
+      return "adaptive";
+    }
+    if (MODES.indexOf(cfg.mode) !== -1) {
+      return cfg.mode;
+    }
+    return cfg.allowAll === true ? "unrestricted" : "adaptive";
+  }
+
   function publish() {
-    window.__uflinuxCodecAllowList = normaliseAllowList(readStoredConfig());
+    var cfg = readStoredConfig();
+    var relaxed = relaxedOf(cfg);
+    var list = normaliseAllowList(cfg);
+    if (list !== null) {
+      for (var i = 0; i < relaxed.length; i++) {
+        if (list.indexOf(relaxed[i]) === -1) {
+          list.push(relaxed[i]);
+        }
+      }
+    }
+    window.__uflinuxCodecAllowList = list;
+    window.__uflinuxCodecFilterRelaxed = relaxed;
+    window.__uflinuxCodecFilterMode = modeOf(cfg);
   }
 
   publish();
+
+  /* The playback monitor widens this document's own copy by writing the storage key
+   * and calling this, rather than waiting for a round-trip through the background
+   * worker - which is the difference between the player that just failed seeing the
+   * wider list and only the next page load seeing it. */
+  window.__uflinuxCodecFilterPublish = publish;
 
   // The background script writes the localStorage key from the same tab's
   // isolated world or from a sibling tab. Same-origin documents are notified

@@ -7,6 +7,12 @@ mem2m devices. Players that ask `MediaSource.isTypeSupported()` /
 get a negative answer and fall back to a format that works, instead of selecting
 e.g. AV1 and then stalling on a black rectangle.
 
+Filtering that strict would be a filter that can break a site it never looked at,
+so the default mode is adaptive: when a page proves it cannot play anything with the
+filtered list, and the codec it wanted is one **Firefox itself says it can decode**,
+that codec is given back to that site alone. See
+[Software fallback](#software-fallback) for what counts as proof and what does not.
+
 Everything here lives under `extensions/codec-filter/`. The extension id is
 `codec-filter@uflinux`; the native host is `uflinux_codec_filter_host`. The host is
 named with underscores, not hyphens, because Firefox validates native host names
@@ -16,18 +22,26 @@ if it does not match - see [Manifest notes](#manifest-notes).
 ## Layout
 
 ```
-manifest.json                  Manifest V2, content scripts in the MAIN world
+manifest.json                  Manifest V2, content scripts in both worlds
 codecs.json                    static fallback table + documented defaults
-background.js                  probe, prefs, effective allow-list, localStorage push
-content/bootstrap.js           reads localStorage -> window.__uflinuxCodecAllowList
-content/mediacapabilities.js   codec/MIME parser + capability API patches
+background.js                  probe, prefs, effective allow-list, localStorage push,
+                               the per-origin software fallbacks and their one reload
+content/bootstrap.js           reads localStorage -> window.__uflinuxCodecAllowList,
+                               merges in this origin's fallbacks, names the mode
+content/mediacapabilities.js   codec/MIME parser + capability API patches, and the
+                               record of which "no" was ours rather than the platform's
 content/sdp.js                 setLocal/RemoteDescription m=video payload filter
-options/options.html|.js       hardware report, per-family toggles, escape hatch
+content/playback.js            watches video elements; decides when the filter is what
+                               broke the page (MAIN world)
+content/fallback-relay.js      forwards that decision to the background (ISOLATED world,
+                               the only script here with browser.* access)
+options/options.html|.js       hardware report, mode, per-family toggles, fallback list
 Makefile                       xpi packaging + probe/manifest install targets
 host/uflinux-codec-probe.c     the native probe (libdrm + libva + V4L2, no GLib)
 host/Makefile                  build / selftest / install
 host/native-manifest.json.in   native-messaging manifest template
 test/startup.js                background.js against stubbed WebExtension APIs
+test/fallback.js               playback.js against a stubbed DOM
 ```
 
 Only the files above (minus `host/`, `test/` and the Makefiles) go inside the xpi.
@@ -41,14 +55,22 @@ sequenceDiagram
     participant S as browser.storage.local
     participant T as tab (origin localStorage)
     participant P as page scripts (MAIN world)
+    participant R as fallback-relay.js (isolated world)
     B->>H: sendNativeMessage("uflinux_codec_filter_host", {probe:true})
     H-->>B: {"devices":[...],"codecs":{...},"probed_at":N}
     B->>B: fall back to codecs.json if the host is missing/fails
-    B->>S: cache probe + prefs (allowAll, per-family overrides)
+    B->>S: cache probe + prefs (mode, per-family overrides) + earned fallbacks
     B->>B: computeEffective() -> allow-list
     B->>T: tabs.executeScript(localStorage.setItem(...))
     T->>P: bootstrap.js -> window.__uflinuxCodecAllowList
     P->>P: patched isTypeSupported / canPlayType / getCapabilities / SDP
+    P->>P: playback.js: this player failed with the list we gave it
+    P->>T: write the widened list for this origin, and apply it now
+    P->>R: postMessage({channel, families})
+    R->>B: sendMessage({type:"playback-fallback"})
+    B->>S: relax[origin] = {families, until, attempts}
+    B->>T: publishToLocal(), so every open tab sees it
+    B->>B: tabs.reload the asking tab, at most once
 ```
 
 1. **Probe.** `background.js` asks the native host once per session start, with a
@@ -71,13 +93,15 @@ sequenceDiagram
    that is deliberately not run — "allow all codecs" is on, so nothing would be
    filtered anyway — reports `source: "skipped"` with the reason, instead of letting
    the options page imply the host failed.
-3. **Prefs.** The options page stores `allowAll` (the escape hatch) and
-   per-family manual overrides in `browser.storage.local`. `computeEffective()`
-   combines probe + defaults + overrides; `allowAll` short-circuits everything.
+3. **Prefs.** The options page stores the filtering `mode` (`strict`, `adaptive`,
+   `unrestricted` — and `unrestricted` is the old `allowAll` escape hatch, which is
+   still what a stored `allowAll: true` means) plus per-family manual overrides in
+   `browser.storage.local`. `computeEffective()` combines probe + defaults +
+   overrides; `unrestricted` short-circuits everything.
 4. **Crossing into the page.** Main-world content scripts have no `browser.*`
    access, so the bridge is `localStorage`, which is synchronous and available
    at `document_start`. The background writes key `uflinux.codecfilter.allow`
-   with `{"allow":[...],"allowAll":bool,"probedAt":N,"source":"native"|"snapshot"|"skipped"|"bundled"|"none"}`
+   with `{"allow":[...],"allowAll":bool,"mode":"strict"|"adaptive"|"unrestricted","probedAt":N,"source":"native"|"snapshot"|"skipped"|"bundled"|"none","relaxed":{origin:{"families":[...],"reason":str,"at":N,"until":N}}}`
    into every tab via `tabs.executeScript` (on startup, on `tabs.onUpdated`, and
    on each top-level `webRequest.onCompleted`), and `content/bootstrap.js`
    turns it into `window.__uflinuxCodecAllowList`. Three states, deliberately
@@ -87,6 +111,9 @@ sequenceDiagram
    against the probe and a single-page app never re-runs `document_start` to
    correct itself; and a `localStorage` that *throws* (opaque origin) yields
    `null`, since guessing there would deny AV1 on machines that have it.
+   `relaxed` is this origin's earned fallbacks, merged into the list by
+   `bootstrap.js` and empty whenever the mode is not `adaptive`, so one write can
+   never carry a mode and a fallback set that disagree with each other.
 5. **Filtering.** `mediacapabilities.js` and `sdp.js` re-read
    `window.__uflinuxCodecAllowList` on every call, so a re-probe takes effect as
    soon as the page's copy of the allow-list changes. The background rewrites
@@ -95,6 +122,12 @@ sequenceDiagram
    (it does not have to fire it for the document whose own isolated world did
    the write) — so a re-probe applies live in other tabs and on the next load in
    the current one.
+6. **Earning a codec back.** `content/playback.js` (MAIN world) and
+   `content/fallback-relay.js` (ISOLATED world) close the loop the other way: a
+   document that fails to play writes its own widened copy of the key, applies it
+   through the same publish hook a `storage` event uses, and posts a message the
+   relay forwards to the background, which is the only realm that can persist it,
+   re-publish it to every tab, and reload the tab that asked.
 
 ### What is patched
 
@@ -128,6 +161,80 @@ only if *every* video codec in it is allowed), `vp09.00.10.08` profile extractio
 from the third field, and the `av01.00.04.0` profile byte. Prefix map:
 `avc1`/`avc3`→h264, `hev1`/`hvc1`→hevc, `vp08`→vp8, `vp09`→vp9 (+profile),
 `vp9`/`vp9.2`→vp9, `av01`→av01, `thea`→theora.
+
+## Software fallback
+
+Filtering on the probe's answer is right for the machine and wrong for the site in
+exactly one situation: the codec the page wanted is one **Firefox can decode in
+software** and this extension refused to mention. Nothing here can tell a page "you
+may decode this" — the browser never needed permission for that — so what the filter
+can actually break is a site's *choice*, and the symptom is a player that gives up
+rather than one that stutters.
+
+That distinction is what makes the fallback safe. `patchStatic()` calls the platform's
+original first and only then overrides it, so at the moment of every denial the
+extension holds both answers and can record "Firefox said yes, we said no". A
+fallback therefore never re-advertises anything the browser itself did not approve,
+needs no second probe, and cannot make a working page worse. Only an unambiguous yes
+counts as a candidate — `isTypeSupported(true)`, `canPlayType("probably")`,
+`decodingInfo({supported:true})`, a codec present in `getCapabilities()` — because a
+bare `"maybe"` is the platform hedging and re-advertising on a hedge is how a shim
+starts causing failures instead of fixing them.
+
+Three things count as proof that the filtered list is what broke the page:
+
+| Trigger | What was observed | Why it is the filter's fault |
+| --- | --- | --- |
+| `container` | Every video family the page asked about was denied **by us**, at least one of those the platform would have played, and it was told yes to nothing at all | The site has already concluded this browser cannot play its video and is about to say so in its own UI. Visible with no media element, which is the only failure class the patch layer can catch on its own. |
+| `error` | `MEDIA_ERR_DECODE` (3) or `MEDIA_ERR_SRC_NOT_SUPPORTED` (4) on a `<video>` | A player that picked a source and then could not decode it, on a page that had a candidate it was told "no" to. |
+| `starved` | Playing, `readyState ≥ 3`, rendered, data buffered ahead of the playhead, and no new presented frame for two one-second windows | The black rectangle. Presented frames are the question; `getVideoPlaybackQuality().totalVideoFrames` answers it, `currentTime` is the fallback where that is missing. |
+
+Deliberately **not** triggers, each of which looks identical from the outside: a
+hidden document (frames legitimately stop when the tab is throttled), `error.code 1`
+(the site changed `src`) and `2` (the network), an element with a `mediaKeys` session
+(DRM fails for its own reasons), an element with no video size (audio-only), one that
+is not rendered (a preview the player keeps parked), and nothing buffered ahead of
+the playhead (a rebuffer). Reacting to any of those is a page reloading for a reason
+nothing in the interface explains, which is why `make check-fallback` is mostly
+assertions that the monitor stays quiet.
+
+What happens then, in order: the document writes the wider list into its own origin's
+`localStorage` and republishes, so the current player sees it without a reload; the
+background persists `relax[origin]` for two weeks and re-publishes to every open tab;
+and if that element is still broken four seconds later, or there was no element to
+wait on, the background reloads that tab once. `browser.tabs.reload` needs no extra
+permission, and the guard is per tab and per origin and lives only in memory, so the
+worst case the whole feature can do to a site is one surprise reload per tab.
+
+Bounds, all of them there to stop a retry loop: one widening per element, one reload
+per element, one reload per tab per origin, and three reports per origin in total —
+after that the codecs stay given back (the browser can decode them, so keeping them
+advertised costs nothing) but nothing is retried and nothing is reloaded again.
+`clear-relaxations` from the options page forgets all of it at once.
+
+### Modes
+
+| Mode | Advertises | On a page that cannot play |
+| --- | --- | --- |
+| `strict` | Only what the probe found in hardware | Reports the badge, changes nothing. This is the pre-1.1 behaviour, byte for byte: `playback.js` installs nothing at all. |
+| `adaptive` | Same, plus what each site earned back | Everything above. The default. |
+| `unrestricted` | Everything Firefox supports | Nothing is filtered, so nothing can fail this way. The old "allow all codecs" checkbox; a stored `allowAll: true` still means this. |
+
+A stored prefs object with no `mode` reads as `unrestricted` if `allowAll` is true and
+`adaptive` otherwise, and a document that has seen no value at all uses `adaptive` —
+the mode whose worst case is a busier CPU.
+
+### What the fallback cannot fix
+
+A black screen where the codec **was** allowed is not the filter's failure and no
+amount of widening helps. `aports/uflinux-webbrowser/vendor-prefs.js` pins
+`media.hardware-video-decoding.force-enabled`, so on a driver that advertises a
+profile it cannot actually run, Gecko is told to use the block that then produces
+nothing; the fix there is a decoder retry in `dom/media/platforms/`, not a different
+advertised list. The monitor still classifies that case correctly (it is the `starved`
+trigger) and still does the only thing available to it: it widens what it can and asks
+for one reload, which helps when the site has another family to fall back to once the
+list is wider, and does nothing when it has none.
 
 ## Startup and its cost
 
@@ -196,6 +303,14 @@ the page's own JavaScript realm:
   reads a request payload, never spawns anything, and cannot be coaxed into
   acting on page-supplied data, because only the extension talks to it
   (`allowed_extensions` is pinned to `codec-filter@uflinux`).
+* The fallback uplink *is* page-supplied data: a script in the page can post the
+  same `{channel:"__uflinuxCodecFilter"}` message the monitor posts, and the relay
+  forwards it. What that can achieve is bounded by what the background does with it
+  — every family name is checked against `codecs.json` before it is stored, a
+  relaxation only ever adds a family the platform itself approved, the whole map is
+  per-origin and expires, and the reload it can trigger is one per tab and only for
+  a tab that just reported a failure. The worst outcome a site can cause by forging
+  one is that it is told yes about a codec its own browser can already decode.
 
 The one thing it *is* trusted for: making the failure mode of an unsupported
 codec a clean player fallback rather than a stalled pipeline.
@@ -207,6 +322,11 @@ codec a clean player fallback rather than a stalled pipeline.
 VP9 profile 1, because those are the families most commonly missing from older
 VAAPI drivers (pre-Mesa-20 AMD, Bay Trail/Haswell-era Intel, most `nouveau`)
 while being the ones modern players most eagerly pick.
+
+The mode defaults to `adaptive`, and a fallback a site earned lasts two weeks. Both
+are choices about who pays for a wrong guess: in `adaptive` the cost of guessing wrong
+is one codec advertised that the browser already said it could decode, and in `strict`
+it is a site that shows the user an "unsupported browser" page.
 
 ## Known limits
 
@@ -231,6 +351,17 @@ format", which is close to but not the same as "the page may be told yes":
 * **Encode-only hardware is reported and denied.** An encoder is a mem2m node whose
   OUTPUT queue names no codecs, so it shows up in the options page device list
   without adding a family.
+* **A widening only lands where the site asks again.** The list changes immediately
+  for the document that earned it, but a player that cached its codec choice at
+  startup keeps acting on the old answer, which is why the fallback can ask for one
+  reload. An MSE player (YouTube, and anything built on `ManagedMediaSource`) only
+  ever re-asks after a player reinitialisation, so for those the reload *is* the
+  retry; a plain `<video src>` player would have re-run `canPlayType()` on its own.
+* **A site that never asked cannot be helped.** The fallback candidates come from
+  answers the platform already gave, so a page that plays an unsupported codec on
+  spec without probing anything leaves the monitor with an empty candidate set and
+  nothing to do but stay quiet. That is the same limit the filter itself has, seen
+  from the other side.
 
 ## Install layout
 
@@ -280,12 +411,16 @@ make xpi                     # -> ./codec-filter@uflinux.xpi
 make xpi OUT=$pkgdir/…/codec-filter@uflinux.xpi SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
 make check-xpi               # build + verify zip, MV2 manifest, id, member list,
                              # webRequest permission vs world:MAIN, the shipped
-                             # default allow-list vs codecs.json, and the native host
-                             # name against what Firefox accepts and what the template
-                             # and the package say
+                             # default allow-list vs codecs.json, every content
+                             # script the manifest names being in the archive and in
+                             # both worlds, and the native host name against what
+                             # Firefox accepts and what the template and the package say
 make check-startup           # background.js in a stubbed browser: one probe per
                              # start, one catalogue read, and what a page is told
                              # before the probe answers (needs node)
+make check-fallback          # playback.js in a stubbed DOM: which playback failures
+                             # it acts on, the longer list it leaves alone, and that
+                             # it widens and reloads at most once each (needs node)
 make probe                   # delegates to host/Makefile
 make selftest-probe          # ./uflinux-codec-probe --selftest | python3 -m json.tool
 make install-probe    PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir
@@ -293,7 +428,7 @@ make install-manifest DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgd
 make clean
 ```
 
-`make xpi` stages the nine content files under `build/xpi-stage/`, stamps them
+`make xpi` stages the eleven content files under `build/xpi-stage/`, stamps them
 with `SOURCE_DATE_EPOCH` when set (Info-ZIP 3.0 ignores the variable itself),
 and feeds a `LC_ALL=C`-sorted file list to `zip -X -9 … -@`, which stores
 exactly those names and no directory entries. Two runs of the same tree with
@@ -380,7 +515,8 @@ Notes for whoever packages this:
 python3 -m json.tool manifest.json codecs.json
 python3 -m json.tool <(sed 's|\${PROBE_PATH}|/usr/bin/true|' host/native-manifest.json.in)
 node --check background.js content/bootstrap.js content/mediacapabilities.js \
-              content/sdp.js options/options.js
+              content/sdp.js content/playback.js content/fallback-relay.js \
+              options/options.js test/startup.js test/fallback.js
 ```
 
 ## Manifest notes
@@ -397,6 +533,17 @@ drift back. `tabs.executeScript()` has **no** `world` option in Firefox, so the
 background's injection runs in the extension's isolated world; that is still
 correct, because `localStorage` is per-origin and shared by both worlds of the same
 tab.
+
+There are two `content_scripts` entries, and both are load-bearing. The MAIN-world
+one patches the page's own API calls and watches playback; the ISOLATED one is the
+only script with `browser.*`, so it is the sole route by which a page's failure can
+be persisted. Delete either and the add-on still installs and still filters — it just
+never notices that it broke something. `make check-xpi` asserts the archive carries a
+script in each world, that every script the manifest names is actually in the archive,
+and that `STORAGE_KEY` is the same string in `content/bootstrap.js` and
+`content/playback.js`; that last one is worth naming, because the monitor writes the
+key and the bootstrap reads it, and a typo in either produces a fallback that quietly
+does nothing.
 
 `host/native-manifest.json.in` is a template, so validate it after substituting
 `${PROBE_PATH}` (the APKBUILD uses `envsubst`; the Makefile's `manifest` target
@@ -436,15 +583,34 @@ template — so the name can only drift by changing one of them and never buildi
    uflinux_codec_filter_host" — not "built-in defaults", which means step 2 failed.
    "…from an earlier session" is fine and means the probe has not answered yet (or
    failed this time, which the same line says); "Probe not run" is only right with
-   "allow all codecs" on.
+   "Allow every codec" as the mode.
 4. In the page console:
    `MediaSource.isTypeSupported('video/mp4; codecs="av01.00.05.00"')` should be
    `false` on a machine without AV1 decode, and
    `MediaSource.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"')`
    should stay `true`.
-5. Toggle "allow all codecs" in the options page and re-check — the first call
+5. Pick "Allow every codec" in the options page and re-check — the first call
    must become `true` again after the tab's localStorage is rewritten (reload
    the tab if it was already open).
+
+The fallback needs a machine where the filter actually denies something the browser
+could decode, so the honest test is to force it: set a family to "Never allow" (AV1
+works on any machine that has the decoder), open a page that only serves that family,
+and then in the page console:
+
+```js
+// What the patch layer saw, and what it would hand back:
+window.__uflinuxCodecFilterUtil.hiddenFamilies();     // e.g. ["av01"]
+window.__uflinuxCodecFilterUtil.starvedContainers();  // e.g. ["video/mp4"]
+window.__uflinuxCodecFilterPlayback.outcome();        // what the monitor decided
+JSON.parse(localStorage.getItem("uflinux.codecfilter.allow")).relaxed;
+```
+
+An empty `hiddenFamilies()` means the platform itself refused that codec, so there is
+nothing to give back and the fallback is right to stay out of the way. After a
+fallback has been recorded, the options page lists the origin under "Given back after a
+failure", the toolbar icon carries an `SW` badge, and switching the mode to strict
+empties `relaxed` in the payload without forgetting the stored entry.
 
 An installed browser can be checked without the extension in the loop: run
 `/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe --selftest` as the user who runs

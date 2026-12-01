@@ -38,6 +38,8 @@ function load(opts) {
     native: 0,
     catalogueFetches: 0,
     writes: [],
+    reloads: [],
+    badge: "",
     onStartupListeners: 0,
     storage: Object.assign({}, o.storage),
     messageListeners: [],
@@ -77,7 +79,17 @@ function load(opts) {
         env.writes.push({ tab: tabId, payload: JSON.parse(JSON.parse('"' + m[2] + '"')) });
         return Promise.resolve();
       },
-      onUpdated: { addListener: () => {} }
+      reload: function (tabId) {
+        env.reloads.push(tabId);
+        return Promise.resolve();
+      },
+      onUpdated: { addListener: () => {} },
+      onRemoved: { addListener: () => {} }
+    },
+    browserAction: {
+      setBadgeText: (details) => { env.badge = details.text; },
+      setBadgeBackgroundColor: () => {},
+      setTitle: () => {}
     },
     webRequest: { onCompleted: { addListener: () => {} } }
   };
@@ -215,6 +227,64 @@ function stateOf(env) {
   const broken = await stateOf(e);
   check("a broken catalogue still yields a list", broken.allow.length > 0 && broken.source === "none", broken.source);
 
-  console.log(failures === 0 ? "\nall harness checks passed" : "\n" + failures + " harness check(s) failed");
+  // 9. A page reports a codec it needs back. What has to be true: the family is
+  //    validated against the catalogue, the decision is per origin, it reaches the
+  //    tabs inside the same payload as the allow-list, and switching to strict takes
+  //    it away again without forgetting it.
+  e = load({});
+  await settle();
+  const yt = { tab: { id: 1 }, url: "https://www.youtube.com/watch" };
+  const accepted = await e.messageListeners[0](
+    { type: "playback-fallback", families: ["av01", "av99"], reason: "error" }, yt);
+  await settle();
+  check("a reported codec is accepted", accepted.accepted === true, accepted);
+  check("a family the add-on does not know is dropped",
+    accepted.families.join(",") === "av01", accepted.families);
+  check("a fallback is stored for the next session",
+    !!e.storage.relax && !!e.storage.relax["https://www.youtube.com"], e.storage.relax);
+  const relaxedWrite = e.writes[e.writes.length - 1].payload;
+  check("a fallback reaches the tabs with the allow-list",
+    !!relaxedWrite.relaxed &&
+      relaxedWrite.relaxed["https://www.youtube.com"].families[0] === "av01",
+    relaxedWrite);
+  check("the payload names the mode, so a page cannot guess it",
+    relaxedWrite.mode === "adaptive", relaxedWrite.mode);
+  check("the badge says software decoding is in use", e.badge === "SW", e.badge);
+  const shown = await stateOf(e);
+  check("the options page is told about it",
+    !!shown.relax && !!shown.relax["https://www.youtube.com"] && shown.mode === "adaptive",
+    { relax: shown.relax, mode: shown.mode });
+
+  // 10. The reload is the only part a user can notice, so it happens once.
+  const first = await e.messageListeners[0]({ type: "playback-reload" }, yt);
+  const second = await e.messageListeners[0]({ type: "playback-reload" }, yt);
+  check("the tab is reloaded exactly once",
+    first.reloaded === true && second.reloaded === false && e.reloads.length === 1,
+    { reloads: e.reloads, first: first, second: second });
+  const stranger = await e.messageListeners[0](
+    { type: "playback-reload" }, { tab: { id: 2 }, url: "https://example.com/" });
+  check("a tab whose site earned nothing is never reloaded",
+    stranger.reloaded === false && e.reloads.length === 1, stranger);
+
+  await e.messageListeners[0]({ type: "save-prefs", mode: "strict", allowAll: false, overrides: {} });
+  await settle();
+  const strictWrite = e.writes[e.writes.length - 1].payload;
+  check("strict mode publishes no fallbacks",
+    Object.keys(strictWrite.relaxed).length === 0, strictWrite.relaxed);
+  check("strict mode clears the badge", e.badge === "", e.badge);
+  const refused = await e.messageListeners[0](
+    { type: "playback-fallback", families: ["hevc"], reason: "error" }, yt);
+  check("strict mode refuses a reported failure",
+    refused.accepted === false && refused.ignored === "mode", refused);
+  check("and an old fallback is still stored, for if the mode comes back",
+    !!e.storage.relax["https://www.youtube.com"], Object.keys(e.storage.relax));
+
+  const cleared = await e.messageListeners[0]({ type: "clear-relaxations" });
+  await settle();
+  check("the options page can forget every fallback",
+    cleared.ok === true && !e.storage.relax, Object.keys(e.storage));
+
+  console.log(failures === 0 ? "\nall harness checks passed"
+    : "\n" + failures + " harness check(s) failed");
   process.exit(failures === 0 ? 0 : 1);
 })();

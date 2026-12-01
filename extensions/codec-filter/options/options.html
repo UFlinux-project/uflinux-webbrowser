@@ -82,8 +82,20 @@
     #status.error { color: rgb(200 60 60); opacity: 1; }
     button { font: inherit; padding: 0.3rem 0.8rem; }
     .hint { opacity: 0.7; font-size: 0.85rem; }
-    .allow-all-row { display: flex; align-items: center; gap: 0.5rem; }
     .empty { opacity: 0.6; font-style: italic; }
+    .mode {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      padding: 0.3rem 0;
+    }
+    .mode + .mode { border-top: 1px solid var(--line); }
+    .mode div { flex: 1 1 100%; }
+    .mode label { font-weight: 600; }
+    .mode .hint { display: block; }
+    ul.relax { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+    ul.relax li + li { margin-top: 0.15rem; }
+    .tag.sw-on { border-color: rgb(190 140 20); opacity: 1; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -91,19 +103,42 @@
 
   <p id="status">Reading probe results…</p>
 
-  <section aria-labelledby="escape-hatch-heading">
-    <h2 id="escape-hatch-heading" style="margin-top:0">Escape hatch</h2>
-    <div class="allow-all-row">
-      <input type="checkbox" id="allow-all">
-      <label for="allow-all">
-        Allow every codec (disable filtering)
-      </label>
+  <section aria-labelledby="mode-heading">
+    <h2 id="mode-heading" style="margin-top:0">Filtering mode</h2>
+    <div class="mode">
+      <input type="radio" name="mode" value="strict" id="mode-strict">
+      <div>
+        <label for="mode-strict">Strict hardware decoding</label>
+        <span class="hint">
+          Advertise only what the probe found in hardware. A page that cannot play
+          what that leaves is reported in the toolbar badge and left alone: nothing
+          is reloaded and no codec is given back.
+        </span>
+      </div>
     </div>
-    <p class="hint">
-      Turns the extension off without uninstalling it. Use this if a site
-      breaks, or if you know your machine decodes something the probe missed.
-      Reload the affected tab afterwards.
-    </p>
+    <div class="mode">
+      <input type="radio" name="mode" value="adaptive" id="mode-adaptive">
+      <div>
+        <label for="mode-adaptive">Adaptive &mdash; recommended</label>
+        <span class="hint">
+          Prefer hardware, but give a codec back to the site that proves it cannot
+          play without it, when Firefox itself says it can decode that codec. Scoped
+          to that site, remembered for two weeks, at most one retry, and never
+          applied anywhere else. The list is below.
+        </span>
+      </div>
+    </div>
+    <div class="mode">
+      <input type="radio" name="mode" value="unrestricted" id="mode-unrestricted">
+      <div>
+        <label for="mode-unrestricted">Allow every codec (disable filtering)</label>
+        <span class="hint">
+          Turns the extension off without uninstalling it. Use this if a site breaks,
+          or if you know your machine decodes something the probe missed. Reload the
+          affected tab afterwards.
+        </span>
+      </div>
+    </div>
   </section>
 
   <section aria-labelledby="effective-heading">
@@ -112,12 +147,25 @@
     <p class="hint" id="source"></p>
   </section>
 
+  <section aria-labelledby="relax-heading">
+    <h2 id="relax-heading" style="margin-top:0">Given back after a failure</h2>
+    <div id="relax"><p class="empty">No site has needed a fallback.</p></div>
+    <p class="hint" id="relax-note">
+      Adaptive mode adds these to the list above, for the site that earned them only.
+      A fallback is stored when a page could not play its video and the codec it
+      wanted is one Firefox says it can decode without hardware help.
+    </p>
+    <p><button type="button" id="clear-relax">Forget all fallbacks</button></p>
+  </section>
+
   <fieldset>
     <legend>Codec families</legend>
     <div id="families"><p class="empty">Loading…</p></div>
     <p class="hint">
-      A checkbox is your override. With no override, a family is allowed when
-      the probe found hardware for it, or when the built-in default says so.
+      The choice per family is your override. With no override, a family is allowed
+      when the probe found hardware for it, or when the built-in default says so. A
+      family tagged "given back" is advertised only because adaptive mode earned it
+      back for a site that could not play without it.
     </p>
     <p>
       <button type="button" id="reset-overrides">Clear my overrides</button>
