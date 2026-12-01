@@ -269,6 +269,48 @@ for apk in "$@"; do
 		check_member "^usr/share/uflinux-webbrowser/chrome/userChrome\.css$" \
 			"GNOME theme"
 
+		# Two checks that read the *contents* of the packaged files, because both
+		# are defects that ship as a perfectly installable package:
+		#
+		#  * The desktop entry asks for its icon by name, and an icon-theme lookup
+		#    never learns the package name — installing the hicolor entries as
+		#    uflinux-webbrowser.png while the entry says Icon=webbrowser made every
+		#    lookup miss, so the menu showed the generic fallback.
+		#  * The GNOME theme is chrome CSS, and chrome CSS needs two preferences to
+		#    have any effect. Without svg.context-properties.content.enabled every
+		#    icon the theme tints falls back to the black fill in the SVG, which
+		#    reads as "the theme is broken" rather than "a pref is missing".
+		desktop=$(gzip -cd "$apk" |
+			tar -xOf - usr/share/applications/webbrowser.desktop 2>/dev/null)
+		icon=$(printf '%s\n' "$desktop" | awk -F= '/^Icon=/{print $2; exit}')
+		case $icon in
+		'') miss "desktop entry Icon= (could not read the desktop file)" ;;
+		*)
+			if printf '%s\n' "$m" |
+				grep -Eq "^usr/share/icons/hicolor/[^/]+/apps/$icon\.(png|svg)$"; then
+				ok "desktop entry Icon=$icon matches an installed hicolor icon"
+			else
+				bad "desktop entry Icon=$icon has no hicolor entry in this package"
+			fi
+			;;
+		esac
+
+		vendorjs=$(gzip -cd "$apk" |
+			tar -xOf - "$appdir/browser/defaults/preferences/vendor.js" 2>/dev/null)
+		if [ -z "$vendorjs" ]; then
+			miss "vendor preferences (could not read vendor.js)"
+		else
+			for p in svg.context-properties.content.enabled \
+				toolkit.legacyUserProfileCustomizations.stylesheets; do
+				if printf '%s\n' "$vendorjs" |
+					grep -Eq "pref\(\"$p\",[[:space:]]*true\)"; then
+					ok "theme prerequisite $p is on by default"
+				else
+					bad "theme prerequisite $p is not set to true in vendor.js"
+				fi
+			done
+		fi
+
 		# The install tree was relocated from the upstream location; anything
 		# left there would be a second, unpackaged copy of the browser.
 		check_absent '^usr/lib/firefox/' "files under /usr/lib/firefox"

@@ -8,8 +8,14 @@
 # (in the build job, after the container has been pulled) or, worse, silently
 # builds a different tarball than the one CI just audited.
 #
-# Usage: check-apkbuild-sums.sh
+# Usage: check-apkbuild-sums.sh [--write]
 # Exit status is non-zero on any mismatch or missing entry.
+#
+# --write rewrites the digests of the *local* entries (patches, prefs, the
+# launcher) in place, which is what `abuild checksum` does; the pinned tarballs
+# are never rewritten from here, because their sums come from the lock file and
+# the lock file is what a human bumps. Useful after editing a patch, on a machine
+# with no Alpine.
 
 set -eu
 
@@ -22,10 +28,11 @@ apkbld=$scriptdir/aports/uflinux-webbrowser/APKBUILD
 	exit 1
 }
 
-python3 - "$lockfile" "$apkbld" <<'PY'
+python3 - "$lockfile" "$apkbld" "${1:-}" <<'PY'
 import json, re, sys
 
 lock_path, apk_path = sys.argv[1], sys.argv[2]
+write_mode = len(sys.argv) > 3 and sys.argv[3] == "--write"
 lock = json.load(open(lock_path))
 text = open(apk_path).read()
 
@@ -88,6 +95,7 @@ for name, digest in sorted(expected.items()):
 import hashlib, os
 aport = os.path.dirname(apk_path)
 locals_ = sorted(set(recorded) - set(expected))
+changed = {}
 for name in locals_:
     for cand in (name, os.path.join("patches", name)):
         path = os.path.join(aport, cand)
@@ -96,11 +104,37 @@ for name in locals_:
             if digest != recorded[name]:
                 print(f"sha512 mismatch for local file {cand}: APKBUILD has "
                       f"{recorded[name][:16]}..., file has {digest[:16]}...")
-                bad += 1
+                if write_mode:
+                    changed[name] = digest
+                else:
+                    bad += 1
             break
     else:
         print(f"sha512sums lists {name}, but the aport has no such file")
         bad += 1
+
+if changed:
+    # Rewrite only the lines whose file changed, in place, keeping the block's
+    # own indentation and line endings: a --write run should produce a diff of
+    # exactly the digests that moved.
+    start, end = m.span(2)
+    out = []
+    for line in text[start:end].splitlines(keepends=True):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            out.append(line)
+            continue
+        _, _, fname = stripped.partition(" ")
+        key = fname.strip().strip('"').strip("'")
+        if key in changed:
+            indent = line[:len(line) - len(line.lstrip())]
+            eol = "\r\n" if line.endswith("\r\n") else "\n"
+            out.append(f"{indent}{changed[key]}  {key}{eol}")
+        else:
+            out.append(line)
+    with open(apk_path, "w", newline="") as fh:
+        fh.write(text[:start] + "".join(out) + text[end:])
+    print(f"check-apkbuild-sums: rewrote {len(changed)} local digest(s)")
 
 print(f"check-apkbuild-sums: {len(expected)} pinned tarball(s) and "
       f"{len(locals_)} local file(s) verified")

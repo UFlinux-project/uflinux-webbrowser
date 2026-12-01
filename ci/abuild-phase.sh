@@ -135,6 +135,27 @@ for phase in "$@"; do
 		echo "abuild-phase: deadline reached during $phase"
 	fi
 
+	# Once the tree is unpacked and patched, it can answer the one question this
+	# recipe cannot answer about itself: whether every name in vendor-prefs.js and
+	# policies.json still exists in this Firefox. Both files are pure defaults, so
+	# a name upstream stopped knowing is not an error at runtime, it is a silent
+	# nothing - the way a version bump quietly re-enables something. $srcdir is
+	# already here and python3 is already installed for the build, so this costs
+	# one walk of the pref lists.
+	#
+	# `set -f` is on, so the tree is found with find rather than a glob.
+	if [ "$phase" = prepare ] && [ "$rc" -eq 0 ]; then
+		src=$(find "$aport/src" -maxdepth 1 -type d -name 'firefox-*' -print -quit 2>/dev/null || true)
+		if [ -n "$src" ]; then
+			"${WORK:-/work}/scripts/check-prefs.sh" "$src" || {
+				echo "abuild-phase: vendored prefs or policies name things this Firefox does not define" >&2
+				exit 1
+			}
+		else
+			echo "abuild-phase: no unpacked tree after prepare, prefs not checked" >&2
+		fi
+	fi
+
 	# Stage after every phase, not just at the end: the point of the stage
 	# tarball is that a job which never gets to finish still leaves the newest
 	# possible tree behind.
@@ -177,7 +198,7 @@ if [ -n "${APKS_OUTPUT:-}" ]; then
 	mkdir -p "$apkstage"
 	if [ -d "$HOME/packages" ]; then
 		# busybox find has no -printf, and the paths look like
-		# ./x86_64/uflinux-webbrowser-161.0-r0.apk once $repo is stripped.
+		# ./x86_64/uflinux-webbrowser-153.8.0-r0.apk once $repo is stripped.
 		find "$HOME/packages" -name '*.apk' |
 			while read -r apk; do
 				arch=$(basename "$(dirname "$apk")")

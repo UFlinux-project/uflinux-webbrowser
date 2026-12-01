@@ -31,6 +31,13 @@ __pycache__/
 # pinned upstream tarballs
 /distfiles/
 
+# extension packaging output: make -C extensions/codec-filter xpi|check-xpi
+*.xpi
+extensions/codec-filter/build/
+extensions/codec-filter/host/uflinux-codec-probe
+extensions/codec-filter/host/uflinux-codec-probe.o
+extensions/codec-filter/host/uflinux-codec-filter-host.json
+
 # container mount point for build output
 /artifacts/
 
