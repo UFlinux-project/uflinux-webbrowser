@@ -14,8 +14,36 @@
  * patched APIs below have to answer synchronously, so an async round-trip to
  * extension storage is not an option.
  *
- * Fail-open everywhere: a missing, unparseable or unreadable value means "no
- * filtering", which is the pre-extension behaviour.
+ * Three states, and they are not the same:
+ *
+ *   1. A value is there            -> use it. It is the probe's answer, or the
+ *                                     options page's escape hatch (allowAll), and
+ *                                     it is the only state that can be wrong about
+ *                                     this machine in either direction.
+ *   2. Nothing is there yet        -> use DEFAULT_ALLOW_LIST, the bundled
+ *                                     catalogue's defaults. This is the state of
+ *                                     the *first* document after startup: the
+ *                                     background script has to load codecs.json,
+ *                                     ask the native host and only then write this
+ *                                     key, and a page that finishes loading inside
+ *                                     that window (YouTube does, on a cold start)
+ *                                     would otherwise be told "do not filter
+ *                                     anything" for its whole life - an SPA never
+ *                                     re-runs document_start, so the one document
+ *                                     that missed the window keeps the wrong answer
+ *                                     however correct the eventual value becomes.
+ *                                     Filtering with the catalogue defaults is the
+ *                                     conservative choice: it is what the extension
+ *                                     itself falls back to when the host is missing.
+ *   3. localStorage cannot be read -> do not filter. An opaque origin (sandboxed
+ *                                     iframe) cannot tell us whether the user chose
+ *                                     the escape hatch, and guessing "no AV1" on a
+ *                                     machine that has AV1 hardware is a regression
+ *                                     we would rather not invent.
+ *
+ * `make check-xpi` verifies DEFAULT_ALLOW_LIST below still equals the
+ * default_allowed / allow_without_hardware set of codecs.json, so the two cannot
+ * drift apart.
  */
 (function () {
   "use strict";
@@ -23,11 +51,22 @@
   var STORAGE_KEY = "uflinux.codecfilter.allow";
   var BOOTSTRAP_FLAG = "__uflinuxCodecFilterBootstrapped";
 
+  /* Mirrors codecs.json: every family whose default_allowed or
+   * allow_without_hardware is true. No AV1, no HEVC, no VP9.1: those need
+   * hardware, and a document that has not seen the probe result has no evidence
+   * of any. */
+  var DEFAULT_ALLOW_LIST = ["h264", "vp8", "vp9.0", "vp9.2", "theora"];
+
   // Idempotent: content scripts can be re-injected (reload, iframe reuse).
   if (window[BOOTSTRAP_FLAG]) {
     return;
   }
   window[BOOTSTRAP_FLAG] = true;
+
+  /* Returns the stored config object, or UNREADABLE, or ABSENT. Keeping the two
+   * apart is the whole point: they get different answers. */
+  var UNREADABLE = { unreadable: true };
+  var ABSENT = { absent: true };
 
   function readStoredConfig() {
     var raw;
@@ -36,10 +75,10 @@
     } catch (err) {
       // Throws on opaque origins (sandboxed iframe), in private mode with
       // "never remember history", and for some file:// documents.
-      return null;
+      return UNREADABLE;
     }
     if (!raw) {
-      return null;
+      return ABSENT;
     }
     try {
       var cfg = JSON.parse(raw);
@@ -47,18 +86,23 @@
         return cfg;
       }
     } catch (err) {
-      // Ignore malformed values and fall open.
+      // Ignore malformed values.
     }
-    return null;
+    return ABSENT;
   }
 
   function normaliseAllowList(cfg) {
-    if (!cfg || cfg.allowAll === true) {
-      // Escape hatch from the options page, or "no decision yet".
-      return null;
+    if (cfg === UNREADABLE) {
+      return null; // Fail open: we cannot know the user's escape hatch.
+    }
+    if (cfg === ABSENT) {
+      return DEFAULT_ALLOW_LIST.slice(); // State 2 above.
+    }
+    if (cfg.allowAll === true) {
+      return null; // Escape hatch from the options page.
     }
     if (!Array.isArray(cfg.allow)) {
-      return null;
+      return DEFAULT_ALLOW_LIST.slice();
     }
     var out = [];
     for (var i = 0; i < cfg.allow.length; i++) {
@@ -66,7 +110,10 @@
         out.push(cfg.allow[i]);
       }
     }
-    return out;
+    /* An empty list is a real answer - "nothing may be advertised" - and would
+     * otherwise read as a malformed value; only a list that ends up empty after
+     * dropping non-strings falls back to the defaults. */
+    return out.length > 0 ? out : DEFAULT_ALLOW_LIST.slice();
   }
 
   function publish() {
@@ -82,7 +129,9 @@
   // path: the background also rewrites the key on every navigation
   // (tabs.onUpdated / webRequest.onCompleted), which is what guarantees a
   // reload picks up a new allow-list. The patched functions consult
-  // window.__uflinuxCodecAllowList on every call, so republishing is enough.
+  // window.__uflinuxCodecAllowList on every call, so republishing is enough -
+  // including for a first document that started from DEFAULT_ALLOW_LIST and is
+  // corrected as soon as the probe answer arrives.
   window.addEventListener("storage", function (event) {
     if (!event || event.key === null || event.key === STORAGE_KEY) {
       publish();

@@ -848,7 +848,22 @@ static char *probe_all(void)
 	probe_drm_devices(&mask, &devices);
 	probe_v4l2_devices(&mask, &devices);
 
-	json = build_json(&devices, mask, NULL);
+	/*
+	 * Nothing opened at all is not the same answer as "opened, and no decode":
+	 * /dev/dri/renderD128 exists but is not readable by the browser's user (the
+	 * usual case on a machine without the `video` group), or there is no GPU, and
+	 * in both cases the probe learned nothing. Reported as an error, the extension
+	 * falls back to the bundled defaults; reported as a silent empty codec set it
+	 * would be taken for a real observation and every hardware family denied, which
+	 * leaves a working Ivy Bridge machine with VP8 only - the opposite of the point.
+	 *
+	 * A device that opened and then named no usable profile/entrypoint is left as a
+	 * real (empty) observation: that is the driver's answer, not the probe's.
+	 */
+	json = build_json(&devices, mask,
+			  devices.n == 0
+			  ? "no DRM render node or V4L2 mem2mem device could be opened"
+			  : NULL);
 	devlist_free(&devices);
 	return json;
 }

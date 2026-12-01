@@ -93,6 +93,35 @@ check-xpi: xpi
 	assert not set(n for n in names if n.endswith('/')), 'directory entries present'; \
 	print('\n'.join(sorted(names))); \
 	print('ok: $(EXT_ID), %d members' % len(names))"
+	# Two things that fail *silently* at runtime and can only be caught here:
+	#  * "webRequest" absent -> background.js guards its listener with
+	#    `if (browser.webRequest)`, so the re-write on navigation just stops
+	#    happening and nothing anywhere complains.
+	#  * strict_min_version below 128 -> `world: MAIN` in content_scripts is a
+	#    128+ feature. On an older browser the key is ignored, the scripts load in
+	#    the isolated world, and every patched API patches the wrong world: the
+	#    extension looks installed and filters nothing.
+	@$(PYTHON) -c "import json,zipfile; \
+	m=json.load(open('manifest.json')); \
+	assert 'webRequest' in m['permissions'], 'manifest.json: webRequest permission missing'; \
+	cs=m['content_scripts'][0]; \
+	assert cs.get('world')=='MAIN', 'content scripts are not MAIN world'; \
+	min_=m['browser_specific_settings']['gecko']['strict_min_version']; \
+	assert int(min_.split('.')[0])>=128, 'strict_min_version %s is below 128, which world:MAIN requires' % min_; \
+	print('ok: permissions and strict_min_version consistent with world:MAIN')"
+	# The content script's shipped default must be the catalogue's defaults, or a
+	# document that loads before the probe answers filters with a list nobody
+	# chose. Checked against the bytes inside the archive, not the working tree.
+	@$(PYTHON) -c "import json,re,zipfile; \
+	z=zipfile.ZipFile('$(OUT)'); \
+	cat=json.loads(z.read('codecs.json')); \
+	want=sorted(f['family'] for f in cat['families'] if f.get('default_allowed') or f.get('allow_without_hardware')); \
+	src=z.read('content/bootstrap.js').decode('utf-8'); \
+	m=re.search(r'DEFAULT_ALLOW_LIST = \[([^]]*)\]', src); \
+	assert m, 'DEFAULT_ALLOW_LIST not found in the shipped content/bootstrap.js'; \
+	got=sorted(re.findall(r'\"([a-z0-9.]+)\"', m.group(1))); \
+	assert got==want, 'shipped default allow-list %s != codecs.json defaults %s' % (got, want); \
+	print('ok: default allow-list matches codecs.json: %s' % ' '.join(want))"
 
 # -------------------------------------------------------------- probe ------
 probe:

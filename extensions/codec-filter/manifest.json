@@ -6,14 +6,15 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "codec-filter@uflinux",
-      "strict_min_version": "115.0"
+      "strict_min_version": "153.0"
     }
   },
   "permissions": [
     "<all_urls>",
     "nativeMessaging",
     "storage",
-    "browserSettings"
+    "browserSettings",
+    "webRequest"
   ],
   "background": {
     "scripts": ["background.js"]

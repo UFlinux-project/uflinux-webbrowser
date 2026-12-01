@@ -288,6 +288,56 @@
   patchStatic(window.RTCRtpReceiver, "getCapabilities", capabilitiesFilter);
 
   /*
+   * navigator.mediaCapabilities.decodingInfo() - the promise-based sibling of the
+   * four synchronous checks above, and the one a 2026-era web player asks when it
+   * decides which stream to fetch: it returns {supported, smooth, powerEfficient},
+   * and "smooth + powerEfficient" is how a player concludes that an AV1 variant is
+   * a good idea on a machine whose CPU cannot sustain it.
+   *
+   * Leaving it unpatched is a hole, not a gap: the page can be told "no" by
+   * canPlayType and "yes, smoothly" here, and the answer it acts on is the one it
+   * asked last. The descriptor carries the same codecs= string in video.contentType,
+   * so the same mimeAllowed() decides, and the same false answer is returned in the
+   * shape the spec defines for an unsupported configuration.
+   *
+   * Audio-only descriptors and a null allow-list pass through untouched.
+   */
+  function decodingInfoFilter(answer, args) {
+    var list = allowList();
+    if (list === null || !answer || typeof answer.then !== "function") {
+      return answer;
+    }
+    var descriptor = args[0];
+    var video = descriptor && descriptor.video;
+    if (!video || typeof video.contentType !== "string" ||
+        video.contentType.length === 0 || mimeAllowed(video.contentType)) {
+      return answer;
+    }
+    return answer.then(function (info) {
+      if (!info || info.supported === false) {
+        return info; // Already unsupported by the platform itself.
+      }
+      /* A fresh object rather than mutating the MediaCapabilitiesDecodingInfo the
+       * platform returned: it is a WebIDL instance and a site may hold on to it. */
+      var denied = {
+        supported: false,
+        smooth: false,
+        powerEfficient: false
+      };
+      if (info.keySystemStatus !== undefined) {
+        denied.keySystemStatus = info.keySystemStatus;
+      }
+      return denied;
+    });
+  }
+
+  patchStatic(
+    window.navigator && window.navigator.mediaCapabilities,
+    "decodingInfo",
+    decodingInfoFilter
+  );
+
+  /*
    * getUserMedia is deliberately left alone: it describes what the camera and
    * microphone *capture*, and what the encoder sends, not what this machine can
    * decode. The wrapper exists so the constraint object a site passes is handed

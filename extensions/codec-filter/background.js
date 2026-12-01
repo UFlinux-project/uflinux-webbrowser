@@ -99,6 +99,27 @@ function probeHost() {
       if (!reply || typeof reply !== "object" || !reply.codecs) {
         throw new Error("native host returned an unusable reply");
       }
+      if (reply.error) {
+        throw new Error("native host: " + reply.error);
+      }
+      /*
+       * A reply that names no hardware at all is a failure, not "this machine can
+       * decode nothing". computeEffective() is fail-closed once a probe exists (it
+       * asks the probe for each family), so an empty set would deny h264 and vp9 on
+       * a machine where the probe merely could not open a render node, and the page
+       * would be left with VP8 only. The host now reports an "error" for exactly
+       * that case; this check keeps an older host honest too.
+       */
+      var seen = 0;
+      for (var family in reply.codecs) {
+        if (Object.prototype.hasOwnProperty.call(reply.codecs, family)) {
+          seen++;
+          break;
+        }
+      }
+      if (seen === 0) {
+        throw new Error("native host reported no hardware decode at all");
+      }
       return reply;
     });
 }

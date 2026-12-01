@@ -59,7 +59,7 @@ jobs:
         run: |
           set -e
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends shellcheck jq nodejs
+          sudo apt-get install -y --no-install-recommends shellcheck jq nodejs zip
           curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash |
             bash -s -- 1.7.7
           sudo install ./actionlint /usr/local/bin/
@@ -83,6 +83,14 @@ jobs:
           cd extensions/codec-filter
           find . -name '*.js' -not -path './vendor/*' -print0 |
             xargs -0 -r node --check
+      - name: codec-filter package
+        # Builds the xpi and checks the archive and the manifest, including the
+        # two pairs that fail silently at runtime (world:MAIN vs the version floor,
+        # the webRequest permission) and the shipped default allow-list against
+        # codecs.json. The build job runs the same target while packaging; running
+        # it here too means a mistake is a 30-second lint failure instead of a
+        # three-hour build that produced a useless add-on.
+        run: make -C extensions/codec-filter check-xpi
       - name: matrix and workflow agree
         run: |
           set -e

@@ -66,8 +66,13 @@ sequenceDiagram
    with `{"allow":[...],"allowAll":bool,"probedAt":N,"source":"native"|"bundled"|"none"}`
    into every tab via `tabs.executeScript` (on startup, on `tabs.onUpdated`, and
    on each top-level `webRequest.onCompleted`), and `content/bootstrap.js`
-   turns it into `window.__uflinuxCodecAllowList`. A missing, unparseable or
-   `allowAll` value yields `null`, which means *do not filter* — fail open.
+   turns it into `window.__uflinuxCodecAllowList`. Three states, deliberately
+   different: a value that is *there* is used (and `allowAll` in it yields
+   `null`, *do not filter*); a value that is *not there yet* yields the bundled
+   `codecs.json` defaults, because the first document after startup loses the race
+   against the probe and a single-page app never re-runs `document_start` to
+   correct itself; and a `localStorage` that *throws* (opaque origin) yields
+   `null`, since guessing there would deny AV1 on machines that have it.
 5. **Filtering.** `mediacapabilities.js` and `sdp.js` re-read
    `window.__uflinuxCodecAllowList` on every call, so a re-probe takes effect as
    soon as the page's copy of the allow-list changes. The background rewrites
@@ -83,6 +88,7 @@ sequenceDiagram
 | --- | --- |
 | `MediaSource.isTypeSupported`, `ManagedMediaSource.isTypeSupported` | `false` |
 | `HTMLMediaElement.prototype.canPlayType` | `""` (the "maybe/empty" answer) |
+| `navigator.mediaCapabilities.decodingInfo()` | resolves `{supported:false, smooth:false, powerEfficient:false}` |
 | `RTCRtpSender/RTCRtpReceiver.getCapabilities("video")` | matching entries spliced out of `answer.codecs` |
 | `RTCPeerConnection.setLocalDescription` / `setRemoteDescription` | `m=video` format list rewritten, dead `a=rtpmap:`/`a=fmtp:`/`a=rtcp-fb:` lines dropped |
 | `navigator.mediaDevices.getUserMedia` | untouched — this is about decode, not capture |
@@ -91,6 +97,12 @@ Audio-only codec strings (`mp4a.*`, `opus`, `vorbis`, `fLaC`, …) are always
 passed through unchanged. Each patch is guarded (only installed if the API
 exists), idempotent (a flag per patched function), and never throws where the
 original wouldn't.
+
+`decodingInfo()` is in the list because it is the API a current web player asks
+when it chooses a stream, and it is a separate question from `canPlayType()`: a
+page told "no" synchronously can still be told "yes, smoothly, efficiently" here
+and act on that. Patching three of four entry points is how a machine with H.264
+hardware ends up being handed an AV1 adaptation set.
 
 ### Codec vocabulary
 
@@ -142,12 +154,15 @@ top-level `Makefile` has a target for each:
 
 | path | produced by |
 | --- | --- |
-| `/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` | `make xpi OUT=$pkgdir/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` |
+| `/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` | `make check-xpi OUT=$pkgdir/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` |
 | `/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe` | `make install-probe PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir` |
-| `/usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json` | `make install-manifest DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgdir` |
+| `/usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json` | `make install-manifest PREFIX=/usr/lib/uflinux-webbrowser DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgdir` |
 
-The extension is shipped **packed**, not as an unpacked directory:
-`aports/uflinux-webbrowser/policies.json` force-installs it through
+The extension is shipped **packed, in the application scope**, and that is the
+only place it is installed. `browser/extensions/*.xpi` is the scope
+`--with-unsigned-addon-scopes=app,system` (see `mozconfig.in`) exempts from the
+signing requirement, which an xpi we built and nobody else signed needs. There is
+deliberately no `ExtensionSettings` policy for it:
 
 ```json
 "ExtensionSettings": {
@@ -159,18 +174,28 @@ The extension is shipped **packed**, not as an unpacked directory:
 }
 ```
 
-so the file name must be exactly `codec-filter@uflinux.xpi` (it is also the
-`browser_specific_settings.gecko.id`, which is what Firefox keys the install
-on). `make install-manifest` renders `host/native-manifest.json.in` with
-`PROBE_PATH` defaulting to `/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe`,
-which is why the probe path and the manifest must move together.
+looks equivalent and is not: a policy install lands in the *profile* scope, which
+is not exempt, so the same file fails with `SIGNEDSTATE_REQUIRED` on every startup
+— and because the profile location outranks the application one, the failed copy
+shadows the working builtin. The result is an add-on that shows as installed and
+filters nothing. One add-on, one scope.
+
+The file name must still be exactly `codec-filter@uflinux.xpi` (it is also the
+`browser_specific_settings.gecko.id`, which is what Firefox keys the install on).
+`make install-manifest` renders `host/native-manifest.json.in` with `PROBE_PATH`
+defaulting to `$(PREFIX)/bin/uflinux-codec-probe`, so passing `PREFIX` once keeps
+the binary and the manifest's `"path"` the same string by construction; the APKBUILD
+then asserts exactly that. (Passing `PROBE_PATH` by hand is how the manifest came
+to name `//usr/lib/…` for a while.)
 
 ## Building and testing
 
 ```sh
 make xpi                     # -> ./codec-filter@uflinux.xpi
 make xpi OUT=$pkgdir/…/codec-filter@uflinux.xpi SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
-make check-xpi               # unzip + verify MV2 manifest, id, member list
+make check-xpi               # build + verify zip, MV2 manifest, id, member list,
+                             # webRequest permission vs world:MAIN, and the shipped
+                             # default allow-list vs codecs.json
 make probe                   # delegates to host/Makefile
 make selftest-probe          # ./uflinux-codec-probe --selftest | python3 -m json.tool
 make install-probe    PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir
@@ -195,9 +220,13 @@ make install-manifest PROBE_PATH=/usr/lib/uflinux-webbrowser/bin/uflinux-codec-p
 ```
 
 `--selftest` prints the JSON it would advertise and always exits 0, so CI can
-compile and run the probe on a machine with no GPU at all (it will report
-`"devices": []`). Without arguments the binary speaks native messaging instead:
-a 4-byte little-endian length prefix plus JSON on stdin, same framing out.
+compile and run the probe on a machine with no GPU at all. Such a machine reports
+`"devices": []` **plus an `"error"`**: not being able to open a render node is the
+probe having learned nothing, which is a different answer from opening one and
+finding no usable profile, and the extension treats them differently (bundled
+defaults versus the probe's verdict). Without arguments the binary speaks native
+messaging instead: a 4-byte little-endian length prefix plus JSON on stdin, same
+framing out.
 
 ### CI container recipe
 
@@ -208,8 +237,11 @@ apk add --no-cache build-base libdrm-dev libva-dev linux-headers pkgconf make py
 ```
 
 That set compiles the probe warning-free, and `--selftest` in the container
-(no `/dev/dri`, no `/dev/video*`) exits 0 with `"devices": []` — the fail-open
-path, not a crash. `python3` and `zip` are only needed for the `selftest` /
+(no `/dev/dri`, no `/dev/video*`) exits 0 with `"devices": []` and an `"error"`
+string — the "nothing observed" path, not a crash. The APKBUILD's `build()` runs
+`make selftest-probe` on every arch, emulated ones included, so broken JSON from
+the probe is a build failure rather than a browser that silently stops filtering.
+`python3` and `zip` are only needed for the `selftest` /
 `xpi` targets and the JSON checks, not for the compile.
 
 Notes for whoever packages this:
@@ -248,13 +280,16 @@ node --check background.js content/bootstrap.js content/mediacapabilities.js \
 
 `content_scripts[].world: "MAIN"` was checked against MDN's
 `manifest.json/content_scripts` page and `mdn/browser-compat-data`: it is
-supported in Firefox 128+, so it is safe for the Firefox 161 we ship, and
-`strict_min_version` is still 115 because nothing else in the manifest needs
-more (below 128 the scripts simply run isolated and the patches stop applying to
-the page — the extension degrades to "filters nothing" rather than breaking).
-`tabs.executeScript()` has **no** `world` option in Firefox, so the background's
-injection runs in the extension's isolated world; that is still correct, because
-`localStorage` is per-origin and shared by both worlds of the same tab.
+supported in Firefox 128+. `strict_min_version` is therefore **153.0**, the
+version this package builds: below 128 the key is ignored, the scripts load in the
+isolated world, and every patch then applies to the wrong world — the extension
+looks installed and filters nothing, which is a silent failure no user can
+diagnose. Raising the floor turns that into an install-time refusal instead.
+`make check-xpi` asserts the pair (MAIN world ⇒ floor ≥ 128) so the manifest cannot
+drift back. `tabs.executeScript()` has **no** `world` option in Firefox, so the
+background's injection runs in the extension's isolated world; that is still
+correct, because `localStorage` is per-origin and shared by both worlds of the same
+tab.
 
 `host/native-manifest.json.in` is a template, so validate it after substituting
 `${PROBE_PATH}` (the APKBUILD uses `envsubst`; the Makefile's `manifest` target
