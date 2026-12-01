@@ -69,8 +69,10 @@ requirement we do not ship fails the build instead of shipping as a defect.
 **The theme's options, and two widgets**
 - `gnomeTheme.hideSingleTab = true` — one of the theme's own options, which are
   ordinary preferences guarded by `@media -moz-pref(...)` in its CSS. With one tab
-  open the strip becomes the title bar and the page title, rather than 100% chrome
-  over a single page.
+  open the strip collapses instead of sitting as 100% chrome over a single page, and
+  the window's own title bar carries the page title. Upstream's rule collapses the
+  tab and the buttons beside it, so the `+` button goes with the strip: `Ctrl+T`
+  works, and the new-tab button can be moved into the toolbar by Customize Toolbar.
 - `browser.uflinux.showFirefoxView = false` — hides the Firefox View button. This
   one is not a Firefox name and never was: 153 gates that button on nothing at all
   (it is a plain `removable="true"` toolbarbutton), and the pref that used to control

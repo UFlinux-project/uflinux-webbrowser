@@ -320,10 +320,17 @@ pref("widget.gtk.rounded-bottom-corners.enabled", true);
  *
  *  * gnomeTheme.hideSingleTab
  *      One tab is the normal state of a browser used for reading, and a strip that
- *      is 100% chrome over one tab is wasted height. With this on the theme shows
- *      the page title in the title bar instead and drops the strip; the + button
- *      moves there too, so nothing becomes unreachable. Listed in the theme's
- *      README under Options. */
+ *      is 100% chrome over one tab is wasted height. With this on the theme hides the
+ *      bar and the page title reads from the title bar instead.
+ *
+ *      Upstream's own note on this option is worth repeating rather than quietly
+ *      shipping: the rule collapses the tab *and the buttons beside it*, so the +
+ *      button goes with the strip. A person with one tab open then opens the second
+ *      with Ctrl+T, or middle-click on an empty toolbar, or by moving the new-tab
+ *      button out of the tab strip in Customize Toolbar. That last one is a layout
+ *      choice about their window, so it is left to them: the alternative is shipping
+ *      a default browser.uiCustomization.state, a JSON snapshot of the whole toolbar
+ *      arrangement, which is exactly the kind of thing to get wrong quietly. */
 pref("gnomeTheme.hideSingleTab", true);
 
 /* Chrome widgets this build hides, and the switch for bringing each back.
