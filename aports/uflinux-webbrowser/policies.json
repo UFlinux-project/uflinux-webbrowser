@@ -10,7 +10,27 @@
     "scripts/check-prefs.sh re-runs that check against an unpacked tree. Policies",
     "are the only way to *lock* a value here: vendor-prefs.js can only set",
     "defaults. The plan's OverrideQuickSuggestSearchProviders is not a real",
-    "policy; the real one is FirefoxSuggest."
+    "policy; the real one is FirefoxSuggest.",
+    "",
+    "Comments live in this array, above the policies object, and not among the",
+    "policies themselves. The engine reads JSON.parse(file).policies and then",
+    "walks its keys, and a name with no entry in the schema is reported as",
+    "\"Unknown policy: <name>\" on about:policies' Errors tab: a key that starts",
+    "with an underscore is no more exempt than any other unknown name. The",
+    "schema's silence about additionalProperties governs the contents of a",
+    "policy's own object, not which policy names exist.",
+    "",
+    "No ExtensionSettings stanza, deliberately.",
+    "Both shipped add-ons (uBlock Origin in -ublock, the codec filter in",
+    "-codec-filter) ship as application-scoped add-ons in",
+    "browser/extensions/, which is the one scope",
+    "--with-unsigned-addon-scopes=app,system exempts from the signing",
+    "requirement. An ExtensionSettings force_installed install lands in the",
+    "profile scope instead, which is not exempt, so the same unsigned xpi fails",
+    "with SIGNEDSTATE_REQUIRED on every startup - and because the profile",
+    "location outranks the application one, that failed copy shadows the working",
+    "builtin. Shipping an add-on twice, once in a scope where it cannot load,",
+    "is how the codec filter ended up doing nothing."
   ],
 
   "policies": {
@@ -118,22 +138,6 @@
 
     "PromptForDownloadLocation": true,
 
-    "HardwareAcceleration": true,
-
-    "_comment_addons": [
-      "No ExtensionSettings stanza, deliberately.",
-      "Both shipped add-ons (uBlock Origin in -ublock, the codec filter in",
-      "-codec-filter) ship as application-scoped add-ons in",
-      "browser/extensions/, which is the one scope",
-      "--with-unsigned-addon-scopes=app,system exempts from the signing",
-      "requirement. An ExtensionSettings force_installed install lands in the",
-      "profile scope instead, which is not exempt, so the same unsigned xpi fails",
-      "with SIGNEDSTATE_REQUIRED on every startup - and because the profile",
-      "location outranks the application one, that failed copy shadows the working",
-      "builtin. Shipping an add-on twice, once in a scope where it cannot load,",
-      "is how the codec filter ended up doing nothing.",
-      "Keys the policy engine does not know are ignored here (the schema sets no",
-      "additionalProperties), which is what makes a note like this possible."
-    ]
+    "HardwareAcceleration": true
   }
 }
