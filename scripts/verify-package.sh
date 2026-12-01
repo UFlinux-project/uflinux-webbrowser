@@ -301,10 +301,21 @@ for apk in "$@"; do
 			# Member types, not just names: the same set of paths, symlinked into the
 			# application directory, would still satisfy the check above while
 			# painting Mozilla's brand in the menu.
+			#
+			# The member name, not the line: tar prints a symlink as
+			# `.../apps/uflinux-webbrowser.png -> webbrowser.png`, and the alias
+			# would otherwise match twice over - once on its own name, which is
+			# what the /apps/ prefix in front of the icon name is for, and once on
+			# its target, which is what stripping ` -> ...` is for. Without that,
+			# a package with the right files and one alias fails for having an
+			# alias.
 			kinds=$(gzip -cd "$apk" | tar -tvzf - 2>/dev/null |
 				awk -v i="$icon" '
-					$0 ~ ("usr/share/icons/hicolor/[^/]+/apps/" i "\\.(png|svg)") {
-						print substr($1, 1, 1)
+					{
+						line = $0
+						if (match(line, / -> /)) line = substr(line, 1, RSTART - 1)
+						n = split(line, f, " ")
+						if (f[n] ~ ("/apps/" i "\\.(png|svg)$")) print substr($1, 1, 1)
 					}')
 			case $kinds in
 			*l*) bad "the hicolor app icon is a symlink into the application tree" ;;
