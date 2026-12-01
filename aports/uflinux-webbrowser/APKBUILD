@@ -46,10 +46,12 @@ _releasedate=2026-12-01
 # version and an ESR base — without inventing a version scheme the index would
 # not sort sanely.
 #
-# r1 is packaging only: the theme moved to the v153 tag, the system icon stopped
-# being Mozilla's, the add-on stopped pinning itself, and three defaults changed.
-# Firefox itself is the same tarball, so the version stays.
-pkgrel=1
+# Neither revision changes what is compiled. r1 moved the theme to the v153 tag,
+# stopped the system icon being Mozilla's, unpinned the add-on and changed three
+# defaults; r2 is the codec filter learning to give a codec back to a site that
+# cannot play without it, which is xpi and probe content, not a browser change.
+# Firefox itself is the same tarball in both, so the version stays.
+pkgrel=2
 pkgdesc="Web Browser"
 url="https://www.mozilla.firefox"
 # armv7 and riscv64 are excluded by the distro (config/arches.json), not by
