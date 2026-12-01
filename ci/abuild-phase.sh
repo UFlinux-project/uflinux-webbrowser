@@ -36,6 +36,12 @@ set -f
 
 aport=${APORT:-/work/aports/uflinux-webbrowser}
 artifactdir=${ARTIFACTDIR:-/artifacts}
+# The repository, found through this script's own location rather than through a
+# path spelled in two places: ci/container.sh mounts it at /work, and REPO_ROOT
+# lets a caller put it somewhere else. Deriving it from $0 means the hook below
+# cannot end up looking for its own scripts inside the Firefox tree it just
+# unpacked, which is what reading a variable abuild may or may not own invites.
+repo=${REPO_ROOT:-$(cd -- "$(dirname -- "$0")/.." && pwd)}
 statusfile="$artifactdir/phase-status"
 [ -d "$aport" ] || {
 	echo "abuild-phase: no aport at $aport" >&2
@@ -147,7 +153,7 @@ for phase in "$@"; do
 	if [ "$phase" = prepare ] && [ "$rc" -eq 0 ]; then
 		src=$(find "$aport/src" -maxdepth 1 -type d -name 'firefox-*' -print -quit 2>/dev/null || true)
 		if [ -n "$src" ]; then
-			"${WORK:-/work}/scripts/check-prefs.sh" "$src" || {
+			"$repo/scripts/check-prefs.sh" "$src" || {
 				echo "abuild-phase: vendored prefs or policies name things this Firefox does not define" >&2
 				exit 1
 			}

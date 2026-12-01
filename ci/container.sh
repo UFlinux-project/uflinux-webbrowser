@@ -195,16 +195,23 @@ run | shell)
 	mkdir -p "$host_artifacts/home"
 	uid=${CONTAINER_UID:-$(id -u)}
 	gid=${CONTAINER_GID:-$(id -g)}
+	# The repository's address *inside* the container. Both the recipe
+	# ($_repo in the APKBUILD) and ci/abuild-phase.sh reach it through
+	# REPO_ROOT, so the mount point is written here once rather than assumed in
+	# three places that would each silently keep working at /work and break
+	# together anywhere else.
+	repo_mount=/work
 	exec "$oci" run --rm \
 		"$(arch_arg "$arch")" \
 		${run_ns[@]+"${run_ns[@]}"} \
 		--user "$uid:$gid" \
-		--workdir /work \
-		-v "$root:/work" \
+		--workdir "$repo_mount" \
+		-v "$root:$repo_mount" \
 		-v "${DISTDIR:-$root/distfiles}:/distfiles" \
 		-v "$host_artifacts:/artifacts" \
 		-e DISTDIR=/distfiles \
 		-e ARTIFACTDIR=/artifacts \
+		-e REPO_ROOT="$repo_mount" \
 		-e HOME=/artifacts/home \
 		-e ABUILD_USERDIR=/artifacts/home/.abuild \
 		${envargs[@]+"${envargs[@]}"} \

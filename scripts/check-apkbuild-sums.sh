@@ -29,7 +29,7 @@ apkbld=$scriptdir/aports/uflinux-webbrowser/APKBUILD
 }
 
 python3 - "$lockfile" "$apkbld" "${1:-}" <<'PY'
-import json, re, sys
+import json, re, subprocess, sys
 
 lock_path, apk_path = sys.argv[1], sys.argv[2]
 write_mode = len(sys.argv) > 3 and sys.argv[3] == "--write"
@@ -64,6 +64,38 @@ for line in ms.group(2).splitlines():
         continue
     sources.add(line.split("::")[0].split("/")[-1])
 
+bad = 0
+
+# The APKBUILD is shell, and everything above reads it as text, which cannot see
+# what the shell would make of it. abuild *sources* the file, so a backtick
+# inside source="..." is a command substitution and a stray `$var` is an entry
+# whose distfile name changes with the version: the release that carried a
+# comment with a backtick in it inside source= died in the build job, after the
+# container was pulled, with "name::url: not found" and exit 127. So source it
+# the way abuild does, with the variables abuild would already have set, and
+# require that the list the shell evaluated is still the list that is written.
+probe = subprocess.run(
+    ["sh", "-c", '''
+        set -e
+        CARCH=x86_64
+        CHOST=x86_64-alpine-linux-musl
+        CBUILD=$CHOST
+        CROSS_HOST=
+        startdir=$(dirname "$1")
+        srcdir=$startdir/src pkgdir=$startdir/pkg subpkgdir=$startdir/pkg
+        . "$1"
+        printf '%s\\n' $source
+    ''', "check", apk_path],
+    capture_output=True, text=True)
+if probe.returncode != 0:
+    sys.exit("check-apkbuild-sums: the APKBUILD does not source cleanly "
+             "(abuild would fail the same way):\n" + probe.stderr.strip())
+evaluated = {line.split("::")[0].split("/")[-1]
+             for line in probe.stdout.split("\n") if line.strip()}
+for name in sorted(evaluated ^ sources):
+    print(f"source= evaluates differently than it reads: {name}")
+    bad += 1
+
 # Entries that are upstream tarballs, i.e. everything with a url+sha512 pair.
 # A pinned entry the APKBUILD does not download (the LLVM source, which only CI
 # unpacks to build llvm-bolt) is checked against the lock file by
@@ -78,7 +110,6 @@ for key, val in lock.items():
         continue
     expected[val["name"]] = val["sha512"].lower()
 
-bad = 0
 for name, digest in sorted(expected.items()):
     if name not in recorded:
         print(f"missing from APKBUILD sha512sums: {name}")

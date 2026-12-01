@@ -24,8 +24,8 @@
 #     and every file the next stage needs (merged.profdata, jarlog, *.fdata,
 #     the rendered *-mozconfig files) must sit at the top of $builddir, which
 #     is inside the staged directory.
-#   * the repository is mounted read-only at ${WORK:-/work}; nothing may be
-#     built in place there.
+#   * the repository is mounted read-only at $_repo (/work, or $REPO_ROOT);
+#     nothing may be built in place there.
 
 pkgname=uflinux-webbrowser
 # ESR, deliberately. The latest release was tried first (161.0) and the desktop
@@ -65,6 +65,12 @@ _themesrc=firefox-gnome-theme-$_themecommit
 # The icon name the desktop entry asks for (Icon=webbrowser). Install the hicolor
 # entries under this name; see the install() block.
 _iconname=webbrowser
+# Where CI mounts this repository, read-only. Named once here rather than spelled
+# out at each use: WORK is not this recipe's variable to borrow, and a name that
+# happens to be free today is a path that silently stops resolving the day the
+# build system claims it, which would read as "no such file" inside the build job
+# rather than as a missing mount.
+_repo=${REPO_ROOT:-/work}
 # The upstream testsuite is huge and flaky; the distro validates the package
 # with scripts/smoke-test.sh instead.
 options="!check"
@@ -187,17 +193,21 @@ riscv64|x86|arm*) ;;
 *) subpackages="$subpackages $pkgname-dbg" ;;
 esac
 
-# Remote files are pinned by config/sources.lock.json; the `name::url` rename
-# is what makes the distfile name match the lock file (and $DISTDIR).
-# The in-repo files are referenced by path relative to this aport so abuild
-# can find them; the files under ${WORK} (scripts/, extensions/) are read from
-# the read-only repo mount instead of being duplicated here.
+# Remote files are pinned by config/sources.lock.json; the "name::url" rename
+# is what makes the distfile name match the lock file (and $DISTDIR). The
+# in-repo files are referenced by path relative to this aport so abuild can find
+# them; the files under ${WORK} (scripts/, extensions/) are read from the
+# read-only repo mount instead of being duplicated here.
+#
+# Comments belong above this line, not inside the string: abuild sources the
+# APKBUILD, so a backtick inside source="..." is a command substitution and a #
+# is the start of a list entry rather than a comment. The list is also literal
+# names, not $pkgver-derived ones - the left side of name::url is the distfile
+# name, config/sources.lock.json records the same literal name, and
+# scripts/check-apkbuild-sums.sh compares the two without evaluating the
+# APKBUILD, so a variable here reads as an unknown source and the pin stops being
+# verified. Bumping the version means editing both, which is the point.
 source="
-	# Literal names here, not $pkgver-derived ones: the left side of `name::url`
-	# is the distfile name, and config/sources.lock.json records the same literal
-	# name. scripts/check-apkbuild-sums.sh compares the two without evaluating the
-	# APKBUILD, so a variable here reads as an unknown source and the pin stops
-	# being verified. Bumping the version means editing both, which is the point.
 	firefox-153.8.0esr.source.tar.xz::https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/source/firefox-153.8.0esr.source.tar.xz
 	firefox-gnome-theme-652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz::https://github.com/rafaelmardojai/firefox-gnome-theme/archive/652f1272e887ebcd0e8a41a8043511dde7e1ae85.tar.gz
 	ublock-origin-1.71.0.tar.gz::https://github.com/gorhill/uBlock/archive/refs/tags/1.71.0.tar.gz
@@ -292,10 +302,10 @@ prepare() {
 	base64 -d "$srcdir"/mozilla-location.keys > "$builddir"/mozilla-api-key
 
 	# The codec-filter native host probe is built from the repository, which
-	# is mounted read-only at ${WORK:-/work} in CI. Copy it into $builddir so
+	# is mounted read-only at $_repo in CI. Copy it into $builddir so
 	# the in-tree build has somewhere to write. Idempotent.
 	rm -rf "$builddir"/codec-host
-	cp -a "${WORK:-/work}/extensions/codec-filter" "$builddir"/codec-host
+	cp -a "$_repo/extensions/codec-filter" "$builddir"/codec-host
 }
 
 build() {
@@ -426,7 +436,7 @@ build() {
 			# malformed. Either way a silent fallback to a non-PGO build would
 			# ship a slower browser without anyone noticing.
 			if ! PROFILES_DIR="$UFLINUX_APORT_PROFILES" \
-				bash "${WORK:-/work}/scripts/unpack-profile.sh" "$CARCH" "$PWD"/profiles; then
+				bash "$_repo/scripts/unpack-profile.sh" "$CARCH" "$PWD"/profiles; then
 				rc=$?
 				if [ $rc -eq 3 ] || [ $rc -eq 4 ]; then
 					echo "profile for $CARCH is unusable (exit $rc)" >&2
@@ -452,7 +462,7 @@ build() {
 			set -- "$PWD"/obj-*
 			[ -d "$1" ] || { echo "no objdir under $PWD" >&2; return 1; }
 			objdir=$1
-			bash "${WORK:-/work}/scripts/train.sh" \
+			bash "$_repo/scripts/train.sh" \
 				--objdir "$objdir" \
 				--pkg-dist "$objdir/dist/firefox" \
 				--out "$PWD" \
@@ -667,7 +677,7 @@ ublock() {
 	mkdir -p "$subpkgdir"
 	depends="$pkgname=$pkgver-r$pkgrel"
 	install -Dm644 /dev/null "$subpkgdir"$_mozappdir/browser/extensions/.keep
-	bash "${WORK:-/work}/scripts/build-ublock.sh" "$srcdir" \
+	bash "$_repo/scripts/build-ublock.sh" "$srcdir" \
 		"$subpkgdir"$_mozappdir/browser/extensions/uBlock0@raymondhill.net.xpi
 	rm "$subpkgdir"$_mozappdir/browser/extensions/.keep
 }
