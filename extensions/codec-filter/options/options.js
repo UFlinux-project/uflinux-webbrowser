@@ -79,7 +79,7 @@
     }
     var message;
     if (latest.source === "native") {
-      message = "Live probe from uflinux-codec-filter-host";
+      message = "Live probe from uflinux_codec_filter_host";
     } else if (latest.source === "bundled") {
       message = "Built-in defaults - the native probe host was unavailable";
     } else {

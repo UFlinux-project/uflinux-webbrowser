@@ -17,9 +17,11 @@
  *      names come from the *_drv_video.so files actually installed under
  *      the dri directories, because libva exposes no public enumeration API.
  *
- *   2. V4L2 mem2m. Every /dev/videoN that exposes both a capture and an output
- *      queue (the mem2m signature - the UAPI has no V4L2_CAP_M2M macro) is
- *      enumerated with VIDIOC_ENUM_FMT for compressed-codec pixel formats.
+ *   2. V4L2 mem2m. Every /dev/videoN that is a memory-to-memory device (the
+ *      V4L2_CAP_VIDEO_M2M bit the v4l2-mem2m core sets, or the CAPTURE plus
+ *      OUTPUT plus STREAMING trio that drivers filling QUERYCAP themselves set)
+ *      is enumerated with VIDIOC_ENUM_FMT on its OUTPUT queue, which is the
+ *      queue where a decoder names the coded formats it accepts.
  *
  * Everything is best-effort: a failure anywhere only shortens the lists, and the
  * process always exits 0, so a broken driver can never break browsing.
@@ -193,6 +195,29 @@ static void devlist_free(DevList *l)
 	l->items = NULL;
 	l->n = 0;
 	l->cap = 0;
+}
+
+/* ---------------------------------------------------------------- open errors */
+
+/*
+ * The first open() that failed, in words, for the "nothing observed" error
+ * string. Every failure here is best-effort by design, which on its own is
+ * indistinguishable from a bug: "no device could be opened" is no use to anyone
+ * if the real answer is that the browser's user is not in the `video` group.
+ * Only the first one is kept - on a machine with no access to anything, the
+ * rest are the same sentence with a different file name.
+ */
+static char g_open_failure[192];
+
+static void note_open_failure(const char *node)
+{
+	int err = errno;
+
+	if (g_open_failure[0] != '\0')
+		return;
+	if (snprintf(g_open_failure, sizeof(g_open_failure),
+		     "open(%s): %s", node, strerror(err)) < 0)
+		g_open_failure[0] = '\0';
 }
 
 /* --------------------------------------------------------------- codec table */
@@ -473,8 +498,10 @@ static int probe_vaapi_device(const char *node, const char *driver_hint,
 	int ok = 0;
 	int fd = open(node, O_RDWR | O_CLOEXEC);
 
-	if (fd < 0)
+	if (fd < 0) {
+		note_open_failure(node);
 		return 0;
+	}
 
 	display = vaGetDisplayDRM(fd);
 	if (display == NULL)
@@ -585,18 +612,48 @@ struct fourcc_probe {
 	enum family    family;
 };
 
+/*
+ * Coded formats a decoder can be handed, and the family each one means. Every
+ * family appears twice when the UAPI spells it twice: the codec-stream fourcc
+ * the stateful API uses (H264, VP80, VP90, HEVC, AV1F) and the parsed-payload
+ * fourcc the stateless API uses (S264, VP8F, VP9F, S265). Which one a driver
+ * advertises depends on the driver's age and on how its decoder is wired, not on
+ * whether it can decode the family, so matching only the first spelling reports a
+ * current Rockchip or Allwinner stateless decoder as "no hardware" while it is
+ * decoding every stream on the machine. The guards keep building against older
+ * linux-headers, where the stateless fourccs (and AV1F) do not exist yet.
+ */
 static const struct fourcc_probe fourcc_probes[] = {
-	{ V4L2_PIX_FMT_H264,      FAM_H264  },
-	{ V4L2_PIX_FMT_VP8,       FAM_VP8   },
-	{ V4L2_PIX_FMT_VP9,       FAM_VP9_0 },
-	{ V4L2_PIX_FMT_AV1_FRAME, FAM_AV1   },
-	{ V4L2_PIX_FMT_HEVC,      FAM_HEVC  },
+	{ V4L2_PIX_FMT_H264,       FAM_H264  },
+#ifdef V4L2_PIX_FMT_H264_SLICE
+	{ V4L2_PIX_FMT_H264_SLICE, FAM_H264  },
+#endif
+	{ V4L2_PIX_FMT_VP8,        FAM_VP8   },
+#ifdef V4L2_PIX_FMT_VP8_FRAME
+	{ V4L2_PIX_FMT_VP8_FRAME,  FAM_VP8   },
+#endif
+	{ V4L2_PIX_FMT_VP9,        FAM_VP9_0 },
+#ifdef V4L2_PIX_FMT_VP9_FRAME
+	{ V4L2_PIX_FMT_VP9_FRAME,  FAM_VP9_0 },
+#endif
+#ifdef V4L2_PIX_FMT_AV1_FRAME
+	{ V4L2_PIX_FMT_AV1_FRAME,  FAM_AV1   },
+#endif
+	{ V4L2_PIX_FMT_HEVC,       FAM_HEVC  },
+#ifdef V4L2_PIX_FMT_HEVC_SLICE
+	{ V4L2_PIX_FMT_HEVC_SLICE, FAM_HEVC  },
+#endif
 };
 
 /*
- * The UAPI has no V4L2_CAP_M2M. A mem2m decoder exposes both a capture and an
- * output queue on the same node, which is exactly this pair of capability bits
- * (single- and multi-planar variants).
+ * Is this node a memory-to-memory device, i.e. a decoder or an encoder rather
+ * than a camera? There is no V4L2_CAP_M2M macro, but there are
+ * V4L2_CAP_VIDEO_M2M and V4L2_CAP_VIDEO_M2M_MPLANE, which is what the v4l2-mem2m
+ * core sets in QUERYCAP. Drivers that fill QUERYCAP themselves - most vendor
+ * decoders - advertise the pair of queues instead: CAPTURE plus OUTPUT plus
+ * STREAMING (in the single- or the multi-planar variant). Either shape is a
+ * mem2m node; requiring the pair, as this check used to, skipped every device
+ * that only said V4L2_CAP_VIDEO_M2M.
  */
 static int caps_is_mem2m(unsigned int caps)
 {
@@ -605,6 +662,8 @@ static int caps_is_mem2m(unsigned int caps)
 	unsigned int multi = V4L2_CAP_VIDEO_CAPTURE_MPLANE | V4L2_CAP_VIDEO_OUTPUT_MPLANE |
 			     V4L2_CAP_STREAMING;
 
+	if (caps & (V4L2_CAP_VIDEO_M2M | V4L2_CAP_VIDEO_M2M_MPLANE))
+		return 1;
 	if ((caps & single) == single)
 		return 1;
 	if ((caps & multi) == multi)
@@ -612,43 +671,52 @@ static int caps_is_mem2m(unsigned int caps)
 	return 0;
 }
 
-static enum v4l2_buf_type mem2m_capture_type(unsigned int caps)
+/*
+ * The queue a decoder takes compressed video *in* on, which is the queue that
+ * names the codecs. On a decoder the OUTPUT queue is fed the coded stream and
+ * the CAPTURE queue yields raw frames (NV12 and friends), so the codec fourccs
+ * are on OUTPUT; on an encoder it is the other way round. Enumerating OUTPUT is
+ * therefore both the only way to see a decoder's codecs and the reason an
+ * encoder cannot be mistaken for one - its OUTPUT queue lists NV12, not H264.
+ * Enumerating CAPTURE, as this probe used to, found nothing on a real decoder
+ * and found the codecs on an encoder, which is the worst possible combination.
+ */
+static enum v4l2_buf_type mem2m_output_type(unsigned int caps)
 {
-	if (caps & V4L2_CAP_VIDEO_CAPTURE_MPLANE)
-		return V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-	return V4L2_BUF_TYPE_VIDEO_CAPTURE;
+	if (caps & (V4L2_CAP_VIDEO_OUTPUT_MPLANE | V4L2_CAP_VIDEO_M2M_MPLANE))
+		return V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+	return V4L2_BUF_TYPE_VIDEO_OUTPUT;
 }
 
 /*
- * Enumerate the compressed formats one mem2m node offers. Appends a device
- * object to `devices` and the families it offers to `found`. Returns 1 for a
- * mem2m node, whether or not it offers any codec we know about.
+ * The capabilities that describe *this* node. A driver that sets
+ * V4L2_CAP_DEVICE_CAPS fills device_caps per device node, while the top-level
+ * capabilities field describes the whole device: on a tuner card with one
+ * capture node and one output node, capabilities claims both queues and would
+ * look exactly like a mem2m decoder. Where the bit is not set the driver left
+ * device_caps undefined, so the only safe source is capabilities.
  */
-static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devices)
+static unsigned int effective_caps(const struct v4l2_capability *cap)
 {
-	struct v4l2_capability cap;
+	if (cap->capabilities & V4L2_CAP_DEVICE_CAPS)
+		return cap->device_caps;
+	return cap->capabilities;
+}
+
+/*
+ * One VIDIOC_ENUM_FMT walk of a single output queue, OR-ing the families it names
+ * into `*local`. Stops at the first failure, which is how the UAPI ends the list.
+ */
+static void enumerate_coded_formats(int fd, enum v4l2_buf_type type,
+				    unsigned int *local)
+{
 	struct v4l2_fmtdesc fmt;
-	unsigned int local = 0;
 	unsigned int index;
-	int is_m2m = 0;
-	int fd = open(node, O_RDWR | O_CLOEXEC);
-
-	if (fd < 0)
-		return 0;
-
-	memset(&cap, 0, sizeof(cap));
-	if (ioctl(fd, VIDIOC_QUERYCAP, &cap) < 0)
-		goto out;
-
-	is_m2m = caps_is_mem2m(cap.capabilities);
-	if (!is_m2m)
-		goto out;
+	size_t p;
 
 	memset(&fmt, 0, sizeof(fmt));
-	fmt.type = mem2m_capture_type(cap.capabilities);
+	fmt.type = type;
 	for (index = 0;; index++) {
-		size_t p;
-
 		fmt.index = index;
 		if (ioctl(fd, VIDIOC_ENUM_FMT, &fmt) < 0)
 			break;
@@ -660,8 +728,58 @@ static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devic
 
 		for (p = 0; p < sizeof(fourcc_probes) / sizeof(fourcc_probes[0]); p++) {
 			if (fmt.pixelformat == fourcc_probes[p].fourcc)
-				local |= 1u << (unsigned)fourcc_probes[p].family;
+				*local |= 1u << (unsigned)fourcc_probes[p].family;
 		}
+	}
+}
+
+/*
+ * Enumerate the coded formats one mem2m node accepts, i.e. the codecs this device
+ * decodes. Appends a device object to `devices` and the families it offers to
+ * `found`. Returns 1 for a mem2m node, whether or not it offers any codec we know
+ * about - an encoder is a mem2m node with an empty codec list, and saying so is
+ * what keeps the options page honest about what was looked at.
+ */
+static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devices)
+{
+	struct v4l2_capability cap;
+	unsigned int local = 0;
+	unsigned int caps;
+	enum v4l2_buf_type preferred;
+	enum v4l2_buf_type other;
+	int is_m2m = 0;
+	int fd = open(node, O_RDWR | O_CLOEXEC);
+
+	if (fd < 0) {
+		note_open_failure(node);
+		return 0;
+	}
+
+	memset(&cap, 0, sizeof(cap));
+	if (ioctl(fd, VIDIOC_QUERYCAP, &cap) < 0)
+		goto out;
+
+	caps = effective_caps(&cap);
+	is_m2m = caps_is_mem2m(caps);
+	if (!is_m2m)
+		goto out;
+
+	preferred = mem2m_output_type(caps);
+	other = preferred == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE
+		? V4L2_BUF_TYPE_VIDEO_OUTPUT
+		: V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+
+	enumerate_coded_formats(fd, preferred, &local);
+	if (local == 0) {
+		/*
+		 * Nothing on the queue the capability bits pointed at, so try the other
+		 * output queue type: a driver that advertises both can name its codecs on
+		 * either, and picking wrong would report a working decoder as having no
+		 * codecs at all. The second walk cannot invent anything - both are input
+		 * queues, so on a decoder they only ever name coded formats, and on an
+		 * encoder both name raw ones.
+		 */
+		enumerate_coded_formats(fd, other, &local);
 	}
 
 	{
@@ -818,8 +936,10 @@ static char *build_json(DevList *devices, unsigned int mask, const char *error)
 	buf_addf(&doc, "%s  },\n", first ? "" : "\n");
 
 	buf_addf(&doc, "  \"probed_at\": %lld", (long long)time(NULL));
-	if (error != NULL)
-		buf_addf(&doc, ",\n  \"error\": \"%s\"", error);
+	if (error != NULL) {
+		buf_addf(&doc, ",\n  \"error\": ");
+		buf_add_json_string(&doc, error);
+	}
 	buf_addf(&doc, "\n}\n");
 
 	if (doc.oom) {
@@ -859,11 +979,26 @@ static char *probe_all(void)
 	 *
 	 * A device that opened and then named no usable profile/entrypoint is left as a
 	 * real (empty) observation: that is the driver's answer, not the probe's.
+	 *
+	 * The first failed open() is quoted into the message, because "could not be
+	 * opened" and "could not be opened: Permission denied" are the difference
+	 * between a machine with no GPU and a machine whose user is not in `video`.
 	 */
-	json = build_json(&devices, mask,
-			  devices.n == 0
-			  ? "no DRM render node or V4L2 mem2mem device could be opened"
-			  : NULL);
+	if (devices.n == 0) {
+		char why[320];
+
+		if (g_open_failure[0] != '\0')
+			snprintf(why, sizeof(why),
+				 "no DRM render node or V4L2 mem2mem device could be opened (%s)",
+				 g_open_failure);
+		else
+			snprintf(why, sizeof(why),
+				 "%s",
+				 "no DRM render node or V4L2 mem2mem device could be opened");
+		json = build_json(&devices, mask, why);
+	} else {
+		json = build_json(&devices, mask, NULL);
+	}
 	devlist_free(&devices);
 	return json;
 }

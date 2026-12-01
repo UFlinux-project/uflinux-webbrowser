@@ -738,10 +738,35 @@ codec_filter() {
 		PREFIX=$_mozappdir \
 		DESTDIR="$subpkgdir" \
 		DEST=/usr/lib/mozilla/native-messaging-hosts
-	# The manifest must name the binary this package actually ships, or Firefox
-	# spawns nothing and the filter silently does nothing.
-	[ "$(sed -n 's/.*"path": *"\([^"]*\)".*/\1/p' \
-		"$subpkgdir"/usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json)" = \
+	# Three things about the native manifest have to be right or Firefox spawns
+	# nothing and the filter silently does nothing, and none of them show up at
+	# runtime: the file must sit under the name Firefox looks up (the host name plus
+	# ".json", which is why the name is read from the template instead of repeated
+	# here), that name must be one Firefox accepts at all - it validates it against
+	# ^\w+(\.\w+)*$ before spawning anything, so a hyphen is an "Application not
+	# found" with no other trace - and the manifest must point at the binary this
+	# package actually ships.
+	local host
+	host=$(sed -n 's/^[[:space:]]*"name": *"\([^"]*\)".*/\1/p' \
+		"$_repo"/extensions/codec-filter/host/native-manifest.json.in | head -1)
+	local manifest="$subpkgdir"/usr/lib/mozilla/native-messaging-hosts/$host.json
+	case $host in
+	'' | *[!A-Za-z0-9_.]* | .* | *. | *..*)
+		# The same rules Firefox applies: word characters and separating dots,
+		# no empty component.
+		echo "codec-filter host name '$host' is not one Firefox accepts" >&2
+		return 1
+		;;
+	esac
+	[ -f "$manifest" ] || {
+		echo "codec-filter host manifest is not installed as $host.json" >&2
+		return 1
+	}
+	[ "$(sed -n 's/^[[:space:]]*"name": *"\([^"]*\)".*/\1/p' "$manifest")" = "$host" ] || {
+		echo "codec-filter host manifest does not name itself $host" >&2
+		return 1
+	}
+	[ "$(sed -n 's/^[[:space:]]*"path": *"\([^"]*\)".*/\1/p' "$manifest")" = \
 		"$_mozappdir/bin/uflinux-codec-probe" ] || {
 		echo "codec-filter host manifest does not name $_mozappdir/bin/uflinux-codec-probe" >&2
 		return 1

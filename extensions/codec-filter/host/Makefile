@@ -44,12 +44,24 @@ install: all
 
 # The native-messaging manifest Firefox reads. The APKBUILD renders this file
 # with the absolute probe path and installs the result to
-#   /usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json
+#   /usr/lib/mozilla/native-messaging-hosts/<name>.json
 # `make manifest PROBE_PATH=… MANIFESTDIR=…` does the same thing locally.
-MANIFEST_IN  := native-manifest.json.in
-MANIFEST     := uflinux-codec-filter-host.json
-PROBE_PATH   ?= $(BINDIR)/$(PROBE)
-MANIFESTDIR  ?= /usr/lib/mozilla/native-messaging-hosts
+#
+# The file is named after the "name" inside it, because that is how Firefox finds
+# it: it joins the directory with "<name>.json" and then refuses the manifest if the
+# two disagree. Reading the name out of the template instead of writing it here a
+# second time is what keeps the pair from drifting apart, and the pattern check is
+# Firefox's own: it validates the name against ^\w+(\.\w+)*$ before spawning
+# anything, so a hyphen here is a probe that never runs.
+MANIFEST_IN   := native-manifest.json.in
+MANIFEST_NAME := $(shell sed -n 's/^[[:space:]]*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' $(MANIFEST_IN) | head -1)
+MANIFEST      := $(MANIFEST_NAME).json
+PROBE_PATH    ?= $(BINDIR)/$(PROBE)
+MANIFESTDIR   ?= /usr/lib/mozilla/native-messaging-hosts
+
+ifeq (,$(shell printf '%s' '$(MANIFEST_NAME)' | grep -Eq '^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*$$' && echo ok))
+$(error $(MANIFEST_IN): host name "$(MANIFEST_NAME)" is not valid for Firefox, which allows only letters, digits, underscores and dots)
+endif
 
 manifest:
 	sed 's|\$${PROBE_PATH}|$(PROBE_PATH)|g' $(MANIFEST_IN) > $(MANIFEST)

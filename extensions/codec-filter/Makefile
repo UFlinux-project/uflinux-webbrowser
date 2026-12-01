@@ -21,7 +21,7 @@
 #   DESTDIR     staging root, passed through to host/Makefile
 #   DEST        directory the native-messaging manifest is installed into
 #               (default /usr/lib/mozilla/native-messaging-hosts; the file is
-#               always named uflinux-codec-filter-host.json)
+#               named after the host, uflinux_codec_filter_host.json)
 #   PROBE_PATH  absolute probe path baked into that manifest
 #               (default $(PREFIX)/bin/uflinux-codec-probe)
 #
@@ -122,6 +122,27 @@ check-xpi: xpi
 	got=sorted(re.findall(r'\"([a-z0-9.]+)\"', m.group(1))); \
 	assert got==want, 'shipped default allow-list %s != codecs.json defaults %s' % (got, want); \
 	print('ok: default allow-list matches codecs.json: %s' % ' '.join(want))"
+	# The native host registration, which fails silently in the worst way. Firefox
+	# looks the host up as "<name>.json" under native-messaging-hosts/ and validates
+	# that name before it spawns anything - word characters only, with dots allowed
+	# between them - so a hyphen (or a template and a background.js that disagree
+	# about the name) makes sendNativeMessage() throw "Application not found": the
+	# probe never runs, the options page says "built-in defaults", and AV1 and HEVC
+	# are denied on machines that have the hardware for them. The browser logs
+	# nothing the user will find, so this is the check that has to catch it.
+	@$(PYTHON) -c "import json,re,zipfile; \
+	z=zipfile.ZipFile('$(OUT)'); \
+	m=re.search(r'var HOST = \"([^\"]+)\"', z.read('background.js').decode('utf-8')); \
+	assert m, 'background.js: HOST constant not found'; \
+	host=m.group(1); \
+	assert re.match(r'^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*$$', host), \
+	  'native host name %r is not valid for Firefox, which allows letters, digits, underscores and dots only' % host; \
+	tmpl=open('$(PROBE_DIR)/native-manifest.json.in').read(); \
+	data=json.loads(re.sub(r'\"path\"\s*:\s*\"[^\"]*\"', r'\"path\": \"/bin/true\"', tmpl)); \
+	assert data['name']==host, 'the host is %r in native-manifest.json.in but %r in background.js' % (data['name'], host); \
+	assert data['type']=='stdio', 'native manifest type %r is not stdio' % data['type']; \
+	assert '$(EXT_ID)' in data.get('allowed_extensions',[]), 'native manifest does not allow $(EXT_ID)'; \
+	print('ok: native host %s is named the same everywhere and Firefox would load it' % host)"
 
 # -------------------------------------------------------------- probe ------
 probe:
@@ -133,8 +154,10 @@ selftest-probe:
 install-probe:
 	$(MAKE) -C $(PROBE_DIR) install PREFIX=$(PREFIX) DESTDIR=$(DESTDIR)
 
-# Render host/native-manifest.json.in (substitutes ${PROBE_PATH}) and install
-# the result as $(DEST)/uflinux-codec-filter-host.json.
+# Render host/native-manifest.json.in (substitutes ${PROBE_PATH}) and install the
+# result as $(DEST)/<host name>.json, i.e.
+# $(DEST)/uflinux_codec_filter_host.json. host/Makefile reads that name out of the
+# template, so it cannot disagree with the manifest's own "name".
 install-manifest:
 	$(MAKE) -C $(PROBE_DIR) install-manifest \
 		PREFIX=$(PREFIX) PROBE_PATH=$(PROBE_PATH) \

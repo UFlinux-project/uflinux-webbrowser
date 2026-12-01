@@ -85,11 +85,13 @@ jobs:
             xargs -0 -r node --check
       - name: codec-filter package
         # Builds the xpi and checks the archive and the manifest, including the
-        # two pairs that fail silently at runtime (world:MAIN vs the version floor,
-        # the webRequest permission) and the shipped default allow-list against
-        # codecs.json. The build job runs the same target while packaging; running
-        # it here too means a mistake is a 30-second lint failure instead of a
-        # three-hour build that produced a useless add-on.
+        # things that fail silently at runtime: world:MAIN vs the version floor, the
+        # webRequest permission, the shipped default allow-list against codecs.json,
+        # and the native host registration - a name Firefox rejects means the probe is
+        # never spawned and the add-on filters on its bundled fallback forever. The
+        # build job runs the same target while packaging; running it here too means a
+        # mistake is a 30-second lint failure instead of a three-hour build that
+        # produced a useless add-on.
         run: make -C extensions/codec-filter check-xpi
       - name: matrix and workflow agree
         run: |

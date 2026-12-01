@@ -8,7 +8,10 @@ get a negative answer and fall back to a format that works, instead of selecting
 e.g. AV1 and then stalling on a black rectangle.
 
 Everything here lives under `extensions/codec-filter/`. The extension id is
-`codec-filter@uflinux`; the native host is `uflinux-codec-filter-host`.
+`codec-filter@uflinux`; the native host is `uflinux_codec_filter_host`. The host is
+named with underscores, not hyphens, because Firefox validates native host names
+against `^\w+(\.\w+)*$` before it spawns anything and rejects the manifest outright
+if it does not match - see [Manifest notes](#manifest-notes).
 
 ## Layout
 
@@ -37,7 +40,7 @@ sequenceDiagram
     participant S as browser.storage.local
     participant T as tab (origin localStorage)
     participant P as page scripts (MAIN world)
-    B->>H: sendNativeMessage("uflinux-codec-filter-host", {probe:true})
+    B->>H: sendNativeMessage("uflinux_codec_filter_host", {probe:true})
     H-->>B: {"devices":[...],"codecs":{...},"probed_at":N}
     B->>B: fall back to codecs.json if the host is missing/fails
     B->>S: cache probe + prefs (allowAll, per-family overrides)
@@ -47,12 +50,15 @@ sequenceDiagram
     P->>P: patched isTypeSupported / canPlayType / getCapabilities / SDP
 ```
 
-1. **Probe.** On startup `background.js` calls the native host with a 4 s
-   timeout. The host opens each DRM render node, initialises the matching
-   `*_drv_video.so`, and queries VAAPI profiles/entrypoints; it also enumerates
-   `/dev/video*` for mem2m devices and their coded-format fourccs. Any failure
-   degrades to an empty device list and exit 0 — the probe never breaks a
-   browser session.
+1. **Probe.** On startup `background.js` calls the native host with a 15 s ceiling.
+   The host opens each DRM render node, initialises the matching `*_drv_video.so`,
+   and queries VAAPI profiles/entrypoints; it also walks `/dev/video*` for mem2m
+   devices and enumerates each one's **OUTPUT** queue for coded-format fourccs (that
+   is the queue a decoder is fed compressed video on; its CAPTURE queue yields raw
+   frames, so it names no codecs). The ceiling is deliberately above what a healthy
+   machine needs: a timeout is not a neutral outcome, it means "no probe data", which
+   denies every family that needs hardware. Any failure inside the probe degrades to
+   an empty device list and exit 0 — the probe never breaks a browser session.
 2. **Fallback.** If the host is absent, times out, or answers with garbage, the
    bundled `codecs.json` defaults are used (`source: "bundled"`). Families
    flagged `allow_without_hardware` (VP8, Theora — always software-decodable)
@@ -147,6 +153,30 @@ VP9 profile 1, because those are the families most commonly missing from older
 VAAPI drivers (pre-Mesa-20 AMD, Bay Trail/Haswell-era Intel, most `nouveau`)
 while being the ones modern players most eagerly pick.
 
+## Known limits
+
+What the probe answers is "some decoder on this machine can take this coded
+format", which is close to but not the same as "the page may be told yes":
+
+* **The codec set is the union across devices.** A machine with an Intel GPU that
+  decodes H.264 and a stateless V4L2 decoder that does AV1 is reported as decoding
+  both, while Firefox's media backend picks one device and may be the one without
+  AV1. Per-device answers would need the probe to know which decoder the media
+  stack chose, which is not something Linux exposes.
+* **A family is the whole granularity.** The probe sees `V4L2_PIX_FMT_AV1_FRAME`
+  or `VAProfileAV1Profile0` and stops there: main-profile-only, 10-bit-only, or a
+  1080p-class block that cannot do 4K all look like full support. The V4L2
+  per-format `VIDIOC_G_FMT` limits and the VAAPI `VAConfigAttrib` caps would say
+  more, and neither maps onto a MIME codec string.
+* **Detecting a decoder is not the same as Firefox using it.** The browser decodes
+  through its own VA-API path, and a V4L2-only decoder is used only where the media
+  backend is wired to one (Raspberry Pi being the case that matters). A family the
+  probe found on a device Firefox never opens therefore costs a software decode it
+  might have managed — the failure mode is a busier CPU, never a broken page.
+* **Encode-only hardware is reported and denied.** An encoder is a mem2m node whose
+  OUTPUT queue names no codecs, so it shows up in the options page device list
+  without adding a family.
+
 ## Install layout
 
 The `uflinux-webbrowser-codec-filter` subpackage installs three things; the
@@ -156,7 +186,7 @@ top-level `Makefile` has a target for each:
 | --- | --- |
 | `/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` | `make check-xpi OUT=$pkgdir/usr/lib/uflinux-webbrowser/browser/extensions/codec-filter@uflinux.xpi` |
 | `/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe` | `make install-probe PREFIX=/usr/lib/uflinux-webbrowser DESTDIR=$pkgdir` |
-| `/usr/lib/mozilla/native-messaging-hosts/uflinux-codec-filter-host.json` | `make install-manifest PREFIX=/usr/lib/uflinux-webbrowser DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgdir` |
+| `/usr/lib/mozilla/native-messaging-hosts/uflinux_codec_filter_host.json` | `make install-manifest PREFIX=/usr/lib/uflinux-webbrowser DEST=/usr/lib/mozilla/native-messaging-hosts DESTDIR=$pkgdir` |
 
 The extension is shipped **packed, in the application scope**, and that is the
 only place it is installed. `browser/extensions/*.xpi` is the scope
@@ -256,10 +286,27 @@ Notes for whoever packages this:
 * There is no public libdrm "list capable devices" flag set: `drmGetDevices2()`
   is called with `flags = 0` and the results are filtered on
   `available_nodes & (1 << DRM_NODE_RENDER)`.
-* There is no `V4L2_CAP_M2M` macro in `linux/videodev2.h`; mem2m is detected as
-  (`V4L2_CAP_VIDEO_CAPTURE` or `_MPLANE`) **and** (`V4L2_CAP_VIDEO_OUTPUT` or
-  `_MPLANE`) **and** `V4L2_CAP_STREAMING`. Emulated formats
-  (`V4L2_FMT_FLAG_EMULATED`) are skipped.
+* There is no `V4L2_CAP_M2M` macro, but there are `V4L2_CAP_VIDEO_M2M` and
+  `V4L2_CAP_VIDEO_M2M_MPLANE`, which is what the v4l2-mem2m core reports. Drivers
+  that fill `QUERYCAP` themselves — most vendor decoders — advertise
+  `V4L2_CAP_STREAMING` plus both queues (`_VIDEO_CAPTURE`/`_MPLANE` and
+  `_VIDEO_OUTPUT`/`_MPLANE`) instead. Either shape is a mem2m node and either is
+  accepted.
+* Those bits are read from `device_caps` when the driver sets
+  `V4L2_CAP_DEVICE_CAPS`, and from `capabilities` otherwise. `device_caps` describes
+  the node that was opened; `capabilities` describes the whole device, so on a
+  capture card that also has an output node it claims both queues and looks exactly
+  like a decoder.
+* Coded formats are enumerated on the **OUTPUT** queue: on a decoder that is the
+  queue fed the compressed stream, while the CAPTURE queue yields raw frames and
+  names no codecs. Enumerating CAPTURE instead finds nothing on a decoder *and*
+  finds the codecs on an encoder, so an encode-only device gets reported as a
+  decoder. Enumerating OUTPUT cannot make that mistake.
+* Both spellings of a family are matched: the codec-stream fourccs (`H264`, `VP80`,
+  `VP90`, `HEVC`, `AV1F`) and the stateless parsed-payload ones (`S264`, `VP8F`,
+  `VP9F`, `S265`), which newer drivers expose instead of the old ones. `codecs.json`
+  lists both per family. Emulated formats (`V4L2_FMT_FLAG_EMULATED`) are skipped:
+  those are the kernel doing the decoding in software, which is not what is asked.
 * The libva symbols are `VAProfileVP8Version0_3` (not `..._0_4`),
   `VAEntrypointVLD` (there is no `VAEntrypointVideoDec`/`VAEntrypointSLicedata`),
   and `vaGetDisplayDRM()` + `vaSetDriverName()` + `vaInitialize()`.
@@ -295,16 +342,51 @@ tab.
 `${PROBE_PATH}` (the APKBUILD uses `envsubst`; the Makefile's `manifest` target
 uses `sed`). The extra `description` and `_comment` keys are ignored by Firefox.
 
+### The host name
+
+The name is the one part of that file that cannot be wrong. Firefox resolves a
+native host by joining a search directory with `<name>.json`, and before it spawns
+anything it validates the name against `^\w+(\.\w+)*$` — letters, digits and
+underscores, with dots allowed only between those — and rejects the manifest
+outright otherwise. A hyphen in the name is therefore not a cosmetic difference:
+`sendNativeMessage()` throws `Application not found`, the probe is never started,
+the options page reports "built-in defaults", and AV1 and HEVC stay denied on a
+machine that has both in hardware. Nothing in the browser's own UI says so.
+
+Three artefacts have to agree on it: `HOST` in `background.js`, the template's
+`"name"`, and the installed file name. `host/Makefile` reads the name out of the
+template rather than repeating it, refuses to build if it is not in the accepted
+form, and `make check-xpi` compares the shipped `background.js` against the
+template — so the name can only drift by changing one of them and never building.
+
 ## Manual smoke test
 
 1. Load the unpacked directory as a temporary add-on (`about:debugging`).
-2. Open <https://webmproject.org/webm/vp9/> or YouTube and check the options
-   page shows the probed device list.
-3. In the page console:
+2. In `about:debugging#/runtime/this-firefox`, open this add-on's console and run:
+
+   ```js
+   await browser.runtime.sendNativeMessage("uflinux_codec_filter_host", {probe: true})
+   ```
+
+   A device list plus a codec map means the whole native-messaging path works.
+   `Application not found` means the name, the file name or the install path is
+   wrong, and this console is the only place Firefox says so.
+3. Open <https://webmproject.org/webm/vp9/> or YouTube and check the options page
+   shows the probed device list and reports "Live probe from
+   uflinux_codec_filter_host" — not "built-in defaults", which means step 2 failed.
+4. In the page console:
    `MediaSource.isTypeSupported('video/mp4; codecs="av01.00.05.00"')` should be
    `false` on a machine without AV1 decode, and
    `MediaSource.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"')`
    should stay `true`.
-4. Toggle "allow all codecs" in the options page and re-check — the first call
+5. Toggle "allow all codecs" in the options page and re-check — the first call
    must become `true` again after the tab's localStorage is rewritten (reload
    the tab if it was already open).
+
+An installed browser can be checked without the extension in the loop: run
+`/usr/lib/uflinux-webbrowser/bin/uflinux-codec-probe --selftest` as the user who runs
+the browser, not as root, and read its `"error"` against `id` and
+`ls -l /dev/dri/renderD* /dev/video*` — a `Permission denied` there is group
+membership, not a missing decoder. `vainfo --display drm --device
+/dev/dri/renderD128` is the independent answer for the VAAPI half, and `about:support`
+shows what the media backend itself believes it can decode.

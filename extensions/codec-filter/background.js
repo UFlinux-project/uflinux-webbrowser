@@ -15,11 +15,31 @@
  */
 "use strict";
 
-var HOST = "uflinux-codec-filter-host";
+/*
+ * The native host's name. Firefox looks it up as "<name>.json" under
+ * native-messaging-hosts/ and validates that name against ^\w+(\.\w+)*$ before it
+ * runs anything, so hyphens are not allowed: with one, sendNativeMessage() rejects
+ * the application as "Application not found", the probe is never even spawned, and
+ * the whole extension runs on the bundled defaults forever, denying AV1 and HEVC on
+ * machines that have the hardware for them. Underscores only. host/Makefile derives
+ * the installed file name from host/native-manifest.json.in, and `make check-xpi`
+ * compares that template's name with this constant, so the three cannot disagree
+ * without a build failure.
+ */
+var HOST = "uflinux_codec_filter_host";
 var LOCAL_KEY = "uflinux.codecfilter.allow"; // Must match content/bootstrap.js.
 var PROBE_CACHE = "probeCache";
 var PREFS = "prefs";
-var PROBE_TIMEOUT_MS = 4000;
+/*
+ * Long enough for the worst realistic probe, not for politeness. The host opens a
+ * render node per GPU and tries every installed *_drv_video.so against it, and on a
+ * cold start - disk cache empty, driver loading firmware - that is far slower than
+ * it is later. Timing out is not harmless: it means "no probe data", which denies
+ * every family that needs hardware, so the ceiling is set above what a slow machine
+ * needs rather than below it. The probe runs at startup and on demand only, and the
+ * bundled defaults cover the browser until it answers.
+ */
+var PROBE_TIMEOUT_MS = 15000;
 
 // Families that are always fine to advertise regardless of hardware, read from
 // codecs.json; kept here as a last-ditch constant in case even that fetch fails.

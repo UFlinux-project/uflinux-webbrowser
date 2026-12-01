@@ -200,7 +200,7 @@ for apk in "$@"; do
 		;;
 	"$origin-codec-filter")
 		check_member 'extensions/codec-filter@uflinux\.xpi$' "codec filter xpi"
-		check_member 'native-messaging-hosts/uflinux-codec-filter-host\.json$' \
+		check_member 'native-messaging-hosts/uflinux_codec_filter_host\.json$' \
 			"native messaging manifest"
 		check_member 'bin/uflinux-codec-probe$' "codec probe"
 		;;

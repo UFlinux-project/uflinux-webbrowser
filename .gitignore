@@ -36,7 +36,9 @@ __pycache__/
 extensions/codec-filter/build/
 extensions/codec-filter/host/uflinux-codec-probe
 extensions/codec-filter/host/uflinux-codec-probe.o
-extensions/codec-filter/host/uflinux-codec-filter-host.json
+# `make manifest` renders this from native-manifest.json.in; named after the host,
+# so ignored by pattern rather than by name, which the template now decides.
+extensions/codec-filter/host/*.json
 
 # container mount point for build output
 /artifacts/
