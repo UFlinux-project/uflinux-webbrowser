@@ -29,8 +29,9 @@ Two costs, both accepted:
   not sort sanely, and the browser being correct matters more than the version
   going up.
 * **Security fixes arrive as point releases.** 153.8.0 → 153.9.0 rather than the
-  newest major. `refresh-sources.yml` opens the bump; the same ESR base means the
-  patch series and the prefs almost always still apply, which is the point.
+  newest major. `refresh-sources.yml` watches `FIREFOX_ESR` (not
+  `LATEST_FIREFOX_VERSION`) and opens the bump; the same ESR base means the patch
+  series and the prefs almost always still apply, which is the point.
 
 The theme is pinned to an upstream *commit* chosen to match the ESR major, not to
 a tag: see the `$comment` on that entry in `config/sources.lock.json`.
