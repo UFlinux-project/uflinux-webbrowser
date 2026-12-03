@@ -6,6 +6,25 @@
     "commit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
     "browser_pkgver": "153.8.0"
   },
+  "rootfs": {
+    "$comment": "Alpine's minirootfs for the locked release, per architecture. The image the build runs in is normally the official alpine:<release> tag; when Docker Hub has not published it yet, ci/container.sh imports this tarball instead, so the build base is pinned by hash rather than by a registry tag's release schedule. Same tarballs the distro repository builds its root filesystems from.",
+    "x86_64": {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz",
+      "sha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568"
+    },
+    "aarch64": {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
+    },
+    "ppc64le": {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/ppc64le/alpine-minirootfs-3.25.0-ppc64le.tar.gz",
+      "sha256": "6e27268e929727c9998a653cea830ec0ebf1ebb876b33e5237999553171081b2"
+    },
+    "riscv64": {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-minirootfs-3.25.0-riscv64.tar.gz",
+      "sha256": "9f059906a5ce5281062edf56540e5b4cc281e24f173c4a1ce1d7e8b799d4991f"
+    }
+  },
   "firefox": {
     "$comment": "ESR, not the latest release. The desktop is meant to behave the same for months at a time, and an ESR major keeps its UI markup, its policy schema and its preference names for a year, which is what the theme, the enterprise policies and vendor-prefs.js are written against. The channel is visible in the distfile name (\u2026esr.source.tar.xz); the extracted directory is firefox-<version> without the suffix.",
     "version": "153.8.0",

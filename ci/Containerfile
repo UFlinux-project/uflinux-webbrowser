@@ -10,7 +10,7 @@
 # BASE_IMAGE can point at the distro's own builder image once it publishes one;
 # plain Alpine is the same package set, since UFLinux forks Alpine 3.25.0.
 
-ARG BASE_IMAGE=alpine:3.25
+ARG BASE_IMAGE=alpine:3.25.0
 FROM ${BASE_IMAGE}
 
 # Toolchain. Firefox pins clang/lld/llvm to one major version (Alpine's recipe

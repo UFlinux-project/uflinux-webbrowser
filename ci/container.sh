@@ -20,7 +20,9 @@
 #
 # Env:
 #   OCI           container CLI (default: podman, then docker)
-#   BASE_IMAGE    base image (default: alpine:3.25)
+#   BASE_IMAGE    base image (default: alpine:<locked release>, from
+#                 config/sources.lock.json; if that tag is not published yet the
+#                 pinned minirootfs is imported under the same name)
 #   ARTIFACTS     host directory mounted at /artifacts (default: ./artifacts)
 #   DISTDIR       host directory mounted at /distfiles (default: ./distfiles)
 #   EXTRA_MOUNTS  colon-separated host:dest pairs mounted read-only, e.g.
@@ -70,7 +72,10 @@ image_tag() {
 	printf 'uflinux-webbrowser-builder:%s-%s' "$arch${CROSS_ARCH:+-$CROSS_ARCH}${WITH_BOLT_TOOLS:+-bolt}" "$sum"
 }
 
-base_image=${BASE_IMAGE:-alpine:3.25}
+# The base tracks the locked Alpine release, so the container's libc and the
+# root filesystem the .apk ships beside are the same patch level, and the tag is
+# not a floating "latest of this minor" that moves under a built package.
+base_image=${BASE_IMAGE:-alpine:$(jq -er '.aports.alpine_release' "$root/config/sources.lock.json")}
 
 [ -f "$containerfile" ] || die "missing $containerfile"
 
@@ -107,6 +112,47 @@ image_present() {
 	"$oci" "${exists_cmd[@]}" "$1" >/dev/null 2>&1
 }
 
+# The base has to exist before anything is built on top of it. The official tag
+# is the normal case, but Alpine's Docker Hub publication trails a release by a
+# few days; when the tag is missing, the same base is imported from the
+# minirootfs the lock pins by hash, which is the tarball that tag is built from.
+# Without the fallback a fresh baseline cannot build until a registry catches up,
+# and the failure reads as a broken Containerfile.
+ensure_base() {
+	local arch=$1 url sha tmp goarch
+	if base_present_for_arch "$arch"; then
+		return 0
+	elif "$oci" pull "$(arch_arg "$arch")" "$base_image" >/dev/null 2>&1; then
+		return 0
+	fi
+	url=$(jq -er --arg a "$arch" '.rootfs[$a].url' "$root/config/sources.lock.json") ||
+		die "no base image '$base_image' and no rootfs for $arch in the lock"
+	sha=$(jq -er --arg a "$arch" '.rootfs[$a].sha256' "$root/config/sources.lock.json")
+	echo "container.sh: $base_image is not published yet, importing $url"
+	tmp=$(mktemp)
+	curl -fsSL --retry 3 -o "$tmp" "$url" || die "could not download $url"
+	printf '%s  %s\n' "$sha" "$tmp" | sha256sum -c --quiet ||
+		die "$url does not match the lock"
+	goarch=$(podman_arch "$arch")
+	if [ "$oci" = podman ]; then
+		"$oci" import --os linux --arch "$goarch" "$tmp" "$base_image" >/dev/null
+	else
+		"$oci" import --platform "linux/$goarch" "$tmp" "$base_image" >/dev/null
+	fi
+	rm -f "$tmp"
+}
+
+# A cached or pulled base is only usable for the architecture being built: an
+# x86_64 runner cross building ppc64le must not reuse the amd64 tag it happens
+# to have. "image inspect" asks both CLIs the same question.
+base_present_for_arch() {
+	local got
+	image_present "$base_image" || return 1
+	got=$("$oci" image inspect --format '{{.Architecture}}' "$base_image" 2>/dev/null) ||
+		return 1
+	[ "$got" = "$(podman_arch "$1")" ]
+}
+
 cmd=${1:-}
 arch=${2:-}
 
@@ -118,6 +164,7 @@ name)
 build)
 	[ -n "$arch" ] || die "build needs an arch"
 	tag=$(image_tag "$arch")
+	ensure_base "$arch"
 	echo "container.sh: building $tag (base $base_image, arch $arch)"
 	exec "$oci" build \
 		"$(arch_arg "$arch")" \
@@ -171,11 +218,7 @@ run | shell)
 	fi
 	if ! image_present "$tag"; then
 		echo "container.sh: $tag missing, building it now"
-		"$oci" build "$(arch_arg "$arch")" \
-			--build-arg "BASE_IMAGE=$base_image" \
-			--build-arg "CROSS_ARCH=${CROSS_ARCH:-}" \
-		--build-arg "WITH_BOLT_TOOLS=${WITH_BOLT_TOOLS:-}" \
-			--file "$containerfile" --tag "$tag" "$root/ci" >/dev/null
+		"$root/ci/container.sh" build "$arch" >/dev/null
 	fi
 	mounts=()
 	add_mounts() { # $1: var content, $2: mount suffix
