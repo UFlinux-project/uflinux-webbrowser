@@ -1,99 +1,9 @@
 # mozconfig.in — mozconfig template for the UFLinux "Web Browser" (Firefox 153.8.0 ESR).
 #
-# The APKBUILD renders this file with (from the unpacked source dir, into the
-# build dir, before configure/mach is invoked):
-#
-#     envsubst < mozconfig.in > base-mozconfig
-#     export MOZCONFIG=<build-dir>/base-mozconfig     # or a per-variant wrapper
-#
-# Note that comments are fed through envsubst too, so no dollar sign may appear
-# anywhere in this file outside an actual substituted variable reference — a
-# stray one silently becomes empty text in the rendered mozconfig.
-#
-# i.e. it is a plain envsubst template using the shell substitution form, not
-# autoconf's @VAR@ form. Two consequences the APKBUILD author must respect:
-#
-#   1. GNU envsubst substitutes EVERY variable reference, and an UNDEFINED
-#      variable expands to the empty string. So every variable used below must
-#      be exported (exporting an empty string is fine and is exactly how a knob
-#      is switched "off"), and no literal dollar sign may appear anywhere that
-#      has to survive verbatim.
-#   2. @TOPSRCDIR@ and @CONFIG_GUESS@ contain no dollar sign, so envsubst leaves
-#      them alone; they are mozconfig-native placeholders expanded later by
-#      python/mozbuild/mozbuild/mozconfig.py (_expand) and
-#      python/mozbuild/mozbuild/base.py (resolve_config_guess).
-#
-# ---------------------------------------------------------------------------
-# VARIABLES THE APKBUILD MUST EXPORT BEFORE RUNNING envsubst
-# ---------------------------------------------------------------------------
-#   CC                 C compiler command              e.g. clang-22
-#   CXX                C++ compiler command            e.g. clang++-22
-#                     (same LLVM major version as the recipe's _llvmver; lld
-#                     must be the same version or newer than clang)
-#
-#   MOZ_OPT_FLAGS      value for --enable-optimize=.  MUST be non-empty and MUST
-#                     contain an -O flag: configure dies with
-#                     "Optimization enabled through --enable-optimize but no
-#                     optimization flag found" otherwise. Use abuild's CFLAGS
-#                     with -fstack-clash-protection removed (unsupported by the
-#                     ppc64le qemu gcc/clang combo and pointless under ThinLTO)
-#                     plus -g0 -O2.
-#
-#   MOZ_LDFLAGS        the complete target LDFLAGS: abuild's LDFLAGS, plus
-#                     -Wl,--thinlto-jobs=N (cap at 8 on aarch64 — ThinLTO
-#                     backend jobs otherwise OOM the 16 GB builders), plus
-#                     -Wl,-rpath,/usr/lib/uflinux-webbrowser, plus
-#                     MOZ_BOLT_LDFLAGS. Consumed via `export LDFLAGS=` below,
-#                     which is the documented way of feeding env options from a
-#                     mozconfig (moz.configure reads LDFLAGS from the
-#                     environment; `mk_add_options LDFLAGS=` would only reach
-#                     make, not configure).
-#
-#   MOZ_BOLT_LDFLAGS   empty on non-BOLT arches; on x86_64/aarch64 when
-#                     bolt=true: -Wl,--emit-relocs,-z,nopack-relative-relocs,
-#                     and on aarch64 additionally -Wl,-fini,0.
-#
-#   MOZ_PGO_FLAGS      either empty, or a multi-line fragment of complete
-#                     mozconfig lines, e.g.
-#                         ac_add_options --enable-profile-use=cross
-#                         ac_add_options --with-pgo-profile-path=/abs/merged.profdata
-#                         ac_add_options --with-pgo-jarlog=/abs/jarlog
-#                     (--with-pgo-profile-path must be an absolute path). The
-#                     instrumented pass does NOT come from this template: the
-#                     APKBUILD adds --enable-profile-generate=cross to its own
-#                     fragment so the two passes get separate MOZCONFIGs.
-#
-#   MOZ_PROFILING_FLAG empty on x86_64/aarch64/ppc64le-with-profiling arches;
-#                     --disable-profiling where the profiler is unsupported or
-#                     unwanted (ppc64le under qemu-user, riscv64).
-#
-#   MOZ_PRR_FLAG       --enable-packed-relative-relocs on non-BOLT arches, empty
-#                     on the BOLT arches (BOLT rewrites the binary and needs
-#                     -z nopack-relative-relocs, so the two are mutually
-#                     exclusive). The option is itself only defined
-#                     when=target_has_linux_kernel, so it is safe on every arch
-#                     we build.
-#
-#   CBUILD             build triple  -> --host=  (Alpine convention: --host is
-#                     the *build* triple in Mozilla's autoconf-derived CLI)
-#   CHOST              target triple -> --target=
-#
-#   MOZ_KEYFILE        absolute path to the decoded Mozilla location API key
-#                     file (prepare(): base64 -d mozilla-location.keys > ...).
-#                     Must be an absolute path; it cannot be derived inside the
-#                     mozconfig because envsubst has already run by then.
-#
-# Env the APKBUILD still has to set for the build itself (not substituted here,
-# listed so the render step and the build step stay in sync):
-#   BUILD_OFFICIAL=1 MOZILLA_OFFICIAL=1 MOZ_APP_REMOTINGNAME=webbrowser
-#   MOZ_BUILD_DATE=yyyymmddHHMMSS USE_SHORT_LIBNAME=1 MOZ_NOSPAM=1
-#   SHELL=/bin/sh MOZBUILD_STATE_PATH=some-dir RUST_TARGET=CTARGET
-#   unset RUSTFLAGS; unset CARGO_PROFILE_RELEASE_OPT_LEVEL
-#   unset CARGO_PROFILE_RELEASE_LTO
-#   LD_PRELOAD=/usr/lib/libmimalloc-insecure.so.2 (every arch but x86)
-#   ulimit -n 4096
-# ---------------------------------------------------------------------------
-
+# APKBUILD exports the host and target compiler settings, then renders this
+# template with envsubst. Empty fragments turn off optional configure flags.
+# The build mode supplies PGO generation or use options through MOZ_PGO_FLAGS.
+# Cross builds get the target sysroot through MOZ_CROSS_FLAGS.
 
 # Toolchain: Clang + lld + ThinLTO
 # ===========================================================================
@@ -109,8 +19,7 @@ ac_add_options --enable-linker=lld
 # bare `--enable-lto=cross` only says "cross-language" and lets configure pick
 # the mode, which resolves to *full* LTO whenever MOZ_AUTOMATION + PGO + Linux
 # x86_64 line up (build/moz.configure/lto-pgo.configure, lto()). Full LTO needs
-# ~2x the peak link memory of ThinLTO and is far slower on the qemu-emulated
-# builders, so pin `thin` and keep `cross` for the Rust/C++ bitcode merge.
+# ~2x the peak link memory of ThinLTO and takes longer to link, so pin `thin` and keep `cross` for the Rust/C++ bitcode merge.
 ac_add_options --enable-lto=thin,cross
 
 # bindgen needs libclang at configure time; Alpine ships it in /usr/lib.
@@ -123,6 +32,7 @@ ac_add_options --disable-bootstrap
 # Cargo incremental compilation caches are pure build-time bloat and defeat
 # reproducible object paths.
 ac_add_options --disable-cargo-incremental
+mk_add_options MOZ_PARALLEL_BUILD=4
 
 # Full flag sets come from the APKBUILD so abuild's hardening defaults, the
 # ThinLTO job cap, the rpath and the BOLT link flags stay in one place.
@@ -286,8 +196,7 @@ ac_add_options --disable-tests
 
 # Profiling / PGO knobs (substituted, never hardcoded)
 # ===========================================================================
-# Empty on arches where the built-in profiler is fine, --disable-profiling on
-# the qemu-emulated / unsupported arches.
+# The built-in sampling profiler is enabled on the native release targets.
 ac_add_options $MOZ_PROFILING_FLAG
 
 # Empty for a plain ThinLTO build, or a fragment of `ac_add_options ...` lines
@@ -303,6 +212,7 @@ ac_add_options --prefix=/usr
 # --host is the *build* machine, --target is what we produce.
 ac_add_options --host=$CBUILD
 ac_add_options --target=$CHOST
+$MOZ_CROSS_FLAGS
 
 # WASM sandboxing sysroot (wasi-sdk).
 ac_add_options --with-wasi-sysroot=/usr/share/wasi-sysroot
@@ -312,4 +222,4 @@ ac_add_options --with-mozilla-api-keyfile=$MOZ_KEYFILE
 
 # Separate objdir per config guess so a cross/native mix-up cannot reuse
 # stale objects. Expanded by mozconfig.py / base.py, not by envsubst.
-mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-@CONFIG_GUESS@
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-uflinux

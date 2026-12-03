@@ -24,13 +24,14 @@ const DIR = __dirname.replace(/\/test$/, "");
 const SRC = fs.readFileSync(path.join(DIR, "background.js"), "utf8");
 const CATALOGUE = JSON.parse(fs.readFileSync(path.join(DIR, "codecs.json"), "utf8"));
 
+const NOW = Math.floor(Date.now() / 1000);
 const PROBE_OK = {
   devices: [{ driver: "i965", node: "/dev/dri/renderD128" }],
   codecs: { h264: true, vp8: true, "vp9.0": true, av01: true },
-  probed_at: 1796159000
+  probed_at: NOW
 };
-const PROBE_FAIL = { devices: [], codecs: {}, probed_at: 1796159000, error: "no DRM render node" };
-const SNAPSHOT = { probed_at: 1796159000, devices: [{ driver: "i965" }], codecs: { h264: true, hevc: true } };
+const PROBE_FAIL = { devices: [], codecs: {}, probed_at: NOW, error: "no DRM render node" };
+const SNAPSHOT = { probed_at: NOW, devices: [{ driver: "i965" }], codecs: { h264: true, hevc: true } };
 
 function load(opts) {
   const o = opts || {};

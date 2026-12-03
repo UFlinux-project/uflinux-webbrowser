@@ -1,0 +1,20 @@
+Use Alpine Rust target triples directly when invoking Clang through cc-rs.
+
+--- a/third_party/rust/cc/src/target/generated.rs
++++ b/third_party/rust/cc/src/target/generated.rs
+@@ -176,6 +176,7 @@
+     ("powerpc64-unknown-linux-musl", "powerpc64-unknown-linux-musl"),
+     ("powerpc64-unknown-openbsd", "powerpc64-unknown-openbsd"),
+     ("powerpc64-wrs-vxworks", "powerpc64-unknown-linux-gnu"),
++    ("powerpc64le-alpine-linux-musl", "powerpc64le-alpine-linux-musl"),
+     ("powerpc64le-unknown-freebsd", "powerpc64le-unknown-freebsd"),
+     ("powerpc64le-unknown-linux-gnu", "powerpc64le-unknown-linux-gnu"),
+     ("powerpc64le-unknown-linux-musl", "powerpc64le-unknown-linux-musl"),
+@@ -199,6 +200,7 @@
+     ("riscv32imc-esp-espidf", "riscv32"),
+     ("riscv32imc-unknown-none-elf", "riscv32"),
+     ("riscv32imc-unknown-nuttx-elf", "riscv32"),
++    ("riscv64-alpine-linux-musl", "riscv64-alpine-linux-musl"),
+     ("riscv64-linux-android", "riscv64-linux-android"),
+     ("riscv64-wrs-vxworks", "riscv64-unknown-linux-gnu"),
+     ("riscv64gc-unknown-freebsd", "riscv64-unknown-freebsd"),

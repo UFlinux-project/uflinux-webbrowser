@@ -14,7 +14,7 @@
 # --write rewrites the digests of the *local* entries (patches, prefs, the
 # launcher) and keeps the block in the order of source=, which is what `abuild
 # checksum` produces and what abuild requires: it pairs the two lists by
-# position. The pinned tarballs are never rewritten from here, because their sums
+# position. The pinned distfiles are never rewritten from here, because their sums
 # come from the lock file and the lock file is what a human bumps. Useful after
 # editing a patch, on a machine with no Alpine.
 
@@ -65,12 +65,15 @@ if not ms:
     sys.exit("check-apkbuild-sums: APKBUILD has no source block")
 sources = set()
 source_order = []
+source_urls = {}
 for line in ms.group(2).splitlines():
     line = line.strip().strip('"').strip("'")
     if not line or line.startswith("#"):
         continue
     name = line.split("::")[0].split("/")[-1]
     sources.add(name)
+    if "::" in line:
+        source_urls[name] = line.split("::", 1)[1]
     if name not in source_order:
         source_order.append(name)
 
@@ -147,13 +150,30 @@ else:
 # fetch-sources.sh alone, so it is reported rather than required here.
 expected = {}
 skipped = []
+version = lock["firefox"]["version"]
+series_key = "ppc64le-ppc64-series.ppc64le-system-nss"
+ppc_base = ("https://github.com/runlevel5/firefox-ppc64/releases/download/"
+            f"FIREFOX_{version.replace('.', '_')}esr_RELEASE_PPC64")
+recipe_version = re.search(r"^pkgver=(.*)$", text, re.M)
+if not recipe_version or recipe_version[1] != version:
+    sys.exit("check-apkbuild-sums: APKBUILD pkgver does not match the Firefox lock")
+if series_key not in lock or sum(key.startswith("ppc64le-") for key in lock) < 2:
+    sys.exit("check-apkbuild-sums: PPC64LE system-NSS patch series is missing")
 for key, val in lock.items():
     if not isinstance(val, dict) or "sha512" not in val or "name" not in val:
         continue
-    if val["name"] not in sources:
-        skipped.append(val["name"])
+    name = val["name"]
+    if key == "llvm-bolt" and name not in sources:
+        skipped.append(name)
         continue
-    expected[val["name"]] = val["sha512"].lower()
+    if key.startswith("ppc64le-"):
+        asset = key.removeprefix("ppc64le-")
+        if name != f"firefox-{version}esr-{asset}" or val["url"] != f"{ppc_base}/{asset}":
+            sys.exit(f"check-apkbuild-sums: {name} does not match Firefox ESR {version}")
+    if source_urls.get(name) != val["url"]:
+        print(f"missing or incorrect APKBUILD URL for {name}")
+        bad += 1
+    expected[name] = val["sha512"].lower()
 
 for name, digest in sorted(expected.items()):
     if name not in recorded:
@@ -239,7 +259,7 @@ if write_mode and (changed or added or misordered):
           f"local digest(s)"
           + (", in source order" if misordered else ""))
 
-print(f"check-apkbuild-sums: {len(expected)} pinned tarball(s) and "
+print(f"check-apkbuild-sums: {len(expected)} pinned distfile(s) and "
       f"{len(locals_) + len(added)} local file(s) verified")
 
 # Every entry in source= must have a sum, or abuild warns and the file is

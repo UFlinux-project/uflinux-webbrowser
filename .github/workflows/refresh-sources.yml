@@ -1,24 +1,13 @@
 name: refresh-sources
 
-# Weekly check that the pinned upstream tarballs still exist, still match their
-# recorded sha512, and that a newer Firefox ESR has not been left behind. The
-# ESR channel and no other: see "Why ESR" in docs/packaging.md.
-#
-# The lock file (config/sources.lock.json) is the single source of truth for
-# every download; the APKBUILD's sha512sums block is derived from it and
-# scripts/check-apkbuild-sums.sh keeps the two honest. This workflow only opens
-# a pull request when something actually changed, so a quiet week costs one
-# download-and-verify run and nothing else.
-
 on:
   schedule:
     - cron: "37 4 * * 1"
   workflow_dispatch:
     inputs:
       firefox_version:
-        description: "Pin a specific Firefox ESR version (default: newest ESR)"
-        required: false
-        default: ""
+        description: Pin a specific Firefox ESR version (default newest ESR)
+        type: string
 
 permissions:
   contents: write
@@ -26,125 +15,84 @@ permissions:
 
 jobs:
   bump:
-    name: check upstreams
+    name: Refresh Firefox ESR and PPC64LE sources
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Check existing pins
+        run: ./scripts/check-apkbuild-sums.sh
+      - name: Resolve and pin the next ESR
+        id: pins
+        env:
+          REQUESTED_VERSION: ${{ inputs.firefox_version }}
+        run: |
+          set -euo pipefail
+          requested=${REQUESTED_VERSION#firefox-}
+          if [[ -z $requested ]]; then
+            requested=$(curl -fsSL https://product-details.mozilla.org/1.0/firefox_versions.json |
+              jq -er .FIREFOX_ESR)
+          fi
+          version=${requested%esr}
+          pinned=$(jq -er .firefox.version config/sources.lock.json)
+          if [[ $version == "$pinned" ]]; then
+            exit 0
+          fi
+          status=0
+          python3 scripts/refresh-firefox-sources.py "$version" || status=$?
+          if [[ $status == 3 ]]; then
+            echo "Firefox ESR $version is waiting for its PPC64LE system-NSS patch release." >>"$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ $status == 0 ]] || exit "$status"
+          ./scripts/check-apkbuild-sums.sh
+          printf 'version=%s\n' "$version" >>"$GITHUB_OUTPUT"
+      - name: Restore current pinned sources
+        if: steps.pins.outputs.version == ''
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: distfiles
-          key: ${{ format('distfiles-{0}', hashFiles('config/sources.lock.json')) }}
-      - name: Verify what is pinned
+          key: distfiles-${{ hashFiles('config/sources.lock.json') }}
+      - name: Verify the current pinned sources
+        if: steps.pins.outputs.version == ''
         run: DISTDIR="$PWD/distfiles" ./scripts/fetch-sources.sh
-      - name: APKBUILD sums match the lock file
-        run: ./scripts/check-apkbuild-sums.sh
-      - name: Look for newer releases
-        id: newer
+      - name: Download the new pinned sources
+        if: steps.pins.outputs.version != ''
+        run: DISTDIR="$PWD/distfiles" ./scripts/fetch-sources.sh
+      - name: Restore native builder
+        if: steps.pins.outputs.version != ''
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
+      - name: Apply the PPC64LE patches to the new ESR
+        if: steps.pins.outputs.version != ''
+        env:
+          OCI: docker
+          IMAGE_CACHE: ${{ github.workspace }}/.image-cache/image.tar
         run: |
-          set -eu
-          # The ESR channel, deliberately: this package is an ESR build (see the
-          # "Why ESR" section of docs/packaging.md), so "a newer Firefox exists"
-          # has to mean a newer *ESR*. Watching LATEST_FIREFOX_VERSION here opens
-          # a PR every four weeks proposing a fast-train version whose markup,
-          # policy schema and preference names this recipe's additions are not
-          # written against, which is the state that produced the release before
-          # this one. FIREFOX_ESR already carries the "esr" suffix that the
-          # archive URL and the distfile name need, and it names the newest ESR
-          # even while two are supported (FIREFOX_ESR_NEXT then holds the older
-          # one), so no special case is needed during an ESR overlap. The lock
-          # file's `version` has no suffix, so both forms are passed on.
-          want=${{ github.event.inputs.firefox_version }}
-          if [ -z "$want" ]; then
-            esr=$(curl -sSL \
-              https://product-details.mozilla.org/1.0/firefox_versions.json |
-              jq -r .FIREFOX_ESR)
-            case $esr in
-            '' | null) echo "product-details names no ESR" >&2; exit 1 ;;
-            esac
-          else
-            want=${want#firefox-}             # tolerate a distfile name
-            want=${want%esr}
-            esr=$want
-          fi
-          esr=${esr%esr}esr                   # normalise a dispatched 153.8.0
-          want=${esr%esr}
-          pinned=$(jq -r .firefox.version config/sources.lock.json)
-          # Reported, never applied: the theme is pinned to a commit written
-          # against this Firefox major, and upstream's newest tag is usually
-          # written against a newer one. See config/sources.lock.json.
-          theme=$(curl -sSL -o /dev/null -w '%{url_effective}' \
-            https://github.com/rafaelmardojai/firefox-gnome-theme/releases/latest |
-            sed 's|.*/tag/v||')
-          ublock=$(curl -sSL -o /dev/null -w '%{url_effective}' \
-            https://github.com/gorhill/uBlock/releases/latest | sed 's|.*/tag/||')
-          {
-            echo "firefox=$want"
-            echo "esr=$esr"
-            echo "changed=$([ "$want" != "$pinned" ] && echo true || echo false)"
-            echo "theme=$theme"
-            echo "ublock=$ublock"
-          } >>"$GITHUB_OUTPUT"
+          set -euo pipefail
+          ci/ci-image.sh x86_64
+          ci/container.sh run x86_64 --env CBUILD=x86_64-alpine-linux-musl \
+            --env CHOST=powerpc64le-alpine-linux-musl --env 'PHASE_ARGS=-d -F -s /distfiles' \
+            -- /work/ci/abuild-phase.sh unpack prepare
       - name: Open a bump PR
-        if: steps.newer.outputs.changed == 'true'
+        if: steps.pins.outputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          FIREFOX: ${{ steps.newer.outputs.firefox }}
-          # With the "esr" suffix, i.e. what the archive path and the distfile are
-          # called; $FIREFOX is the version the lock file and the APKBUILD say.
-          ESR: ${{ steps.newer.outputs.esr }}
-          THEME: ${{ steps.newer.outputs.theme }}
-          UBLOCK: ${{ steps.newer.outputs.ublock }}
+          FIREFOX: ${{ steps.pins.outputs.version }}
         run: |
-          set -eu
+          set -euo pipefail
           branch=bump-sources-$FIREFOX
-          # The jq program below is single-quoted on purpose: $v is jq's own
-          # variable, not a shell expansion. actionlint runs with
-          # `-ignore SC2016` for exactly this reason (see build.yml's checks job).
-          jq --arg v "$FIREFOX" --arg esr "$ESR" \
-             --arg base "https://archive.mozilla.org/pub/firefox/releases/$ESR" \
-             '.firefox.version = $v | .firefox.channel = "esr"
-              | .firefox.name = "firefox-\($esr).source.tar.xz"
-              | .firefox.url = "\($base)/source/firefox-\($esr).source.tar.xz"
-              | .firefox.checksum_source = "\($base)/SHA512SUMS"
-              | del(.firefox.sha512)' \
-             config/sources.lock.json >config/sources.lock.json.new
-          mv config/sources.lock.json.new config/sources.lock.json
-          # The hash is deliberately dropped above: the download below is what
-          # decides it, so a reviewer sees the value the bot observed rather than
-          # one copied from a changelog, and --write prints it into the PR body.
-          DISTDIR="$PWD/distfiles" ./scripts/fetch-sources.sh --write >sums.txt || true
-          git config user.name "uflinux-ci"
-          git config user.email "ci@uflinux.org"
-          git checkout -b "$branch"
-          git add config/sources.lock.json
-          git commit -m "sources: pin Firefox ESR $FIREFOX" \
-            -m "theme: $THEME (not applied: the theme is pinned to a commit
-          written against this Firefox major)" \
-            -m "ublock: $UBLOCK" \
-            -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-          git push -f origin "$branch"
-          {
-            printf 'Newest upstream releases:\n\n'
-            printf '| component | pinned | newest upstream |\n|---|---|---|\n'
-            printf '| Firefox (ESR) | %s | %s |\n' \
-              "$(jq -r .firefox.version config/sources.lock.json)" "$FIREFOX"
-            printf '| firefox-gnome-theme | %s | %s (see note) |\n' \
-              "$(jq -r .firefox-gnome-theme.version config/sources.lock.json)" "$THEME"
-            printf '| uBlock Origin | %s | %s |\n' \
-              "$(jq -r .ublock-origin.version config/sources.lock.json)" "$UBLOCK"
-            printf '\nThe theme column is *not* applied by this PR. The theme is'
-            printf ' pinned to a commit written against this Firefox major; a'
-            printf ' newer tag is usually written against newer markup, and its'
-            printf ' removals are what makes the toolbar lose its styling. See'
-            printf ' the note in `config/sources.lock.json` and the "Why ESR"'
-            printf ' section of `docs/packaging.md`.\n'
-            printf '\nThe browser also needs `pkgver` in the APKBUILD, and'
-            printf ' `pkgrel=0` with it. An ESR point release changes only the'
-            printf ' tarball, so a bump is `pkgver` plus the sums below.\n'
-            printf '\nObserved sha512 (from `scripts/fetch-sources.sh --write`):\n\n'
-            printf '```\n'
-            cat sums.txt
-            printf '```\n'
-          } >body.md
+          if [[ $(gh pr list --head "$branch" --state open --json number --jq length) != 0 ]]; then
+            exit 0
+          fi
+          git config user.name uflinux-ci
+          git config user.email ci@uflinux.org
+          git switch -c "$branch"
+          git add config/sources.lock.json aports/uflinux-webbrowser/APKBUILD
+          git commit -m "sources: pin Firefox ESR $FIREFOX"
+          git push origin "$branch"
+          printf 'Pin Firefox ESR %s and its matching PPC64LE system-NSS patch series.\n\n' "$FIREFOX" >body.md
+          printf 'Source checksums and PPC64LE patch application passed.\n' >>body.md
           gh pr create --fill --head "$branch" --body-file body.md

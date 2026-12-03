@@ -41,7 +41,6 @@ See [docs/prefs.md](docs/prefs.md) for the full preference and policy list, and
 | `config/` | architecture matrix and pinned source versions/checksums |
 | `ci/` | builder container and the phase runner used by CI |
 | `scripts/` | signing, profile packing, checksum and workflow validation |
-| `profiles/` | committed PGO and BOLT profiles (placeholders until the first profile refresh) |
 | `keys/` | the public half of the release signing key |
 | `.github/workflows/` | the build pipeline |
 
@@ -55,7 +54,8 @@ matches between a local machine and CI. `podman` or `docker` is required.
 ./ci/container.sh build x86_64
 
 # Run one abuild phase inside it (fetch, unpack, prepare, build, rootpkg)
-./ci/container.sh run x86_64 env=PHASE_ARGS='-d -F -s /distfiles' -- \
+./ci/container.sh run x86_64 --env PHASE_ARGS='-d -F -s /distfiles' \
+    --env APKS_OUTPUT=/artifacts/apks.tar -- \
     /work/ci/abuild-phase.sh fetch unpack prepare build rootpkg
 ```
 
@@ -63,10 +63,9 @@ The repository is mounted at `/work`, `distfiles/` at `/distfiles`, and
 `artifacts/` at `/artifacts`. Finished `.apk` files are collected into
 `artifacts/apks.tar`.
 
-abuild has no `install` phase: `build` compiles and installs into `$pkgdir`,
-`rootpkg` re-runs packaging as root and writes the `.apk` files. A long build is
-split across CI jobs by re-running `build` with the object directory restored
-from the previous job's stage tarball — see [docs/ci.md](docs/ci.md).
+The build compiles Firefox, and `rootpkg` assembles the APKs. CI can resume
+compilation from a checkpoint and runs package and smoke-test jobs separately.
+See [CI and releases](docs/ci.md).
 
 `PACKAGER_PRIVKEY` must stay unset during the build: abuild signs with the
 throwaway key from the builder image, and the EC P-384 release signature is
@@ -82,7 +81,7 @@ builder image, and writes the results to `artifacts/out`.
 
 ```sh
 python3 scripts/ci-matrix.py check
-python3 scripts/ci-matrix.py check-workflow .github/workflows/build.yml
+python3 scripts/ci-matrix.py matrix --public
 ./scripts/check-apkbuild-sums.sh
 ./scripts/verify-package.sh
 shellcheck ci/*.sh scripts/*.sh
@@ -90,19 +89,12 @@ shellcheck ci/*.sh scripts/*.sh
 
 ## Releases
 
-Releases publish one `.apk` per architecture plus `.apk.zst`, a
-`.apk.zst.sig` EC P-384 signature, and `SHA256SUMS`. The verification key is
+Releases publish compressed APKs, detached EC P-384 signatures, and
+`SHA256SUMS`. The verification key is
 [`keys/uflinux-webbrowser.ec384.pub`](keys/uflinux-webbrowser.ec384.pub);
 see [docs/signing.md](docs/signing.md).
 
-Before the first release, run `refresh-profiles.yml` once and merge its PR: the
-archives in `profiles/` are placeholders, so until then a release build is
-ThinLTO-only (no PGO, no BOLT) rather than failing.
-
-## Supported architectures
-
-x86_64 and aarch64 are native GitHub runners and get the full treatment:
-Clang + ThinLTO, PGO, and BOLT. ppc64le and riscv64 are cross-compiled under
-QEMU, which is why the pipeline is split into resumable phases. Both are
-currently disabled, so a release ships x86_64 and aarch64 — see
-[docs/ci.md](docs/ci.md).
+Public version tags require packages for x86_64, aarch64, ppc64le, and riscv64.
+The release workflow trains and applies PGO and BOLT on the two native runners.
+The PPC64 package targets POWER8, and the RISC-V package targets RV64GC.
+See [CI and releases](docs/ci.md) for the architecture and test matrix.

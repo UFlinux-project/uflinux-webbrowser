@@ -43,7 +43,6 @@ a tag: see the `$comment` on that entry in `config/sources.lock.json`.
 | `aports/uflinux-webbrowser/` | the aport: `APKBUILD`, `mozconfig.in`, patches, prefs, policies, launcher, desktop file |
 | `extensions/codec-filter/` | the VAAPI/V4L2 codec-filter WebExtension + native host |
 | `config/` | `arches.json` (per-arch flags) and `sources.lock.json` (every pinned download) |
-| `profiles/` | committed PGO/BOLT profiles, one tarball per arch (placeholders until the first `refresh-profiles.yml` run) |
 | `keys/` | the public half of the release signing key |
 | `ci/` | builder `Containerfile`, container wrapper, phase runner |
 | `scripts/` | fetch, build, sign, verify and matrix helpers |
@@ -83,55 +82,12 @@ the browser installs the theme, the ad blocker and the codec filter together.
 `apk add uflinux-webbrowser-ublock` is only interesting for someone rebuilding
 the browser without it.
 
-## Why a container
+## Builder
 
-The build happens inside `ci/Containerfile`, an Alpine image carrying the exact
-`makedepends` of the aport. Three reasons:
-
-1. GitHub's Ubuntu runners cannot install Alpine packages, and the Firefox
-   build needs Alpine's own Rust, LLVM and GTK versions -- not Ubuntu's.
-2. `ppc64le` has no GitHub runner. The same image runs under qemu-user binfmt
-   emulation on an x86_64 runner, so the toolchain is native for the target and
-   only the CPU is emulated.
-3. `abuild` refuses to run as root and wants a controlled `$SRCDEST`; the image
-   sets both up once instead of in every job.
-
-`ci/container.sh` is the single wrapper. It picks podman or docker, computes the
-deterministic image tag (`uflinux-webbrowser-builder:<arch>-<Containerfile
-sha256 prefix>`), builds the image if it is missing, and bind-mounts the repo at
-`/work`, the distfile cache at `/distfiles` and the artifact directory at
-`/artifacts`.
-
-## Resumable builds
-
-A build under qemu-user emulation (`ppc64le`, and `riscv64` if it were enabled)
-does not fit GitHub's 6-hour job limit, so the build is split into phases and the
-objdir is handed from one job to the next:
-
-```
-fetch -> unpack -> prepare -> build -> rootpkg
-```
-
-`unpack` is not optional: abuild's `default_prepare` only applies patches, it
-does not extract anything, so a `prepare` without a preceding `unpack` fails with
-"Is $builddir set correctly?". (`default_unpack` runs `default_fetch` itself, but
-the pipeline still lists `fetch` first so the distfile cache is populated under
-the right name.)
-
-`ci/abuild-phase.sh` runs a subset of those phases, then writes a zstd tarball of
-the objdir (`--preserve-permissions`, so the `pgo`/`bolt` state markers survive)
-and a `phase-status` file. The next job restores the tarball and continues where
-the previous one stopped. `scripts/ci-matrix.py` is the authority on how many
-stages an arch needs:
-
-```console
-$ ./scripts/ci-matrix.py stages x86_64
-1
-```
-
-A native arch needs one job. An emulated arch declares one stage per window it
-needs (`ppc64le` declares 6), and `check-workflow` asserts that the workflow file
-has one job per stage, so the matrix and the pipeline cannot drift apart silently.
+The builder uses Alpine 3.24 build tools and libraries. It runs natively on each
+runner. The x86_64 image contains a separate Alpine sysroot for each cross target,
+including the matching Rust standard library. See [CI and releases](ci.md) for
+the workflow and local entry points.
 
 ## Dynamic linking
 

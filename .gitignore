@@ -43,5 +43,5 @@ extensions/codec-filter/host/*.json
 # container mount point for build output
 /artifacts/
 
-# committed PGO/BOLT profile archives (see profiles/README.md)
-!profiles/*.tar.gz
+/.image-cache/
+/inputs/

@@ -3,7 +3,7 @@
 #
 # abuild downloads `source=` entries itself, but it cannot verify them against a
 # lock file, and the CI `sources` job wants one place that answers "do all the
-# pinned tarballs still match their recorded sha512?". This script is that place,
+# pinned distfiles still match their recorded sha512?". This script is that place,
 # and it doubles as the local prep step for an offline build.
 #
 # Usage:
@@ -59,7 +59,7 @@ hash_of() {
 }
 
 # Flatten the lock file into "<name>\t<url>\t<sha512>" lines. Entries without a
-# url (aports is a git commit, not a tarball) are skipped.
+# URL (such as the aports commit) are skipped.
 list=$(mktemp)
 trap 'rm -f "$list"' EXIT INT TERM
 python3 - "$lockfile" >"$list" <<'PY'
@@ -105,7 +105,7 @@ while IFS="$(printf '\t')" read -r name url want; do
 		fi
 		printf 'fetching %s\n' "$url"
 		# -f fails on 404, -L follows the GitHub archive redirects.
-		if ! curl -fL --retry 3 --retry-delay 5 -o "$target.part" "$url"; then
+		if ! curl -fsSL --retry 3 --retry-delay 5 -o "$target.part" "$url"; then
 			rm -f "$target.part"
 			printf 'FAILED   %s\n' "$name" >&2
 			status=1

@@ -1,0 +1,43 @@
+Use Firefox host compilers for the freestanding x86-64 Widevine helper.
+
+--- a/dom/media/gmp/widevine-proxy/build_proxy.py
++++ b/dom/media/gmp/widevine-proxy/build_proxy.py
+@@ -67,8 +67,10 @@
+     """Builds the bundle into the directory of |output|; |inputs| are its
+     sources, the first being wvproxy.cc."""
+     srcdir = os.path.dirname(inputs[0])
+-    cc = configured("CC")
+     cxx = configured("CXX")
++    # Cross compiler wrappers already carry the native proxy's target options.
++    host_cc = configured("HOST_CC")
++    host_cxx = configured("HOST_CXX")
+     out_dir = os.path.dirname(os.path.abspath(output.name))
+     resource_dir = subprocess.check_output(
+         cxx + ["-print-resource-dir"], text=True
+@@ -112,7 +114,7 @@
+         for soname in ("libc.so.6", "libdl.so.2"):
+             stub = os.path.join(tmp, soname)
+             run(
+-                retarget(cc)
++                retarget(host_cc)
+                 + X86_64_LINK
+                 + ["-shared", "-Wl,-soname," + soname, empty, "-o", stub]
+             )
+@@ -120,7 +122,7 @@
+ 
+         # The helper box64 runs to load the real CDM.
+         run(
+-            retarget(cxx)
++            retarget(host_cxx)
+             + FLAGS
+             + CXX_FLAGS
+             + includes
+@@ -138,7 +140,7 @@
+ 
+         # The one x86_64 runtime library the real CDM needs besides libc.
+         run(
+-            retarget(cc)
++            retarget(host_cc)
+             + FLAGS
+             + builtin
+             + ["-fPIC", "-shared"]

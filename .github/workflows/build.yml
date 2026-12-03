@@ -1,26 +1,4 @@
 name: build
-
-# Builds the `uflinux-webbrowser` APks for every enabled arch and publishes a
-# draft release with zstd-compressed packages and EC P-384 signatures.
-#
-# The pipeline is split so that no job comes near the six hour Actions limit:
-#
-#   checks        lint everything that does not need a compiler
-#   matrix        turn config/arches.json into the per-job data below
-#   sources       verify config/sources.lock.json against the upstream tarballs
-#   build-bolt    build llvm-bolt for the arches that use it (x86_64, aarch64)
-#   final         one-shot native build + packaging (x86_64, aarch64)
-#   resume-1..6   chained, deadline-limited build slices for emulated arches
-#   package       rootpkg for the emulated arches
-#   collect       audit, sign and compress the apks, inside the Alpine image
-#   sign          detached signatures over the release assets, then verify
-#   release       gh release upload into a draft release
-#
-# Every build job runs abuild inside ci/Containerfile through
-# .github/actions/build-phase. The chain of resume jobs is written out by hand
-# because `needs:` has to be static; scripts/ci-matrix.py check-workflow asserts
-# that it still matches config/arches.json.
-
 on:
   push:
     branches: [main]
@@ -29,20 +7,19 @@ on:
   workflow_dispatch:
     inputs:
       arches:
-        description: "Space-separated arches to build (default: all enabled)"
-        required: false
-        default: ""
+        description: Space-separated architectures (default all)
+        type: string
       draft_release:
-        description: "Force a draft release (a tag run publishes for real; a push always updates the nightly draft)"
+        description: Keep a manually dispatched tag build as a draft
         type: boolean
-        required: false
         default: true
+      optimize:
+        description: Exercise the PGO and BOLT release pipeline in a draft
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
-
-env:
-  ARCHES: ""
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -106,70 +83,42 @@ jobs:
         # negatives are the point: a fallback that misfires on a throttled tab or a
         # network error shows up as a page reloading for no reason the user can see.
         run: make -C extensions/codec-filter check-fallback
-      - name: matrix and workflow agree
+      - name: Release matrix
         run: |
           set -e
           python3 scripts/ci-matrix.py check
-          python3 scripts/ci-matrix.py check-workflow "$GITHUB_WORKSPACE/.github/workflows/build.yml"
+          python3 scripts/ci-matrix.py matrix --public
       - name: actionlint
         # SC2016 fires on every jq program, since jq's own variables are $name
         # inside single quotes. Those are meant to be literal.
         run: actionlint -ignore SC2016
 
   matrix:
-    name: job graph
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
-      native_rows: ${{ steps.graph.outputs.native_rows }}
-      package_rows: ${{ steps.graph.outputs.package_rows }}
-      bolt_rows: ${{ steps.graph.outputs.bolt_rows }}
-      native: ${{ steps.graph.outputs.native }}
-      staged: ${{ steps.graph.outputs.staged }}
-      bolt: ${{ steps.graph.outputs.bolt }}
-      timeout: ${{ steps.graph.outputs.timeout }}
-      resume-1: ${{ steps.graph.outputs.resume-1 }}
-      resume-2: ${{ steps.graph.outputs.resume-2 }}
-      resume-3: ${{ steps.graph.outputs.resume-3 }}
-      resume-4: ${{ steps.graph.outputs.resume-4 }}
-      resume-5: ${{ steps.graph.outputs.resume-5 }}
-      resume-6: ${{ steps.graph.outputs.resume-6 }}
+      rows: ${{ steps.matrix.outputs.rows }}
+      public: ${{ steps.matrix.outputs.public }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - name: Install jq
-        run: |
-          set -e
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends jq
-      - id: graph
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: matrix
         env:
-          WANT: ${{ github.event.inputs.arches }}
+          REQUESTED_ARCHES: ${{ inputs.arches }}
+          DRAFT: ${{ inputs.draft_release }}
+          OPTIMIZE: ${{ inputs.optimize }}
         run: |
-          set -eu
-          # workflow_dispatch may narrow the build to a subset of the arches.
-          # shellcheck disable=SC2086
-          set -- $WANT
-          chains=$(python3 scripts/ci-matrix.py chains "$@")
-          rows=$(python3 scripts/ci-matrix.py resume-matrix "$@")
-          {
-            echo "native=$(jq -c '[.arches | to_entries[] | select(.value.stages == 1) | .key]' <<<"$chains")"
-            echo "staged=$(jq -c '[.arches | to_entries[] | select(.value.stages > 1) | .key]' <<<"$chains")"
-            echo "bolt=$(jq -c '[.arches | to_entries[] | select(.value.bolt) | .key]' <<<"$chains")"
-            echo "timeout=$(jq -r '.build.timeout_minutes' config/arches.json)"
-            echo "native_rows=$(jq -c '[.include[] | select(.native)]' <<<"$rows")"
-            # Only a staged chain needs a separate rootpkg job: a native arch
-            # finishes rootpkg inside `final`.
-            echo "package_rows=$(jq -c '[.include[] | select(.stage == 1 and (.native | not))]' <<<"$rows")"
-            echo "bolt_rows=$(jq -c '[.include[] | select(.bolt and .native)]' <<<"$rows")"
-          } >>"$GITHUB_OUTPUT"
-          # resume-N drives the Nth slice of a staged chain. The native arches
-          # are listed with stage 1 too, but `final` already covers them in a
-          # single job, so they must not be built a second time here.
-          for n in 1 2 3 4 5 6; do
-            echo "resume-$n=$(jq -c "[.include[] | select(.stage == $n and (.native | not))]" <<<"$rows")" >>"$GITHUB_OUTPUT"
-          done
-      - name: Show the graph
-        run: python3 scripts/ci-matrix.py check ${{ github.event.inputs.arches }}
+          set -euo pipefail
+          read -ra arches <<<"$REQUESTED_ARCHES"
+          flags=()
+          public=false
+          if [[ $GITHUB_REF == refs/tags/v* && $DRAFT != true ]]; then
+            public=true
+            flags+=(--public)
+          elif [[ $OPTIMIZE == true ]]; then
+            flags+=(--optimize)
+          fi
+          rows=$(python3 scripts/ci-matrix.py matrix "${flags[@]}" "${arches[@]}")
+          printf 'rows=%s\npublic=%s\n' "$rows" "$public" >>"$GITHUB_OUTPUT"
 
   sources:
     name: upstream sources
@@ -186,288 +135,26 @@ jobs:
       - name: APKBUILD sums match the lock file
         run: ./scripts/check-apkbuild-sums.sh
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
-        if: always()
         with:
           path: distfiles
           key: ${{ format('distfiles-{0}', hashFiles('config/sources.lock.json')) }}
 
-  build-bolt:
-    name: llvm-bolt ${{ matrix.arch }}
-    needs: [matrix, sources]
-    if: needs.matrix.outputs.bolt != '[]' && needs.sources.result == 'success'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 90
+  architecture:
+    name: ${{ matrix.arch }}
+    needs: [checks, matrix, sources]
     strategy:
       fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.bolt_rows) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
-        with:
-          path: distfiles
-          key: ${{ format('distfiles-{0}', hashFiles('config/sources.lock.json')) }}
-      - name: Download pinned sources
-        run: DISTDIR="$PWD/distfiles" ./scripts/fetch-sources.sh
-      - name: Unpack the LLVM source
-        run: |
-          set -eu
-          tar=$(jq -r '."llvm-bolt".name' config/sources.lock.json)
-          rm -rf llvm-src && mkdir -p llvm-src
-          tar -C llvm-src -xf "distfiles/$tar"
-          src=$(find llvm-src -maxdepth 2 -name bolt -type d -printf '%h\n' | head -1)
-          echo "LLVM_SRC=$PWD/$src" >>"$GITHUB_ENV"
-      - name: Build llvm-bolt
-        run: ./scripts/build-bolt.sh "$LLVM_SRC" "$PWD/bolt"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
-        with:
-          name: bolt-${{ matrix.arch }}
-          path: bolt
-          compression-level: 6
-          if-no-files-found: error
-
-  final:
-    name: build ${{ matrix.arch }}
-    needs: [matrix, sources, build-bolt]
-    if: always() && needs.sources.result == 'success' && needs.matrix.outputs.native != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.native_rows) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: fetch unpack prepare build rootpkg
-          apks-artifact: apks-${{ matrix.arch }}
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          sccache: ${{ matrix.use_sccache }}
-
-  resume-1:
-    name: build ${{ matrix.arch }} (stage 1)
-    needs: [matrix, sources, build-bolt]
-    if: always() && needs.sources.result == 'success' && needs.matrix.outputs.resume-1 != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    outputs:
-      complete: ${{ steps.phase.outputs.complete }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.resume-1) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: fetch unpack prepare build
-          qemu: ${{ matrix.qemu }}
-          stage-out: stage-${{ matrix.arch }}-1
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          window-minutes: ${{ matrix.window_minutes }}
-          sccache: ${{ matrix.use_sccache }}
-
-  resume-2:
-    name: build ${{ matrix.arch }} (stage 2)
-    needs: [matrix, resume-1]
-    if: >-
-      always() && needs.resume-1.result == 'success' &&
-      needs.resume-1.outputs.complete != 'true' &&
-      needs.matrix.outputs.resume-2 != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    outputs:
-      complete: ${{ steps.phase.outputs.complete }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.resume-2) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: build
-          qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}-1
-          stage-out: stage-${{ matrix.arch }}-2
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          window-minutes: ${{ matrix.window_minutes }}
-          sccache: ${{ matrix.use_sccache }}
-
-  resume-3:
-    name: build ${{ matrix.arch }} (stage 3)
-    needs: [matrix, resume-2]
-    if: >-
-      always() && needs.resume-2.result == 'success' &&
-      needs.resume-2.outputs.complete != 'true' &&
-      needs.matrix.outputs.resume-3 != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    outputs:
-      complete: ${{ steps.phase.outputs.complete }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.resume-3) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: build
-          qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}-2
-          stage-out: stage-${{ matrix.arch }}-3
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          window-minutes: ${{ matrix.window_minutes }}
-          sccache: ${{ matrix.use_sccache }}
-
-  resume-4:
-    name: build ${{ matrix.arch }} (stage 4)
-    needs: [matrix, resume-3]
-    if: >-
-      always() && needs.resume-3.result == 'success' &&
-      needs.resume-3.outputs.complete != 'true' &&
-      needs.matrix.outputs.resume-4 != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    outputs:
-      complete: ${{ steps.phase.outputs.complete }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.resume-4) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: build
-          qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}-3
-          stage-out: stage-${{ matrix.arch }}-4
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          window-minutes: ${{ matrix.window_minutes }}
-          sccache: ${{ matrix.use_sccache }}
-
-  resume-5:
-    name: build ${{ matrix.arch }} (stage 5)
-    needs: [matrix, resume-4]
-    if: >-
-      always() && needs.resume-4.result == 'success' &&
-      needs.resume-4.outputs.complete != 'true' &&
-      needs.matrix.outputs.resume-5 != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    outputs:
-      complete: ${{ steps.phase.outputs.complete }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.resume-5) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: build
-          qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}-4
-          stage-out: stage-${{ matrix.arch }}-5
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          window-minutes: ${{ matrix.window_minutes }}
-          sccache: ${{ matrix.use_sccache }}
-
-  resume-6:
-    name: build ${{ matrix.arch }} (stage 6)
-    needs: [matrix, resume-5]
-    if: >-
-      always() && needs.resume-5.result == 'success' &&
-      needs.resume-5.outputs.complete != 'true' &&
-      needs.matrix.outputs.resume-6 != '[]'
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    outputs:
-      complete: ${{ steps.phase.outputs.complete }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.resume-6) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: build
-          qemu: ${{ matrix.qemu }}
-          stage-in: stage-${{ matrix.arch }}-5
-          stage-out: stage-${{ matrix.arch }}-6
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          window-minutes: ${{ matrix.window_minutes }}
-          sccache: ${{ matrix.use_sccache }}
-
-  package:
-    name: package ${{ matrix.arch }}
-    needs: [matrix, resume-1, resume-2, resume-3, resume-4, resume-5, resume-6]
-    # The chain may legitimately stop early (a stage finished the build, so the
-    # later ones are skipped), but a stage that *failed* means there is no tree
-    # worth packaging. The chain resumes from the last stage that ran, which is
-    # the highest resume-N that did not end up skipped.
-    if: >-
-      always() && needs.matrix.outputs.staged != '[]' &&
-      !contains(needs.*.result, 'failure')
-    runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: ${{ fromJSON(needs.matrix.outputs.timeout) }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.matrix.outputs.package_rows) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: ./.github/actions/build-phase
-        id: phase
-        with:
-          arch: ${{ matrix.arch }}
-          phases: rootpkg
-          qemu: ${{ matrix.qemu }}
-          stage-in: >-
-            ${{ needs.resume-6.result == 'success' && format('stage-{0}-6', matrix.arch) ||
-                 needs.resume-5.result == 'success' && format('stage-{0}-5', matrix.arch) ||
-                 needs.resume-4.result == 'success' && format('stage-{0}-4', matrix.arch) ||
-                 needs.resume-3.result == 'success' && format('stage-{0}-3', matrix.arch) ||
-                 needs.resume-2.result == 'success' && format('stage-{0}-2', matrix.arch) ||
-                 format('stage-{0}-1', matrix.arch) }}
-          apks-artifact: apks-${{ matrix.arch }}
-          bolt-artifact: ${{ matrix.bolt && format('bolt-{0}', matrix.arch) || '' }}
-          profiles: ${{ matrix.pgo && matrix.arch || '' }}
-          sccache: ${{ matrix.use_sccache }}
+      matrix: ${{ fromJSON(needs.matrix.outputs.rows) }}
+    uses: ./.github/workflows/build-arch.yml
+    with:
+      arch: ${{ matrix.arch }}
+      runner: ${{ matrix.runner }}
+      optimize: ${{ matrix.optimize }}
 
   collect:
     name: sign and compress
-    needs: [matrix, final, package]
-    # Release whatever was built: a chain that ran out of stages must not
-    # hold the arches that did finish hostage.
-    if: >-
-      always() && needs.matrix.result == 'success' &&
-      (needs.final.result == 'success' || needs.package.result == 'success')
+    needs: [matrix, architecture]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
@@ -478,46 +165,37 @@ jobs:
         with:
           pattern: apks-*
           path: apks
-      - name: Unpack the packages
-        run: |
-          set -euo pipefail
-          mkdir -p artifacts/in
-          # Each arch's tar is flat, so unpack it into a directory named after
-          # the artifact; the names already carry the arch, so flattening them
-          # side by side cannot collide.
-          for tar in apks/*/apks.tar; do
-            dest=artifacts/in/$(basename -- "$(dirname -- "$tar")")
-            mkdir -p "$dest"
-            tar -C "$dest" -f "$tar" -x
-          done
-          find artifacts/in -mindepth 2 -name '*.apk' -exec mv -t artifacts/in {} +
-          # Only leftovers (or nothing) remain in the per-arch subdirectories.
-          find artifacts/in -mindepth 1 -type d -exec rm -rf {} +
-          ls -l artifacts/in
+      - name: Validate and stage the expected APKs
+        env:
+          MATRIX: ${{ needs.matrix.outputs.rows }}
+        run: python3 ci/collect-apks.py "$MATRIX" apks artifacts/in
       # abuild-sign and `apk verify` are not packaged for Ubuntu, so the audit,
       # the signing and the verification run inside the Alpine builder image.
       - name: Restore builder image
+        id: image-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
         with:
-          path: ${{ github.workspace }}/.image-cache
-          key: ${{ format('image-x86_64-{0}', hashFiles('ci/Containerfile')) }}
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
       - name: Ensure builder image
         env:
-          IMAGE_CACHE: ${{ format('{0}/.image-cache/x86_64.tar', github.workspace) }}
+          OCI: docker
+          IMAGE_CACHE: ${{ github.workspace }}/.image-cache/image.tar
         run: ./ci/ci-image.sh x86_64
       - name: Sign, verify and compress
         env:
+          OCI: docker
           UFLINUX_APK_SIGNING_KEY: ${{ secrets.UFLINUX_APK_SIGNING_KEY }}
         run: ./ci/collect.sh
       - name: Save builder image
-        if: always()
+        if: steps.image-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
         with:
-          path: ${{ github.workspace }}/.image-cache
-          key: ${{ format('image-x86_64-{0}', hashFiles('ci/Containerfile')) }}
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
         with:
-          name: release-assets
+          name: compressed-assets
           path: artifacts/out
           compression-level: 0
           if-no-files-found: error
@@ -525,20 +203,17 @@ jobs:
   sign:
     name: detached signatures
     needs: collect
-    # collect succeeded means release-assets exists, even if an emulated arch
-    # dropped out upstream; without this `if` GitHub skips the job whenever any
-    # ancestor (package) was skipped.
-    if: always() && needs.collect.result == 'success'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
         with:
-          name: release-assets
+          name: compressed-assets
           path: assets
       - name: Sign and verify
         env:
+          OCI: docker
           UFLINUX_APK_SIGNING_KEY: ${{ secrets.UFLINUX_APK_SIGNING_KEY }}
         run: |
           set -eu
@@ -551,57 +226,44 @@ jobs:
           path: assets
           compression-level: 0
           if-no-files-found: error
-          # collect uploaded the same name; this is the finished set (assets
-          # plus the detached signatures and SHA256SUMS), so replace it.
-          overwrite: true
 
   release:
-    name: draft release
-    needs: [collect, sign]
-    # always(): a skipped ancestor (a staged arch that ran out of windows) must
-    # not stop the release of what did get built.
-    if: always() && github.event_name != 'pull_request' &&
-      needs.collect.result == 'success' && needs.sign.result == 'success'
+    name: Upload release
+    needs: [matrix, sign]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: release-assets
           path: assets
-      - name: Upload
+      - name: Upload and publish
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          # Only set for a workflow_dispatch run; empty for a push, where the ref
-          # alone decides (see below).
-          WANT_DRAFT: ${{ github.event.inputs.draft_release }}
+          PUBLIC: ${{ needs.matrix.outputs.public }}
         run: |
-          set -eu
-          tag="$TAG"
-          case $tag in
-          v*) real=yes ;;
-          *) tag="nightly"; real=no ;;
-          esac
-          # A version tag is a release, so publish it: the apps repository
-          # downloads these assets from a recipe, and GitHub hides a draft
-          # release's assets from anyone without a token (HTTP 404), which makes a
-          # draft unusable as an upstream source. Everything else is the rolling
-          # nightly build and stays a draft, so nothing resolves `nightly` to a
-          # half-finished set. A manual run can force a draft even for a tag.
-          draft='--draft'
-          if [ "$real" = yes ] && [ "$WANT_DRAFT" != true ]; then
-            draft=
-          fi
-          if ! gh release view "$tag" >/dev/null 2>&1; then
-            # shellcheck disable=SC2086
-            gh release create "$tag" $draft --title "$tag" --notes-file <(
-              printf 'APK builds of the UFLinux Web Browser (Firefox %s).\n\n' \
-                "$(jq -r .firefox.version config/sources.lock.json)"
-              printf 'Verify a download with:\n\n    openssl dgst -sha384 -verify keys/uflinux-webbrowser.ec384.pub -signature <asset>.sig <asset>\n')
-          elif [ -z "$draft" ]; then
-            # A re-run publishes the release an earlier run left as a draft.
-            gh release edit "$tag" --draft=false
+          set -euo pipefail
+          tag=$GITHUB_REF_NAME
+          [[ $GITHUB_REF == refs/tags/v* ]] || tag=nightly
+          if gh release view "$tag" >release.json --json isDraft,assets; then
+            if ! jq -e .isDraft release.json >/dev/null; then
+              echo "Release $tag is already public" >&2
+              exit 1
+            fi
+            jq -r '.assets[].name' release.json | while IFS= read -r asset; do
+              if [[ ! -f assets/$asset ]]; then
+                gh release delete-asset "$tag" "$asset" --yes
+              fi
+            done
+          else
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$tag" \
+              --notes "UFLinux Web Browser APK packages and EC P-384 signatures."
           fi
           gh release upload "$tag" assets/* --clobber
+          if [[ $PUBLIC == true ]]; then
+            gh release edit "$tag" --draft=false
+          fi

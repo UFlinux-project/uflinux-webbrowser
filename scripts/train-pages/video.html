@@ -1,15 +1,5 @@
 <!doctype html>
-<!--
-  BOLT training fixture: video / decoding.
-
-  The <video> src points at training.mp4, a ~1 s clip that CI generates next
-  to this file before training (refresh-profiles.yml:
-  `ffmpeg -f lavfi -i testsrc -t 1 -y training.mp4`). It is NOT committed — a
-  binary fixture in a patch-hashed tree is a needless review burden. When the
-  file is absent the element fires an error event and the page still
-  exercises the media element, the canvas/animation path below and WebRender
-  compositing, so training is useful either way.
--->
+<!-- The BOLT training driver generates training.mp4 beside this page. -->
 <meta charset="utf-8">
 <title>Web Browser training — video</title>
 <style>

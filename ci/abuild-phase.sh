@@ -121,20 +121,22 @@ for phase in "$@"; do
 	rc=0
 	# abuild finds the recipe in the current directory, not in $APORT.
 	if [ -n "${secs:-}" ]; then
-		# Busybox timeout: `-s SIG` and `-k SECS` (plain integers), which is
-		# all Alpine ships by default.
-		(cd "$aport" && timeout -s TERM -k 60 "$secs" \
-			abuild ${PHASE_ARGS:-} "$phase") || rc=$?
+		(cd "$aport" && exec timeout --kill-after=60 "${secs}s" \
+			abuild ${PHASE_ARGS:-} "$phase") &
+		phase_pid=$!
+		wait "$phase_pid" || rc=$?
+		# Stop remaining compiler children before taking the snapshot.
+		kill -KILL -- "-$phase_pid" 2>/dev/null || :
+		if [ "$rc" -eq 137 ] && [ "$(date +%s)" -ge "$deadline" ]; then
+			rc=124
+		fi
 	else
 		(cd "$aport" && abuild ${PHASE_ARGS:-} "$phase") || rc=$?
 	fi
-	# 124 is GNU coreutils' timeout status, 143 is what busybox' timeout
-	# produces (128+SIGTERM). Alpine's base image only ships the busybox one,
-	# and a deadline is the only reason a signal would reach abuild here.
-	[ "$rc" -eq 0 ] || [ "$rc" -eq 124 ] || [ "$rc" -eq 143 ] || {
+	if [ "$rc" -ne 0 ] && { [ "$phase" != build ] || [ -z "$secs" ] || [ "$rc" -ne 124 ]; }; then
 		echo "abuild-phase: $phase failed (exit $rc)" >&2
 		exit "$rc"
-	}
+	fi
 	if [ "$rc" -ne 0 ]; then
 		complete=0
 		stopped_at=$phase
@@ -204,36 +206,14 @@ for phase in "$@"; do
 		fi
 	fi
 
-	# Stage after every phase, not just at the end: the point of the stage
-	# tarball is that a job which never gets to finish still leaves the newest
-	# possible tree behind.
-	if [ -n "${STAGE_OUTPUT:-}" ]; then
-		tmp="$STAGE_OUTPUT.partial"
-		# A deadline stop kills the phase, but the compiler's own children can
-		# still be writing when the timeout returns, and the objdir keeps
-		# appending to its build logs. Drop the log directory (nothing needs it
-		# to resume) and accept tar's exit 1, which means exactly "a file
-		# changed while I was reading it" - a slightly stale object is fine,
-		# since the next stage relinks whatever its dependency check flags.
-		# Exit 2 is a real tar error and still stops the script.
-		tar_rc=0
-		tar -C "$aport" \
-			--exclude=./packages \
-			--exclude=./.verify'*' \
-			--exclude='./*.tar.zst' \
-			--exclude='./*.tar' \
-			--exclude='*/.mozbuild/logs' \
-			--create --zstd --file="$tmp" . || tar_rc=$?
-		[ "$tar_rc" -le 1 ] || {
-			echo "abuild-phase: staging failed (tar exit $tar_rc)" >&2
-			exit "$tar_rc"
-		}
-		mv "$tmp" "$STAGE_OUTPUT"
-		printf 'abuild-phase: staged %s (%s)\n' "$STAGE_OUTPUT" \
-			"$(du -h "$STAGE_OUTPUT" | cut -f1)"
-	fi
 	[ "$rc" -eq 0 ] || break
 done
+
+if [ -n "${STAGE_OUTPUT:-}" ]; then
+	tar -C "$aport" --exclude='./pkg' --exclude='*/.mozbuild/logs' \
+		--use-compress-program='zstd -T2 -3' -cf "$STAGE_OUTPUT.partial" src
+	mv "$STAGE_OUTPUT.partial" "$STAGE_OUTPUT"
+fi
 
 # abuild writes apks into $REPODEST/<repo>/<arch>/, and REPODEST defaults to
 # $HOME/packages. The file name itself has no arch in it, so collect them under a

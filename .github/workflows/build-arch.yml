@@ -1,0 +1,246 @@
+name: build architecture
+on:
+  workflow_call:
+    inputs:
+      arch:
+        type: string
+        required: true
+      runner:
+        type: string
+        required: true
+      optimize:
+        type: boolean
+        required: true
+permissions:
+  contents: read
+
+jobs:
+  instrument:
+    if: ${{ inputs.optimize }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 345
+    outputs:
+      complete: ${{ steps.phase.outputs.complete }}
+      tree: ${{ steps.phase.outputs.complete == 'true' && format('instrument-{0}', inputs.arch) || format('instrument-resumed-{0}', inputs.arch) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: compile
+          mode: instrument
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: instrument-${{ inputs.arch }}
+          path: artifacts/tree.tar.zst
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  instrument-resume:
+    needs: [instrument]
+    if: ${{ needs.instrument.outputs.complete == 'false' }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: instrument-${{ inputs.arch }}
+          path: inputs/checkpoint
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: resume
+          mode: instrument
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: instrument-resumed-${{ inputs.arch }}
+          path: artifacts/tree.tar.zst
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  compile:
+    needs: [pgo]
+    if: ${{ !cancelled() && ((!inputs.optimize && needs.pgo.result == 'skipped') || needs.pgo.result == 'success') }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 345
+    outputs:
+      complete: ${{ steps.phase.outputs.complete }}
+      tree: ${{ steps.phase.outputs.complete == 'true' && format('compile-{0}', inputs.arch) || format('compile-resumed-{0}', inputs.arch) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: inputs.optimize
+        with:
+          name: pgo-${{ inputs.arch }}
+          path: inputs/pgo
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: compile
+          mode: ${{ inputs.optimize && 'optimize' || 'plain' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compile-${{ inputs.arch }}
+          path: artifacts/tree.tar.zst
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  compile-resume:
+    needs: [compile]
+    if: ${{ needs.compile.outputs.complete == 'false' }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: compile-${{ inputs.arch }}
+          path: inputs/checkpoint
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: inputs.optimize
+        with:
+          name: pgo-${{ inputs.arch }}
+          path: inputs/pgo
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: resume
+          mode: ${{ inputs.optimize && 'optimize' || 'plain' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compile-resumed-${{ inputs.arch }}
+          path: artifacts/tree.tar.zst
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  pgo:
+    needs: [instrument, instrument-resume]
+    if: ${{ !cancelled() && needs.instrument.result == 'success' && (needs.instrument.outputs.complete == 'true' || needs.instrument-resume.result == 'success') }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ needs.instrument.outputs.tree }}
+          path: inputs/tree
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: train
+          mode: instrument
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pgo-${{ inputs.arch }}
+          path: artifacts/pgo
+          compression-level: 3
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  bolt-tools:
+    if: ${{ inputs.optimize }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: bolt-tools
+          mode: plain
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: bolt-${{ inputs.arch }}
+          path: artifacts/bolt.tar
+          compression-level: 3
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  bolt:
+    needs: [compile, compile-resume, bolt-tools]
+    if: ${{ !cancelled() && needs.bolt-tools.result == 'success' && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ needs.compile.outputs.tree }}
+          path: inputs/tree
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: bolt-${{ inputs.arch }}
+          path: inputs/bolt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: pgo-${{ inputs.arch }}
+          path: inputs/pgo
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: bolt
+          mode: optimize
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: optimized-${{ inputs.arch }}
+          path: artifacts/browser.tar
+          compression-level: 3
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  package:
+    needs: [compile, compile-resume, bolt]
+    if: ${{ !cancelled() && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') && (!inputs.optimize || needs.bolt.result == 'success') }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: ${{ needs.compile.outputs.tree }}
+          path: inputs/tree
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: inputs.optimize
+        with:
+          name: optimized-${{ inputs.arch }}
+          path: inputs/optimized
+      - uses: ./.github/actions/build-phase
+        id: phase
+        with:
+          arch: ${{ inputs.arch }}
+          phase: package
+          mode: ${{ inputs.optimize && 'optimize' || 'plain' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: apks-${{ inputs.arch }}
+          path: artifacts/apks.tar
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: error
+  smoke:
+    needs: [package]
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: apks-${{ inputs.arch }}
+          path: inputs/apks
+      - name: Install and exercise packaged browser
+        env:
+          ARCH: ${{ inputs.arch }}
+        run: ci/smoke.sh "$ARCH" inputs/apks/apks.tar

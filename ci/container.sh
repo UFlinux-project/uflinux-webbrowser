@@ -4,9 +4,7 @@
 #
 # The .apk has to be built against the distro's libc, toolchain and library
 # sonames, so it is built inside a container rather than on the runner's Ubuntu.
-# One image per architecture: `build ppc64le` asks for the ppc64le base image and
-# the host's qemu-user binfmt runs it, which is how ppc64le (and riscv64) are
-# built on x86_64 runners.
+# Set CROSS_ARCH to add an Alpine target sysroot to the host builder.
 #
 # Usage:
 #   container.sh build ARCH              build/refresh the image for ARCH
@@ -68,8 +66,8 @@ fi
 
 image_tag() {
 	local arch=$1 sum
-	sum=$(sha256sum "$containerfile" | cut -d' ' -f1 | cut -c1-16)
-	printf 'uflinux-webbrowser-builder:%s-%s' "$arch" "$sum"
+	sum=$(sha256sum "$containerfile" "$root/ci/cross-toolchain.sh" | sha256sum | cut -c1-16)
+	printf 'uflinux-webbrowser-builder:%s-%s' "$arch${CROSS_ARCH:+-$CROSS_ARCH}${WITH_BOLT_TOOLS:+-bolt}" "$sum"
 }
 
 base_image=${BASE_IMAGE:-alpine:3.24}
@@ -92,6 +90,7 @@ else
 fi
 podman_arch() {
 	case "$1" in
+		x86_64) printf 'amd64\n' ;;
 		aarch64) printf 'arm64\n' ;;
 		*) printf '%s\n' "$1" ;;
 	esac
@@ -123,6 +122,8 @@ build)
 	exec "$oci" build \
 		"$(arch_arg "$arch")" \
 		--build-arg "BASE_IMAGE=$base_image" \
+		--build-arg "CROSS_ARCH=${CROSS_ARCH:-}" \
+		--build-arg "WITH_BOLT_TOOLS=${WITH_BOLT_TOOLS:-}" \
 		--file "$containerfile" \
 		--tag "$tag" \
 		"$root/ci"
@@ -172,6 +173,8 @@ run | shell)
 		echo "container.sh: $tag missing, building it now"
 		"$oci" build "$(arch_arg "$arch")" \
 			--build-arg "BASE_IMAGE=$base_image" \
+			--build-arg "CROSS_ARCH=${CROSS_ARCH:-}" \
+		--build-arg "WITH_BOLT_TOOLS=${WITH_BOLT_TOOLS:-}" \
 			--file "$containerfile" --tag "$tag" "$root/ci" >/dev/null
 	fi
 	mounts=()
