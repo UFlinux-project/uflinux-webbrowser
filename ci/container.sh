@@ -20,7 +20,7 @@
 #
 # Env:
 #   OCI           container CLI (default: podman, then docker)
-#   BASE_IMAGE    base image (default: alpine:3.24)
+#   BASE_IMAGE    base image (default: alpine:3.25)
 #   ARTIFACTS     host directory mounted at /artifacts (default: ./artifacts)
 #   DISTDIR       host directory mounted at /distfiles (default: ./distfiles)
 #   EXTRA_MOUNTS  colon-separated host:dest pairs mounted read-only, e.g.
@@ -70,7 +70,7 @@ image_tag() {
 	printf 'uflinux-webbrowser-builder:%s-%s' "$arch${CROSS_ARCH:+-$CROSS_ARCH}${WITH_BOLT_TOOLS:+-bolt}" "$sum"
 }
 
-base_image=${BASE_IMAGE:-alpine:3.24}
+base_image=${BASE_IMAGE:-alpine:3.25}
 
 [ -f "$containerfile" ] || die "missing $containerfile"
 

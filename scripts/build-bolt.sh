@@ -39,8 +39,8 @@ build=$src/bolt-build
 
 cmake -S "$boltsrc/bolt" -B "$build" -G Ninja \
 	-DCMAKE_BUILD_TYPE=Release \
-	-DCMAKE_C_COMPILER=clang-22 -DCMAKE_CXX_COMPILER=clang++-22 \
-	-DCMAKE_INSTALL_PREFIX="$prefix" -DLLVM_DIR=/usr/lib/llvm22/lib/cmake/llvm \
+	-DCMAKE_C_COMPILER=clang-23 -DCMAKE_CXX_COMPILER=clang++-23 \
+	-DCMAKE_INSTALL_PREFIX="$prefix" -DLLVM_DIR=/usr/lib/llvm23/lib/cmake/llvm \
 	-DLLVM_LINK_LLVM_DYLIB=ON -DBOLT_TARGETS_TO_BUILD="$target" -DBOLT_ENABLE_RUNTIME=ON -DLLVM_INCLUDE_TESTS=OFF
 cmake --build "$build" --parallel "${JOBS:-2}" --target llvm-bolt merge-fdata bolt_rt
 

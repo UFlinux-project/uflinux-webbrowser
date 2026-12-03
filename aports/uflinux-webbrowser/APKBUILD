@@ -37,12 +37,12 @@ _releasedate=2026-12-01
 # version and an ESR base — without inventing a version scheme the index would
 # not sort sanely.
 #
-pkgrel=3
+pkgrel=4
 pkgdesc="Web Browser"
 url="https://www.mozilla.firefox"
 arch="all !s390x !armhf !armv7 !loongarch64"
 license="MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later"
-_llvmver=22
+_llvmver=23
 _mozappdir=/usr/lib/uflinux-webbrowser
 _branding=browser/branding/official
 # The GNOME theme is pinned to the upstream tag that matches the Firefox major
@@ -283,7 +283,7 @@ ff5bb7b923a8d30c0a4c9c9cf8372e18475a03973e2879491e1019952bf03ae1d4f2bc9cea60ed33
 8583a6cf7ccf861232728e463527713e021371fa2b2b301e22079d25a23dee9136971a4d15ad1d4de3525b4530e075c9d5e9b0f63fbeceb1b967913e4cb1c5f9  ublock-origin-1.71.0.tar.gz
 3a26b7f97a43fffd306f6fe368f7c4ed4cec1128c3cf22ba96058d57b22abb12e204cb087d0602312d3e8f4993d141a1239038cd38b461b0316dbca8842f994c  uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
 e90a7da300566bb90c1daf44be888b8e7ece170a636b6d4458dd8c9457948fbb7fa150ef5ccb7a6f1b9a86e47b6b7929692ec98b9cf0f179e9cddded81e836f9  uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
-d497919a86bb332312bd193c6e25924a800ca57085daf80e72060c9e4815fdea0b332ff6f42255b582a1e0b00783076115922febd24dbd611a2d132a5b273efc  mozconfig.in
+1dcbd7e1b0e50913451c3995f92d43f1f25d5a08492aee2421ecefe57251cd4a69aa8e98395db70e0f5b8f66ea5db550e4a4fb07ca5ee2f8fda19c11fb5c8118  mozconfig.in
 e142cb73b5842b8dfecdef579463c75a062f0b23c59ef41e5b6706e98522e507f3b98eaeffb52841128390af8b815a539ba2743e156bb5fdd6003cf42245ffa2  vendor-prefs.js
 52b3a168ee00f46cbade16f43014b8719c5dcd21654ee0b894999088aa7cd5fcec5b65afd025acd472770ebb12630a5d718718431ad125b169220b7b459a6866  uflinux-chrome.css
 ea5c159a6785c106ee0238fef848d0820462277ec8326ecc1737cb64bf9662e798be417600e83044dedad255d60ea7df74ee5e6103211272b04e74bda10b6275  distribution.ini

@@ -46,7 +46,7 @@ if [[ $arch == ppc64le ]]; then
 	sudo apt-get install -y --no-install-recommends qemu-system-ppc cpio
 	# Install the target root using the native apk. The guest starts directly
 	# from this initramfs and needs no disk, network access, or binfmt setup.
-	docker run --rm "${mounts[@]}" -v "$work:/output" alpine:3.24 sh -eu -c '
+	docker run --rm "${mounts[@]}" -v "$work:/output" alpine:3.25 sh -eu -c '
 		root=/guest
 		mkdir -p "$root/etc/apk"
 		mkdir -p "$root/etc/apk/keys"
@@ -97,7 +97,7 @@ else
 			setup+=$'\nexport MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GPU_SANDBOX=1 MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1'
 			;;
 	esac
-	docker run --rm --platform "linux/$platform" "${mounts[@]}" alpine:3.24 \
+	docker run --rm --platform "linux/$platform" "${mounts[@]}" alpine:3.25 \
 		sh -eu -c "$setup
 		su -s /bin/sh smoke -c /usr/local/bin/browser-smoke"
 fi

@@ -8,7 +8,7 @@
 # Toolchain: Clang + lld + ThinLTO
 # ===========================================================================
 # CC/CXX need no line here: moz.configure reads them as environment options, and
-# the APKBUILD already exports CC=clang-22 / CXX=clang++-22 (the recipe's
+# the APKBUILD already exports CC=clang-23 / CXX=clang++-23 (the recipe's
 # _llvmver) before envsubst, which is what makes the whole build clang.
 #
 # lld is required for ThinLTO and for the PGO call-graph profile sort; it is

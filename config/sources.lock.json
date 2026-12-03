@@ -1,13 +1,13 @@
 {
   "$comment": "Every upstream input is pinned by URL + sha512. scripts/fetch-sources.sh downloads and verifies these; the APKBUILD sha512sums block is generated from the same values. Use scripts/refresh-firefox-sources.py to update the ESR archive and matching PPC64LE patch series together.",
   "aports": {
-    "$comment": "Alpine aports commit our APKBUILD and musl patch series are forked from. UFLinux pins Alpine 3.24.4.",
-    "alpine_release": "3.24.4",
-    "commit": "3db0a46d5ef507f6faaa9c0c0fc52181a277e9b7",
-    "browser_pkgver": "151.0.3"
+    "$comment": "Alpine aports commit our APKBUILD and musl patch series are forked from. UFLinux pins Alpine 3.25.0.",
+    "alpine_release": "3.25.0",
+    "commit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+    "browser_pkgver": "153.8.0"
   },
   "firefox": {
-    "$comment": "ESR, not the latest release. The desktop is meant to behave the same for months at a time, and an ESR major keeps its UI markup, its policy schema and its preference names for a year, which is what the theme, the enterprise policies and vendor-prefs.js are written against. The channel is visible in the distfile name (…esr.source.tar.xz); the extracted directory is firefox-<version> without the suffix.",
+    "$comment": "ESR, not the latest release. The desktop is meant to behave the same for months at a time, and an ESR major keeps its UI markup, its policy schema and its preference names for a year, which is what the theme, the enterprise policies and vendor-prefs.js are written against. The channel is visible in the distfile name (\u2026esr.source.tar.xz); the extracted directory is firefox-<version> without the suffix.",
     "version": "153.8.0",
     "channel": "esr",
     "name": "firefox-153.8.0esr.source.tar.xz",
@@ -44,10 +44,10 @@
   },
   "llvm-bolt": {
     "$comment": "Source for llvm-bolt/merge-fdata. Alpine's 'bolt' package is the Thunderbolt device manager, not LLVM BOLT, so the tool is built from this tarball by scripts/build-bolt.sh. sha512 is the one UFLinux already pins in its own sources.lock.json.",
-    "version": "22.1.3",
-    "name": "llvm-project-22.1.3.src.tar.xz",
-    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.3/llvm-project-22.1.3.src.tar.xz",
-    "sha512": "3557a955d55471671ae2f7b9c809affd59a29a6fb1e70a2a5d040dc1c6376246deb0635be8ca36cae09112981760e9afb128c822e5554bd722589fb8dee3f0df",
+    "version": "23.1.6",
+    "name": "llvm-project-23.1.6.src.tar.xz",
+    "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz",
+    "sha512": "03beadbaf13ec29911d3934395cfa19a7d77d6c50532e70375f5c1d43369a9b17c10f00325c08d874776df6679a3bee77ce50110408748a3f661372f1fdfbce6",
     "bolt_targets": {
       "x86_64": "X86",
       "aarch64": "AArch64"

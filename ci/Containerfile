@@ -8,13 +8,13 @@
 # workspace.
 #
 # BASE_IMAGE can point at the distro's own builder image once it publishes one;
-# plain Alpine is the same package set, since UFLinux forks Alpine 3.24.4.
+# plain Alpine is the same package set, since UFLinux forks Alpine 3.25.0.
 
-ARG BASE_IMAGE=alpine:3.24
+ARG BASE_IMAGE=alpine:3.25
 FROM ${BASE_IMAGE}
 
 # Toolchain. Firefox pins clang/lld/llvm to one major version (Alpine's recipe
-# uses _llvmver=22 and calls clang-22); both the unversioned and the -22 names
+# uses _llvmver=23 and calls clang-23); both the unversioned and the -23 names
 # are installed so either spelling resolves. `apk update` first because a base
 # image with an empty or stale index reports valid packages as "no such
 # package".
@@ -41,13 +41,13 @@ RUN apk update && apk add --no-cache \
       zip \
       zstd \
       clang \
-      clang22 \
-      clang22-libclang \
+      clang23 \
+      clang23-libclang \
       lld \
-      lld22 \
+      lld23 \
       llvm \
-      llvm22 \
-      llvm22-dev \
+      llvm23 \
+      llvm23-dev \
       compiler-rt \
       wasi-sdk \
       wasi-compiler-rt \
@@ -75,7 +75,7 @@ RUN apk update && apk add --no-cache \
       # makes the build vendor the library instead, which is the opposite of
       # what this packaging wants (see docs/packaging.md).
       alsa-lib-dev \
-      # Alpine 3.24 merged atk and at-spi2-atk into at-spi2-core; that one -dev
+      # Alpine merged atk and at-spi2-atk into at-spi2-core in 3.24; that one -dev
       # package ships atk.pc, atk-bridge-2.0.pc and atspi-2.pc.
       at-spi2-core-dev \
       bsd-compat-headers \
@@ -138,7 +138,7 @@ RUN apk update && apk add --no-cache \
       libva-dev \
       linux-headers \
       xvfb-run \
-      # Alpine 3.24 renamed xorg-server-xvfb to xvfb; it provides /usr/bin/Xvfb.
+      # Alpine renamed xorg-server-xvfb to xvfb in 3.24; it provides /usr/bin/Xvfb.
       xvfb \
       && true
 
@@ -168,7 +168,7 @@ ARG CROSS_ARCH
 ARG WITH_BOLT_TOOLS
 COPY cross-toolchain.sh /tmp/cross-toolchain.sh
 RUN if [ -n "$CROSS_ARCH" ]; then sh /tmp/cross-toolchain.sh "$CROSS_ARCH"; fi
-RUN if [ "$WITH_BOLT_TOOLS" = 1 ]; then apk add --no-cache llvm22-static llvm22-gtest curl-dev; fi
+RUN if [ "$WITH_BOLT_TOOLS" = 1 ]; then apk add --no-cache llvm23-static llvm23-gtest curl-dev; fi
 
 USER builder
 ENV HOME=/home/builder

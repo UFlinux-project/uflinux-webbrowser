@@ -84,7 +84,7 @@ the browser without it.
 
 ## Builder
 
-The builder uses Alpine 3.24 build tools and libraries. It runs natively on each
+The builder uses Alpine 3.25 build tools and libraries. It runs natively on each
 runner. The x86_64 image contains a separate Alpine sysroot for each cross target,
 including the matching Rust standard library. See [CI and releases](ci.md) for
 the workflow and local entry points.
