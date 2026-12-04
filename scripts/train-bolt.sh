@@ -10,6 +10,11 @@ ffmpeg -v error -f lavfi -i testsrc=size=320x240:rate=30 -t 2 \
 	-c:v libx264 -pix_fmt yuv420p -y "$work/pages/training.mp4"
 
 for binary in firefox libxul.so; do
+	# An exit 137 here means the runner ran out of memory: llvm-bolt holds the whole
+	# binary, its relocations and its function map at once. The failure is only a
+	# signal, so record the size it was handed next to the memory there was for it.
+	echo "bolt: instrumenting $binary ($(stat -c %s "$browser/$binary") bytes), " \
+		"$(awk '/MemAvailable/ { print int($2 / 1024) " MiB" }' /proc/meminfo) available"
 	"$tools/bin/llvm-bolt" "$browser/$binary" --instrument \
 		--runtime-instrumentation-lib="$tools/lib/libbolt_rt_instr.a" \
 		--instrumentation-binpath="$work/firefox/$binary" \

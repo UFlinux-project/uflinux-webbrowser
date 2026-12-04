@@ -25,6 +25,21 @@ runs:
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
         fi
         df -h .
+    - name: Give BOLT somewhere to spill
+      # llvm-bolt reads the whole binary, its relocations and its function map into
+      # memory and holds them there: instrumenting libxul.so, 279054 functions, was
+      # SIGKILLed by the 16 GB of a standard runner, twice, with no diagnostic beyond
+      # exit 137. The optimize pass that follows is heavier still. Swap does not make
+      # either step quick, it makes them finish, and the profile they produce is the
+      # reason this phase exists.
+      if: ${{ inputs.phase == 'bolt' }}
+      shell: bash
+      run: |
+        sudo fallocate -l 16G /bolt-swap
+        sudo chmod 600 /bolt-swap
+        sudo mkswap /bolt-swap >/dev/null
+        sudo swapon /bolt-swap
+        free -m
     - name: Restore builder image
       id: image-cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9

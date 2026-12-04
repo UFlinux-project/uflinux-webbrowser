@@ -171,7 +171,11 @@ jobs:
     needs: [compile, compile-resume, bolt-tools]
     if: ${{ !cancelled() && needs.bolt-tools.result == 'success' && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') }}
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 100
+    # BOLT reads and rewrites a 250 MB shared library, and does it against 16 GB of
+    # runner with 16 GB of swap behind that, so the minutes this takes are an
+    # estimate rather than a fact. The 100 this had was enough for everything except
+    # the part it is there for.
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
