@@ -39,10 +39,11 @@ for tool in ar ranlib nm objcopy objdump readelf strip; do
 done
 # The wrapper names a versioned compiler, and asking the installed toolchain
 # which major that is keeps this in step with the image on a baseline move
-# instead of pinning a number that has to be remembered here too. Alpine names
-# the tools by version (clang-23) and also provides the bare clang, whose banner
-# is the shortest reliable answer to "which major".
-llvm_major=$(clang --version | awk '/version/ {print $3; exit}' | cut -d. -f1)
+# instead of pinning a number that has to be remembered here too. Asked of the
+# bare clang, which Alpine provides beside the versioned names. -dumpfullversion
+# rather than the banner: what a --version banner puts where depends on who
+# patched it, and a word from it once became the compiler's name here.
+llvm_major=$(clang -dumpfullversion | cut -d. -f1)
 for compiler in clang clang++; do
 	cat >"/usr/local/bin/$triple-$compiler" <<WRAPPER
 #!/bin/sh
