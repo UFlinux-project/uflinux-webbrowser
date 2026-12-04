@@ -1,0 +1,21 @@
+Reach the XPCOM shared stub from RISC-V with a wide tail jump.
+
+Each stub is two instructions: load the stub number into t0, then jump to
+SharedStub. `j` is a jal x0, whose reach is 1 MiB, and libxul's text is tens of
+megabytes, so the handler lands out of reach and ld.lld refuses the link with
+`relocation R_RISCV_JAL out of range`. `tail` asks for the same tail jump in a
+form the assembler may widen: it becomes auipc plus jalr, reachable across 2
+GiB, with a RELAX relocation that keeps the short form where it would do. The
+linkage is unchanged, since SharedStub is already hidden, and the return still
+goes to the caller of the stub because the link register is left alone.
+--- a/xpcom/reflect/xptcall/md/unix/xptcstubs_riscv64.cpp
++++ b/xpcom/reflect/xptcall/md/unix/xptcstubs_riscv64.cpp
+@@ -139,7 +139,7 @@
+       ".err   \"stub number "#n" >= 1000 not yet supported\"\n"                     \
+       ".endif \n\t"                                                                 \
+       "li      t0, "#n" \n\t"                                                       \
+-      "j       SharedStub \n"                                                       \
++      "tail    SharedStub \n"                                                       \
+       ".if "#n" < 10\n\t"                                                           \
+       ".size   _ZN14nsXPTCStubBase5Stub"#n"Ev,.-_ZN14nsXPTCStubBase5Stub"#n"Ev\n\t" \
+       ".elseif "#n" < 100\n\t"                                                      \
