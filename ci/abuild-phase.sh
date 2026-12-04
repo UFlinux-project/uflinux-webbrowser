@@ -65,6 +65,17 @@ export HOME="${HOME:-/home/builder}"
 export ABUILD_USERDIR="${ABUILD_USERDIR:-$HOME/.abuild}"
 export ARTIFACTDIR="$artifactdir"
 
+# Where finished packages go has to be said out loud, not inherited.  abuild 3.18,
+# new in Alpine 3.25, reads its default from /etc/abuild.conf, and that default is
+# conditional: packages go under $XDG_DATA_HOME/abuild unless $HOME/packages happens
+# to exist, in which case they go there.  Whether the artifacts directory of a fresh
+# job contains one particular subdirectory is not a fact about where this build's
+# packages belong, and on 3.25 it decided they belonged outside the artifacts mount,
+# where the container's writable layer lost them: abuild created four APKs, reported
+# success, and the caller found an empty directory and uploaded nothing.
+export REPODEST="${REPODEST:-$HOME/packages}"
+mkdir -p "$REPODEST"
+
 # The builder image ships a maintainer string and a throwaway signing key in
 # /home/builder/.abuild. Once HOME moves, that file is out of reach, and abuild
 # needs both: it refuses to build without PACKAGER, and it unconditionally runs
@@ -215,31 +226,34 @@ if [ -n "${STAGE_OUTPUT:-}" ]; then
 	mv "$STAGE_OUTPUT.partial" "$STAGE_OUTPUT"
 fi
 
-# abuild writes apks into $REPODEST/<repo>/<arch>/, and REPODEST defaults to
-# $HOME/packages. The file name itself has no arch in it, so collect them under a
-# fixed tar with the arch from the directory spliced into the name: the release
-# job unpacks every arch's packages side by side, and without that they would
-# overwrite one another.
+# abuild writes apks into $REPODEST/<repo>/<arch>/, with $REPODEST set above. The
+# file name itself has no arch in it, so collect them under a fixed tar with the
+# arch from the directory spliced into the name: the release job unpacks every
+# arch's packages side by side, and without that they would overwrite one another.
 if [ -n "${APKS_OUTPUT:-}" ]; then
 	apkstage="$artifactdir/apks-stage"
 	rm -rf "$apkstage"
 	mkdir -p "$apkstage"
-	if [ -d "$HOME/packages" ]; then
-		# busybox find has no -printf, and the paths look like
-		# ./x86_64/uflinux-webbrowser-153.8.0-r1.apk once $repo is stripped.
-		find "$HOME/packages" -name '*.apk' |
-			while read -r apk; do
-				arch=$(basename "$(dirname "$apk")")
-				cp -f "$apk" "$apkstage/$(basename "$apk" .apk).$arch.apk"
-			done
-	fi
+	# busybox find has no -printf, and the paths look like
+	# ./x86_64/uflinux-webbrowser-153.8.0-r1.apk once $repo is stripped.
+	find "$REPODEST" -name '*.apk' |
+		while read -r apk; do
+			apkarch=$(basename "$(dirname "$apk")")
+			cp -f "$apk" "$apkstage/$(basename "$apk" .apk).$apkarch.apk"
+		done
 	if [ -n "$(ls -A "$apkstage")" ]; then
 		(cd "$apkstage" && tar --create --file="$APKS_OUTPUT" .)
+	elif [ "$complete" = 1 ]; then
+		# abuild exits 0 even when it wrote nothing at all, and a missing
+		# artifact is a thin thing to debug: say where it was told to put them.
+		echo "abuild-phase: abuild succeeded but left no apks under $REPODEST" >&2
+		find "$REPODEST" >&2 | sed 's/^/  /' >&2
+		rm -rf "$apkstage"
+		exit 1
 	else
-		APKS_OUTPUT=
+		echo "abuild-phase: stopped before an apk was created, nothing to collect"
 	fi
 	rm -rf "$apkstage"
-	[ -n "${APKS_OUTPUT:-}" ] && [ -s "$APKS_OUTPUT" ] || rm -f "${APKS_OUTPUT:-}"
 fi
 
 {
