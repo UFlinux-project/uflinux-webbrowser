@@ -364,6 +364,10 @@ prepare() {
 	# Vendored crates.io archives that we build from source.
 	_clear_vendor_checksums audio_thread_priority
 	_clear_vendor_checksums cc
+	# rustix's source is patched above, so the per-file hashes cargo compares
+	# against no longer describe the tree it is about to build; cargo refuses to
+	# compile a vendored crate whose files moved.
+	_clear_vendor_checksums rustix
 
 	# Location API key (base64 in the aport so it is not a binary blob).
 	# mach refuses to configure without it when --with-mozilla-api-keyfile
