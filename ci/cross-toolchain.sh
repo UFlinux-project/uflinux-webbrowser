@@ -37,13 +37,13 @@ RUST
 for tool in ar ranlib nm objcopy objdump readelf strip; do
 	ln -sf "$(command -v "llvm-$tool")" "/usr/local/bin/$triple-$tool"
 done
-# The wrapper names a versioned compiler, and asking the installed toolchain
-# which major that is keeps this in step with the image on a baseline move
-# instead of pinning a number that has to be remembered here too. Asked of the
-# bare clang, which Alpine provides beside the versioned names. -dumpfullversion
-# rather than the banner: what a --version banner puts where depends on who
-# patched it, and a word from it once became the compiler's name here.
-llvm_major=$(clang -dumpfullversion | cut -d. -f1)
+# The wrapper names a versioned compiler, so it needs the major the image was
+# built with; the caller passes it, from the recipe's _llvmver, because neither
+# asking clang (whose banner and dump flags vary by who patched it) nor a number
+# written here keeps the recipe, the image and these wrappers in step.
+llvm_major=${LLVM_VERSION:?LLVM_VERSION must name the LLVM major of this image}
+command -v "clang-${llvm_major}" >/dev/null ||
+	{ echo "cross-toolchain.sh: clang-${llvm_major} is not installed" >&2; exit 1; }
 for compiler in clang clang++; do
 	cat >"/usr/local/bin/$triple-$compiler" <<WRAPPER
 #!/bin/sh

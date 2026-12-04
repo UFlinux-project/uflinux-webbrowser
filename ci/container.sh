@@ -66,10 +66,22 @@ if [ -z "$oci" ]; then
 fi
 [ -n "$oci" ] || die "no container CLI found (set OCI=...)"
 
+# The image's LLVM major comes from the recipe, so the line that names it is part
+# of what the tag is a hash of: moving _llvmver has to invalidate the cached
+# image, and nothing else in the recipe may.
 image_tag() {
 	local arch=$1 sum
-	sum=$(sha256sum "$containerfile" "$root/ci/cross-toolchain.sh" | sha256sum | cut -c1-16)
+	sum=$(cat "$containerfile" "$root/ci/cross-toolchain.sh" 		<(sed -n 's/^_llvmver=/llvmver=/p' "$root/aports/uflinux-webbrowser/APKBUILD") |
+		sha256sum | cut -c1-16)
 	printf 'uflinux-webbrowser-builder:%s-%s' "$arch${CROSS_ARCH:+-$CROSS_ARCH}${WITH_BOLT_TOOLS:+-bolt}" "$sum"
+}
+
+# The major Firefox's recipe pins, which is the major the image installs.
+llvm_version() {
+	local version
+	version=$(sed -n 's/^_llvmver=\([0-9][0-9]*\)$/\1/p' "$root/aports/uflinux-webbrowser/APKBUILD")
+	[ -n "$version" ] || die "no _llvmver in $root/aports/uflinux-webbrowser/APKBUILD"
+	printf '%s\n' "$version"
 }
 
 # The base tracks the locked Alpine release, so the container's libc and the
@@ -171,6 +183,7 @@ build)
 		--build-arg "BASE_IMAGE=$base_image" \
 		--build-arg "CROSS_ARCH=${CROSS_ARCH:-}" \
 		--build-arg "WITH_BOLT_TOOLS=${WITH_BOLT_TOOLS:-}" \
+		--build-arg "LLVM_VERSION=$(llvm_version)" \
 		--file "$containerfile" \
 		--tag "$tag" \
 		"$root/ci"

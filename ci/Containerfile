@@ -13,8 +13,14 @@
 ARG BASE_IMAGE=alpine:3.25.0
 FROM ${BASE_IMAGE}
 
+# The LLVM major the build has to use, passed by ci/container.sh from the
+# recipe's own _llvmver. Naming the packages from it means the image, the recipe
+# and the cross wrappers cannot disagree about a major version after a baseline
+# move; the default is here only so a hand-run build still works.
+ARG LLVM_VERSION=23
+
 # Toolchain. Firefox pins clang/lld/llvm to one major version (Alpine's recipe
-# uses _llvmver=23 and calls clang-23); both the unversioned and the -23 names
+# uses _llvmver and calls clang-23); both the unversioned and the versioned names
 # are installed so either spelling resolves. `apk update` first because a base
 # image with an empty or stale index reports valid packages as "no such
 # package".
@@ -41,13 +47,13 @@ RUN apk update && apk add --no-cache \
       zip \
       zstd \
       clang \
-      clang23 \
-      clang23-libclang \
+      clang${LLVM_VERSION} \
+      clang${LLVM_VERSION}-libclang \
       lld \
-      lld23 \
+      lld${LLVM_VERSION} \
       llvm \
-      llvm23 \
-      llvm23-dev \
+      llvm${LLVM_VERSION} \
+      llvm${LLVM_VERSION}-dev \
       compiler-rt \
       wasi-sdk \
       wasi-compiler-rt \
@@ -167,8 +173,9 @@ RUN printf '%s\n' \
 ARG CROSS_ARCH
 ARG WITH_BOLT_TOOLS
 COPY cross-toolchain.sh /tmp/cross-toolchain.sh
-RUN if [ -n "$CROSS_ARCH" ]; then sh /tmp/cross-toolchain.sh "$CROSS_ARCH"; fi
-RUN if [ "$WITH_BOLT_TOOLS" = 1 ]; then apk add --no-cache llvm23-static llvm23-gtest curl-dev; fi
+RUN if [ -n "$CROSS_ARCH" ]; then LLVM_VERSION="$LLVM_VERSION" \
+	sh /tmp/cross-toolchain.sh "$CROSS_ARCH"; fi
+RUN if [ "$WITH_BOLT_TOOLS" = 1 ]; then apk add --no-cache llvm${LLVM_VERSION}-static llvm${LLVM_VERSION}-gtest curl-dev; fi
 
 USER builder
 ENV HOME=/home/builder
