@@ -37,10 +37,16 @@ RUST
 for tool in ar ranlib nm objcopy objdump readelf strip; do
 	ln -sf "$(command -v "llvm-$tool")" "/usr/local/bin/$triple-$tool"
 done
+# The wrapper names a versioned compiler, and asking the installed toolchain
+# which major that is keeps this in step with the image on a baseline move
+# instead of pinning a number that has to be remembered here too. Alpine names
+# the tools by version (clang-23) and also provides the bare clang, whose banner
+# is the shortest reliable answer to "which major".
+llvm_major=$(clang --version | awk '/version/ {print $3; exit}' | cut -d. -f1)
 for compiler in clang clang++; do
 	cat >"/usr/local/bin/$triple-$compiler" <<WRAPPER
 #!/bin/sh
-exec ${compiler}-22 --target=$triple --sysroot=$sysroot --gcc-toolchain=$sysroot/usr $baseline -fuse-ld=lld "\$@"
+exec ${compiler}-${llvm_major} --target=$triple --sysroot=$sysroot --gcc-toolchain=$sysroot/usr $baseline -fuse-ld=lld "\$@"
 WRAPPER
 	chmod +x "/usr/local/bin/$triple-$compiler"
 done
