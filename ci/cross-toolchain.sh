@@ -37,6 +37,18 @@ RUST
 for tool in ar ranlib nm objcopy objdump readelf strip; do
 	ln -sf "$(command -v "llvm-$tool")" "/usr/local/bin/$triple-$tool"
 done
+# An assembler that runs here, for the assembly files that refuse the integrated
+# one. Firefox passes -fno-integrated-as for its PowerPC XPCOM glue, which is
+# written in the bare-register syntax LLVM's assembler rejects (it wants %r0),
+# and the only assembler the driver would otherwise find is the sysroot's, next
+# to the crt files it is told to use: a target binary, so clang dies trying to
+# exec a ppc64le program on the runner. Alpine's binutils-$arch is that same
+# assembler built to run on this machine, and -B, which is searched for tools
+# before the GCC toolchain, is what puts it in front of the sysroot's copy.
+apk add --no-cache "binutils-$arch"
+asdir="/usr/local/cross-as/$arch"
+mkdir -p "$asdir"
+ln -sf "/usr/bin/$triple-as" "$asdir/as"
 # The wrapper names a versioned compiler, so it needs the major the image was
 # built with; the caller passes it, from the recipe's _llvmver, because neither
 # asking clang (whose banner and dump flags vary by who patched it) nor a number
@@ -47,7 +59,7 @@ command -v "clang-${llvm_major}" >/dev/null ||
 for compiler in clang clang++; do
 	cat >"/usr/local/bin/$triple-$compiler" <<WRAPPER
 #!/bin/sh
-exec ${compiler}-${llvm_major} --target=$triple --sysroot=$sysroot --gcc-toolchain=$sysroot/usr $baseline -fuse-ld=lld "\$@"
+exec ${compiler}-${llvm_major} --target=$triple --sysroot=$sysroot --gcc-toolchain=$sysroot/usr -B$asdir $baseline -fuse-ld=lld "\$@"
 WRAPPER
 	chmod +x "/usr/local/bin/$triple-$compiler"
 done
