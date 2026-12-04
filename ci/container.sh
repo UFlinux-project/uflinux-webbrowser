@@ -40,7 +40,9 @@
 #
 # The cost is that the image's own $HOME (/home/builder, owned by uid 1000) is
 # then not writable, so callers must point HOME at a bind-mounted directory;
-# ci/abuild-phase.sh does that and bootstraps the abuild config it needs.
+# ci/abuild-phase.sh does that and bootstraps the abuild config it needs.  The
+# same uid has no passwd entry either, so ci/container.sh writes one for it and
+# mounts it over /etc/passwd and /etc/group: see identity_overlay.
 #
 # The image tag embeds the sha256 of ci/Containerfile, so editing the Containerfile
 # invalidates the cache on its own and CI can key actions/cache on the same string.
@@ -165,6 +167,42 @@ base_present_for_arch() {
 	[ "$got" = "$(podman_arch "$1")" ]
 }
 
+# The image knows one build user, `builder` at uid 1000, but the container runs as
+# whoever called it, and on GitHub's runners that is uid 1001, which the image has
+# never heard of. Tools notice that nobody knows them: a dbus-daemon asked to start
+# a session bus for an unknown uid refuses outright ("Could not get password
+# database information for UID of current process", then a memory-allocation error
+# that is not what happened), which is how a PGO training run dies before the
+# program under training is even launched. So the identity is written out here: the
+# image's own entries, with its `builder` replaced by one for the calling uid whose
+# home is the directory the caller actually gets, mounted over /etc/passwd and
+# /etc/group. The image is only asked for its files once and the result cached
+# under the artifacts mount, which every job of a run shares.
+identity_overlay() { # $1: tag, $2: arch, $3: dir, $4: uid, $5: gid
+	local tag=$1 arch=$2 dir=$3 uid=$4 gid=$5
+	[ -f "$dir/passwd" ] && [ -f "$dir/group" ] && return 0
+	mkdir -p "$dir" || return 1
+	"$oci" run --rm --user 0:0 "$(arch_arg "$arch")" "$tag" cat /etc/passwd \
+		>"$dir/passwd.tmp" || die "could not read $tag:/etc/passwd"
+	"$oci" run --rm --user 0:0 "$(arch_arg "$arch")" "$tag" cat /etc/group \
+		>"$dir/group.tmp" || die "could not read $tag:/etc/group"
+	# The image's builder is kept out of the way rather than duplicated, so that
+	# the one name the build might ask for by name is the caller too.
+	awk -F: -v uid="$uid" '$1 != "builder" && $3 != uid' \
+		"$dir/passwd.tmp" >"$dir/passwd.base"
+	awk -F: -v gid="$gid" '$1 != "builder" && $3 != gid' \
+		"$dir/group.tmp" >"$dir/group.base"
+	{
+		cat "$dir/passwd.base"
+		printf 'builder:x:%s:%s::/artifacts/home:/bin/sh\n' "$uid" "$gid"
+	} >"$dir/passwd"
+	{
+		cat "$dir/group.base"
+		printf 'builder:x:%s:\n' "$gid"
+	} >"$dir/group"
+	rm -f "$dir/passwd.tmp" "$dir/group.tmp" "$dir/passwd.base" "$dir/group.base"
+}
+
 cmd=${1:-}
 arch=${2:-}
 
@@ -254,6 +292,8 @@ run | shell)
 	mkdir -p "$host_artifacts/home"
 	uid=${CONTAINER_UID:-$(id -u)}
 	gid=${CONTAINER_GID:-$(id -g)}
+	identity=$host_artifacts/identity/$uid-$gid
+	identity_overlay "$tag" "$arch" "$identity" "$uid" "$gid"
 	# The repository's address *inside* the container. Both the recipe
 	# ($_repo in the APKBUILD) and ci/abuild-phase.sh reach it through
 	# REPO_ROOT, so the mount point is written here once rather than assumed in
@@ -268,6 +308,8 @@ run | shell)
 		-v "$root:$repo_mount" \
 		-v "${DISTDIR:-$root/distfiles}:/distfiles" \
 		-v "$host_artifacts:/artifacts" \
+		-v "$identity/passwd:/etc/passwd:ro" \
+		-v "$identity/group:/etc/group:ro" \
 		-e DISTDIR=/distfiles \
 		-e ARTIFACTDIR=/artifacts \
 		-e REPO_ROOT="$repo_mount" \
@@ -278,7 +320,7 @@ run | shell)
 		"$tag" "$@"
 	;;
 -h | --help | '')
-	sed -n '3,40p' "$0" | sed 's/^# \{0,1\}//'
+	awk 'NR > 2 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"
 	;;
 *)
 	die "unknown command '$cmd' (try --help)"
