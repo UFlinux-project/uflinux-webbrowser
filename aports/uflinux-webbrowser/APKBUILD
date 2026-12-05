@@ -437,11 +437,12 @@ build() {
 	plain) ;;
 	instrument)
 		export MOZ_PGO_FLAGS="ac_add_options --enable-profile-generate=cross"
-		# BOLT reads this binary to instrument it, and it cannot make sense of
-		# packed relative relocations, so the profile-generating link has to
-		# leave the data relocations in .rela.dyn like the rewrite link does.
-		export MOZ_BOLT_LDFLAGS="-Wl,--emit-relocs,-z,nopack-relative-relocs"
-		export MOZ_PRR_FLAG=--disable-packed-relative-relocs
+		# Nothing here but the counters. BOLT is handed the optimized tree and
+		# only ever rewrites libxul.so in it, so this tree is built to be run, once,
+		# to write profiles - and asking its linker to keep relocations broke that:
+		# the aarch64 training run segfaulted on the way in, on the same flags the
+		# x86_64 run trained happily with, which is what --emit-relocs on a
+		# architecture whose branches get relaxed and thunked by the linker costs.
 		;;
 	optimize)
 		local profiles="${UFLINUX_APORT_PROFILES:?missing PGO profiles}"
@@ -484,11 +485,11 @@ ac_add_options --with-pgo-jarlog=$profiles/jarlog"
 	fi
 	./mach build
 
-	# Both BOLT links ask the linker to keep the data relocations in .rela.dyn.
-	# If one of them ships .relr.dyn anyway, BOLT cannot read those relocations
-	# and the loader never applies them, so the first unrelocated constructor
-	# jumps to a link-time address: say so here instead of letting hours of
-	# training end in a segfault.
+	# The rewrite link asks the linker to keep the data relocations in .rela.dyn.
+	# If it ships .relr.dyn anyway, BOLT cannot read those relocations and the
+	# loader never applies them, so the first unrelocated constructor jumps to a
+	# link-time address: say so here instead of letting hours of training end in a
+	# segfault. Only this mode sets the flags, so only this mode is checked.
 	if [ -n "$MOZ_BOLT_LDFLAGS" ]; then
 		local elfdump=readelf bad="" f
 		command -v readelf >/dev/null 2>&1 || elfdump=llvm-readelf
