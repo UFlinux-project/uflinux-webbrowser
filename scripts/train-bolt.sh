@@ -4,6 +4,17 @@ shopt -s nullglob
 browser=$1 tools=$2 out=$3 pages=$4
 work=$(mktemp -d "$out/bolt-training.XXXXXX")
 trap 'rm -rf "$work"' EXIT
+# abuild strips when it packages, not when it builds, so the compiled tree still
+# carries its debug info, and that is most of the 1.25 GB libxul that gets handed
+# to BOLT. It costs more than time and memory: BOLT reported 28346 relocations it
+# could not analyse, and instrumentation moves code, so a relocation BOLT could not
+# account for is a pointer to where a function used to be. The instrumented output
+# loses its debug sections regardless - BOLT warns that it strips them - so they are
+# removed here instead of carried through, from the tree that is also the optimize
+# step's input below.
+for binary in firefox libxul.so; do
+	strip --strip-debug "$browser/$binary"
+done
 cp -a "$browser" "$work/firefox"
 cp -R "$pages" "$work/pages"
 ffmpeg -v error -f lavfi -i testsrc=size=320x240:rate=30 -t 2 \
@@ -31,6 +42,18 @@ for page in "$work/pages"/{index,scroll,video}.html; do
 		"file://$page" || rc=$?
 	if [[ $rc != 124 ]]; then
 		echo "BOLT browser training ended early (status $rc): $page" >&2
+		# Whether the tree cannot run at all or only cannot run instrumented is the
+		# difference between an unusable build and an unusable instrumentation, and
+		# it is cheap to settle: the same page, in the browser as it was before BOLT
+		# touched it.
+		rc2=0
+		other=$(mktemp -d "$work/plain.XXXXXX")
+		timeout --kill-after=15 45s dbus-run-session -- \
+			env LD_LIBRARY_PATH="$browser" MOZ_DISABLE_CONTENT_SANDBOX=1 \
+			MOZ_CRASHREPORTER_DISABLE=1 \
+			"$browser/firefox" --headless --no-remote --profile "$other" \
+			"file://$page" || rc2=$?
+		echo "bolt: the same page in the uninstrumented tree ended with status $rc2" >&2
 		exit 1
 	fi
 	for binary in firefox libxul.so; do
