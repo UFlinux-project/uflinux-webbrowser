@@ -86,3 +86,12 @@ runs:
         PHASE: ${{ inputs.phase }}
         MODE: ${{ inputs.mode }}
       run: ci/run-phase.sh "$ARCH" "$PHASE" "$MODE"
+    - name: What the kernel saw
+      # The container shares the runner's kernel, so a segfault inside it is recorded
+      # in the runner's log with the faulting address, the mapping it happened in and
+      # the kind of access. That is the whole of what can be learned from outside the
+      # process, and it is worth having next to a failure whose only evidence is an
+      # exit status of 139.
+      if: ${{ failure() && inputs.phase == 'bolt' }}
+      shell: bash
+      run: sudo dmesg | tail -40 || true

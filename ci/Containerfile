@@ -23,7 +23,9 @@ ARG LLVM_VERSION=23
 # uses _llvmver and calls clang-23); both the unversioned and the versioned names
 # are installed so either spelling resolves. `apk update` first because a base
 # image with an empty or stale index reports valid packages as "no such
-# package".
+# package". gdb is not a build tool: the BOLT phase runs the instrumented browser
+# under it when the training run dies, because an exit status of 139 says only that
+# the kernel disapproved of something.
 RUN apk update && apk add --no-cache \
       abuild \
       alpine-keys \
@@ -35,6 +37,7 @@ RUN apk update && apk add --no-cache \
       coreutils \
       curl \
       file \
+      gdb \
       git \
       gzip \
       mercurial \

@@ -96,16 +96,20 @@ base_image=${BASE_IMAGE:-alpine:$(jq -er '.aports.alpine_release' "$root/config/
 # podman and docker disagree on the flags that matter here: podman selects the
 # target architecture with --arch and can only verify an image with "exists",
 # docker wants --platform and has neither. Keep the differences in one place.
+#
+# SYS_PTRACE is for the BOLT phase, which runs the instrumented browser under gdb
+# to find out where it died when it dies: gdb needs to ptrace the process it starts,
+# and neither runtime's default capability set has it.
 if [ "$oci" = podman ]; then
 	arch_flag=--arch
 	exists_cmd=(image exists)
 	save_flags=(--format oci-archive)
-	run_ns=(--userns=keep-id --security-opt label=disable)
+	run_ns=(--userns=keep-id --security-opt label=disable --cap-add=SYS_PTRACE)
 else
 	arch_flag=--platform
 	exists_cmd=(inspect -f '{{.Id}}')
 	save_flags=()
-	run_ns=(--security-opt label=disable)
+	run_ns=(--security-opt label=disable --cap-add=SYS_PTRACE)
 fi
 podman_arch() {
 	case "$1" in
