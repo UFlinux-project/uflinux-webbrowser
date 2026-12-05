@@ -437,6 +437,11 @@ build() {
 	plain) ;;
 	instrument)
 		export MOZ_PGO_FLAGS="ac_add_options --enable-profile-generate=cross"
+		# BOLT reads this binary to instrument it, and it cannot make sense of
+		# packed relative relocations, so the profile-generating link has to
+		# leave the data relocations in .rela.dyn like the rewrite link does.
+		export MOZ_BOLT_LDFLAGS="-Wl,--emit-relocs,-z,nopack-relative-relocs"
+		export MOZ_PRR_FLAG=--disable-packed-relative-relocs
 		;;
 	optimize)
 		local profiles="${UFLINUX_APORT_PROFILES:?missing PGO profiles}"
@@ -449,7 +454,14 @@ ac_add_options --with-pgo-jarlog=$profiles/jarlog"
 		if [ "$CARCH" = aarch64 ]; then
 			export MOZ_BOLT_LDFLAGS="$MOZ_BOLT_LDFLAGS -Wl,-init,0,-fini,0"
 		fi
-		export MOZ_PRR_FLAG=""
+		# Ask configure itself to keep packed relative relocations out. Passing
+		# no option at all only left the decision to Firefox's own default,
+		# which re-enabled them for the shared objects: their -Wl flags come
+		# after ours, so the tree shipped .relr.dyn that BOLT cannot read and
+		# that the loader never applied - r4's libgkcodecs.so carried its
+		# .init_array entries as link-time addresses and dlopen() jumped to one
+		# of them. -Wl alone is not enough for those links.
+		export MOZ_PRR_FLAG=--disable-packed-relative-relocs
 		;;
 	*) error "unknown UFLINUX_BUILD_MODE: $UFLINUX_BUILD_MODE"; return 1 ;;
 	esac
@@ -471,6 +483,26 @@ ac_add_options --with-pgo-jarlog=$profiles/jarlog"
 		unset CFLAGS CXXFLAGS CPPFLAGS
 	fi
 	./mach build
+
+	# Both BOLT links ask the linker to keep the data relocations in .rela.dyn.
+	# If one of them ships .relr.dyn anyway, BOLT cannot read those relocations
+	# and the loader never applies them, so the first unrelocated constructor
+	# jumps to a link-time address: say so here instead of letting hours of
+	# training end in a segfault.
+	if [ -n "$MOZ_BOLT_LDFLAGS" ]; then
+		local elfdump=readelf bad="" f
+		command -v readelf >/dev/null 2>&1 || elfdump=llvm-readelf
+		if command -v "$elfdump" >/dev/null 2>&1; then
+			for f in "$PWD"/dist/bin/*.so "$PWD"/dist/bin/firefox-bin; do
+				test -f "$f" || continue
+				if $elfdump -S -W "$f" 2>/dev/null | grep -q '\.relr\.dyn'; then
+					bad="$bad ${f##*/}"
+				fi
+			done
+			test -z "$bad" ||
+				error "BOLT links must not ship packed relative relocations:$bad"
+		fi
+	fi
 }
 
 package() {
