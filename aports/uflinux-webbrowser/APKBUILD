@@ -451,9 +451,18 @@ build() {
 		export MOZ_PGO_FLAGS="ac_add_options --enable-profile-use=cross
 ac_add_options --with-pgo-profile-path=$profiles/merged.profdata
 ac_add_options --with-pgo-jarlog=$profiles/jarlog"
-		export MOZ_BOLT_LDFLAGS="-Wl,--emit-relocs,-z,nopack-relative-relocs"
-		if [ "$CARCH" = aarch64 ]; then
-			export MOZ_BOLT_LDFLAGS="$MOZ_BOLT_LDFLAGS -Wl,-init,0,-fini,0"
+		export MOZ_BOLT_LDFLAGS="-Wl,-z,nopack-relative-relocs"
+		if [ "$CARCH" != aarch64 ]; then
+			# Keep the relocations the link resolved away, so that BOLT can move
+			# code that takes its own address. On aarch64 this is the flag that has
+			# twice cost this recipe a browser that dies on the way in: the training
+			# tree with a segfault, which is why that tree is built without it, and
+			# the optimized tree inside musl's do_init_fini, on what reads as an
+			# unrelocated constructor address, the first time that tree ran at all.
+			# So there the tree is linked as the plain one is, plus the one flag
+			# BOLT cannot do without. x86_64 has run with this flag through every
+			# optimized release and keeps it.
+			export MOZ_BOLT_LDFLAGS="$MOZ_BOLT_LDFLAGS -Wl,--emit-relocs"
 		fi
 		# Ask configure itself to keep packed relative relocations out. Passing
 		# no option at all only left the decision to Firefox's own default,

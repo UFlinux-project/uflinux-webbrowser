@@ -196,6 +196,18 @@ jobs:
           arch: ${{ inputs.arch }}
           phase: bolt
           mode: optimize
+      # What a training run that produced no profile knew about itself: the browser's
+      # own output, the backtrace, and the relocations the loader was handed. Printed
+      # as it goes, but a job log is kept for ninety days and an artifact for three,
+      # and this is what the next attempt is read from.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure()
+        with:
+          name: bolt-diagnostics-${{ inputs.arch }}
+          path: artifacts/bolt-diagnostics
+          retention-days: 3
+          overwrite: true
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: optimized-${{ inputs.arch }}
