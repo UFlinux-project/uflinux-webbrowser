@@ -451,7 +451,20 @@ build() {
 		export MOZ_PGO_FLAGS="ac_add_options --enable-profile-use=cross
 ac_add_options --with-pgo-profile-path=$profiles/merged.profdata
 ac_add_options --with-pgo-jarlog=$profiles/jarlog"
-		export MOZ_BOLT_LDFLAGS="-Wl,-z,nopack-relative-relocs"
+		# Alpine's own LDFLAGS ask the linker to pack the relative relocations,
+		# and asking for the opposite after them is not enough: what decides it in
+		# lld is that the option was given at all, not where. The aarch64 optimize
+		# link of the last run carried both spellings, in this order, and still
+		# shipped a 93 KiB .relr.dyn - the section BOLT cannot read and the one
+		# r4's libgkcodecs.so jumped into. So Alpine's request comes out of the
+		# flags and the decision is made once, in the one spelling that has no
+		# alias and no default.
+		LDFLAGS="${LDFLAGS/-Wl,-z,pack-relative-relocs/}"
+		case " $LDFLAGS " in
+		*"-z,pack-relative-relocs"*)
+			error "could not take packed relative relocations out of LDFLAGS" ;;
+		esac
+		export MOZ_BOLT_LDFLAGS="-Wl,--pack-dyn-relocs=none"
 		if [ "$CARCH" != aarch64 ]; then
 			# Keep the relocations the link resolved away, so that BOLT can move
 			# code that takes its own address. On aarch64 this is the flag that has
@@ -464,18 +477,29 @@ ac_add_options --with-pgo-jarlog=$profiles/jarlog"
 			# optimized release and keeps it.
 			export MOZ_BOLT_LDFLAGS="$MOZ_BOLT_LDFLAGS -Wl,--emit-relocs"
 		fi
-		# Ask configure itself to keep packed relative relocations out. Passing
-		# no option at all only left the decision to Firefox's own default,
-		# which re-enabled them for the shared objects: their -Wl flags come
-		# after ours, so the tree shipped .relr.dyn that BOLT cannot read and
-		# that the loader never applied - r4's libgkcodecs.so carried its
-		# .init_array entries as link-time addresses and dlopen() jumped to one
-		# of them. -Wl alone is not enough for those links.
+		# Firefox makes the same decision as Alpine did, and for the shared
+		# objects it makes it in its own link rules rather than through the
+		# environment: leaving the option unset let it re-enable packing there
+		# whatever LDFLAGS said, which is how r4's libgkcodecs.so came to carry
+		# its .init_array entries as link-time addresses for dlopen() to jump
+		# into. The build is told, not just the linker.
 		export MOZ_PRR_FLAG=--disable-packed-relative-relocs
 		;;
 	*) error "unknown UFLINUX_BUILD_MODE: $UFLINUX_BUILD_MODE"; return 1 ;;
 	esac
 	export MOZ_LDFLAGS="$LDFLAGS -Wl,-rpath,$_mozappdir $MOZ_BOLT_LDFLAGS -Wl,--thinlto-jobs=4"
+	if [ -n "$MOZ_BOLT_LDFLAGS" ]; then
+		# Whether the linker takes the flags only this mode adds is answerable in
+		# a second, and expensive to learn four hours late, at the end of the link
+		# of a 212 MB shared object.
+		local probe
+		probe="$(mktemp -d)/probe"
+		printf 'int main(void) { return 0; }\n' >"$probe.c"
+		if ! "$CC" -fuse-ld=lld "$probe.c" $MOZ_BOLT_LDFLAGS -o "$probe" 2>"$probe.err"; then
+			sed 's/^/  /' "$probe.err"
+			error "the linker rejects the flags the BOLT mode adds: $MOZ_BOLT_LDFLAGS"
+		fi
+	fi
 	envsubst < "$srcdir"/mozconfig.in > "$PWD"/base-mozconfig
 	export MOZCONFIG="$PWD"/base-mozconfig
 
@@ -498,20 +522,28 @@ ac_add_options --with-pgo-jarlog=$profiles/jarlog"
 	# If it ships .relr.dyn anyway, BOLT cannot read those relocations and the
 	# loader never applies them, so the first unrelocated constructor jumps to a
 	# link-time address: say so here instead of letting hours of training end in a
-	# segfault. Only this mode sets the flags, so only this mode is checked.
+	# segfault. Only this mode sets the flags, so only this mode is checked. The
+	# object directory is the one mozconfig pins; the first version of this check
+	# looked in $PWD/dist, which does not exist, and so passed every tree it was
+	# ever given - a gate that checks nothing has to say so.
 	if [ -n "$MOZ_BOLT_LDFLAGS" ]; then
-		local elfdump=readelf bad="" f
+		local elfdump=readelf bad="" f checked=0
 		command -v readelf >/dev/null 2>&1 || elfdump=llvm-readelf
-		if command -v "$elfdump" >/dev/null 2>&1; then
-			for f in "$PWD"/dist/bin/*.so "$PWD"/dist/bin/firefox-bin; do
-				test -f "$f" || continue
-				if $elfdump -S -W "$f" 2>/dev/null | grep -q '\.relr\.dyn'; then
-					bad="$bad ${f##*/}"
-				fi
-			done
-			test -z "$bad" ||
-				error "BOLT links must not ship packed relative relocations:$bad"
-		fi
+		command -v "$elfdump" >/dev/null 2>&1 ||
+			error "no readelf here to check the BOLT links with"
+		for f in "$PWD"/obj-uflinux/dist/bin/*.so \
+			"$PWD"/obj-uflinux/dist/bin/browser/*.so \
+			"$PWD"/obj-uflinux/dist/bin/firefox-bin; do
+			test -f "$f" || continue
+			checked=$((checked + 1))
+			if $elfdump -S -W "$f" 2>/dev/null | grep -q '\.relr\.dyn'; then
+				bad="$bad ${f##*/}"
+			fi
+		done
+		test "$checked" -gt 0 ||
+			error "found no BOLT link to check under $PWD/obj-uflinux/dist"
+		test -z "$bad" ||
+			error "BOLT links must not ship packed relative relocations:$bad"
 	fi
 }
 

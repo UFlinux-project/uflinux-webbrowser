@@ -131,6 +131,25 @@ elf_evidence() { # $1: browser tree
 	done
 }
 
+backtrace() { # $1: browser tree, $2: the page it died on
+	if ! command -v gdb >/dev/null; then
+		echo "bolt: no gdb in the builder image, so no backtrace" >&2
+		return 0
+	fi
+	local dir
+	dir=$(mktemp -d "$work/core.XXXXXX")
+	echo "bolt: $1 under gdb" >&2
+	# Into a file rather than a pipe: gdb's inferior outlives gdb itself by a
+	# moment or two, and a process that still holds the far end of a pipe keeps
+	# `tail` reading and the step unclosed long after its own timeout fired.
+	env LD_LIBRARY_PATH="$1" MOZ_DISABLE_CONTENT_SANDBOX=1 \
+		MOZ_CRASHREPORTER_DISABLE=1 \
+		timeout --kill-after=30 300s gdb -batch -ex run -ex 'bt 15' \
+		--args "$1/firefox" --headless --no-remote \
+		--profile "$dir/profile" "file://$2" >"$diag/gdb.txt" 2>&1 || true
+	tail -40 "$diag/gdb.txt" >&2 || true
+}
+
 # Whether this tree can run at all costs a minute to answer and an hour to hide:
 # instrumenting first is how the first aarch64 run of the optimized tree spent
 # forty minutes getting to a browser that died inside dlopen and reported only a
@@ -138,31 +157,16 @@ elf_evidence() { # $1: browser tree
 preflight_rc=0
 run_page "$browser" "$work/pages/index.html" "$work/preflight.log" 60 || preflight_rc=$?
 if [ "$ran_for" -lt 30 ]; then
-	echo "bolt: the tree cannot run: gone after ${ran_for}s, status $preflight_rc" >&2
+	echo "bolt: the tree cannot run: gone after ${ran_for}s, status $preflight_rc" \
+		"$(test "$preflight_rc" -gt 128 && printf '(signal %s)' $((preflight_rc - 128)))" >&2
 	sed 's/^/    /' "$work/preflight.log" >&2
 	elf_evidence "$browser" 2>&1 | tee "$diag/elf.txt" >&2
+	# Where, not just that. A tree that dies before it prints anything leaves
+	# nothing else behind, and the phase is hours long.
+	backtrace "$browser" "$work/pages/index.html"
 	exit 1
 fi
 echo "bolt: the uninstrumented tree ran its preflight window"
-
-backtrace() { # $1: the page the instrumented browser died on
-	if ! command -v gdb >/dev/null; then
-		echo "bolt: no gdb in the builder image, so no backtrace" >&2
-		return 0
-	fi
-	local dir
-	dir=$(mktemp -d "$work/core.XXXXXX")
-	echo "bolt: the instrumented browser under gdb" >&2
-	# Into a file rather than a pipe: gdb's inferior outlives gdb itself by a
-	# moment or two, and a process that still holds the far end of a pipe keeps
-	# `tail` reading and the step unclosed long after its own timeout fired.
-	env LD_LIBRARY_PATH="$work/firefox" MOZ_DISABLE_CONTENT_SANDBOX=1 \
-		MOZ_CRASHREPORTER_DISABLE=1 \
-		timeout --kill-after=30 300s gdb -batch -ex run -ex 'bt 15' \
-		--args "$work/firefox/firefox" --headless --no-remote \
-		--profile "$dir/profile" "file://$1" >"$diag/gdb.txt" 2>&1 || true
-	tail -40 "$diag/gdb.txt" >&2 || true
-}
 
 echo "bolt: instrumenting $binary ($(stat -c %s "$browser/$binary") bytes), " \
 	"$(awk '/MemAvailable/ { print int($2 / 1024) " MiB" }' /proc/meminfo) available"
@@ -209,7 +213,7 @@ for page in "$work/pages"/{index,scroll,video}.html; do
 		echo "bolt: the same page in the uninstrumented tree ran ${ran_for}s," \
 			"status $plain" >&2
 		sed 's/^/    /' "$work/control-$index.log" >&2
-		backtrace "$page"
+		backtrace "$work/firefox" "$page"
 		elf_evidence "$work/firefox" 2>&1 | tee -a "$diag/elf.txt" >&2
 		# The work directory holds a copy of the browser and goes with the trap;
 		# this is the part of it worth keeping, and it is kilobytes.
