@@ -309,7 +309,15 @@ for apk in "$@"; do
 			# its target, which is what stripping ` -> ...` is for. Without that,
 			# a package with the right files and one alias fails for having an
 			# alias.
-			kinds=$(gzip -cd "$apk" | tar -tvzf - 2>/dev/null |
+			# The same reader as everywhere else in this script: the stream is
+			# already decompressed, so a `z' here asks tar to inflate it twice, and
+			# GNU tar - unlike the one this check was written against - answers a
+			# double inflation with an empty listing rather than an error. An empty
+			# listing is therefore reported as the audit being blind, not as a check
+			# that could not run: a skipped check is tolerated in a small number, and
+			# a reader that reads nothing skips every package in the run.
+			listing=$(gzip -cd "$apk" | tar -tvf - 2>/dev/null)
+			kinds=$(printf '%s\n' "$listing" |
 				awk -v i="$icon" '
 					{
 						line = $0
@@ -317,10 +325,15 @@ for apk in "$@"; do
 						n = split(line, f, " ")
 						if (f[n] ~ ("/apps/" i "\\.(png|svg)$")) print substr($1, 1, 1)
 					}')
-			case $kinds in
-			*l*) bad "the hicolor app icon is a symlink into the application tree" ;;
-			*-*) ok "the hicolor app icon is packaged artwork, not a branding symlink" ;;
-			*)   miss "the hicolor app icon's file type could not be read" ;;
+			case $listing in
+			'') bad "no member listing for $pkgname, so no file type can be checked" ;;
+			*)
+				case $kinds in
+				*l*) bad "the hicolor app icon is a symlink into the application tree" ;;
+				*-*) ok "the hicolor app icon is packaged artwork, not a branding symlink" ;;
+				*)   miss "the hicolor app icon's file type could not be read" ;;
+				esac
+				;;
 			esac
 			;;
 		esac
