@@ -2,8 +2,8 @@
 
 | Target | Build runner | Public release optimizations | Runtime check |
 | --- | --- | --- | --- |
-| x86_64 | x86_64 | PGO and BOLT | Native Alpine container |
-| aarch64 | ARM64 | PGO and BOLT | Native Alpine container |
+| x86_64 | x86_64 | PGO | Native Alpine container |
+| aarch64 | ARM64 | ThinLTO | Native Alpine container |
 | ppc64le | x86_64 with an Alpine PPC64LE sysroot | ThinLTO | Alpine pSeries guest with QEMU POWER8 |
 | riscv64 | x86_64 with an Alpine RISC-V sysroot | ThinLTO | Alpine under QEMU user mode |
 
@@ -11,12 +11,22 @@ Pushes to `main` update the nightly draft. Pull requests produce CI artifacts.
 Dispatch `build` with `optimize` enabled to test the release optimizations in a
 draft. Dispatch can narrow the architecture set for draft runs.
 
-Public version tags require a successful build, package installation and smoke
-test for all four targets. The native jobs compile an instrumented Firefox, run
-Mozilla's profileserver, compile with the resulting profile, and use BOLT to
-train and rewrite the final `firefox` and `libxul.so`. Packaging strips the
-optimized binaries. The release job uploads audited and signed assets to a
-draft before making it public.
+Public version tags require a successful build, package installation and smoke test
+for all four targets. `config/arches.json` decides per architecture whether the job
+compiles an instrumented Firefox, runs Mozilla's profileserver and recompiles with the
+resulting profile; today that is x86_64 alone and the other three ship a ThinLTO build.
+BOLT is a separate step on top of an optimized tree - it wants a toolchain built from
+source for the architecture and a training run of the finished binary - and it is off
+for every architecture: against Alpine 3.25's LLVM 23 the instrumented `libxul.so` died
+five seconds into its training window with `Failed to analyze 28221 relocations`, and
+the aarch64 optimized tree it was trained from did not start at all, inside musl's
+`do_init_fini`, on what reads as an unrelocated constructor address. Until that yields
+a browser that runs both stay off, and the aarch64 profile is exercised by a draft
+dispatch with `optimize` enabled rather than by a release that has to publish. A tree
+that BOLT will not rewrite is linked without the flags BOLT needs (`UFLINUX_BOLT`, see
+the recipe), so an optimized build ships with the ordinary relocation handling of any
+Alpine package. Packaging strips the optimized binaries. The release job uploads audited
+and signed assets to a draft before making it public.
 
 A compile job has 260 minutes before it writes a checkpoint. A single
 continuation job can restore it at the same path. Each compile job has a

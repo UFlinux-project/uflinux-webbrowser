@@ -19,11 +19,22 @@ def main():
         parser.error("architectures must be unique and listed in config/arches.json")
     if args.public and set(selected) != set(arches):
         parser.error("public releases require every configured architecture")
-    rows = [
-        {"arch": arch, "runner": arches[arch]["runner"],
-         "optimize": arches[arch]["optimize"] and (args.public or args.optimize)}
-        for arch in selected
-    ]
+    for arch, configured in arches.items():
+        if configured.get("bolt") and not configured["optimize"]:
+            parser.error(f"{arch}: BOLT rewrites the optimized tree, so it needs optimize")
+    # BOLT is a step after the profile-guided compile rather than another kind of
+    # build, and the two are configured separately because what they cost differs:
+    # BOLT wants a toolchain built from source for the architecture and a training
+    # run of the finished binary. A tree that is packaged straight out of the
+    # optimized compiler is an ordinary package, only less tuned, so either one can
+    # be off while the other is on - and a configuration that asks for BOLT without
+    # PGO asks for the rewrite of a tree that would not exist.
+    rows = []
+    for arch in selected:
+        optimize = arches[arch]["optimize"] and (args.public or args.optimize)
+        rows.append({"arch": arch, "runner": arches[arch]["runner"],
+                     "optimize": optimize,
+                     "bolt": arches[arch].get("bolt", False) and optimize})
     if args.command == "matrix":
         print(json.dumps({"include": rows}, separators=(",", ":")))
     else:

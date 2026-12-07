@@ -14,7 +14,7 @@ on:
         type: boolean
         default: true
       optimize:
-        description: Exercise the PGO and BOLT release pipeline in a draft
+        description: Exercise the PGO release pipeline in a draft (BOLT follows config/arches.json)
         type: boolean
         default: false
 
@@ -150,6 +150,7 @@ jobs:
       arch: ${{ matrix.arch }}
       runner: ${{ matrix.runner }}
       optimize: ${{ matrix.optimize }}
+      bolt: ${{ matrix.bolt }}
 
   collect:
     name: sign and compress

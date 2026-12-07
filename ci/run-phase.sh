@@ -32,6 +32,11 @@ mkdir -p artifacts distfiles
 args+=(--env 'PHASE_ARGS=-d -F -s /distfiles'
 	--env "UFLINUX_BUILD_MODE=$mode" --env UFLINUX_APORT_PROFILES=/work/inputs/pgo
 	--env JOBS=4)
+# The recipe links a tree that BOLT is going to rewrite differently from one that
+# nobody will, and only this pipeline knows which is which: the rewrite happens in
+# a later job, from the tree this one leaves behind. So the tree is told, rather
+# than guessing from its mode.
+if [[ ${BOLT:-false} == true ]]; then args+=(--env UFLINUX_BOLT=1); fi
 
 run() {
 	ci/container.sh run "$host" "${args[@]}" -- "$@"
@@ -73,7 +78,12 @@ case "$phase" in
 				run /work/ci/train-phase.sh "$phase"
 				;;
 			package)
-				if [[ $mode == optimize ]]; then
+				# A tree that BOLT rewrote exists outside abuild's reach, so that tree,
+				# and not the object directory, is what gets installed - and it is there
+				# exactly when the rewrite ran, since the job that does it is the only
+				# thing that uploads it. An optimized tree that nothing rewrote is
+				# installed by `mach install`, the way a plain one is.
+				if [[ -s inputs/optimized/browser.tar ]]; then
 					tar -C artifacts -xf inputs/optimized/browser.tar
 					args+=(--env UFLINUX_STAGED_BROWSER=/artifacts/firefox)
 				fi

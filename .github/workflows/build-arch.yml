@@ -11,6 +11,9 @@ on:
       optimize:
         type: boolean
         required: true
+      bolt:
+        type: boolean
+        required: true
 permissions:
   contents: read
 
@@ -84,6 +87,7 @@ jobs:
           arch: ${{ inputs.arch }}
           phase: compile
           mode: ${{ inputs.optimize && 'optimize' || 'plain' }}
+          bolt: ${{ inputs.bolt }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: compile-${{ inputs.arch }}
@@ -114,6 +118,7 @@ jobs:
           arch: ${{ inputs.arch }}
           phase: resume
           mode: ${{ inputs.optimize && 'optimize' || 'plain' }}
+          bolt: ${{ inputs.bolt }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: compile-resumed-${{ inputs.arch }}
@@ -148,7 +153,7 @@ jobs:
           overwrite: true
           if-no-files-found: error
   bolt-tools:
-    if: ${{ inputs.optimize }}
+    if: ${{ inputs.bolt }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 100
     steps:
@@ -169,7 +174,7 @@ jobs:
           if-no-files-found: error
   bolt:
     needs: [compile, compile-resume, bolt-tools]
-    if: ${{ !cancelled() && needs.bolt-tools.result == 'success' && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') }}
+    if: ${{ inputs.bolt && !cancelled() && needs.bolt-tools.result == 'success' && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') }}
     runs-on: ${{ inputs.runner }}
     # BOLT reads and rewrites a 250 MB shared library, and does it against 16 GB of
     # runner with 16 GB of swap behind that, so the minutes this takes are an
@@ -218,7 +223,7 @@ jobs:
           if-no-files-found: error
   package:
     needs: [compile, compile-resume, bolt]
-    if: ${{ !cancelled() && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') && (!inputs.optimize || needs.bolt.result == 'success') }}
+    if: ${{ !cancelled() && needs.compile.result == 'success' && (needs.compile.outputs.complete == 'true' || needs.compile-resume.result == 'success') && (!inputs.bolt || needs.bolt.result == 'success') }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 95
     steps:
@@ -227,8 +232,11 @@ jobs:
         with:
           name: ${{ needs.compile.outputs.tree }}
           path: inputs/tree
+      # What BOLT rewrote, and only ever when BOLT ran: the tree it leaves behind is
+      # what gets packaged, because the rewrite happens outside abuild. Without it
+      # the optimized object tree is installed the way a plain one is.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        if: inputs.optimize
+        if: inputs.bolt
         with:
           name: optimized-${{ inputs.arch }}
           path: inputs/optimized
@@ -238,6 +246,7 @@ jobs:
           arch: ${{ inputs.arch }}
           phase: package
           mode: ${{ inputs.optimize && 'optimize' || 'plain' }}
+          bolt: ${{ inputs.bolt }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: apks-${{ inputs.arch }}

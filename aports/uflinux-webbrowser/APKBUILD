@@ -17,6 +17,8 @@
 # build phase is resumable and uses a fixed object directory. PGO generation
 # and use run on separate trees, with the training output mounted at a fixed
 # path for the latter. rootpkg can consume an already staged BOLT browser.
+# UFLINUX_BOLT is what says that such a rewrite is coming to the tree this build
+# produces; without it an optimized build links like any other one.
 
 pkgname=uflinux-webbrowser
 # ESR, deliberately. The latest release was tried first (161.0) and the desktop
@@ -451,39 +453,51 @@ build() {
 		export MOZ_PGO_FLAGS="ac_add_options --enable-profile-use=cross
 ac_add_options --with-pgo-profile-path=$profiles/merged.profdata
 ac_add_options --with-pgo-jarlog=$profiles/jarlog"
-		# Alpine's own LDFLAGS ask the linker to pack the relative relocations,
-		# and asking for the opposite after them is not enough: what decides it in
-		# lld is that the option was given at all, not where. The aarch64 optimize
-		# link of the last run carried both spellings, in this order, and still
-		# shipped a 93 KiB .relr.dyn - the section BOLT cannot read and the one
-		# r4's libgkcodecs.so jumped into. So Alpine's request comes out of the
-		# flags and the decision is made once, in the one spelling that has no
-		# alias and no default.
-		LDFLAGS="${LDFLAGS/-Wl,-z,pack-relative-relocs/}"
-		case " $LDFLAGS " in
-		*"-z,pack-relative-relocs"*)
-			error "could not take packed relative relocations out of LDFLAGS" ;;
-		esac
-		export MOZ_BOLT_LDFLAGS="-Wl,--pack-dyn-relocs=none"
-		if [ "$CARCH" != aarch64 ]; then
-			# Keep the relocations the link resolved away, so that BOLT can move
-			# code that takes its own address. On aarch64 this is the flag that has
-			# twice cost this recipe a browser that dies on the way in: the training
-			# tree with a segfault, which is why that tree is built without it, and
-			# the optimized tree inside musl's do_init_fini, on what reads as an
-			# unrelocated constructor address, the first time that tree ran at all.
-			# So there the tree is linked as the plain one is, plus the one flag
-			# BOLT cannot do without. x86_64 has run with this flag through every
-			# optimized release and keeps it.
-			export MOZ_BOLT_LDFLAGS="$MOZ_BOLT_LDFLAGS -Wl,--emit-relocs"
+		# Everything below is a link decision that BOLT forces rather than one this
+		# build would make itself, and each costs something a shipped package pays
+		# for: relative relocations left unpacked are larger and slower for the
+		# loader to apply, and relocations kept after linking are bytes that nothing
+		# will ever read. Worth paying for a tree that is about to be rewritten, and
+		# for no other reason, so they depend on the rewrite being the next step -
+		# which only the pipeline knows, since the rewrite happens in a later job -
+		# and an optimized tree that ships as the compiler left it is linked the way
+		# every other package is.
+		if [ "${UFLINUX_BOLT:-0}" = 1 ]; then
+			# Alpine's own LDFLAGS ask the linker to pack the relative relocations,
+			# and asking for the opposite after them is not enough: what decides it in
+			# lld is that the option was given at all, not where. The aarch64 optimize
+			# link of the last run carried both spellings, in this order, and still
+			# shipped a 93 KiB .relr.dyn - the section BOLT cannot read, and the one
+			# that left r4's libgkcodecs.so with its constructors pointing at link-time
+			# addresses. So Alpine's request comes out of the flags and the decision is
+			# made once, in the one spelling that has no alias and no default.
+			LDFLAGS="${LDFLAGS/-Wl,-z,pack-relative-relocs/}"
+			case " $LDFLAGS " in
+			*"-z,pack-relative-relocs"*)
+				error "could not take packed relative relocations out of LDFLAGS" ;;
+			esac
+			export MOZ_BOLT_LDFLAGS="-Wl,--pack-dyn-relocs=none"
+			if [ "$CARCH" != aarch64 ]; then
+				# Keep the relocations the link resolved away, so that BOLT can move
+				# code that takes its own address. On aarch64 this is the flag that has
+				# twice cost this recipe a browser that dies on the way in: the training
+				# tree with a segfault, which is why that tree is built without it, and
+				# the optimized tree inside musl's do_init_fini, on what reads as an
+				# unrelocated constructor address. The second one happened again with
+				# this flag already gone, inside the initialization of a library that
+				# cargo rather than this build links, so what is left holding it is not
+				# a flag - and x86_64, which has run with this flag through every
+				# optimized release, keeps it.
+				export MOZ_BOLT_LDFLAGS="$MOZ_BOLT_LDFLAGS -Wl,--emit-relocs"
+			fi
+			# Firefox makes the same decision as Alpine did, and for the shared
+			# objects it makes it in its own link rules rather than through the
+			# environment: leaving the option unset let it re-enable packing there
+			# whatever LDFLAGS said, which is how r4's libgkcodecs.so came to carry
+			# its .init_array entries as link-time addresses for dlopen() to jump
+			# into. The build is told, not just the linker.
+			export MOZ_PRR_FLAG=--disable-packed-relative-relocs
 		fi
-		# Firefox makes the same decision as Alpine did, and for the shared
-		# objects it makes it in its own link rules rather than through the
-		# environment: leaving the option unset let it re-enable packing there
-		# whatever LDFLAGS said, which is how r4's libgkcodecs.so came to carry
-		# its .init_array entries as link-time addresses for dlopen() to jump
-		# into. The build is told, not just the linker.
-		export MOZ_PRR_FLAG=--disable-packed-relative-relocs
 		;;
 	*) error "unknown UFLINUX_BUILD_MODE: $UFLINUX_BUILD_MODE"; return 1 ;;
 	esac

@@ -1,8 +1,8 @@
 {
   "arches": {
-    "x86_64":  {"runner": "ubuntu-26.04",     "optimize": true},
-    "aarch64": {"runner": "ubuntu-26.04-arm", "optimize": true},
-    "ppc64le": {"runner": "ubuntu-26.04",     "optimize": false},
-    "riscv64": {"runner": "ubuntu-26.04",     "optimize": false}
+    "x86_64":  {"runner": "ubuntu-26.04",     "optimize": true,  "bolt": false},
+    "aarch64": {"runner": "ubuntu-26.04-arm", "optimize": false, "bolt": false},
+    "ppc64le": {"runner": "ubuntu-26.04",     "optimize": false, "bolt": false},
+    "riscv64": {"runner": "ubuntu-26.04",     "optimize": false, "bolt": false}
   }
 }

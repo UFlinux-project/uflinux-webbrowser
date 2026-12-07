@@ -10,6 +10,9 @@ inputs:
   mode:
     description: plain, instrument, or optimize
     default: plain
+  bolt:
+    description: Whether BOLT rewrites the tree this phase compiles
+    default: 'false'
 outputs:
   complete:
     description: Whether compilation completed within its time window
@@ -85,6 +88,7 @@ runs:
         ARCH: ${{ inputs.arch }}
         PHASE: ${{ inputs.phase }}
         MODE: ${{ inputs.mode }}
+        BOLT: ${{ inputs.bolt }}
       run: ci/run-phase.sh "$ARCH" "$PHASE" "$MODE"
     - name: What the kernel saw
       # The container shares the runner's kernel, so a segfault inside it is recorded

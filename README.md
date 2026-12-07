@@ -94,7 +94,8 @@ Releases publish compressed APKs, detached EC P-384 signatures, and
 [`keys/uflinux-webbrowser.ec384.pub`](keys/uflinux-webbrowser.ec384.pub);
 see [docs/signing.md](docs/signing.md).
 
-Public version tags require packages for x86_64, aarch64, ppc64le, and riscv64.
-The release workflow trains and applies PGO and BOLT on the two native runners.
-The PPC64 package targets POWER8, and the RISC-V package targets RV64GC.
-See [CI and releases](docs/ci.md) for the architecture and test matrix.
+Public version tags require packages for x86_64, aarch64, ppc64le, and riscv64. The
+release workflow trains and applies PGO where `config/arches.json` asks for it; BOLT
+is a separate step on top of that, configured per architecture and currently off. The
+PPC64 package targets POWER8, and the RISC-V package targets RV64GC. See
+[CI and releases](docs/ci.md) for the architecture and test matrix.
