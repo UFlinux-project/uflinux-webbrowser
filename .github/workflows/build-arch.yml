@@ -257,6 +257,11 @@ jobs:
           if-no-files-found: error
   smoke:
     needs: [package]
+    # Stated, not inherited. `package` runs on an `if` of its own because BOLT is
+    # optional, and a job that reaches it is skipped transitively for the BOLT step
+    # that was skipped above it - which leaves the release signed with nothing but
+    # static checks, since this is the only job that starts the browser.
+    if: ${{ needs.package.result == 'success' }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 65
     steps:

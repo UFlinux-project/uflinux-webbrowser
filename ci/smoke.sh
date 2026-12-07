@@ -91,12 +91,19 @@ else
 		aarch64) platform=arm64 ;;
 		riscv64)
 			platform=riscv64
-			sudo apt-get update
-			sudo apt-get install -y --no-install-recommends qemu-user-binfmt
 			# User-mode QEMU cannot run the browser's seccomp sandbox.
 			setup+=$'\nexport MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GPU_SANDBOX=1 MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1'
 			;;
 	esac
+	if [[ $arch != x86_64 ]]; then
+		# Docker selects and unpacks the foreign image happily; it is the kernel
+		# that then refuses to exec its binaries. A host qemu registration only
+		# reaches a container's mount namespace if it was made with the
+		# fix-binary flag, which the runner's own registrations are not, so they
+		# are installed from the image that exists to install them. Where they
+		# already exist, this rewrites the same entries.
+		docker run --privileged --rm tonistiigi/binfmt --install "$platform" >/dev/null
+	fi
 	docker run --rm --platform "linux/$platform" "${mounts[@]}" alpine:3.25 \
 		sh -eu -c "$setup
 		su -s /bin/sh smoke -c /usr/local/bin/browser-smoke"
