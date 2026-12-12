@@ -78,6 +78,7 @@ function load(opts) {
   };
 
   const doc = {
+    removeEventListener() {},
     hidden: o.docHidden === true,
     addEventListener: (type, fn) => {
       (env.listeners[type] = env.listeners[type] || []).push(fn);
@@ -145,7 +146,7 @@ function mustNotAct(label, videoOverrides, loadOverrides) {
 ["strict", "unrestricted"].forEach((mode) => {
   const e = load({ mode: mode, hidden: ["av01"], starved: ["video/mp4"] });
   check(mode + " mode installs no playback monitor",
-    e.win.__uflinuxCodecFilterTick === undefined && Object.keys(e.listeners).length === 0);
+    Object.keys(e.listeners).length === 0);
 });
 
 // 2. Nothing hidden means nothing to give back, so a failure is not ours.

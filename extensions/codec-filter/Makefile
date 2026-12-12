@@ -53,10 +53,10 @@ PROBE_DIR := host
 # Everything that belongs inside the xpi. host/ (the C probe and the native
 # manifest template), test/ (the node harness) and this Makefile are packaging
 # inputs, not content.
-XPI_FILES := manifest.json codecs.json README.md background.js \
+XPI_FILES := manifest.json codecs.json README.md strings.js background.js \
              content/bootstrap.js content/mediacapabilities.js content/sdp.js \
              content/playback.js content/fallback-relay.js \
-             options/options.html options/options.js
+             options/options.html options/options.js options/check.mp4 options/check.webm
 
 all: xpi
 
@@ -102,17 +102,13 @@ check-xpi: xpi
 	assert not set(n for n in names if n.endswith('/')), 'directory entries present'; \
 	print('\n'.join(sorted(names))); \
 	print('ok: $(EXT_ID), %d members' % len(names))"
-	# Two things that fail *silently* at runtime and can only be caught here:
-	#  * "webRequest" absent -> background.js guards its listener with
-	#    `if (browser.webRequest)`, so the re-write on navigation just stops
-	#    happening and nothing anywhere complains.
 	#  * strict_min_version below 128 -> `world: MAIN` in content_scripts is a
 	#    128+ feature. On an older browser the key is ignored, the scripts load in
 	#    the isolated world, and every patched API patches the wrong world: the
 	#    extension looks installed and filters nothing.
 	@$(PYTHON) -c "import json,zipfile; \
 	m=json.load(open('manifest.json')); \
-	assert 'webRequest' in m['permissions'], 'manifest.json: webRequest permission missing'; \
+	assert {'storage','nativeMessaging'}<=set(m['permissions']), 'missing permissions'; \
 	cs=m['content_scripts'][0]; \
 	assert cs.get('world')=='MAIN', 'content scripts are not MAIN world'; \
 	min_=m['browser_specific_settings']['gecko']['strict_min_version']; \
@@ -147,7 +143,10 @@ check-xpi: xpi
 	assert re.match(r'^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*$$', host), \
 	  'native host name %r is not valid for Firefox, which allows letters, digits, underscores and dots only' % host; \
 	tmpl=open('$(PROBE_DIR)/native-manifest.json.in').read(); \
-	data=json.loads(re.sub(r'\"path\"\s*:\s*\"[^\"]*\"', r'\"path\": \"/bin/true\"', tmpl)); \
+	data=json.loads(tmpl.replace('\$${PROBE_PATH}', '/bin/true')); \
+	fields={'name','description','path','type','allowed_extensions'}; \
+	assert set(data)==fields, 'unexpected or missing native manifest fields: %s' % sorted(set(data)^fields); \
+	assert data['path']=='/bin/true', 'native manifest must use the probe path placeholder'; \
 	assert data['name']==host, 'the host is %r in native-manifest.json.in but %r in background.js' % (data['name'], host); \
 	assert data['type']=='stdio', 'native manifest type %r is not stdio' % data['type']; \
 	assert '$(EXT_ID)' in data.get('allowed_extensions',[]), 'native manifest does not allow $(EXT_ID)'; \
@@ -182,6 +181,7 @@ check-startup:
 	@command -v $(NODE) >/dev/null 2>&1 || { \
 		echo "check-startup: $(NODE) not found; test/startup.js needs it" >&2; exit 1; }; \
 	$(NODE) test/startup.js
+	$(NODE) test/frame.js
 
 # ------------------------------------------------------------- fallback ------
 # What content/playback.js does when a player fails, against a stubbed DOM: which

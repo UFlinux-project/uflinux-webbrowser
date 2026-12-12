@@ -8,7 +8,7 @@
     "v4l2_fourcc: the V4L2_PIX_FMT_* fourcc a mem2m decoder names on its OUTPUT queue for this family, as a 4-character string. v4l2_fourcc_stateless is the parsed-payload fourcc the V4L2 stateless API uses for the same family; the probe accepts either spelling, because which one a driver advertises is a property of the driver itself, not of what its decoder can do. An empty list means there is only the one spelling.",
     "default_allowed: whether the family is allowed when no probe data exists.",
     "allow_without_hardware: keep the family allowed even when the probe saw hardware, because software decoding it is cheap and denying it would break WebM/Ogg playback on every machine.",
-    "vp9 is special: \"vp9\" is a wildcard for all VP9 profiles; \"vp9.0\"/\"vp9.1\"/\"vp9.2\" are per-profile entries. A vp09 codec string is allowed if either its exact vp9.N entry or the vp9 wildcard is in the allow-list."
+    "vp9 is special: \"vp9\" is a wildcard for all VP9 profiles; \"vp9.0\"/\"vp9.1\"/\"vp9.2\" and profile 3 are per-profile entries. A vp09 codec string is allowed if either its exact vp9.N entry or the vp9 wildcard is in the allow-list."
   ],
   "families": [
     {
@@ -20,8 +20,6 @@
         "VAProfileH264ConstrainedBaseline",
         "VAProfileH264Main",
         "VAProfileH264High",
-        "VAProfileH264MultiviewHigh",
-        "VAProfileH264StereoHigh",
         "VAProfileH264High10",
         "VAProfileH264High422"
       ],
@@ -57,7 +55,7 @@
     },
     {
       "family": "vp9.1",
-      "label": "VP9 profile 1 (10-bit 4:2:0)",
+      "label": "VP9 profile 1 (8-bit 4:2:2 / 4:4:4)",
       "mime_prefixes": ["vp09", "vp9"],
       "vaapi_profile": "VAProfileVP9Profile1",
       "vaapi_profiles": ["VAProfileVP9Profile1"],
@@ -65,11 +63,11 @@
       "v4l2_fourcc_stateless": ["VP9F"],
       "default_allowed": false,
       "allow_without_hardware": false,
-      "comment": "Default-denied. VP9 profile 1 (10-bit) is missing from many older VAAPI drivers - notably i965 on Skylake/Kaby Lake/Coffee Lake, which exposes only profile 0 - and 10-bit VP9 is where the classic 4K 'stutter while the CPU pegs at 100%' failure appears. The probe re-enables it on drivers that really report VAProfileVP9Profile1."
+      "comment": "Use profile 1 when reported by the driver. V4L2 fourcc alone does not establish support for this profile."
     },
     {
       "family": "vp9.2",
-      "label": "VP9 profile 2 (10/12-bit 4:4:4)",
+      "label": "VP9 profile 2 (10/12-bit 4:2:0)",
       "mime_prefixes": ["vp09", "vp9"],
       "vaapi_profile": "VAProfileVP9Profile2",
       "vaapi_profiles": ["VAProfileVP9Profile2"],
@@ -77,7 +75,19 @@
       "v4l2_fourcc_stateless": ["VP9F"],
       "default_allowed": true,
       "allow_without_hardware": false,
-      "comment": "Default-allowed as the counterpart of profile 0: drivers that expose profile 2 (iHD, newer radeonsi/crocus) also expose profile 0, so allowing it costs nothing, and screen-share/remote-desktop web apps use 4:4:4 VP9. Sites that serve profile 2 are rare enough that a wrong guess only costs a software-decode fallback."
+      "comment": "Use profile 2 when reported by the driver. V4L2 fourcc alone does not establish support for this profile."
+    },
+    {
+      "family": "vp9.3",
+      "label": "VP9 profile 3 (10/12-bit 4:2:2 / 4:4:4)",
+      "mime_prefixes": ["vp09", "vp9"],
+      "vaapi_profile": "VAProfileVP9Profile3",
+      "vaapi_profiles": ["VAProfileVP9Profile3"],
+      "v4l2_fourcc": "VP90",
+      "v4l2_fourcc_stateless": ["VP9F"],
+      "default_allowed": false,
+      "allow_without_hardware": false,
+      "comment": "Use profile 3 when reported by the driver. V4L2 fourcc alone does not establish support for this profile."
     },
     {
       "family": "av01",

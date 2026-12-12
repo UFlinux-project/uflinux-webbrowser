@@ -87,6 +87,9 @@ for path in corpus_files:
                 names.add(m.group(1))
 
 wanted = re.findall(r"""^pref\(\s*["']([^"']+)["']""", open(pref_file, encoding="utf-8").read(), re.M)
+duplicate = sorted(n for n in set(wanted) if wanted.count(n) > 1)
+if duplicate:
+    sys.exit("duplicate vendor preferences: " + ", ".join(duplicate))
 missing = sorted(set(wanted) - names)
 expected = [n for n in missing if n in KNOWN_ABSENT]
 unexpected = [n for n in missing if n not in KNOWN_ABSENT]

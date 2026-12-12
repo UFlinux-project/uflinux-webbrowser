@@ -54,6 +54,8 @@ jobs:
                    extensions/codec-filter/manifest.json; do
             jq -e . "$f" >/dev/null && echo "ok $f"
           done
+      - name: Launcher arguments and theme preservation
+        run: sh scripts/test-launcher.sh aports/uflinux-webbrowser/webbrowser
       - name: codec-filter
         run: |
           set -e
@@ -63,7 +65,7 @@ jobs:
       - name: codec-filter package
         # Builds the xpi and checks the archive and the manifest, including the
         # things that fail silently at runtime: world:MAIN vs the version floor, the
-        # webRequest permission, the shipped default allow-list against codecs.json,
+        # native messaging permission, the shipped default allow-list against codecs.json,
         # and the native host registration - a name Firefox rejects means the probe is
         # never spawned and the add-on filters on its bundled fallback forever. The
         # build job runs the same target while packaging; running it here too means a

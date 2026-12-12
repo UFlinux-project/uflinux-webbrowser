@@ -1,0 +1,50 @@
+--- a/browser/components/customizableui/CustomizableUI.sys.mjs
++++ b/browser/components/customizableui/CustomizableUI.sys.mjs
+@@ -329,4 +329,20 @@
+     this.defineBuiltInWidgets();
+     this.loadSavedState();
++    // Move the existing native widget once, preserving customized toolbars.
++    const migrated = "browser.uflinux.newTabInNavbar";
++    if (!Services.prefs.getBoolPref(migrated, false)) {
++      const nav = gSavedState?.placements?.[CustomizableUI.AREA_NAVBAR];
++      const strip = gSavedState?.placements?.[CustomizableUI.AREA_TABSTRIP];
++      const reload = nav?.indexOf("stop-reload-button") ?? -1;
++      const plus = strip?.indexOf("new-tab-button") ?? -1;
++      if (reload > 0 && nav[reload - 1] == "forward-button" &&
++          plus > 0 && strip[plus - 1] == "tabbrowser-tabs" &&
++          !nav.includes("new-tab-button")) {
++        nav[reload] = "new-tab-button";
++        strip.splice(plus, 1);
++        Services.prefs.setCharPref(kPrefCustomizationState, JSON.stringify(gSavedState));
++      }
++      Services.prefs.setBoolPref(migrated, true);
++    }
+     this.updateForNewVersion();
+     this.updateForNewProtonVersion();
+@@ -357,5 +373,5 @@
+       "back-button",
+       "forward-button",
+-      "stop-reload-button",
++      "new-tab-button",
+       Services.policies.isAllowed("removeHomeButtonByDefault")
+         ? null
+@@ -406,5 +422,4 @@
+           "firefox-view-button",
+           "tabbrowser-tabs",
+-          "new-tab-button",
+           "alltabs-button",
+         ],
+@@ -5177,6 +5192,4 @@
+     }
+ 
+-    // Remove new tab from AREA_NAVBAR when vertical tabs enabled.
+-    this.removeWidgetFromArea("new-tab-button");
+ 
+     // If we've ended up with a non-default CUI state and vertical tabs enabled, ensure
+@@ -5358,6 +5371,4 @@
+         CustomizableUI.addWidgetToArea(id, CustomizableUI.AREA_NAVBAR);
+       }
+-      // Remove new tab from nav-bar when vertical tabs enabled
+-      this.removeWidgetFromArea("new-tab-button");
+       customVerticalNavbarPlacements.forEach((id, index) => {
+         if (tabstripPlacements.includes(id)) {

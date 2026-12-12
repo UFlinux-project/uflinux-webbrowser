@@ -14,9 +14,21 @@ app=/usr/lib/uflinux-webbrowser
 "$app/bin/uflinux-codec-probe" --selftest >"$work/probe.json"
 python3 -m json.tool "$work/probe.json"
 mkdir "$work/profile"
+cat >"$work/profile/user.js" <<'PREFS'
+user_pref("devtools.console.stdout.content", true);
+user_pref("browser.policies.loglevel", "debug");
+user_pref("media.autoplay.default", 0);
+PREFS
+# A software VP8 baseline keeps playback testable on GPU-less builders.
+python3 - "$app/browser/extensions/codec-filter@uflinux.xpi" "$work" <<'PYTHON'
+import pathlib, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    pathlib.Path(sys.argv[2], "check.webm").write_bytes(archive.read("options/check.webm"))
+PYTHON
 cat >"$work/index.html" <<'HTML'
 <!doctype html>
 <title>UFLinux browser smoke test</title>
+<video muted></video>
 <script>
 const module = new WebAssembly.Module(new Uint8Array([
   0,97,115,109,1,0,0,0,1,5,1,96,0,1,127,3,2,1,0,
@@ -25,10 +37,24 @@ const module = new WebAssembly.Module(new Uint8Array([
 const run = new WebAssembly.Instance(module).exports.run;
 let sum = 0;
 for (let i = 0; i < 10000; i++) sum += run();
-if (sum === 420000) fetch('/smoke-pass');
+const player = document.querySelector("video");
+player.onended = () => {
+  const q = player.getVideoPlaybackQuality();
+  if (sum !== 420000 || q.totalVideoFrames <= q.droppedVideoFrames) return;
+  const poll = setInterval(() => {
+    const cfg = JSON.parse(localStorage.getItem("uflinux.codecfilter.allow"));
+    if (!cfg || cfg.version !== 2 ||
+        JSON.stringify(cfg.allow) !== JSON.stringify(window.__uflinuxCodecAllowList)) return;
+    clearInterval(poll);
+    fetch("/smoke-pass?frames=" + q.totalVideoFrames + "&dropped=" + q.droppedVideoFrames);
+  }, 250);
+};
+player.src = "/check.webm";
+player.play();
 </script>
 HTML
 cd "$work"
+touch smoke-pass
 python3 -u -m http.server 18791 --bind 127.0.0.1 >http.log 2>&1 &
 server=$!
 env MOZ_HEADLESS=1 MOZ_CRASHREPORTER_DISABLE=1 \
@@ -36,7 +62,13 @@ env MOZ_HEADLESS=1 MOZ_CRASHREPORTER_DISABLE=1 \
 	http://127.0.0.1:18791/ >firefox.log 2>&1 &
 browser=$!
 for _ in $(seq 1 180); do
-	if grep -q 'GET /smoke-pass ' http.log; then
+	if grep -q 'GET /smoke-pass?' http.log &&
+	   grep -q 'codec-filter.*native messaging reply received' firefox.log; then
+		if grep -E 'console.error: Policies:|Policies: Ignoring' firefox.log; then
+			cat firefox.log >&2
+			exit 1
+		fi
+		grep 'GET /smoke-pass?' http.log
 		echo UFLINUX_BROWSER_SMOKE_PASSED
 		exit 0
 	fi

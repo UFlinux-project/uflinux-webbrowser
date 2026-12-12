@@ -1,61 +1,4 @@
-/*
- * UFLinux codec filter - synchronous bootstrap.
- *
- * Runs in the page's MAIN world at document_start, before any site script, and
- * is the only piece that decides *whether filtering is active at all*. It reads
- * the value the background script mirrored into this origin's localStorage (see
- * background.js `writeToTab`) and publishes it as
- *
- *   window.__uflinuxCodecAllowList   null            -> do not filter anything
- *                                      array of str  -> codec families to expose,
- *                                                       including any this origin
- *                                                       earned back by failing
- *   window.__uflinuxCodecFilterRelaxed  the families of that list that came from a
- *                                       software fallback rather than the probe, so
- *                                       the playback monitor does not offer them a
- *                                       second time
- *   window.__uflinuxCodecFilterMode     "strict" | "adaptive" | "unrestricted"
- *
- * It is also the single merge point for a relaxation: the monitor writes the
- * storage key and calls the publish hook below, so a `storage` event and a
- * hand-written widening go through exactly the same arithmetic.
- *
- * localStorage (rather than browser.storage) is used because it is the only
- * storage a document_start MAIN-world script can read synchronously; the
- * patched APIs below have to answer synchronously, so an async round-trip to
- * extension storage is not an option.
- *
- * Three states, and they are not the same:
- *
- *   1. A value is there            -> use it. It is the probe's answer, or the
- *                                     options page's escape hatch (allowAll), and
- *                                     it is the only state that can be wrong about
- *                                     this machine in either direction.
- *   2. Nothing is there yet        -> use DEFAULT_ALLOW_LIST, the bundled
- *                                     catalogue's defaults. This is the state of
- *                                     the *first* document after startup: the
- *                                     background script has to load codecs.json,
- *                                     ask the native host and only then write this
- *                                     key, and a page that finishes loading inside
- *                                     that window (YouTube does, on a cold start)
- *                                     would otherwise be told "do not filter
- *                                     anything" for its whole life - an SPA never
- *                                     re-runs document_start, so the one document
- *                                     that missed the window keeps the wrong answer
- *                                     however correct the eventual value becomes.
- *                                     Filtering with the catalogue defaults is the
- *                                     conservative choice: it is what the extension
- *                                     itself falls back to when the host is missing.
- *   3. localStorage cannot be read -> do not filter. An opaque origin (sandboxed
- *                                     iframe) cannot tell us whether the user chose
- *                                     the escape hatch, and guessing "no AV1" on a
- *                                     machine that has AV1 hardware is a regression
- *                                     we would rather not invent.
- *
- * `make check-xpi` verifies DEFAULT_ALLOW_LIST below still equals the
- * default_allowed / allow_without_hardware set of codecs.json, so the two cannot
- * drift apart.
- */
+// Read the last configuration synchronously, then follow live frame updates.
 (function () {
   "use strict";
 
@@ -93,6 +36,11 @@
     }
     try {
       var cfg = JSON.parse(raw);
+      if (cfg && cfg.version !== 2) {
+        // Old releases stored a multi-site exception map. Purge on first visit.
+        window.localStorage.removeItem(STORAGE_KEY);
+        return ABSENT;
+      }
       if (cfg && typeof cfg === "object") {
         return cfg;
       }
@@ -124,7 +72,7 @@
     /* An empty list is a real answer - "nothing may be advertised" - and would
      * otherwise read as a malformed value; only a list that ends up empty after
      * dropping non-strings falls back to the defaults. */
-    return out.length > 0 ? out : DEFAULT_ALLOW_LIST.slice();
+    return out.length || !cfg.allow.length ? out : DEFAULT_ALLOW_LIST.slice();
   }
 
   /* This document's own origin, which is the key a software fallback is stored
@@ -195,9 +143,12 @@
     return cfg.allowAll === true ? "unrestricted" : "adaptive";
   }
 
-  function publish() {
-    var cfg = readStoredConfig();
-    var relaxed = relaxedOf(cfg);
+  function publish(cfg = readStoredConfig()) {
+    const blocked = Array.isArray(cfg.blocked) ? cfg.blocked : [];
+    window.__uflinuxCodecBlocked = blocked;
+    window.__uflinuxCodecLimits = cfg.limits || {};
+    const relaxed = modeOf(cfg) === "adaptive" ?
+      relaxedOf(cfg).filter(f => !blocked.includes(f)) : [];
     var list = normaliseAllowList(cfg);
     if (list !== null) {
       for (var i = 0; i < relaxed.length; i++) {
@@ -208,7 +159,11 @@
     }
     window.__uflinuxCodecAllowList = list;
     window.__uflinuxCodecFilterRelaxed = relaxed;
+    const previous = window.__uflinuxCodecFilterMode;
     window.__uflinuxCodecFilterMode = modeOf(cfg);
+    if (previous !== window.__uflinuxCodecFilterMode) {
+      window.dispatchEvent(new Event("uflinux-mode"));
+    }
   }
 
   publish();
@@ -219,19 +174,13 @@
    * wider list and only the next page load seeing it. */
   window.__uflinuxCodecFilterPublish = publish;
 
-  // The background script writes the localStorage key from the same tab's
-  // isolated world or from a sibling tab. Same-origin documents are notified
-  // with a `storage` event, though Firefox does not have to deliver it to the
-  // document whose own isolated world performed the write, so this is a bonus
-  // path: the background also rewrites the key on every navigation
-  // (tabs.onUpdated / webRequest.onCompleted), which is what guarantees a
-  // reload picks up a new allow-list. The patched functions consult
-  // window.__uflinuxCodecAllowList on every call, so republishing is enough -
-  // including for a first document that started from DEFAULT_ALLOW_LIST and is
-  // corrected as soon as the probe answer arrives.
-  window.addEventListener("storage", function (event) {
-    if (!event || event.key === null || event.key === STORAGE_KEY) {
-      publish();
-    }
+  window.addEventListener("uflinux-codecs", event => {
+    try {
+      const cfg = JSON.parse(event.detail);
+      if (cfg?.version === 2) publish(cfg);
+    } catch { /* Ignore unrelated page events. */ }
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === STORAGE_KEY && event.newValue) publish();
   });
 })();

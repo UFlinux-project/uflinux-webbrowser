@@ -220,7 +220,6 @@ pref("media.eme.enabled", true);
 pref("media.gmp-widevinecdm.enabled", true);
 pref("browser.safebrowsing.phishing.enabled", true);
 pref("browser.safebrowsing.malware.enabled", true);
-pref("identity.fxaccounts.enabled", true);
 /* extensions.formautofill.* left at upstream defaults on purpose. */
 /* DROPPED: browser.safebrowsing.provider.mozilla.getupdateURL — the Mozilla
  * provider was removed; only provider.google / provider.google4 remain. */
@@ -229,28 +228,11 @@ pref("identity.fxaccounts.enabled", true);
  * 7. Hardware video / GPU compositing
  * ===================================================================== */
 
-/* Force the WebRender compositor and DMABUF uploads: on the supported GPUs
- * this is what keeps 4K playback and the compositor smooth. */
-pref("gfx.webrender.all", true);
-pref("widget.dmabuf.force-enabled", true);
-/* Force hardware decoding on (upstream default true, but the force knob stops
- * the blocklist from turning it off on GPUs we know are fine). */
+/* Let Gecko choose the compositor, DMABUF and decoder using the actual
+ * adapter, driver, runtime failures and graphics blocklist. Software-rendered
+ * VMs and older drivers need the normal fallback path. */
 pref("media.hardware-video-decoding.enabled", true);
-pref("media.hardware-video-decoding.force-enabled", true);
-/* AV1 in software is expensive; keep it available but the codec-filter
- * extension hides profiles the hardware cannot decode. */
 pref("media.av1.enabled", true);
-/* DROPPED: media.ffmpeg.vaapi.enabled does not exist in 153 (VAAPI is no
- * longer gated behind a pref; only media.ffmpeg.vaapi.force-surface-zero-copy
- * remains and is left at its default). media.hwdec.* never existed. Hardware
- * decode is forced through media.hardware-video-decoding.force-enabled above;
- * which families a given machine may advertise is decided at runtime by the
- * codec-filter extension and its native probe, from
- * extensions/codec-filter/codecs.json, and in adaptive mode that extension can
- * also hand one of them back to the single site that proves it cannot play
- * without it. There is deliberately no pref for that list: a WebExtension cannot
- * read a Firefox preference, so a compiled-in default would be read by nobody, and
- * the same list would then live in two places that can disagree. */
 
 /* =====================================================================
  * 8. Bundle plumbing
@@ -324,14 +306,8 @@ pref("widget.gtk.rounded-bottom-corners.enabled", true);
  *      is 100% chrome over one tab is wasted height. With this on the theme hides the
  *      bar and the page title reads from the title bar instead.
  *
- *      Upstream's own note on this option is worth repeating rather than quietly
- *      shipping: the rule collapses the tab *and the buttons beside it*, so the +
- *      button goes with the strip. A person with one tab open then opens the second
- *      with Ctrl+T, or middle-click on an empty toolbar, or by moving the new-tab
- *      button out of the tab strip in Customize Toolbar. That last one is a layout
- *      choice about their window, so it is left to them: the alternative is shipping
- *      a default browser.uiCustomization.state, a JSON snapshot of the whole toolbar
- *      arrangement, which is exactly the kind of thing to get wrong quietly. */
+ *      The native New Tab button lives beside Forward in the navigation
+ *      toolbar so it stays visible even when the strip is collapsed. */
 pref("gnomeTheme.hideSingleTab", true);
 
 /* Chrome widgets this build hides, and the switch for bringing each back.
@@ -373,5 +349,7 @@ pref("identity.fxaccounts.enabled", false);
  * them as kept-although-absent rather than letting them pass as real. */
 pref("browser.tabs.firefox-view", false);
 pref("browser.tabs.vertical", false);
-pref("sidebar.revamp", false);
+// Keep the sidebar available for optional vertical tabs.
+pref("sidebar.revamp", true);
+pref("sidebar.verticalTabs", false);
 pref("browser.toolbars.bookmarks.visibility", "never");

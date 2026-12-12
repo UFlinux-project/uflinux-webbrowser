@@ -62,8 +62,15 @@ function load(opts) {
       }
     },
     runtime: {
+      onConnect: { addListener(connect) {
+        ["https://www.youtube.com/watch", "https://example.com/"].forEach((url, i) => {
+          connect({ name: "codec-config", sender: { url }, onDisconnect: { addListener() {} },
+            postMessage(payload) { env.writes.push({ tab: i + 1, payload }); } });
+        });
+      } },
       getURL: (p) => "moz-extension://x/" + p,
-      sendNativeMessage: function (host) {
+      sendNativeMessage: function (host, request) {
+        env.request = request;
         env.nativeHost = host;
         env.native++;
         return o.probeFails ? Promise.reject(new Error("Application not found"))
@@ -74,12 +81,6 @@ function load(opts) {
       onInstalled: { addListener: (f) => env.installedListeners.push(f) }
     },
     tabs: {
-      query: () => Promise.resolve([{ id: 1 }, { id: 2 }]),
-      executeScript: function (tabId, details) {
-        const m = /localStorage\.setItem\("([^"]*)","((?:[^"\\]|\\.)*)"\)/.exec(details.code);
-        env.writes.push({ tab: tabId, payload: JSON.parse(JSON.parse('"' + m[2] + '"')) });
-        return Promise.resolve();
-      },
       reload: function (tabId) {
         env.reloads.push(tabId);
         return Promise.resolve();
@@ -100,6 +101,7 @@ function load(opts) {
     console: { log: (...a) => { if (process.env.VERBOSE) console.log(...a); } },
     setTimeout: setTimeout,
     clearTimeout: clearTimeout,
+    URL,
     Date: Date,
     JSON: JSON,
     Promise: Promise,
@@ -167,6 +169,18 @@ function stateOf(env) {
   const after = allowOf(e);
   check("probe answer replaces the snapshot answer",
     !!after && after.indexOf("av01") !== -1 && after.indexOf("hevc") === -1, after);
+
+  const keyed = {...SNAPSHOT, fingerprint:"abc"};
+  e = load({storage:{snapshot:keyed}, reply:{unchanged:true}});
+  await settle();
+  check("matching device fingerprint reuses snapshot without duplicate frame writes",
+    e.request === "cache:abc" && e.writes.length === 2 && e.storage.snapshot.probed_at === keyed.probed_at);
+  await e.messageListeners[0]({type:"re-probe"});
+  check("manual detection bypasses fingerprint cache", e.request.probe === true);
+  e = load({storage:{snapshot:keyed}, reply:{...PROBE_FAIL, fingerprint:"def"}});
+  await settle();
+  check("a changed device invalidates stale results even if the new scan fails",
+    !e.storage.snapshot && (await stateOf(e)).source === "bundled");
 
   // 3. allow-all on: no probe at all, and the reason is reported rather than hidden.
   e = load({ storage: { prefs: { allowAll: true, overrides: {} } } });
@@ -255,6 +269,21 @@ function stateOf(env) {
   check("the options page is told about it",
     !!shown.relax && !!shown.relax["https://www.youtube.com"] && shown.mode === "adaptive",
     { relax: shown.relax, mode: shown.mode });
+
+  check("no other site receives this origin or its exceptions",
+    !e.writes.some(w => w.tab === 2 && JSON.stringify(w.payload).includes("youtube.com")));
+  check("only the affected frame receives a new configuration", e.writes.length === 3);
+  const denied = load({storage: {prefs: {mode:"adaptive", overrides:{av01:false}},
+    relax: e.storage.relax}});
+  await settle();
+  const overrideRefused = await denied.messageListeners[0](
+    { type:"playback-fallback", families:["av01"] }, yt);
+  check("Never allow wins over old and new exceptions", !overrideRefused.accepted &&
+    !denied.writes[0].payload.relaxed[yt.url.split("/watch")[0]] &&
+    denied.writes[0].payload.blocked.includes("av01"));
+  await denied.messageListeners[0]({type:"site-mode", origin:"https://example.com", mode:"unrestricted"});
+  check("site choice affects just one site", denied.writes.at(-1).tab === 2 &&
+    denied.writes.at(-1).payload.allowAll && !denied.writes[0].payload.allowAll);
 
   // 10. The reload is the only part a user can notice, so it happens once.
   const first = await e.messageListeners[0]({ type: "playback-reload" }, yt);

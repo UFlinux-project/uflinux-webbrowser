@@ -1,427 +1,174 @@
-/*
- * UFLinux codec filter - options / popup logic.
- * Vanilla DOM, no build step, no external assets. Talks to background.js only
- * through browser.runtime.sendMessage.
- */
 "use strict";
 
-(function () {
-  var el = {
-    status: document.getElementById("status"),
-    effective: document.getElementById("effective"),
-    source: document.getElementById("source"),
-    families: document.getElementById("families"),
-    devices: document.getElementById("devices"),
-    relax: document.getElementById("relax"),
-    modes: Array.prototype.slice.call(document.querySelectorAll("input[name=mode]")),
-    clearRelax: document.getElementById("clear-relax"),
-    reprobe: document.getElementById("reprobe"),
-    probedAt: document.getElementById("probed-at"),
-    resetOverrides: document.getElementById("reset-overrides")
-  };
+const byId = id => document.getElementById(id);
+const modes = ["adaptive", "strict", "unrestricted"];
+let origin = "", tabId, state, quality;
+document.documentElement.lang = language;
+document.title = tr("diagnostics");
+document.querySelectorAll("[data-text]").forEach(el => { el.textContent = tr(el.dataset.text); });
 
-  var latest = null; // last state received from the background page
-  var overrides = {}; // family -> true | false, absent = auto
+function choices(select, keys) {
+  select.replaceChildren(...keys.map(k => new Option(tr(k), k)));
+}
+function row(parent, label, options, value, change, note = "") {
+  const item = document.createElement("label");
+  item.className = "row";
+  const name = document.createElement("span");
+  name.textContent = label;
+  const status = document.createElement("small");
+  status.textContent = note;
+  const select = document.createElement("select");
+  choices(select, options);
+  select.value = value;
+  select.onchange = () => run(() => change(select.value));
+  item.append(name, status, select);
+  parent.append(item);
+}
 
-  function selectedMode() {
-    for (var i = 0; i < el.modes.length; i++) {
-      if (el.modes[i].checked) {
-        return el.modes[i].value;
-      }
-    }
-    return "adaptive";
+function siteMode(site, mode) {
+  return send("site-mode", {origin: site, mode: mode === "inherit" ? "" : mode});
+}
+function send(type, fields = {}) {
+  return browser.runtime.sendMessage({type, ...fields});
+}
+function save(overrides) {
+  return send("save-prefs", {mode: byId("mode").value, overrides});
+}
+function render() {
+  const s = state;
+  const detected = ["native", "snapshot"].includes(s.source);
+  byId("source").className = detected ? "ok" : "";
+  byId("source").textContent = tr(s.source) + (s.probedAt ?
+    " · " + new Date(s.probedAt * 1000).toLocaleString() : "");
+  byId("devices").textContent = s.devices.map(d =>
+    [d.kind.toUpperCase(), d.driver, d.pci || d.node].join(" · ")).join(" / ");
+  if (s.error && s.source !== "skipped") byId("status").textContent = tr("failed") + " " + s.error;
+  byId("mode").value = s.mode;
+  byId("site-mode").value = s.siteMode || "inherit";
+  byId("current").hidden = !origin;
+  byId("site").textContent = origin;
+  const active = s.site.relaxed[origin]?.families || [];
+  const allowed = s.site.allowAll ? tr("all") :
+    [...new Set([...s.site.allow, ...active])].join(", ") || tr("noneAllowed");
+  byId("effective").textContent = tr("active") + " · " + allowed;
+  byId("quality").textContent = tr("playback") + " · " + (quality ?
+    quality.width + " × " + quality.height + " · " + quality.dropped + "/" +
+    quality.total + " " + tr("dropped") : tr("idle"));
+
+  byId("families").replaceChildren();
+  for (const {family, allow_without_hardware} of s.families) {
+    const current = s.overrides[family];
+    const label = {h264:"H.264", av01:"AV1", hevc:"HEVC", theora:"Theora"}[family] ||
+      family.toUpperCase();
+    const status = s.codecs[family] ? "hardware" :
+      allow_without_hardware || active.includes(family) ? "software" : detected ? "missing" : "unknown";
+    row(byId("families"), label, ["auto", "yes", "no"],
+      current === undefined ? "auto" : current ? "yes" : "no", value => {
+        const overrides = {...s.overrides};
+        if (value === "auto") delete overrides[family];
+        else overrides[family] = value === "yes";
+        return save(overrides);
+      }, tr(status));
   }
-
-  function relaxedFamilies() {
-    var out = [];
-    var relax = (latest && latest.relax) || {};
-    for (var origin in relax) {
-      if (!Object.prototype.hasOwnProperty.call(relax, origin)) {
-        continue;
-      }
-      var families = (relax[origin] && relax[origin].families) || [];
-      for (var i = 0; i < families.length; i++) {
-        if (out.indexOf(families[i]) === -1) {
-          out.push(families[i]);
-        }
-      }
-    }
-    return out;
+  byId("exceptions").replaceChildren();
+  const sites = new Set([...Object.keys(s.sites), ...Object.keys(s.relax)]);
+  for (const site of sites) {
+    row(byId("exceptions"), site, ["inherit", ...modes], s.sites[site] || "inherit",
+      mode => siteMode(site, mode), s.relax[site]?.families.join(", "));
   }
-
-  function setStatus(text, isError) {
-    el.status.textContent = text || "";
-    el.status.className = isError ? "error" : "hint";
+  if (!sites.size) byId("exceptions").textContent = tr("noneAllowed");
+  byId("limits").textContent = s.devices.flatMap(d => (d.profiles || []).map(p => {
+    const depths = [8, 10, 12].filter(n => p.depths & (1 << n)).join("/");
+    return [d.driver, p.family, p.id === undefined ? "" : "P" + p.id, depths ? depths + " bit" : "",
+      p.width && p.height ? p.width + " × " + p.height : tr("unknown")].filter(Boolean).join(" · ");
+  })).join("\n") || tr("unknown");
+}
+async function run(action) {
+  byId("status").textContent = "";
+  try {
+    if (action) await action();
+    const result = await send("get-state", {origin});
+    if (!result?.ok) throw new Error(tr("failed"));
+    state = result.state;
+    render();
+  } catch (error) {
+    byId("status").textContent = error.message;
   }
-
-  function text(node, value) {
-    while (node.firstChild) {
-      node.removeChild(node.firstChild);
-    }
-    node.appendChild(document.createTextNode(value));
+}
+choices(byId("mode"), modes);
+choices(byId("site-mode"), ["inherit", ...modes]);
+byId("mode").onchange = () => run(() => save(state.overrides));
+byId("site-mode").onchange = () => run(() => siteMode(origin, byId("site-mode").value));
+byId("retry").onclick = async () => {
+  byId("retry").disabled = true;
+  await run(() => send("re-probe"));
+  byId("retry").disabled = false;
+};
+byId("open").onclick = () => browser.runtime.openOptionsPage();
+byId("reset").onclick = () => run(() => save({}));
+byId("clear").onclick = () => run(() => send("clear-relaxations"));
+byId("copy").onclick = async () => {
+  try {
+    const {source, probedAt, devices, codecs, mode, error} = state;
+    await navigator.clipboard.writeText(JSON.stringify({
+      version: browser.runtime.getManifest().version, source, probedAt, devices, codecs, mode, error, quality, playbackTest
+    }, null, 2));
+    byId("status").textContent = tr("copied");
+  } catch (e) { byId("status").textContent = e.message; }
+};
+browser.storage.onChanged.addListener(changes => {
+  if (changes.probeCache) run();
+});
+run(async () => {
+  const [tab] = await browser.tabs.query({active:true, currentWindow:true});
+  if (tab && /^https?:/.test(tab.url)) {
+    origin = new URL(tab.url).origin;
+    tabId = tab.id;
+    quality = await browser.tabs.sendMessage(tabId, {type:"playback-quality"}, {frameId:0}).catch(() => null);
+  } else {
+    byId("advanced").open = true;
+    byId("open").hidden = true;
   }
+});
 
-  function tag(label, className) {
-    var span = document.createElement("span");
-    span.className = "tag " + className;
-    span.textContent = label;
-    return span;
-  }
-
-  function row(labelText, className) {
-    var span = tag(labelText, className);
-    return span;
-  }
-
-  function formatWhen(unixSeconds) {
-    if (!unixSeconds) {
-      return "never";
-    }
-    var date = new Date(unixSeconds * 1000);
-    if (isNaN(date.getTime())) {
-      return "unknown";
-    }
-    return date.toLocaleString();
-  }
-
-  // ------------------------------------------------------------------ render
-
-  function renderEffective() {
-    if (!latest) {
-      return;
-    }
-    if (latest.allowAll || latest.allow === null) {
-      text(el.effective, "all codecs (filtering disabled)");
-      return;
-    }
-    /* What a page is filtered with is the computed list plus whatever adaptive mode
-     * has given back, so this line has to show both or it is not the answer to the
-     * question the section asks. */
-    var list = latest.allow.slice();
-    var relaxed = relaxedFamilies();
-    for (var i = 0; i < relaxed.length; i++) {
-      if (list.indexOf(relaxed[i]) === -1) {
-        list.push(relaxed[i]);
-      }
-    }
-    text(el.effective, list.length ? list.sort().join(", ") : "none");
-  }
-
-  function renderRelax() {
-    var relax = (latest && latest.relax) || {};
-    var origins = Object.keys(relax).sort();
-    while (el.relax.firstChild) {
-      el.relax.removeChild(el.relax.firstChild);
-    }
-    if (!origins.length) {
-      var none = document.createElement("p");
-      none.className = "empty";
-      none.textContent = latest && latest.mode === "strict"
-        ? "Strict mode: no codec is ever given back."
-        : "No site has needed a fallback.";
-      el.relax.appendChild(none);
-      return;
-    }
-    var list = document.createElement("ul");
-    list.className = "relax";
-    origins.forEach(function (origin) {
-      var entry = relax[origin] || {};
-      var item = document.createElement("li");
-      var name = document.createElement("span");
-      name.className = "mono";
-      name.textContent = origin;
-      item.appendChild(name);
-      var bits = [];
-      (entry.families || []).forEach(function (family) {
-        bits.push(tag(family, "sw-on"));
-      });
-      var line = document.createElement("div");
-      line.className = "hint mono";
-      line.textContent = (entry.reason ? entry.reason + " · " : "") +
-        "attempt " + (entry.attempts || 1) + " · until " + formatWhen(entry.until);
-      var row = document.createElement("div");
-      bits.push(line);
-      bits.forEach(function (bit) {
-        row.appendChild(bit);
-      });
-      item.appendChild(row);
-      list.appendChild(item);
+// Exercise the browser decoder independently of the DRM device scan.
+// Power efficiency is an estimate. Only playback and frame counters are observed.
+let playbackTest;
+byId("test").onclick = async () => {
+  const button = byId("test");
+  const player = byId("sample");
+  const h264 = !!state.codecs.h264;
+  const codec = h264 ? "H.264" : "VP8";
+  const video = h264 ?
+    {contentType:'video/mp4; codecs="avc1.64000c"', width:320, height:180, bitrate:200000, framerate:24} :
+    {contentType:'video/webm; codecs="vp8"', width:160, height:90, bitrate:100000, framerate:15};
+  button.disabled = true;
+  player.hidden = false;
+  byId("result").textContent = "";
+  let timer;
+  try {
+    const prediction = await navigator.mediaCapabilities?.decodingInfo({type:"file", video}).catch(() => null);
+    player.src = h264 ? "check.mp4" : "check.webm";
+    await new Promise((resolve, reject) => {
+      timer = setTimeout(reject, 15000);
+      player.onended = resolve;
+      player.onerror = reject;
+      player.play().catch(reject);
     });
-    el.relax.appendChild(list);
+    const q = player.getVideoPlaybackQuality();
+    if (q.totalVideoFrames <= q.droppedVideoFrames) throw new Error();
+    playbackTest = {codec, total:q.totalVideoFrames, dropped:q.droppedVideoFrames,
+      powerEfficient:prediction?.powerEfficient};
+    byId("result").textContent = [codec, playbackTest.dropped + "/" + playbackTest.total +
+      " " + tr("dropped"), tr(prediction?.powerEfficient ? "efficient" : "standard")].join(" · ");
+  } catch {
+    playbackTest = {codec, failed:true};
+    byId("result").textContent = codec + " · " + tr("unavailable");
+  } finally {
+    clearTimeout(timer);
+    player.onended = player.onerror = null;
+    player.pause();
+    player.hidden = true;
+    button.disabled = false;
   }
-
-  function renderSource() {
-    if (!latest) {
-      return;
-    }
-    var message;
-    if (latest.source === "native") {
-      message = "Live probe from uflinux_codec_filter_host";
-    } else if (latest.source === "snapshot") {
-      /* The host has not answered *this* session, or tried and failed: what is being
-       * filtered with is the last answer this machine gave, from the same hardware. */
-      message = "Last probe from uflinux_codec_filter_host, from an earlier session";
-    } else if (latest.source === "skipped") {
-      message = "Probe not run";
-    } else if (latest.source === "bundled") {
-      message = "Built-in defaults - the native probe host was unavailable";
-    } else {
-      message = "Built-in minimum - neither the probe host nor the bundled catalogue could be read";
-    }
-    if (latest.error) {
-      message += " (" + latest.error + ")";
-    }
-    text(el.source, message);
-    el.probedAt.textContent = "Probed " + formatWhen(latest.probedAt);
-  }
-
-  function renderFamilies() {
-    if (!latest || !latest.families || !latest.families.length) {
-      text(el.families, "No codec catalogue available.");
-      return;
-    }
-    while (el.families.firstChild) {
-      el.families.removeChild(el.families.firstChild);
-    }
-
-    var hardware = latest.codecs || {};
-    var relaxed = relaxedFamilies();
-
-    latest.families.forEach(function (entry) {
-      var family = entry.family;
-      var box = document.createElement("div");
-      box.className = "row";
-
-      var select = document.createElement("select");
-      select.dataset.family = family;
-      [["", "Auto"], ["yes", "Always allow"], ["no", "Never allow"]]
-        .forEach(function (pair) {
-          var option = document.createElement("option");
-          option.value = pair[0];
-          option.textContent = pair[1];
-          select.appendChild(option);
-        });
-      var override = overrides[family];
-      select.value = override === true ? "yes" : override === false ? "no" : "";
-      select.addEventListener("change", function () {
-        if (select.value === "") {
-          delete overrides[family];
-        } else {
-          overrides[family] = select.value === "yes";
-        }
-        save();
-      });
-
-      var name = document.createElement("span");
-      name.className = "family-name";
-      name.textContent = entry.label || family;
-
-      box.appendChild(select);
-      box.appendChild(name);
-
-      if (entry.allow_without_hardware === true) {
-        box.appendChild(row("software baseline", "sw"));
-      } else if (hardware[family] === true) {
-        box.appendChild(row("hardware found", "hw"));
-      } else {
-        box.appendChild(row("no hardware", "off"));
-      }
-
-      var givenBack = relaxed.indexOf(family) !== -1;
-      if (givenBack) {
-        box.appendChild(row("software fallback", "sw"));
-      }
-
-      /* A family adaptive mode gave back is advertised even though the computed list
-       * denies it, so it must not be reported as hidden from pages. */
-      var allowed = latest.allow === null || latest.allow.indexOf(family) !== -1 ||
-        givenBack;
-      if (!allowed) {
-        box.appendChild(row("hidden from pages", "off"));
-      }
-
-      var why = document.createElement("p");
-      why.className = "why";
-      why.textContent = entry.comment || "";
-
-      var detail = document.createElement("p");
-      detail.className = "why mono";
-      detail.textContent = "mime " + (entry.mime_prefixes || []).join("|") +
-        " · vaapi " + (entry.vaapi_profile || "none") +
-        " · v4l2 " + (entry.v4l2_fourcc || "none");
-
-      var wrapper = document.createElement("div");
-      wrapper.appendChild(box);
-      wrapper.appendChild(why);
-      wrapper.appendChild(detail);
-      el.families.appendChild(wrapper);
-    });
-  }
-
-  function renderDevices() {
-    var devices = (latest && latest.devices) || [];
-    while (el.devices.firstChild) {
-      el.devices.removeChild(el.devices.firstChild);
-    }
-    if (!devices.length) {
-      var none = document.createElement("p");
-      none.className = "empty";
-      none.textContent = "No decode devices were found.";
-      el.devices.appendChild(none);
-      return;
-    }
-
-    var list = document.createElement("ul");
-    list.className = "devices";
-    devices.forEach(function (device) {
-      var item = document.createElement("li");
-
-      var head = document.createElement("div");
-      head.appendChild(document.createTextNode(device.name || device.driver || "unknown device"));
-      var meta = document.createElement("div");
-      meta.className = "mono hint";
-      var bits = [];
-      if (device.driver) {
-        bits.push("driver " + device.driver);
-      }
-      if (device.node) {
-        bits.push(device.node);
-      }
-      if (device.bus === "pci" && device.pci) {
-        bits.push("pci " + device.pci);
-      }
-      if (device.kind) {
-        bits.push("kind " + device.kind);
-      }
-      meta.textContent = bits.join(" · ");
-      item.appendChild(head);
-      item.appendChild(meta);
-
-      var codecs = device.codecs || {};
-      var table = document.createElement("table");
-      Object.keys(codecs).sort().forEach(function (family) {
-        var tr = document.createElement("tr");
-        var tdName = document.createElement("td");
-        tdName.textContent = family;
-        var tdVia = document.createElement("td");
-        tdVia.className = "mono hint";
-        var via = codecs[family];
-        tdVia.textContent = Array.isArray(via) ? via.join(", ") : String(via);
-        tr.appendChild(tdName);
-        tr.appendChild(tdVia);
-        table.appendChild(tr);
-      });
-      if (table.childNodes.length) {
-        item.appendChild(table);
-      }
-      list.appendChild(item);
-    });
-    el.devices.appendChild(list);
-  }
-
-  function renderAll() {
-    renderEffective();
-    renderSource();
-    renderRelax();
-    renderFamilies();
-    renderDevices();
-  }
-
-  // ------------------------------------------------------------------ actions
-
-  function applyState(state) {
-    latest = state;
-    overrides = state.overrides ? JSON.parse(JSON.stringify(state.overrides)) : {};
-    var mode = state.mode || (state.allowAll === true ? "unrestricted" : "adaptive");
-    el.modes.forEach(function (radio) {
-      radio.checked = radio.value === mode;
-    });
-    el.clearRelax.disabled = !Object.keys(state.relax || {}).length;
-    renderAll();
-    setStatus("");
-  }
-
-  function fetchState(attempt) {
-    return browser.runtime.sendMessage({ type: "get-state" }).then(function (reply) {
-      if (!reply || !reply.ok) {
-        throw new Error((reply && reply.error) || "no reply");
-      }
-      applyState(reply.state);
-    }, function (err) {
-      // The background page can legitimately be a moment behind an install or
-      // a browser start-up, so retry a few times before giving up.
-      var tries = attempt || 0;
-      if (tries < 5) {
-        return new Promise(function (resolve) {
-          setTimeout(function () {
-            resolve(fetchState(tries + 1));
-          }, 300);
-        });
-      }
-      setStatus("Could not reach the codec filter background: " +
-        ((err && err.message) || err), true);
-    });
-  }
-
-  function save() {
-    var mode = selectedMode();
-    setStatus("Saving…");
-    return browser.runtime.sendMessage({
-      type: "save-prefs",
-      mode: mode,
-      allowAll: mode === "unrestricted", // What a pre-1.1 background reads.
-      overrides: overrides
-    }).then(function (reply) {
-      if (!reply || !reply.ok) {
-        throw new Error((reply && reply.error) || "rejected");
-      }
-      return fetchState(0);
-    }, function (err) {
-      setStatus("Could not save: " + ((err && err.message) || err), true);
-    });
-  }
-
-  el.modes.forEach(function (radio) {
-    radio.addEventListener("change", function () {
-      if (radio.checked) {
-        save();
-      }
-    });
-  });
-
-  el.clearRelax.addEventListener("click", function () {
-    setStatus("Forgetting fallbacks…");
-    el.clearRelax.disabled = true;
-    browser.runtime.sendMessage({ type: "clear-relaxations" }).then(function (reply) {
-      if (!reply || !reply.ok) {
-        throw new Error((reply && reply.error) || "rejected");
-      }
-      return fetchState(0);
-    }, function (err) {
-      el.clearRelax.disabled = false;
-      setStatus("Could not forget fallbacks: " + ((err && err.message) || err), true);
-    });
-  });
-
-  el.reprobe.addEventListener("click", function () {
-    setStatus("Probing…");
-    el.reprobe.disabled = true;
-    browser.runtime.sendMessage({ type: "re-probe" }).then(function (reply) {
-      el.reprobe.disabled = false;
-      if (!reply || !reply.ok) {
-        throw new Error((reply && reply.error) || "rejected");
-      }
-      return fetchState(0);
-    }, function (err) {
-      el.reprobe.disabled = false;
-      setStatus("Probe failed: " + ((err && err.message) || err), true);
-    });
-  });
-
-  el.resetOverrides.addEventListener("click", function () {
-    overrides = {};
-    save();
-  });
-
-  fetchState(0);
-})();
+};

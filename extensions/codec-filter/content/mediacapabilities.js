@@ -78,7 +78,7 @@
       // A bare "vp9" (WebM container, or SDP) carries no profile. It is
       // acceptable if any VP9 profile is allowed.
       return list.indexOf("vp9.0") !== -1 || list.indexOf("vp9.1") !== -1 ||
-        list.indexOf("vp9.2") !== -1;
+        list.indexOf("vp9.2") !== -1 || list.indexOf("vp9.3") !== -1;
     }
     if (family.indexOf("vp9.") === 0) {
       // Symmetrically, a hand-written bare "vp9" in the allow-list covers every
@@ -90,7 +90,7 @@
 
   /*
    * vp09.<profile>.<level>.<bitdepth>[...] per RFC 6381, e.g.
-   * "vp09.00.10.08.08.006.00.0.0". Returns "vp9.0"/"vp9.1"/"vp9.2", or "vp9"
+   * "vp09.00.10.08.08.006.00.0.0". Returns "vp9.0" through "vp9.3", or "vp9"
    * when the profile cannot be read.
    *
    * The profile is the second dot-separated field. Some encoders emit the
@@ -101,12 +101,10 @@
   function vp9Family(fields) {
     for (var i = 1; i <= 2 && i < fields.length; i++) {
       var n = parseInt(fields[i], 10);
-      if (n === 0 || n === 1 || n === 2) {
+      if (n >= 0 && n <= 3) {
         return "vp9." + n;
       }
-      if (n === 3) {
-        return "vp9.1"; // 10-bit 4:4:4 behaves like profile 1 for our purposes.
-      }
+
     }
     return "vp9";
   }
@@ -116,7 +114,28 @@
    * { family, allow }. family is null for codecs we do not know or do not
    * filter, which callers must treat as "no opinion".
    */
-  function classifyCodec(token) {
+  // Apply only explicit constraints. Unknown profiles, bit depths and frame
+  // sizes remain the browser's decision. A site fallback skips hardware limits.
+  function withinLimits(family, fields, video) {
+    const limits = window.__uflinuxCodecLimits?.[family];
+    if (!limits?.length || window.__uflinuxCodecFilterRelaxed?.includes(family)) return true;
+    let id, depth;
+    if (family === "h264" && /^[0-9a-f]{6}$/.test(fields[1])) {
+      id = parseInt(fields[1].slice(0, 2), 16);
+    } else if (family === "hevc" && /^[abc]?[1-4]$/.test(fields[1])) {
+      id = Number(fields[1].slice(-1));
+    } else if (family === "av01" || family.startsWith("vp9.")) {
+      if (family === "av01" && /^[0-2]$/.test(fields[1])) id = Number(fields[1]);
+      depth = Number(fields[3]);
+    }
+    return limits.some(p =>
+      (id === undefined || p.id === undefined || p.id === id) &&
+      (!p.depths || ![8, 10, 12].includes(depth) || (p.depths & (1 << depth))) &&
+      (!video || ((!p.width || !video.width || video.width <= p.width) &&
+                  (!p.height || !video.height || video.height <= p.height))));
+  }
+
+  function classifyCodec(token, video) {
     var clean = token.trim();
     if (clean.length === 0) {
       return { family: null, allow: true };
@@ -133,7 +152,7 @@
       family = vp9Family(fields);
     }
     var list = allowList();
-    return { family: family, allow: isFamilyAllowed(list, family) };
+    return { family, allow: list === null || (isFamilyAllowed(list, family) && withinLimits(family, fields, video)) };
   }
 
   /*
@@ -214,7 +233,7 @@
 
   /* `strength` is what the *platform* said, before any patching: "strong", "weak"
    * ("maybe") or "no" (it refused on its own). */
-  function noteQuery(mime, strength) {
+  function noteQuery(mime, strength, video) {
     if (allowList() === null || typeof mime !== "string" || mime.length === 0) {
       return;
     }
@@ -226,7 +245,7 @@
     var denied = null;
     var allowed = null;
     for (var i = 0; i < tokens.length; i++) {
-      var entry = classifyCodec(tokens[i]);
+      var entry = classifyCodec(tokens[i], video);
       if (entry.family === null) {
         continue; // Audio, or a family this extension does not touch.
       }
@@ -299,7 +318,7 @@
    *   true  -> allowed, or no opinion (caller keeps the platform's answer)
    *   false -> at least one video codec in the string is not hardware-decodable
    */
-  function mimeAllowed(mime) {
+  function mimeAllowed(mime, video) {
     var list = allowList();
     if (list === null) {
       return true; // Filtering disabled.
@@ -314,7 +333,7 @@
     }
     var tokens = codecs.split(",");
     for (var i = 0; i < tokens.length; i++) {
-      if (classifyCodec(tokens[i]).allow === false) {
+      if (classifyCodec(tokens[i], video).allow === false) {
         return false;
       }
     }
@@ -414,7 +433,7 @@
         var profile = entry.sdpFmtpLine && /\bprofile-id=(\d)/.exec(entry.sdpFmtpLine);
         if (profile) {
           var n = parseInt(profile[1], 10);
-          family = n === 3 ? "vp9.1" : "vp9." + n;
+          family = "vp9." + n;
         }
       }
       if (family !== null && !isFamilyAllowed(list, family)) {
@@ -456,16 +475,16 @@
         video.contentType.length === 0) {
       return answer;
     }
-    if (mimeAllowed(video.contentType)) {
+    if (mimeAllowed(video.contentType, video)) {
       /* Every video family in the string survived the filter, so all this can
        * record is that the container got a yes - which is what decides whether a
        * page has anything to serve. The platform's own verdict is still in flight
        * here, so nothing stronger can be claimed. */
-      noteQuery(video.contentType, "weak");
+      noteQuery(video.contentType, "weak", video);
       return answer;
     }
     return answer.then(function (info) {
-      noteQuery(video.contentType, info && info.supported !== false ? "strong" : "no");
+      noteQuery(video.contentType, info && info.supported !== false ? "strong" : "no", video);
       if (!info || info.supported === false) {
         return info; // Already unsupported by the platform itself.
       }
@@ -488,34 +507,6 @@
     "decodingInfo",
     decodingInfoFilter
   );
-
-  /*
-   * getUserMedia is deliberately left alone: it describes what the camera and
-   * microphone *capture*, and what the encoder sends, not what this machine can
-   * decode. The wrapper exists so the constraint object a site passes is handed
-   * to the platform exactly as-is even if a future version of this extension
-   * wants to touch the encode side, and so the injection order is already set.
-   */
-  (function patchGetUserMedia() {
-    var md = window.navigator && window.navigator.mediaDevices;
-    if (!md || typeof md.getUserMedia !== "function" || md.getUserMedia.__uflinuxPatched) {
-      return;
-    }
-    var original = md.getUserMedia;
-    var patched = function (constraints) {
-      return original.call(md, constraints);
-    };
-    patched.__uflinuxPatched = true;
-    try {
-      Object.defineProperty(md, "getUserMedia", {
-        value: patched,
-        writable: true,
-        configurable: true
-      });
-    } catch (err) {
-      // Non-configurable in some builds; the pass-through is cosmetic anyway.
-    }
-  })();
 
   // --------------------------------------------------------------- public bits
 

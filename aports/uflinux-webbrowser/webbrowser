@@ -46,21 +46,25 @@ profile_override=""
 pass_profile=""
 seed_theme=1
 reset_theme=0
-argv=""
+# Rotate the original arguments through the positional parameters once.
+# This keeps every URL and path intact, including whitespace and quotes.
+remaining=$#
 
-while [ $# -gt 0 ]; do
+while [ "$remaining" -gt 0 ]; do
+	remaining=$((remaining - 1))
 	case "$1" in
 	--profile)
 		shift
-		[ $# -gt 0 ] || { echo "webbrowser: --profile needs an argument" >&2; exit 2; }
+		[ "$remaining" -gt 0 ] || { echo "webbrowser: --profile needs an argument" >&2; exit 2; }
 		profile_override=$1
 		# Forward the flag *and* its value; dropping the flag would hand the
 		# browser a bare path it reads as a URL.
-		argv="$argv --profile '$1'"
+		remaining=$((remaining - 1))
+		set -- "$@" --profile "$1"
 		;;
 	--profile=*)
 		profile_override=${1#--profile=}
-		argv="$argv '$1'"
+		set -- "$@" "$1"
 		;;
 	--reset-theme)
 		reset_theme=1
@@ -73,7 +77,7 @@ while [ $# -gt 0 ]; do
 		exit 0
 		;;
 	*)
-		argv="$argv '$1'"
+		set -- "$@" "$1"
 		;;
 	esac
 	shift
@@ -238,21 +242,20 @@ seed_theme() {
 	# @import rather than a copy: the theme ships dozens of files under styles/,
 	# and a copy would go stale on every theme update. If the theme is removed the
 	# @import resolves to nothing and the browser starts unstyled, never broken.
-	if [ -f "$THEME_DIR/userChrome.css" ]; then
+	for sheet in userChrome.css userContent.css; do
+		[ -f "$THEME_DIR/$sheet" ] || continue
+		target=$chrome_dir/$sheet
+		[ ! -L "$target" ] || continue
+		if [ "$reset_theme" -eq 0 ] && [ -e "$target" ]; then
+			continue
+		fi
 		{
 			echo "/* Seeded by the $APPDIR_NAME launcher."
 			echo " * Re-seed with --reset-theme, or delete this file to opt out."
 			echo " */"
-			echo "@import url(\"file://$THEME_DIR/userChrome.css\");"
-		} > "$chrome_dir/userChrome.css"
-	fi
-
-	if [ -f "$THEME_DIR/userContent.css" ]; then
-		{
-			echo "/* Seeded by the $APPDIR_NAME launcher. */"
-			echo "@import url(\"file://$THEME_DIR/userContent.css\");"
-		} > "$chrome_dir/userContent.css"
-	fi
+			echo "@import url(\"file://$THEME_DIR/$sheet\");"
+		} > "$target" || return 1
+	done
 
 	printf '%s\n' "$SEED_VERSION" > "$stamp"
 }
@@ -261,11 +264,7 @@ if [ "$seed_theme" -eq 1 ] && resolve_profile 2>/dev/null; then
 	seed_theme "$resolved_profile" || true
 fi
 
-# The collected args were single-quoted above; eval restores them as separate
-# words while keeping arguments that contain spaces intact.
 if [ -n "$pass_profile" ]; then
-	eval "set -- --profile '$pass_profile' $argv"
-else
-	eval "set -- $argv"
+	set -- --profile "$pass_profile" "$@"
 fi
 exec "$MOZAPPDIR/firefox" "$@"

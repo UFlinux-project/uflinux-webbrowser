@@ -5,9 +5,9 @@ deliberately: a **policy** is forced and cannot be changed in the UI, a **pref**
 is a default the user may change, and a **patch** removes something that has
 neither.
 
-## `vendor-prefs.js` — 94 defaults
+## `vendor-prefs.js`
 
-Compiled into the binary, applied once on first run, and changeable afterwards.
+Installed in the browser defaults directory. Profile preferences take precedence.
 Grouped by what they are for:
 
 Every name in the file is checked against the pinned source tree by
@@ -47,7 +47,7 @@ personalisation), `browser.vpn_promo.enabled`, `sidebar.revamp`,
 `network.captive-portal-service.enabled`, `network.http.referer.*`,
 `media.autoplay.*` (2), `media.gmp.*`, `media.eme.*`, `media.av1.enabled`,
 `media.peerconnection.*`, `media.hardwaremediakeys.enabled` (2),
-`widget.dmabuf.force-enabled`, `gfx.webrender.all`, `dom.webnotifications.*`,
+`media.hardware-video-decoding.enabled`, `dom.webnotifications.*`,
 `identity.fxaccounts.*`, `browser.shell.*`, `browser.taskbar.*`,
 `browser.toolbars.*`, `browser.download.*`, `browser.safebrowsing.*` (2).
 `network.predictor.enabled` is gone from this Firefox; the equivalent is
@@ -70,9 +70,11 @@ requirement we do not ship fails the build instead of shipping as a defect.
 - `gnomeTheme.hideSingleTab = true` — one of the theme's own options, which are
   ordinary preferences guarded by `@media -moz-pref(...)` in its CSS. With one tab
   open the strip collapses instead of sitting as 100% chrome over a single page, and
-  the window's own title bar carries the page title. Upstream's rule collapses the
-  tab and the buttons beside it, so the `+` button goes with the strip: `Ctrl+T`
-  works, and the new-tab button can be moved into the toolbar by Customize Toolbar.
+  the window's own title bar carries the page title. The native New Tab button sits
+  beside Forward. Reload remains available through Ctrl+R, F5 and Customize Toolbar.
+  The launcher preserves existing profile stylesheets unless passed `--reset-theme`.
+- `sidebar.verticalTabs = false` keeps horizontal tabs by default. The sidebar
+  provides the optional vertical layout. Private windows have a purple accent.
 - `browser.uflinux.showFirefoxView = false` — hides the Firefox View button. This
   one is not a Firefox name and never was: 153 gates that button on nothing at all
   (it is a plain `removable="true"` toolbarbutton), and the pref that used to control
@@ -89,17 +91,17 @@ The first and second are names this Firefox has never heard of, which
 pass as real: chrome CSS matches `@media -moz-pref(...)` on an undefined name exactly
 as well as on a defined one, so the check would otherwise be blind to them.
 
-## `policies.json` — 29 enterprise policies
+## `policies.json`
 
 Deployed to the system `distribution/` directory, so they win over anything the
 user or a sync sets. `DisableTelemetry`, `DisableFirefoxStudies`,
 `DisableRemoteImprovements`, `UserMessaging`, `FirefoxSuggest`, `FirefoxHome`,
-`AIControls`, `GenerativeAI`, `TranslateEnabled`, `VisualSearchEnabled`,
+`AIControls`, `VisualSearchEnabled`,
 `DisablePocket`, `NetworkPrediction`, `DNSOverHTTPS`, `Preferences` (locked
 values), `PictureInPicture`, `NoDefaultBookmarks`, `DontCheckDefaultBrowser`,
 `DisableProfileImport`, `DisableFeedbackCommands`, `OverrideFirstRunPage`,
 `OverridePostUpdatePage`, `EnableTrackingProtection`, `HttpsOnlyMode`,
-`EncryptedMediaExtensions`, `OfferToSaveLogins`, `OfferToSaveLoginsDefault`,
+`EncryptedMediaExtensions`, `OfferToSaveLogins`,
 `DisableFormHistory`, `PromptForDownloadLocation`, `HardwareAcceleration`.
 
 There is no `ExtensionSettings` stanza, and that is a decision rather than an
@@ -125,6 +127,10 @@ Policies are used rather than prefs wherever the difference matters: a forced
 policy cannot be silently flipped by a Nimbus rollout delivered from Mozilla's
 servers, which is exactly the failure mode LibreWolf's "annoyances" list warns
 about.
+
+Startup uses Firefox Home (`about:home`), which shares the New Tab layout.
+`FirefoxHome.Highlights` disables Recent Activity on both pages by default.
+Users can still change their homepage or turn Recent Activity back on.
 
 ## `distribution.ini`
 
@@ -166,12 +172,10 @@ no pref service. The list now lives in exactly one place,
 `extensions/codec-filter/codecs.json`, with the content script's fallback derived
 from it and `make check-xpi` asserting the two agree.
 
-Two things about that add-on are known and carried rather than fixed, because each
-is one line and a rebuild of this recipe is two hours per architecture: the manifest
-declares `browserSettings`, which no shipped script references, and the installed
-native-messaging manifest still carries the template's `_comment`, which describes a
-path substitution that has already happened. Both belong to the next ESR point
-release, where CI runs over them anyway.
+Patch `0150-uflinux-new-tab` changes the default placement and migrates an
+existing Forward/Reload and tab strip/New Tab pair once. Firefox retains its
+normal graphics driver checks and software fallback. Use `scripts/check-decoder.sh`
+in a desktop session to log the decoder chosen for the bundled H.264 sample.
 
 The remaining eleven patches (`abseil-cpp.patch`, `fix-rust-target.patch`,
 `lfs64.patch`, `musl-no-linux-prctl.patch`, `rust-lto-thin.patch`,

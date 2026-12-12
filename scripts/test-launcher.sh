@@ -186,5 +186,27 @@ else
 	bad "--reset-theme left the edited seed in place"
 fi
 
+home=$work/custom
+profile="$home/O'Brien příklad"
+mkdir -p "$profile/chrome"
+for css in userContent.css userChrome.css; do
+	printf '%s\n' '/* custom */' >"$profile/chrome/$css"
+done
+url="https://example.org/O'Brien"
+run quotes "$home" --private-window --profile "$profile" "$url"
+printf '%s\n' --private-window --profile "$profile" "$url" >"$work/expected"
+if cmp -s "$work/expected" "$work/quotes.argv"; then
+	ok "preserves quoted URLs, spaces, Unicode and argument order"
+else
+	bad "changed the browser arguments"
+fi
+for css in userContent.css userChrome.css; do
+	if grep -q custom "$profile/chrome/$css"; then
+		ok "preserves existing $css without a seed stamp"
+	else
+		bad "overwrote $css"
+	fi
+done
+
 printf 'test-launcher: %d failure(s)\n' "$fail"
 [ "$fail" -eq 0 ]

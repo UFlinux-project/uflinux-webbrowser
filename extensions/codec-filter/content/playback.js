@@ -33,8 +33,7 @@
  * Acting once, and only once. Widening is one-shot per element and one-shot per
  * document, a reload is asked for at most once per element, and the background
  * keeps the per-tab guard, so a page that fails twice cannot reload itself in a
- * loop. With the mode set to strict or unrestricted this script installs nothing at
- * all, which keeps those two modes exactly the behaviour they had before.
+ * loop. Media listeners and timers are active only in adaptive mode.
  */
 (function () {
   "use strict";
@@ -65,10 +64,7 @@
   var BUFFER_AHEAD_S = 0.5;
   var MAX_ATTEMPTS = 3;
 
-  var MODE = window.__uflinuxCodecFilterMode;
-  if (MODE !== "adaptive") {
-    return;
-  }
+  var mode;
 
   var util = window.__uflinuxCodecFilterUtil;
   if (!util || typeof util.hiddenFamilies !== "function") {
@@ -137,6 +133,7 @@
       if (typeof family !== "string" || family.length === 0) {
         continue;
       }
+      if (window.__uflinuxCodecBlocked?.includes(family)) continue;
       if (Array.isArray(already) && already.indexOf(family) !== -1) {
         continue; // Already relaxed for this origin; asking again fixes nothing.
       }
@@ -172,6 +169,8 @@
       }
       var entry = cfg.relaxed[origin] && typeof cfg.relaxed[origin] === "object"
         ? cfg.relaxed[origin] : {};
+      cfg.version = 2;
+      cfg.relaxed = {};
       var have = Array.isArray(entry.families) ? entry.families.slice(0) : [];
       for (var i = 0; i < families.length; i++) {
         if (have.indexOf(families[i]) === -1) {
@@ -367,6 +366,7 @@
   // ------------------------------------------------------------------------ ticks
 
   function tick() {
+    if (mode !== "adaptive") return;
     ticks++;
     if (!containerChecked && ticks >= CONTAINER_CHECK_TICKS) {
       containerChecked = true;
@@ -430,13 +430,23 @@
     }
   }
 
-  for (var e = 0; e < EVENTS.length; e++) {
-    /* Capturing, because the media error event does not bubble and a document-level
-     * listener still has to see it. */
-    document.addEventListener(EVENTS[e], onMediaEvent, true);
+  function updateMode() {
+    mode = window.__uflinuxCodecFilterMode;
+    for (const event of EVENTS) {
+      if (mode === "adaptive") document.addEventListener(event, onMediaEvent, true);
+      else document.removeEventListener(event, onMediaEvent, true);
+    }
+    if (mode === "adaptive") {
+      ticks = 0;
+      containerChecked = false;
+      startTicking();
+    } else {
+      stopTicking();
+      tracked = [];
+    }
   }
-
-  startTicking();
+  window.addEventListener("uflinux-mode", updateMode);
+  updateMode();
 
   // --------------------------------------------------------------- introspection
 
@@ -445,7 +455,7 @@
   window.__uflinuxCodecFilterTick = tick;
   window.__uflinuxCodecFilterPlayback = {
     version: 1,
-    mode: MODE,
+    get mode() { return mode; },
     outcome: function () {
       return { trigger: lastOutcome.trigger, families: lastOutcome.families.slice(0) };
     },

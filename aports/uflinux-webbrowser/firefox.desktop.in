@@ -17,8 +17,14 @@
 
 [Desktop Entry]
 Name=Web Browser
+Name[cs]=Webový prohlížeč
+Name[de]=Webbrowser
 GenericName=Web Browser
+GenericName[cs]=Webový prohlížeč
+GenericName[de]=Webbrowser
 Comment=Browse the World Wide Web
+Comment[cs]=Procházet web
+Comment[de]=Im Internet surfen
 Keywords=Internet;WWW;Browser;Web;Explorer
 Exec=webbrowser %U
 TryExec=webbrowser
@@ -37,8 +43,12 @@ Actions=new-window;new-private-window;
 
 [Desktop Action new-window]
 Name=New Window
+Name[cs]=Nové okno
+Name[de]=Neues Fenster
 Exec=webbrowser --new-window %U
 
 [Desktop Action new-private-window]
 Name=New Private Window
+Name[cs]=Nové anonymní okno
+Name[de]=Neues privates Fenster
 Exec=webbrowser --private-window %U

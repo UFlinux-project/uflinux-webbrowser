@@ -35,6 +35,9 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <glob.h>
+#include <sys/stat.h>
+#include <sys/utsname.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -234,6 +237,7 @@ enum family {
 	FAM_VP9_0,
 	FAM_VP9_1,
 	FAM_VP9_2,
+	FAM_VP9_3,
 	FAM_AV1,
 	FAM_HEVC,
 	FAM_COUNT
@@ -245,6 +249,7 @@ static const char *const family_name[FAM_COUNT] = {
 	"vp9.0",
 	"vp9.1",
 	"vp9.2",
+	"vp9.3",
 	"av01",
 	"hevc"
 };
@@ -412,6 +417,7 @@ static const VAEntrypoint decode_entrypoints[] = {
 struct profile_probe {
 	VAProfile   profile;
 	enum family family;
+	int id; /* bitstream profile number */
 };
 
 /*
@@ -428,24 +434,74 @@ struct profile_probe {
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
 static const struct profile_probe profile_probes[] = {
-	{ VAProfileH264Baseline,            FAM_H264  },
-	{ VAProfileH264Main,                FAM_H264  },
-	{ VAProfileH264High,                FAM_H264  },
-	{ VAProfileH264ConstrainedBaseline, FAM_H264  },
-	{ VAProfileH264High10,              FAM_H264  },
-	{ VAProfileVP8Version0_3,           FAM_VP8   },
-	{ VAProfileVP9Profile0,             FAM_VP9_0 },
-	{ VAProfileVP9Profile1,             FAM_VP9_1 },
-	{ VAProfileVP9Profile2,             FAM_VP9_2 },
-	{ VAProfileVP9Profile3,             FAM_VP9_2 },
-	{ VAProfileAV1Profile0,             FAM_AV1   },
-	{ VAProfileAV1Profile1,             FAM_AV1   },
-	{ VAProfileHEVCMain,                FAM_HEVC  },
-	{ VAProfileHEVCMain10,              FAM_HEVC  },
-	{ VAProfileHEVCMain12,              FAM_HEVC  },
-	{ VAProfileHEVCMain422_10,          FAM_HEVC  },
-	{ VAProfileHEVCMain444,             FAM_HEVC  },
+	{ VAProfileH264Baseline,            FAM_H264,   66 },
+	{ VAProfileH264Main,                FAM_H264,   77 },
+	{ VAProfileH264High,                FAM_H264,   100 },
+	{ VAProfileH264ConstrainedBaseline, FAM_H264,   66 },
+	{ VAProfileH264High10,              FAM_H264,   110 },
+	{ VAProfileH264High422,             FAM_H264,   122 },
+	{ VAProfileVP8Version0_3,           FAM_VP8,    0 },
+	{ VAProfileVP9Profile0,             FAM_VP9_0,  0 },
+	{ VAProfileVP9Profile1,             FAM_VP9_1,  1 },
+	{ VAProfileVP9Profile2,             FAM_VP9_2,  2 },
+	{ VAProfileVP9Profile3,             FAM_VP9_3,  3 },
+	{ VAProfileAV1Profile0,             FAM_AV1,    0 },
+	{ VAProfileAV1Profile1,             FAM_AV1,    1 },
+	{ VAProfileAV1Profile2,             FAM_AV1,    2 },
+	{ VAProfileHEVCMain,                FAM_HEVC,   1 },
+	{ VAProfileHEVCMain10,              FAM_HEVC,   2 },
+	{ VAProfileHEVCMain12,              FAM_HEVC,   4 },
+	{ VAProfileHEVCMain422_10,          FAM_HEVC,   4 },
+	{ VAProfileHEVCMain444,             FAM_HEVC,   4 },
 };
+
+/* Unknown limits stay zero. Query decode attributes for each actual profile,
+ * never combine the width of one decoder with the height of another. */
+static void add_profile(Buf *out, VADisplay display, const struct profile_probe *p)
+{
+	VAConfigAttrib attr[] = {
+		{ .type = VAConfigAttribMaxPictureWidth },
+		{ .type = VAConfigAttribMaxPictureHeight },
+		{ .type = VAConfigAttribRTFormat }
+	};
+	unsigned int depths = 0;
+	for (size_t i = 0; i < 3; i++) {
+		if (vaGetConfigAttributes(display, p->profile, VAEntrypointVLD,
+					  &attr[i], 1) != VA_STATUS_SUCCESS ||
+		    attr[i].value == VA_ATTRIB_NOT_SUPPORTED)
+			attr[i].value = 0;
+	}
+	/* Some older drivers expose the limits only on a decode surface. */
+	VAConfigID config;
+	if ((!attr[0].value || !attr[1].value) &&
+	    vaCreateConfig(display, p->profile, VAEntrypointVLD, NULL, 0,
+			   &config) == VA_STATUS_SUCCESS) {
+		VASurfaceAttrib surfaces[128];
+		unsigned int n = sizeof surfaces / sizeof surfaces[0];
+		if (vaQuerySurfaceAttributes(display, config, surfaces, &n) == VA_STATUS_SUCCESS) {
+			for (unsigned int i = 0; i < n; i++) {
+				if (surfaces[i].value.type != VAGenericValueTypeInteger ||
+				    surfaces[i].value.value.i <= 0)
+					continue;
+				if (surfaces[i].type == VASurfaceAttribMaxWidth && !attr[0].value)
+					attr[0].value = surfaces[i].value.value.i;
+				if (surfaces[i].type == VASurfaceAttribMaxHeight && !attr[1].value)
+					attr[1].value = surfaces[i].value.value.i;
+			}
+		}
+		vaDestroyConfig(display, config);
+	}
+	unsigned int fmt = attr[2].value;
+	if (fmt & (VA_RT_FORMAT_YUV420 | VA_RT_FORMAT_YUV422 | VA_RT_FORMAT_YUV444))
+		depths |= 1u << 8;
+	if (fmt & (VA_RT_FORMAT_YUV420_10 | VA_RT_FORMAT_YUV422_10 | VA_RT_FORMAT_YUV444_10))
+		depths |= 1u << 10;
+	if (fmt & (VA_RT_FORMAT_YUV420_12 | VA_RT_FORMAT_YUV422_12 | VA_RT_FORMAT_YUV444_12))
+		depths |= 1u << 12;
+	buf_addf(out, "%s{\"family\":\"%s\",\"id\":%d,\"width\":%u,\"height\":%u,\"depths\":%u}",
+		 out->len ? "," : "", family_name[p->family], p->id,
+		 attr[0].value, attr[1].value, depths);
+}
 
 /* libva prints driver complaints to stderr. That cannot corrupt the JSON (which
  * goes to stdout) but it is noise in a user's terminal, so route it away. */
@@ -486,6 +542,7 @@ static int probe_vaapi_device(const char *node, const char *driver_hint,
 			      const char *pci, unsigned int *found, DevList *devices)
 {
 	VADisplay display;
+	Buf limits = {0};
 	VADisplay initialised = NULL;
 	int major = 0, minor = 0;
 	int max_profiles;
@@ -557,6 +614,7 @@ static int probe_vaapi_device(const char *node, const char *driver_hint,
 		for (k = 0; k < num_entrypoints; k++) {
 			if (entrypoint_is_decode(entrypoints[k])) {
 				local |= 1u << (unsigned)profile_probes[i].family;
+				add_profile(&limits, display, &profile_probes[i]);
 				break;
 			}
 		}
@@ -580,6 +638,8 @@ static int probe_vaapi_device(const char *node, const char *driver_hint,
 		buf_addf(&out_buf, "      \"pci\": ");
 		buf_add_json_string(&out_buf, pci != NULL ? pci : "");
 		buf_addf(&out_buf, ",\n      \"libva\": \"%d.%d\",\n", major, minor);
+		buf_addf(&out_buf, "      \"profiles\": [%s],\n",
+			 limits.data && !limits.oom ? limits.data : "");
 		if (local != 0) {
 			buf_addf(&out_buf, "      \"codecs\": {\n");
 			emit_codec_map(&out_buf, local, VIA_VAAPI);
@@ -597,6 +657,7 @@ static int probe_vaapi_device(const char *node, const char *driver_hint,
 	*found |= local;
 
 out:
+	free(limits.data);
 	free(profiles);
 	free(entrypoints);
 	if (initialised != NULL)
@@ -703,12 +764,38 @@ static unsigned int effective_caps(const struct v4l2_capability *cap)
 	return cap->capabilities;
 }
 
+/* Keep width/height pairs together. Missing frame size data means unknown.
+ * V4L2 fourcc values do not encode the VA bitstream profile or bit depth. */
+static void add_frame_sizes(int fd, uint32_t fourcc, enum family family, Buf *sizes)
+{
+	struct v4l2_frmsizeenum size = { .pixel_format = fourcc };
+	for (unsigned int i = 0; i < 128; i++) {
+		unsigned int w, h;
+		size.index = i;
+		if (ioctl(fd, VIDIOC_ENUM_FRAMESIZES, &size) < 0) {
+			if (i > 0)
+				return;
+			w = h = 0;
+		} else if (size.type == V4L2_FRMSIZE_TYPE_DISCRETE) {
+			w = size.discrete.width;
+			h = size.discrete.height;
+		} else {
+			w = size.stepwise.max_width;
+			h = size.stepwise.max_height;
+		}
+		buf_addf(sizes, "%s{\"family\":\"%s\",\"width\":%u,\"height\":%u}",
+			 sizes->len ? "," : "", family_name[family], w, h);
+		if (size.type != V4L2_FRMSIZE_TYPE_DISCRETE)
+			break;
+	}
+}
+
 /*
  * One VIDIOC_ENUM_FMT walk of a single output queue, OR-ing the families it names
  * into `*local`. Stops at the first failure, which is how the UAPI ends the list.
  */
 static void enumerate_coded_formats(int fd, enum v4l2_buf_type type,
-				    unsigned int *local)
+				    unsigned int *local, Buf *sizes)
 {
 	struct v4l2_fmtdesc fmt;
 	unsigned int index;
@@ -727,8 +814,11 @@ static void enumerate_coded_formats(int fd, enum v4l2_buf_type type,
 			continue;
 
 		for (p = 0; p < sizeof(fourcc_probes) / sizeof(fourcc_probes[0]); p++) {
-			if (fmt.pixelformat == fourcc_probes[p].fourcc)
-				*local |= 1u << (unsigned)fourcc_probes[p].family;
+			if (fmt.pixelformat == fourcc_probes[p].fourcc) {
+				enum family family = fourcc_probes[p].family;
+				*local |= 1u << (unsigned)family;
+				add_frame_sizes(fd, fmt.pixelformat, family, sizes);
+			}
 		}
 	}
 }
@@ -748,6 +838,7 @@ static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devic
 	enum v4l2_buf_type preferred;
 	enum v4l2_buf_type other;
 	int is_m2m = 0;
+	Buf sizes = {0};
 	int fd = open(node, O_RDWR | O_CLOEXEC);
 
 	if (fd < 0) {
@@ -769,7 +860,7 @@ static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devic
 		? V4L2_BUF_TYPE_VIDEO_OUTPUT
 		: V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
 
-	enumerate_coded_formats(fd, preferred, &local);
+	enumerate_coded_formats(fd, preferred, &local, &sizes);
 	if (local == 0) {
 		/*
 		 * Nothing on the queue the capability bits pointed at, so try the other
@@ -779,7 +870,7 @@ static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devic
 		 * queues, so on a decoder they only ever name coded formats, and on an
 		 * encoder both name raw ones.
 		 */
-		enumerate_coded_formats(fd, other, &local);
+		enumerate_coded_formats(fd, other, &local, &sizes);
 	}
 
 	{
@@ -796,6 +887,8 @@ static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devic
 		buf_add_json_string(&out_buf, (const char *)cap.driver);
 		buf_addf(&out_buf, ",\n      \"bus\": \"platform\",\n");
 		buf_addf(&out_buf, "      \"pci\": \"\",\n");
+		buf_addf(&out_buf, "      \"profiles\": [%s],\n",
+			 sizes.data && !sizes.oom ? sizes.data : "");
 		if (local != 0) {
 			buf_addf(&out_buf, "      \"codecs\": {\n");
 			emit_codec_map(&out_buf, local, VIA_V4L2);
@@ -813,6 +906,7 @@ static int probe_v4l2_node(const char *node, unsigned int *found, DevList *devic
 	*found |= local;
 
 out:
+	free(sizes.data);
 	close(fd);
 	return is_m2m;
 }
@@ -912,6 +1006,61 @@ static void probe_v4l2_devices(unsigned int *mask, DevList *devices)
 	closedir(dir);
 }
 
+/* Private cache key only. Include device identity and access, kernel and
+ * driver files so changes invalidate a previously successful short-lived scan. */
+static char fingerprint[17];
+
+static void mix(uint64_t *hash, const char *value)
+{
+	while (value && *value)
+		*hash = (*hash ^ (unsigned char)*value++) * UINT64_C(1099511628211);
+}
+
+static void fingerprint_devices(void)
+{
+	uint64_t hash = UINT64_C(14695981039346656037);
+	struct utsname uts;
+	const char *patterns[] = {
+		"/dev/dri/renderD*", "/dev/video[0-9]*", "/sys/class/drm/renderD*/device",
+		"/sys/class/video4linux/video*/device", "/usr/lib/libva*.so.*",
+		"/proc/self/exe"
+	};
+	if (uname(&uts) == 0)
+		mix(&hash, uts.release);
+	mix(&hash, getenv("LIBVA_DRIVER_NAME"));
+	mix(&hash, getenv("LIBVA_DRIVERS_PATH"));
+	const int count = sizeof patterns / sizeof patterns[0];
+	for (int i = 0; i < count + num_drivers; i++) {
+		glob_t paths = {0};
+		const char *pattern = i < count ? patterns[i] : drivers[i - count].path;
+		if (glob(pattern, 0, NULL, &paths) == 0) {
+			for (size_t j = 0; j < paths.gl_pathc; j++) {
+				const char *path = paths.gl_pathv[j];
+				struct stat st;
+				char buf[512];
+				mix(&hash, path);
+				if (stat(path, &st) == 0) {
+					snprintf(buf, sizeof buf, "%llu:%lld:%ld:%lld:%d",
+						(unsigned long long)st.st_ino, (long long)st.st_mtime,
+						st.st_mtim.tv_nsec, (long long)st.st_size, access(path, R_OK | W_OK));
+					mix(&hash, buf);
+				}
+				if (strncmp(path, "/sys/", 5) == 0) {
+					snprintf(buf, sizeof buf, "%s/uevent", path);
+					FILE *f = fopen(buf, "r");
+					if (f) {
+						while (fgets(buf, sizeof buf, f))
+							mix(&hash, buf);
+						fclose(f);
+					}
+				}
+			}
+		}
+		globfree(&paths);
+	}
+	snprintf(fingerprint, sizeof fingerprint, "%016llx", (unsigned long long)hash);
+}
+
 /* ------------------------------------------------------------------ JSON out */
 
 static char *build_json(DevList *devices, unsigned int mask, const char *error)
@@ -923,8 +1072,7 @@ static char *build_json(DevList *devices, unsigned int mask, const char *error)
 	buf_init(&doc);
 	buf_addf(&doc, "{\n  \"devices\": [\n");
 	for (i = 0; i < devices->n; i++)
-		buf_addf(&doc, "%s%s", first ? "" : ",\n", devices->items[i]);
-	first = 1;
+		buf_addf(&doc, "%s%s", i == 0 ? "" : ",\n", devices->items[i]);
 	buf_addf(&doc, "\n  ],\n  \"codecs\": {");
 
 	for (i = 0; i < (size_t)FAM_COUNT; i++) {
@@ -935,6 +1083,7 @@ static char *build_json(DevList *devices, unsigned int mask, const char *error)
 	}
 	buf_addf(&doc, "%s  },\n", first ? "" : "\n");
 
+	buf_addf(&doc, "  \"fingerprint\": \"%s\",\n", fingerprint);
 	buf_addf(&doc, "  \"probed_at\": %lld", (long long)time(NULL));
 	if (error != NULL) {
 		buf_addf(&doc, ",\n  \"error\": ");
@@ -956,7 +1105,7 @@ static char *build_json(DevList *devices, unsigned int mask, const char *error)
 	return doc.data;
 }
 
-static char *probe_all(void)
+static char *probe_all(const char *request)
 {
 	DevList devices;
 	unsigned int mask = 0;
@@ -965,6 +1114,11 @@ static char *probe_all(void)
 	devlist_init(&devices);
 
 	collect_drivers();
+	fingerprint_devices();
+	char match[32];
+	snprintf(match, sizeof match, "\"cache:%s\"", fingerprint);
+	if (request && strcmp(request, match) == 0)
+		return strdup("{\"unchanged\":true}");
 	probe_drm_devices(&mask, &devices);
 	probe_v4l2_devices(&mask, &devices);
 
@@ -1047,8 +1201,8 @@ static const char *const k_fallback_json =
 
 /*
  * Native messaging: a 4-byte little-endian length, then that many bytes of
- * UTF-8 JSON. The request body is ignored - there is only one request,
- * {"probe": true} - but it must still be consumed.
+ * UTF-8 JSON. A matching "cache:<fingerprint>" skips driver initialization.
+ * All other requests, including manual detection, run the full probe.
  */
 static int native_run(void)
 {
@@ -1062,22 +1216,15 @@ static int native_run(void)
 
 	len = (uint32_t)header[0] | ((uint32_t)header[1] << 8) |
 	      ((uint32_t)header[2] << 16) | ((uint32_t)header[3] << 24);
-	if (len > MAX_MESSAGE)
-		len = MAX_MESSAGE; /* never trust the peer */
-
-	if (len > 0) {
-		char *skip = calloc(1, (size_t)len + 1);
-
-		if (skip == NULL)
-			return 0;
-		if (read_exact(STDIN_FILENO, skip, len) < 0) {
-			free(skip);
-			return 0;
-		}
-		free(skip);
+	if (!len || len > MAX_MESSAGE)
+		return 0;
+	char *request = calloc(1, (size_t)len + 1);
+	if (!request || read_exact(STDIN_FILENO, request, len) <= 0) {
+		free(request);
+		return 0;
 	}
-
-	doc = probe_all();
+	doc = probe_all(request);
+	free(request);
 	if (doc == NULL)
 		doc = strdup(k_fallback_json);
 	if (doc == NULL)
@@ -1117,7 +1264,7 @@ int main(int argc, char **argv)
 	 * document is always printed and the exit status is always 0, so the
 	 * test is "it produced parseable JSON", not "it found a decoder".
 	 */
-	doc = probe_all();
+	doc = probe_all(NULL);
 	if (doc == NULL)
 		fputs(k_fallback_json, stdout);
 	else {

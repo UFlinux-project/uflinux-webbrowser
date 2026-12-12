@@ -35,3 +35,13 @@
     display: none !important;
   }
 }
+
+/* Keep private windows distinguishable when the one-tab strip is hidden. */
+:root[privatebrowsingmode="temporary"] #nav-bar {
+  box-shadow: inset 0 -3px #a970ed !important;
+}
+
+/* Use the theme's compact plus in the navigation toolbar as well. */
+#nav-bar #new-tab-button {
+  list-style-image: var(--gnome-icon-list-add-symbolic, url("chrome://browser/skin/new-tab.svg")) !important;
+}

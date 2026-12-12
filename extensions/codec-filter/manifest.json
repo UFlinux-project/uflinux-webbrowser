@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "UFLinux Codec Filter",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Exposes only the video codecs this machine can decode in hardware (VAAPI / V4L2 mem2m) to web pages, so players fall back to a supported format instead of stalling on an unsupported one, and gives a codec back when a page proves it cannot play with the filtered list.",
   "browser_specific_settings": {
     "gecko": {
@@ -13,11 +13,12 @@
     "<all_urls>",
     "nativeMessaging",
     "storage",
-    "browserSettings",
-    "webRequest"
+    "menus",
+    "activeTab",
+    "clipboardWrite"
   ],
   "background": {
-    "scripts": ["background.js"]
+    "scripts": ["strings.js", "background.js"]
   },
   "content_scripts": [
     {

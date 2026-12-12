@@ -5,8 +5,7 @@
  *   1. Ask the native host what this machine can decode in hardware.
  *   2. Combine that with the user's per-family overrides and the bundled
  *      catalogue (codecs.json) into an "effective allow-list".
- *   3. Mirror that list into every tab's localStorage under LOCAL_KEY, where the
- *      MAIN-world bootstrap script can read it synchronously.
+ *   3. Send each connected frame its own effective rules on change.
  *   4. Keep the software fallbacks: when a page reports that it could not play
  *      something with that list and the codec it wanted is one Firefox itself
  *      claims to decode, give it back for that origin and say so.
@@ -33,7 +32,6 @@ var HOST = "uflinux_codec_filter_host";
 // SNAPSHOT (below) the allow-list's head start on the next session.
 var PREFS = "prefs";
 var PROBE_CACHE = "probeCache";
-var LOCAL_KEY = "uflinux.codecfilter.allow";
 /* The last good probe answer, kept across restarts. Its only job is to make the
  * *second* cold start as good as the first: until the host answers this session,
  * the allow-list is computed from this instead of from the bundled defaults, so a
@@ -47,8 +45,7 @@ var SNAPSHOT_MAX_AGE_S = 86400;
  * codec Firefox itself said it could decode. Keyed by origin rather than global on
  * purpose: "youtube.com needs software AV1" is a fact about youtube.com, and a
  * fallback that applied everywhere is a filter that has quietly stopped being one.
- * It travels to the pages inside the same localStorage payload as the allow-list,
- * because that is the one channel a document_start script can read synchronously.
+ * Only configFor(origin) leaves the extension. Never send the full map.
  */
 var RELAX = "relax";
 var RELAX_MAX_AGE_S = 1209600; // two weeks: long enough to stop paying for the same failure every session
@@ -104,6 +101,9 @@ var cataloguePromise = null;
 /* origin -> {families, reason, at, until, attempts}. The software fallbacks this
  * machine has earned; see RELAX above for why it is per-origin. */
 var relaxations = {};
+var sites = {};
+var frames = new Map();
+var ready = false;
 
 /* What the allow-list is currently computed from: this session's probe reply, or a
  * snapshot from the last one. Also the "we already have hardware data" test, which
@@ -191,12 +191,19 @@ function withTimeout(promise, ms) {
   });
 }
 
-function probeHost() {
-  return withTimeout(browser.runtime.sendNativeMessage(HOST, { probe: true }), PROBE_TIMEOUT_MS)
-    .then(function (reply) {
+function probeHost(snapshot) {
+  const request = snapshot?.fingerprint ? "cache:" + snapshot.fingerprint : { probe: true };
+  return withTimeout(browser.runtime.sendNativeMessage(HOST, request), PROBE_TIMEOUT_MS)
+    .then(async function (reply) {
+      if (snapshot?.fingerprint && reply?.unchanged === true) return snapshot;
+      if (probeData && reply?.fingerprint && reply.fingerprint !== probeData.fingerprint) {
+        probeData = null;
+        await dropSnapshot();
+      }
       if (!reply || typeof reply !== "object" || !reply.codecs) {
         throw new Error("native host returned an unusable reply");
       }
+      log("native messaging reply received");
       if (reply.error) {
         throw new Error("native host: " + reply.error);
       }
@@ -258,12 +265,14 @@ function knownFamilies(catalogue) {
   if (names.length) {
     return names;
   }
-  return ["h264", "vp8", "vp9.0", "vp9.1", "vp9.2", "av01", "hevc", "theora"];
+  return ["h264", "vp8", "vp9.0", "vp9.1", "vp9.2", "vp9.3", "av01", "hevc", "theora"];
 }
 
 function originOf(url) {
-  var match = /^(?:https?|wss?|file|moz-extension):\/\/[^\/]*/i.exec(String(url || ""));
-  return match ? match[0] : "";
+  try {
+    const parsed = new URL(url);
+    return ["http:", "https:"].includes(parsed.protocol) ? parsed.origin : "";
+  } catch { return ""; }
 }
 
 function normaliseRelaxations(stored, catalogue) {
@@ -313,7 +322,7 @@ function liveRelaxations() {
   var out = {};
   var dirty = false;
   for (var origin in relaxations) {
-    if (!Object.prototype.hasOwnProperty.call(relaxations, origin)) {
+    if (!configFor(origin).relaxed[origin]) {
       continue;
     }
     if (relaxations[origin].until > now) {
@@ -357,7 +366,7 @@ function recordRelaxation(origin, families, reason) {
   var list = Array.isArray(families) ? families : [];
   for (var i = 0; i < list.length; i++) {
     var family = list[i];
-    if (typeof family !== "string" || known.indexOf(family) === -1) {
+    if (prefs.overrides[family] === false || typeof family !== "string" || known.indexOf(family) === -1) {
       continue;
     }
     if (entry.families.indexOf(family) === -1) {
@@ -394,13 +403,13 @@ function clearRelaxations() {
  * also the only part of this feature a user can notice, so it is allowed exactly once
  * per tab per origin and only where a fallback was actually recorded. */
 function requestReload(tabId, origin) {
-  if (prefs.mode !== "adaptive") {
+  if (modeFor(origin) !== "adaptive") {
     return { reloaded: false, ignored: "mode" };
   }
   if (typeof tabId !== "number" || !origin) {
     return { reloaded: false, ignored: "no tab" };
   }
-  if (!Object.prototype.hasOwnProperty.call(relaxations, origin)) {
+  if (!configFor(origin).relaxed[origin]) {
     return { reloaded: false, ignored: "no fallback for this site" };
   }
   var key = tabId + "|" + origin;
@@ -429,8 +438,8 @@ function updateBadge() {
   if (!browser.browserAction || typeof browser.browserAction.setBadgeText !== "function") {
     return;
   }
-  var on = prefs.mode === "adaptive" &&
-    Object.keys(liveRelaxations()).length > 0;
+  const on = Object.entries(liveRelaxations()).some(([origin, entry]) =>
+    modeFor(origin) === "adaptive" && entry.families.some(f => prefs.overrides[f] !== false));
   try {
     browser.browserAction.setBadgeText({ text: on ? "SW" : "" });
     if (on && typeof browser.browserAction.setBadgeBackgroundColor === "function") {
@@ -465,7 +474,7 @@ function usableSnapshot(stored) {
   if (!Array.isArray(stored.devices)) {
     return null;
   }
-  return { devices: stored.devices, codecs: stored.codecs, probed_at: at };
+  return stored;
 }
 
 /*
@@ -515,7 +524,8 @@ function applyProbeResult(result, source, keepError) {
     if (!catalogue) {
       // No catalogue: fall back to the built-in minimum so pages still work.
       state.source = "none";
-      state.allow = state.allowAll ? null : ALWAYS_OK_FALLBACK.concat(["h264", "vp9.0", "vp9.2"]);
+      state.allow = state.allowAll ? null : ALWAYS_OK_FALLBACK.concat(["h264", "vp9.0", "vp9.2"])
+        .filter(f => prefs.overrides[f] !== false);
       state.families = [];
       state.devices = result && Array.isArray(result.devices) ? result.devices : [];
       state.codecs = result && result.codecs ? result.codecs : {};
@@ -541,31 +551,26 @@ function applyProbeResult(result, source, keepError) {
  *
  * With "allow all codecs" on, nothing is filtered at all, so asking the kernel what
  * it can decode buys nothing until the option is turned off again - and turning it
- * off starts the probe then (see onPrefsChanged). And if this build exposes neither
- * the tabs nor the webRequest API, the allow-list cannot reach a document, so the
- * answer could not be acted on either way.
+ * off starts the probe then. A filtered site override still needs hardware data.
  */
 function probeSkipReason() {
-  if (prefs.allowAll) {
+  if (prefs.allowAll && !Object.values(sites).some(m => m !== "unrestricted")) {
     return "all codecs are allowed, so nothing is filtered";
-  }
-  if (typeof browser.tabs === "undefined" && typeof browser.webRequest === "undefined") {
-    return "this build cannot hand a codec list to a page";
   }
   return null;
 }
 
-function startProbe() {
+function startProbe(snapshot) {
   if (probeInFlight) {
     return probeInFlight;
   }
-  probeInFlight = probeHost().then(
+  probeInFlight = probeHost(snapshot).then(
     function (reply) {
       probeInFlight = null;
       probeFailed = false;
       probeData = reply;
       phase("probe answered", (reply.devices || []).length + " device(s)");
-      return applyProbeResult(reply, "native").then(function () {
+      return applyProbeResult(reply, reply === snapshot ? "snapshot" : "native").then(function () {
         return persistSnapshot(reply);
       });
     },
@@ -594,6 +599,7 @@ function startProbe() {
 function persistSnapshot(reply) {
   return browser.storage.local.set(makeEntry(SNAPSHOT, {
     probed_at: reply.probed_at || nowSeconds(),
+    fingerprint: reply.fingerprint || "",
     devices: reply.devices || [],
     codecs: reply.codecs || {}
   })).catch(function (err) {
@@ -602,7 +608,6 @@ function persistSnapshot(reply) {
 }
 
 function dropSnapshot() {
-  probeData = null;
   return browser.storage.local.remove(SNAPSHOT).catch(function () {
     return null;
   });
@@ -611,8 +616,9 @@ function dropSnapshot() {
 // ------------------------------------------------------------------ persistence
 
 function publishToLocal() {
-  var payload = currentPayload();
+  ready = true;
   updateBadge();
+  frames.forEach(sendConfig);
   return browser.storage.local.set(makeEntry(PROBE_CACHE, {
     at: state.probedAt,
     source: state.source,
@@ -622,10 +628,8 @@ function publishToLocal() {
     allow: state.allow,
     allowAll: state.allowAll,
     mode: state.mode,
-    relaxed: payload.relaxed
-  })).then(function () {
-    return writeLocalToAllTabs(payload);
-  });
+    relaxed: liveRelaxations()
+  })).catch(err => log("probe cache write failed", err.message));
 }
 
 function makeEntry(key, value) {
@@ -634,69 +638,57 @@ function makeEntry(key, value) {
   return entry;
 }
 
-// ------------------------------------------------------------- localStorage IO
-
-/*
- * Firefox has no `world` option for tabs.executeScript, so this runs in the
- * extension's isolated world. That is fine: localStorage is per-origin, not
- * per-world, so the write is visible to content/bootstrap.js in the page's main
- * world. One self-contained statement, no identifiers to collide with.
- */
-function localStorageCode(payload) {
-  return "try{localStorage.setItem(" + JSON.stringify(LOCAL_KEY) + "," +
-    JSON.stringify(JSON.stringify(payload)) + ");}catch(e){}void 0;";
+// Each connection belongs to exactly one document. Never give a page the
+// exception database, even transiently in an injected script or a subframe.
+function modeFor(origin) {
+  return sites[origin] || prefs.mode;
 }
 
-function writeLocalToTab(tabId) {
-  return browser.tabs.executeScript(tabId, {
-    code: localStorageCode(currentPayload()),
-    runAt: "document_start",
-    allFrames: true
-  }).catch(function (err) {
-    log("localStorage write skipped for tab", tabId, err && err.message);
-  });
-}
-
-function currentPayload() {
-  /* Strict mode sends an empty relaxation map rather than a filtered one: a stored
-   * fallback the user has just switched off must not keep reaching pages, and one
-   * decision point here is what keeps `mode` and `relaxed` from ever disagreeing
-   * inside a single payload. */
-  return {
-    allow: state.allow,
-    allowAll: state.allowAll,
-    mode: state.mode,
-    probedAt: state.probedAt,
-    source: state.source,
-    relaxed: state.mode === "adaptive" ? liveRelaxations() : {}
-  };
-}
-
-function writeLocalToAllTabs(payload) {
-  if (typeof browser.tabs === "undefined" || !browser.tabs.query) {
-    return Promise.resolve();
+function configFor(origin) {
+  const mode = modeFor(origin);
+  const allow = mode === "unrestricted" ? null :
+    (state.allow || computeEffective({ families: state.families }, probeData, prefs));
+  const blocked = Object.keys(prefs.overrides).filter(f => prefs.overrides[f] === false);
+  const entry = mode === "adaptive" && relaxations[origin];
+  const relaxed = {};
+  if (entry && entry.until > nowSeconds()) {
+    const families = entry.families.filter(f => !blocked.includes(f));
+    if (families.length) relaxed[origin] = { families, until: entry.until };
   }
-  var code = localStorageCode(payload || currentPayload());
-  return browser.tabs.query({}).then(function (tabs) {
-    var writes = [];
-    for (var i = 0; i < tabs.length; i++) {
-      var tab = tabs[i];
-      if (typeof tab.id !== "number") {
-        continue;
-      }
-      writes.push(browser.tabs.executeScript(tab.id, {
-        code: code,
-        runAt: "document_start",
-        allFrames: true
-      }).catch(function (err) {
-        log("localStorage write skipped for tab", tab.id, err && err.message);
-      }));
+  // Do not constrain a family when another backend can decode it but
+  // cannot describe its limits (e.g. V4L2 without VA profile metadata).
+  const limits = {};
+  for (const device of state.devices) {
+    for (const profile of device.profiles || []) {
+      const f = profile.family;
+      if (prefs.overrides[f] !== undefined || !allow?.includes(f) ||
+          state.devices.some(d => d.codecs?.[f] && !d.profiles?.length)) continue;
+      (limits[f] ||= []).push(profile);
     }
-    return Promise.all(writes);
-  }, function () {
-    return null;
-  });
+  }
+  return { version: 2, allow, allowAll: allow === null, blocked, relaxed, mode, limits };
 }
+
+function sendConfig(frame) {
+  if (!ready) return;
+  const config = configFor(frame.origin);
+  const key = JSON.stringify(config);
+  if (frame.last === key) return;
+  try {
+    frame.port.postMessage(config);
+    frame.last = key;
+  } catch { frames.delete(frame.port); }
+}
+
+browser.runtime.onConnect.addListener(port => {
+  if (port.name !== "codec-config") return;
+  const origin = originOf(port.sender.url);
+  if (!origin) return;
+  const frame = { port, origin };
+  frames.set(port, frame);
+  port.onDisconnect.addListener(() => frames.delete(port));
+  sendConfig(frame);
+});
 
 // ---------------------------------------------------------------------- startup
 
@@ -715,12 +707,13 @@ function writeLocalToAllTabs(payload) {
 function startup() {
   phase("worker started");
   return Promise.all([
-    browser.storage.local.get([PREFS, SNAPSHOT, RELAX]),
+    browser.storage.local.get([PREFS, SNAPSHOT, RELAX, "sites"]),
     getCatalogue()
   ]).then(
     function (results) {
       var stored = results[0] || {};
       prefs = normalisePrefs(stored[PREFS]);
+      sites = stored.sites || {};
       /* Before the first allow-list is published: a page that loads in the first
        * second of a session has to be filtered with the fallbacks it has already
        * earned, or every session starts by paying for the same failure again. */
@@ -731,7 +724,7 @@ function startup() {
        * the session is filtered with yesterday's knowledge rather than with the
        * bundled defaults, and that has to happen before any page can ask. */
       var snapshot = usableSnapshot(stored[SNAPSHOT]);
-      if (snapshot) {
+      if (snapshot && !probeSkipReason()) {
         probeData = snapshot;
         return applyProbeResult(snapshot, "snapshot", false).then(function () {
           phase("allow-list published", "from the previous session's probe");
@@ -750,7 +743,7 @@ function startup() {
         phase("probe skipped", reason);
       });
     }
-    return startProbe().then(function () {
+    return startProbe(probeData).then(function () {
       phase("probe settled");
     });
   }, function (err) {
@@ -765,7 +758,12 @@ function startup() {
  * possible. Called when the options page saves: switching "allow all" off means the
  * machine now has to be asked, and switching an override needs no probe at all. */
 function refreshAfterPrefsChange() {
-  var mustProbe = probeSkipReason() === null && probeData === null && probeInFlight === null;
+  const skip = probeSkipReason();
+  if (skip && !probeData) {
+    state.error = skip;
+    return applyProbeResult(null, "skipped", true);
+  }
+  var mustProbe = !skip && probeData === null && probeInFlight === null;
   var source;
   if (!probeData) {
     source = "bundled";
@@ -788,7 +786,18 @@ function refreshAfterPrefsChange() {
 function onMessage(message, sender) {
   var type = message && message.type;
 
+  if (type === "site-mode") {
+    const origin = originOf(message.origin);
+    if (!origin || (message.mode && !MODES.includes(message.mode))) {
+      return Promise.resolve({ ok: false });
+    }
+    if (message.mode) sites[origin] = message.mode;
+    else delete sites[origin];
+    return browser.storage.local.set({ sites }).then(refreshAfterPrefsChange)
+      .then(() => ({ ok: true }));
+  }
   if (type === "get-state") {
+    const origin = originOf(message.origin);
     return Promise.resolve({
       ok: true,
       state: {
@@ -802,6 +811,9 @@ function onMessage(message, sender) {
         codecs: state.codecs || {},
         families: state.families,
         overrides: state.overrides,
+        siteMode: sites[origin] || "",
+        site: configFor(origin),
+        sites,
         relax: liveRelaxations()
       }
     });
@@ -841,13 +853,16 @@ function onMessage(message, sender) {
   if (type === "playback-fallback") {
     var origin = sender && typeof sender.url === "string" ? originOf(sender.url) : "";
     var tab = sender && sender.tab;
-    if (prefs.mode !== "adaptive") {
+    if (modeFor(origin) !== "adaptive") {
       return Promise.resolve({ ok: true, accepted: false, ignored: "mode" });
     }
     if (!origin) {
       return Promise.resolve({ ok: true, accepted: false, ignored: "no usable origin" });
     }
-    var outcome = recordRelaxation(origin, message.families, message.reason);
+    const candidates = (Array.isArray(message.families) ? message.families : [])
+      .filter(f => prefs.overrides[f] !== false);
+    if (!candidates.length) return Promise.resolve({ ok: true, accepted: false });
+    var outcome = recordRelaxation(origin, candidates, message.reason);
     var reply = {
       ok: true,
       accepted: outcome.accepted,
@@ -918,6 +933,7 @@ browser.runtime.onInstalled.addListener(function (details) {
    * changed between versions is exactly what a snapshot cannot survive - so drop it
    * and fall back to the new catalogue's defaults rather than keep trusting it.
    */
+  if (state.source === "native") return;
   phase("add-on updated, dropping the previous version's snapshot");
   dropSnapshot().then(function () {
     if (state.source === "snapshot") {
@@ -926,16 +942,6 @@ browser.runtime.onInstalled.addListener(function (details) {
     }
     return null;
   });
-});
-
-// Every completed navigation gets a fresh write, which covers normal browsing,
-// reloads, and back/forward restores. The bootstrap script also re-reads the
-// value on the "storage" event, so a tab that is already open when the probe
-// finishes is corrected without a reload.
-browser.tabs.onUpdated.addListener(function (tabId, changeInfo) {
-  if (changeInfo.status === "complete" || changeInfo.status === "loading") {
-    writeLocalToTab(tabId);
-  }
 });
 
 /*
@@ -953,13 +959,13 @@ browser.tabs.onRemoved.addListener(function (tabId) {
   }
 });
 
-// A late write catches frames that attached after the load event.
-if (browser.webRequest && browser.webRequest.onCompleted) {
-  browser.webRequest.onCompleted.addListener(function (details) {
-    if (details.type === "main_frame" && typeof details.tabId === "number" && details.tabId >= 0) {
-      writeLocalToTab(details.tabId);
-    }
-  }, { urls: ["<all_urls>"] });
-}
-
 startup();
+
+if (browser.menus) {
+  browser.menus.create({
+    id: "diagnostics", contexts: ["tools_menu", "browser_action"], title: tr("diagnostics")
+  });
+  browser.menus.onClicked.addListener(info => {
+    if (info.menuItemId === "diagnostics") browser.runtime.openOptionsPage();
+  });
+}

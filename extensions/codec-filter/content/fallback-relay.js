@@ -1,23 +1,4 @@
-/*
- * UFLinux codec filter - fallback uplink.
- *
- * ISOLATED world, document_start. The only script in the add-on that is not in the
- * page's own realm, and it exists for one reason: a MAIN-world content script has
- * no browser.* API, which is why the allow-list reaches a page through localStorage
- * in the first place. A *report* has to travel the other way, and the other way
- * needs an extension realm, so this file listens for the messages
- * content/playback.js posts and forwards them to background.js.
- *
- * It is deliberately dumb. No decisions, no state, no retries: a message it cannot
- * deliver is a fallback the background never heard about, which costs the page a
- * persisted relaxation and nothing else, because playback.js already widened its own
- * document before posting.
- *
- * The listener does not check event.source. Each frame gets its own relay and its
- * own window, so a message posted in an iframe is seen only by that frame's relay,
- * and the channel string plus the background's own validation of every family name
- * is what bounds what a page can achieve by forging one.
- */
+// One isolated relay per frame. The background derives the site from port.sender.
 (function () {
   "use strict";
 
@@ -29,9 +10,28 @@
 
   var CHANNEL = "__uflinuxCodecFilter";
 
+  const key = "uflinux.codecfilter.allow";
+  function connect() {
+    const port = browser.runtime.connect({ name: "codec-config" });
+    port.onMessage.addListener(config => {
+      const serialized = JSON.stringify(config);
+      try {
+        if (window.localStorage.getItem(key) !== serialized) {
+          window.localStorage.setItem(key, serialized);
+        }
+      } catch { /* Storage can be disabled. The live update still works. */ }
+      // A storage event only reaches other documents. Send a string so that
+      // the page can read it across Firefox's isolated-world boundary.
+      window.dispatchEvent(new CustomEvent("uflinux-codecs", { detail: serialized }));
+    });
+    window.addEventListener("pagehide", () => port.disconnect(), { once: true });
+  }
+  connect();
+  window.addEventListener("pageshow", event => { if (event.persisted) connect(); });
+
   window.addEventListener("message", function (event) {
     var data = event && event.data;
-    if (!data || typeof data !== "object" || data.channel !== CHANNEL) {
+    if (event.source !== window || !data || typeof data !== "object" || data.channel !== CHANNEL) {
       return;
     }
     if (typeof browser === "undefined" || !browser.runtime ||
@@ -56,3 +56,13 @@
     }
   }, false);
 })();
+
+// Read playback counters only when the user opens diagnostics.
+browser.runtime.onMessage.addListener(message => {
+  if (message.type !== "playback-quality") return undefined;
+  const video = Array.from(document.querySelectorAll("video")).find(v => !v.paused && !v.ended);
+  if (!video) return Promise.resolve(null);
+  const quality = video.getVideoPlaybackQuality();
+  return Promise.resolve({ width: video.videoWidth, height: video.videoHeight,
+    total: quality.totalVideoFrames, dropped: quality.droppedVideoFrames });
+});

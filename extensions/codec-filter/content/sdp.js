@@ -126,7 +126,7 @@
         var profile = /\bprofile-id=(\d)/.exec(params[payload] || "");
         if (profile !== null) {
           var n = parseInt(profile[1], 10);
-          family = n === 3 ? "vp9.1" : "vp9." + n;
+          family = "vp9." + n;
         } else {
           family = "vp9.0";
         }
