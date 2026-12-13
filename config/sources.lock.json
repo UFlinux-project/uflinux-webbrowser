@@ -26,13 +26,13 @@
     }
   },
   "firefox": {
-    "$comment": "ESR, not the latest release. The desktop is meant to behave the same for months at a time, and an ESR major keeps its UI markup, its policy schema and its preference names for a year, which is what the theme, the enterprise policies and vendor-prefs.js are written against. The channel is visible in the distfile name (\u2026esr.source.tar.xz); the extracted directory is firefox-<version> without the suffix.",
-    "version": "153.8.0",
+    "$comment": "ESR, not the latest release. The desktop is meant to behave the same for months at a time, and an ESR major keeps its UI markup, its policy schema and its preference names for a year, which is what the theme, the enterprise policies and vendor-prefs.js are written against. The channel is visible in the distfile name (…esr.source.tar.xz); the extracted directory is firefox-<version> without the suffix.",
+    "version": "153.9.0",
     "channel": "esr",
-    "name": "firefox-153.8.0esr.source.tar.xz",
-    "url": "https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/source/firefox-153.8.0esr.source.tar.xz",
-    "sha512": "b6991b55e4a0bff7320ac5f3db1330ce63e274a9f77c6e7e623713ec05aca8d7433a9acdf3f6e12aa1b2878cd2d2b81e6fe78100a68a5384a2f327e8de5a02ce",
-    "checksum_source": "https://archive.mozilla.org/pub/firefox/releases/153.8.0esr/SHA512SUMS"
+    "name": "firefox-153.9.0esr.source.tar.xz",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/source/firefox-153.9.0esr.source.tar.xz",
+    "sha512": "fbb4216481440e9c3ba390c3ca1522d751dfafade5e7c3befcf61a569fe0c7b7563b65d7cb94d817f88b781bc08d7b891d1ffba6f562beee083897c9c5317a23",
+    "checksum_source": "https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/SHA512SUMS"
   },
   "firefox-gnome-theme": {
     "$comment": "Pinned to the upstream tag named after the Firefox major above. Upstream versions the theme after the browser it is painted against and keeps older releases as tags for exactly this purpose, so v153 is the theme for Firefox 153. Nothing else is a good choice: master and the newest tag (v157) are written against markup that 156 and 157 changed (their own commits say 'remove rules for elements gone in 156', 'follow the breakout -> open rename in 157'), and chrome CSS that no longer matches does not fail, it stops applying, so the shipped symptom is a browser that looks unstyled. An older tag is the same mistake in the other direction. Bump by moving to the tag that matches the new Firefox major; scripts/check-theme.sh enforces that agreement, and scripts/fetch-sources.sh treats this like any other pinned distfile.",
@@ -73,93 +73,93 @@
     }
   },
   "ppc64le-ppc64-series.ppc64le-system-nss": {
-    "name": "firefox-153.8.0esr-ppc64-series.ppc64le-system-nss",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-series.ppc64le-system-nss",
+    "name": "firefox-153.9.0esr-ppc64-series.ppc64le-system-nss",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-series.ppc64le-system-nss",
     "sha512": "1b8974d5cbb78258ab2989499ab0e116201d8cf1fa100f9d28eae27a6de0ace4b9a3cf710b18eb0a1e215c581adf15318cb256f1155702b77d20488c98996596"
   },
   "ppc64le-ppc64-001-build-ppc-baseline-probe.patch": {
-    "name": "firefox-153.8.0esr-ppc64-001-build-ppc-baseline-probe.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-001-build-ppc-baseline-probe.patch",
-    "sha512": "4f89c4e1c394cc37b102a2fb33a705137a7d512664ecf5ce7fea2b28a63977b3ce447a9a013368480f1d11d422404aea5897f81feeab499e702fd235eba1a522"
+    "name": "firefox-153.9.0esr-ppc64-001-build-ppc-baseline-probe.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-001-build-ppc-baseline-probe.patch",
+    "sha512": "1b4a2707912509fd52560363ade637086dbcd6d1cbe305be5ccaef1fc0842f2f9a7c5fb8a6774fcccc28ed095d7671b2b8cee737c431dc5486d2b9d9b02b0f5e"
   },
   "ppc64le-ppc64-002-skia-vsx-le.patch": {
-    "name": "firefox-153.8.0esr-ppc64-002-skia-vsx-le.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-002-skia-vsx-le.patch",
-    "sha512": "f2aa20acd3c0d532c37d048702e924c106d6282eb66abb660152c711dfc44b66db4d95ff245e664b6faf4eedeaf950b50065f9e6e36af4ef6acd8275f24c9a22"
+    "name": "firefox-153.9.0esr-ppc64-002-skia-vsx-le.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-002-skia-vsx-le.patch",
+    "sha512": "835e50db2a45cd3055f1001444513a5579a4ba040ea0363e23bf874370dfa01070cb13f8bf6536baa2f946be5bec9a47d0d09df03533314315dbb772f4f62962"
   },
   "ppc64le-ppc64-003-libwebp-vsx-le.patch": {
-    "name": "firefox-153.8.0esr-ppc64-003-libwebp-vsx-le.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-003-libwebp-vsx-le.patch",
-    "sha512": "4bff3bf77e47a1abcc08663010b2e127f607e20f99cb1027072c38c6805c4752c252779c5cf831b2db04c7c5377d6057eae3ec104e6a7bd1114ebe70492f2a4e"
+    "name": "firefox-153.9.0esr-ppc64-003-libwebp-vsx-le.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-003-libwebp-vsx-le.patch",
+    "sha512": "3035ecef4234115e9a6c0f23c4b022cb6157fed794818c25cead8819e709ca1c8a35bf4548ee88a4302e494737133826fb756b858242e087272a923f40e34473"
   },
   "ppc64le-ppc64-004-jit-ppc64le.patch": {
-    "name": "firefox-153.8.0esr-ppc64-004-jit-ppc64le.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-004-jit-ppc64le.patch",
-    "sha512": "f5613a1d972c4eabc693795e941f18866a3ab162bb66b00074f91c6301d0304580461becc68c2abc22838e89a1bbbdd8107846418ea73fc06133a92ba7b392db"
+    "name": "firefox-153.9.0esr-ppc64-004-jit-ppc64le.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-004-jit-ppc64le.patch",
+    "sha512": "ec9ba1a525cec43d72cdecfda74ce5ad96ba1c8792cea508f44a77359a9834a72a63309b2ba08c2952fb783cdef2b0b16df34a25b3663054a53c6ed8e3b6bac0"
   },
   "ppc64le-ppc64-005-gfx2d-swizzle-altivec.patch": {
-    "name": "firefox-153.8.0esr-ppc64-005-gfx2d-swizzle-altivec.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-005-gfx2d-swizzle-altivec.patch",
-    "sha512": "38e92cb661e67e7465807d28c6b5e928efbb77f8a1e68dd7b86088d5d97fdb271359ccf6d4e29d6c28e8cf15cd909c40302131680826c83bc927cd78e63cb7da"
+    "name": "firefox-153.9.0esr-ppc64-005-gfx2d-swizzle-altivec.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-005-gfx2d-swizzle-altivec.patch",
+    "sha512": "9415cddd45829a89e3a521a3a9bedffa5447c694ac73a655d69251b7b058e809bf6681fd2af7346e2e08d030115b44f5bb6598ced686f27bc589dd7fcfaf58f2"
   },
   "ppc64le-ppc64-006-swgl-altivec.patch": {
-    "name": "firefox-153.8.0esr-ppc64-006-swgl-altivec.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-006-swgl-altivec.patch",
-    "sha512": "2679fa69a1813b7f40e79c12c94ff4d669a03fb7a94a43b4468530b07c4e9fc633e7843785ef3c308912223d5e9c47d6b87eaaff918a17bea552c7ca4805b17f"
+    "name": "firefox-153.9.0esr-ppc64-006-swgl-altivec.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-006-swgl-altivec.patch",
+    "sha512": "c9f0a1e4c93289f772e2c309b54564cf68aea50f979c641a5027a77b35d6d6f015318db7d3ae195b0c2d538eec74740a40a54664ca3f012b983ec585f6e30142"
   },
   "ppc64le-ppc64-007-gfx2d-convolution-vsx.patch": {
-    "name": "firefox-153.8.0esr-ppc64-007-gfx2d-convolution-vsx.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-007-gfx2d-convolution-vsx.patch",
-    "sha512": "1cabeef5c8d84e324f088088189f4adca0e55ad5d9dde7aa0ace89879c12a553198b0ad3e7422e220d92d7187c0b5604b0b9e87e77f18221db3fe876d7ea6a1f"
+    "name": "firefox-153.9.0esr-ppc64-007-gfx2d-convolution-vsx.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-007-gfx2d-convolution-vsx.patch",
+    "sha512": "21d941b2e5236a93453644091a2095ab634d1974164deddbafe36ebfd9017fbd4edabad031827abc926e43d206357694520c9b6cd488e4ec74777cc047a67d9a"
   },
   "ppc64le-ppc64-008-gfx2d-filter-vsx.patch": {
-    "name": "firefox-153.8.0esr-ppc64-008-gfx2d-filter-vsx.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-008-gfx2d-filter-vsx.patch",
-    "sha512": "40968fb59e1b5861afb8a0f72a4c46aa6c09d615554ef5e1d91b4524e3c79244bd28559dbf7c77fbbb5e9f26c8940e858ebf0ca8272ab7941647cc78b9822d46"
+    "name": "firefox-153.9.0esr-ppc64-008-gfx2d-filter-vsx.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-008-gfx2d-filter-vsx.patch",
+    "sha512": "0a09ffde101c511239287f69cf9d09a500f37e82b4606ee259002b99689710d0f38262e8ebbe9eb8ce280cfece2fc2e5525a49f75d333a578db1fd891321b2c5"
   },
   "ppc64le-ppc64-009-gfx2d-luminance-vsx.patch": {
-    "name": "firefox-153.8.0esr-ppc64-009-gfx2d-luminance-vsx.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-009-gfx2d-luminance-vsx.patch",
-    "sha512": "ebae6859db7d724e41ca5eaa03b75886493bf0f3c1c78d30ca002cc8a90d946b58ec6d39b700347a29f20aa3b6e699043b21b3a401d005d48263575b7eb2ed75"
+    "name": "firefox-153.9.0esr-ppc64-009-gfx2d-luminance-vsx.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-009-gfx2d-luminance-vsx.patch",
+    "sha512": "61f394ec7b98aeb4984fb918e81f2abf15185c3772322d50619990174878fc99de368ef5f0ac827a32c04c539bcc8bae60cec817e25410ce6703ceccfcae88e2"
   },
   "ppc64le-ppc64-010-gfx2d-altivec-970.patch": {
-    "name": "firefox-153.8.0esr-ppc64-010-gfx2d-altivec-970.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-010-gfx2d-altivec-970.patch",
-    "sha512": "d62d5724986e32d159db3e3163aa79e19e2ac3b956cade6a52b89377e2060dc7087989c8be58c647f3cbb5ba391d9080d0e15684d8dd1968a7ffa4f0629eb236"
+    "name": "firefox-153.9.0esr-ppc64-010-gfx2d-altivec-970.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-010-gfx2d-altivec-970.patch",
+    "sha512": "3e2792ca5d6bca063acae0fd2777766588c0b93c2dee5463d16fbda43af97de319130cc27b09e2efc053fb6bd2907a1db985ea70932f9fe9d1359affbb253f98"
   },
   "ppc64le-ppc64-011-test-font-overlap-include.patch": {
-    "name": "firefox-153.8.0esr-ppc64-011-test-font-overlap-include.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-011-test-font-overlap-include.patch",
-    "sha512": "526728b5790db26d840298c413d76a07e22106d302ed4dbdc7af9293b2b850f4cfc775865b2efd4a2d56196e1c39a66d58ca0ef67a763dfd0fd0c08316ce73ac"
+    "name": "firefox-153.9.0esr-ppc64-011-test-font-overlap-include.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-011-test-font-overlap-include.patch",
+    "sha512": "875dffc7def98512dec186775f9c062e5f45c5c5f7839902eeacc35f0f71d18e74170e46ccdad73eb8250c875a7e632dd00c06adf81b4a7a3523bb55171270a6"
   },
   "ppc64le-ppc64-012-encoding-rs-simd.patch": {
-    "name": "firefox-153.8.0esr-ppc64-012-encoding-rs-simd.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-012-encoding-rs-simd.patch",
-    "sha512": "eb471d58e02856746c8cb1110b5771a5c0588ef0606fc485b51eea665b06128e09bb9adad6c767cf1f0e314536e59e051167fecaeb2f878c5212b4b84faa416d"
+    "name": "firefox-153.9.0esr-ppc64-012-encoding-rs-simd.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-012-encoding-rs-simd.patch",
+    "sha512": "03fc17d938c258637bf6df2cf8c96ea3882b6d31600fe8aa2d34a693d2aa4100b6272ee32e52284b84a11a25fa3be9b8c1ef2fade1e57a6fa631316f431b6729"
   },
   "ppc64le-ppc64-013-swgl-wide-shuffle.patch": {
-    "name": "firefox-153.8.0esr-ppc64-013-swgl-wide-shuffle.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-013-swgl-wide-shuffle.patch",
-    "sha512": "294839cb8f6a7044ea5d53f2a37b887aced67f439f64ad3e7a9406bbe22d71b32a1234c4fadb6f06261a5d8275a5b798652bd28c0e43f354315adfe42122e646"
+    "name": "firefox-153.9.0esr-ppc64-013-swgl-wide-shuffle.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-013-swgl-wide-shuffle.patch",
+    "sha512": "7cbb6f3987a101d27fa7f86c3ceec9883fa0e58057760700e8eefe73e8ae34bdc2893dd53f0ab9c0c97f47265807cef59592e471e8f242f09b7dd7ad259b1b9e"
   },
   "ppc64le-ppc64-014-bytecode-emitter-noinline.patch": {
-    "name": "firefox-153.8.0esr-ppc64-014-bytecode-emitter-noinline.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-014-bytecode-emitter-noinline.patch",
-    "sha512": "481a1ebf7a57d944fcceb4b2fea0c4aabaedf11005bbc0768c1bf0d4ceca83c7491aeee585edde45ba87fb29eb2092715b37821d25e6d19dbac9352cc169a7c1"
+    "name": "firefox-153.9.0esr-ppc64-014-bytecode-emitter-noinline.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-014-bytecode-emitter-noinline.patch",
+    "sha512": "708959b63f7efe533ce25284a91c9a0ffeea127f091740d1a0be87184f5bc5d7d1a8a97e428c5f92c7f5c250bd0665c02df2b67a412f64219e1b16ecc9d48d9f"
   },
   "ppc64le-ppc64-015-mozglue-simd-memchr-vsx.patch": {
-    "name": "firefox-153.8.0esr-ppc64-015-mozglue-simd-memchr-vsx.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-015-mozglue-simd-memchr-vsx.patch",
-    "sha512": "41c44b37e4e718fe9bdf4a1e9bd54c09e17b3501a1aecd56acc86d2ff1315460d57a3a06a62f64002116c60b93b75afd069c7ee2b9d91b98c251544244de1a5a"
+    "name": "firefox-153.9.0esr-ppc64-015-mozglue-simd-memchr-vsx.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-015-mozglue-simd-memchr-vsx.patch",
+    "sha512": "0ebaef71ab2cecd16126a1180802838d1bfdbcc4ed90f54dca67a877f346dfca74f0b87188ddc729d88393fd69987dc07d6efd020c5e6b2876978dcf73d512e1"
   },
   "ppc64le-ppc64-016-mozglue-simd-memchr-altivec-970.patch": {
-    "name": "firefox-153.8.0esr-ppc64-016-mozglue-simd-memchr-altivec-970.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-016-mozglue-simd-memchr-altivec-970.patch",
-    "sha512": "7aa0de943caa8837d487c3289c633da3464eeff9d39dd3f0f1e635c21b330b72add17c6930389f64fa82dca44885e0e5c026b031a3341f3b041f191fab7ccbf6"
+    "name": "firefox-153.9.0esr-ppc64-016-mozglue-simd-memchr-altivec-970.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-016-mozglue-simd-memchr-altivec-970.patch",
+    "sha512": "319bfd31d20fa9dcf8d81622009fc4abeba93799dae906bcc4152ec26b209fc90ba8173c33a73e5d6e89a6d0c7adb636268e7f5277900cd136c29fbce60bd491"
   },
   "ppc64le-ppc64-017-widevine-eme.patch": {
-    "name": "firefox-153.8.0esr-ppc64-017-widevine-eme.patch",
-    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_8_0esr_RELEASE_PPC64/ppc64-017-widevine-eme.patch",
-    "sha512": "d28d85805bbc702638b1a23175667d420ca505ed032528389e693778cec7791a6fe006959c25131fd25e114e7fdc1ea1442277e6f9605bbb9fcba319a4baac7b"
+    "name": "firefox-153.9.0esr-ppc64-017-widevine-eme.patch",
+    "url": "https://github.com/runlevel5/firefox-ppc64/releases/download/FIREFOX_153_9_0esr_RELEASE_PPC64/ppc64-017-widevine-eme.patch",
+    "sha512": "6e750a186b8db06f3f323ab2a744fb1c1af5563ca59c292358f34f64f36b0affca403da1fc295fc6baf303c9e5ac5ab5eaf09e018e4ece41e5eb45b26e6a21e3"
   }
 }
