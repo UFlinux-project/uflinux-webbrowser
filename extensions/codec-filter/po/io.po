@@ -12,136 +12,140 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Akcelerado de video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnozo de video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardvaro detektita"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Rezultato de hardvaro konservita"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrado malŝaltita"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Uzo de defaŭltaj agordoj"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Atendado de detekto…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strikta"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptiva"
 
 msgid "Off"
-msgstr ""
+msgstr "Malŝaltita"
 
 msgid "Use default"
-msgstr ""
+msgstr "Uzu defaŭltan"
 
 msgid "This site"
-msgstr ""
+msgstr "Ĉi tiu retejo"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Defaŭlta filtrilo"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Permesitaj kodikoj"
 
 msgid "Playback"
-msgstr ""
+msgstr "Ludado"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Neniu videoludado"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "forlasitaj kadroj"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detekti denove"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopii raporton"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopiita sen nomoj de retejoj"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Avancata"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Aparataro"
 
 msgid "Software"
-msgstr ""
+msgstr "Programaro"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Nekonocata"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Neniu subteno de aparataro"
 
 msgid "Auto"
-msgstr ""
+msgstr "Aŭtomata"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Ĉiam permesi"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nun permesar"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Restar la supero"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Nuleskar la rezervo"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Retala agordi e rezervo"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limiti di la drivilo"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adapta modo povas restorar ludebla kodilo por unu reto por 14 dii. Strikta "
+"modo desaktivas ca riprovi. Exo cirkumiras omna regli."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Probar ludo"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Navigilo predikas efica dekodado"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Eficienta dekodado ne konfirmata"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Reproduktado malsucis"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"La limiti di la drivero ne konfirmas aktiva dekodado. Kontrolu la sekcioni "
+"'Medio' e 'Grafiko' di about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Kontrolu la instalita paketo di kodek-filtro e la grafika drivero."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Nula"
 
 msgid "All"
-msgstr ""
+msgstr "Omna"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodek-Filtro"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +153,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Exponas nur la videkodeki qua ca makino povas dekodar en aparataro (VAAPI / "
+"V4L2 mem2m) a retopaji, do ludi-faligas a suportata formato an loko de "
+"haltar sur nesuportata un, e donas kodeko ye la reto kande pajo pruvos ke ol"
+" ne povas ludar kun la filtrita listo."
 
 msgid "Language"
-msgstr ""
+msgstr "Linguo"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Linguo di la retobuzilo"

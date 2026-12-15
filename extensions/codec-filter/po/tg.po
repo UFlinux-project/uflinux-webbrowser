@@ -156,7 +156,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "Забон"
 
 msgid "Browser language"
 msgstr ""

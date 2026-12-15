@@ -12,65 +12,65 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videokiirendus"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Video diagnostika"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Riistvara tuvastatud"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Salvestatud riistvara tulemus"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtreerimine keelatud"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Kasutatakse vaikeväärtusi"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Ootel tuvastamist…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Range"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Nõudlik"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Väljas"
 
 msgid "Use default"
-msgstr ""
+msgstr "Nõudlik"
 
 msgid "This site"
-msgstr ""
+msgstr "Kasuta vaikeväärtust"
 
 msgid "Default filter"
-msgstr ""
+msgstr "See sait"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Vaikimisi filter"
 
 msgid "Playback"
-msgstr ""
+msgstr "Lubatud kodekid"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Esitlus"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "Videot ei esitata"
 
 msgid "Detect again"
-msgstr ""
+msgstr "kaotatud kaadrit"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Tuvasta uuesti"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopeeri raport"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -85,66 +85,71 @@ msgid "Software"
 msgstr "Tarkvara"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tundmatu"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Riistvaratoetus puudub"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automaatne"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Luba alati"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ära kunagi luba"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Lähtesta ülekirjutused"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Tühjenda varuvõimalused"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Koha seaded ja varuvõimalused"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Driveri piirangud"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Nõudlik režiim taastab ühele saidile esituseks sobiva kodeki 14 päeva "
+"jooksul. Karm režiim keelab need uuesti katseid. Väljas eirab kõiki "
+"reegleid."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testi esitust"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Brauser ennustab tõhusat dekodeerimist"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Tõhus dekodeerimine kinnitamata"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Esitamine ebaõnnestus"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Driveri piirangud ei kinnita aktiivset dekodeerimist. Vaadake jaotisid Media"
+" ja Graphics lehel about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Kontrollige paigaldatud kodekifiltri paketti ja graafikadriverit."
 
 msgid "None"
-msgstr ""
+msgstr "Puudub"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
 msgstr "Kõik"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux kodekifilter"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Näitab veebilehtedele ainult neid videokodekeid, mida see masin suudab "
+"riistvaras dekodeerida (VAAPI / V4L2 mem2m), nii et esitajad lülituvad "
+"toetatud formaadile, mitte jäävad toetamata formaadi tõttu seisma, ning "
+"annab kodeki tagasi, kui leht tõestab, et ta ei suuda filtreeritud "
+"nimekirjaga esitada."
 
 msgid "Language"
 msgstr "Keel"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Brauseri keel"

@@ -12,137 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Abmierkavannie videa"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Dyjahnostyka videa"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Vyjaŭlena aparatnaje zabiespiačennie"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Vynik aparatnaha zabiespiačennia zachavany"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtracyja adklučana"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Vykarystoŭvajucca značenni pa zmaŭčanni"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Čakajem vyjaŭlennia…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strohaje"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptyŭnaje"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Vyklučana"
 
 msgid "Use default"
-msgstr ""
+msgstr "Vykarystać značennie pa zmaŭčanni"
 
 msgid "This site"
-msgstr ""
+msgstr "Hety sajt"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtr pa zmaŭčanni"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Dazvolenyja kadoki"
 
 msgid "Playback"
-msgstr ""
+msgstr "Prajhravannie"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Niama prajhranaha videa"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "prapuščanyja kadry"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Vyjavić znoŭ"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Skapijavać spravazdaču"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Skapijavana biez nazvaŭ sajtaŭ"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Pašyranyja"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Aparatnaje zabiespiačennie"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "Prahrama"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nieviadoma"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Niemahčymaje aparatnaje zabiespiačennie"
 
 msgid "Auto"
-msgstr ""
+msgstr "Aŭtamatyčna"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Zaŭsiody dazvalać"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nikoli nie dazvalać"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Skinuć vyklučenni"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Ačyscić zapasnyja varyjanty"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Nałady sajta i zapasnyja varyjanty"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Abmiežavanni drajviera"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adaptyŭny režym moža adnavić pracazdolny kadiek dla adnaho sajta na 14 "
+"dzion. Strohi režym adklučaje hetyja paŭtory. Vyklučana abychodzić usie "
+"praviły."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Pravierka prajhravannia"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Braŭzier pradkazvaje efiektyŭnaje dekadavannie"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Efiektyŭnaje dekadavannie nie pacvierdžana"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Prajhravannie nie ŭdałosia"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Abmiežavanni drajviera nie pacviardžajuć aktyŭnaje dekadavannie. Praviercie "
+"razdzieły «Miedyja» i «Hrafika» ŭ about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Praviercie ŭstalavany pakiet filtra kadieka i drajvier hrafiki."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Niama"
 
 msgid "All"
-msgstr ""
+msgstr "Usie"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Filtr kadieka UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Pakazvaje veb-staronkam tolki videakodeki, jakija hety kampjutar moža "
+"dekadavać aparatna (VAAPI / V4L2 mem2m). Dziakujučy hetamu prajhravalniki "
+"vybirajuć padtrymany farmat i nie zavisajuć na niepadtrymanym. Kali staronka"
+" nie moža ŭznavić videa z abmiežavanym spisam, patrebny kodek znoŭ "
+"stanovicca dastupnym."
 
 msgid "Language"
-msgstr ""
+msgstr "Mova"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Mova braŭziera"

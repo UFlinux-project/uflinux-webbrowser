@@ -12,134 +12,138 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Akselerasyon vidyo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Dyagnostik vidyo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Materyèl detekte"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Rezilta materyèl sere"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtraj dezaktive"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Sèvi ak paramèt pa defo"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "N ap tann pou deteksyon…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Estrikt"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptatif"
 
 msgid "Off"
-msgstr ""
+msgstr "Fèmen"
 
 msgid "Use default"
-msgstr ""
+msgstr "Sèvi ak paramèt pa defo"
 
 msgid "This site"
-msgstr ""
+msgstr "Sit sa a"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filt pa defo"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Kodek ki pèmèt"
 
 msgid "Playback"
-msgstr ""
+msgstr "Lektir"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Pa gen vidyo ap jwe"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "kare ki pèdi"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detekte ankò"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopye rapò a"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopye san non sit yo"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Avanse"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Materyèl"
 
 msgid "Software"
-msgstr ""
+msgstr "Lojisyèl"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Inconnu"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Pa gen sipò materyèl"
 
 msgid "Auto"
-msgstr ""
+msgstr "Oto"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Pèmèt toujou"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Pa janm pèmèt"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Reyajiste eksepsyon yo"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Efase rezèv yo"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Paramèt sit ak rezèv yo"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limit chofè yo"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Mòd adaptif ka restore yon kodek ki jwe pou yon sèl sit pou 14 jou. Mòd "
+"strik dezaktive esè sa yo. Fèmen evite tout règ yo."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Tès jwèt"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Nawigatè a predi dekodaj efikas"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Dekodaj efikas pa konfime"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Jwèt la echwe"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Limit chofè yo pa konfime dekodaj aktif. Tcheke seksyon Mèdi ak Grafik yo "
+"nan about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Tcheke pakè filtre kodek ki enstale a ak chofè grafik la."
 
 msgid "None"
-msgstr ""
+msgstr "Okenn"
 
 msgid "All"
-msgstr ""
+msgstr "Tout"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Filtre Kodek UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -147,9 +151,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Li ekspoz sèlman kodek video yo ki machin sa a ka dekode an materyèl (VAAPI "
+"/ V4L2 mem2m) bay paj wèb yo, pou jwè yo tonbe sou yon fòma ki sipòte a "
+"ladan l nan plas pou yo bloke sou yon fòma ki pa sipòte a, epi li bay yon "
+"kodek tounen lè yon paj prouve li pa ka jwe ak lis ki filtre a."
 
 msgid "Language"
 msgstr "Lang"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Lang nawigatè a"

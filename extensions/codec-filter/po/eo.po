@@ -73,7 +73,7 @@ msgid "Copied without site names"
 msgstr ""
 
 msgid "Advanced"
-msgstr ""
+msgstr "Altnivela"
 
 msgid "Hardware"
 msgstr ""

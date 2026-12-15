@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "تسريع الفيديو"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "تشخيصات الفيديو"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "تم اكتشاف العتاد"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "نتيجة العتاد المحفوظة"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "تم تعطيل التصفية"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "استخدام الإعدادات الافتراضية"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "بانتظار الاكتشاف…"
 
 msgid "Strict"
-msgstr ""
+msgstr "صارم"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "تكيّفي"
 
 msgid "Off"
-msgstr ""
+msgstr "معطّل"
 
 msgid "Use default"
-msgstr ""
+msgstr "استخدام الافتراضي"
 
 msgid "This site"
-msgstr ""
+msgstr "هذا الموقع"
 
 msgid "Default filter"
-msgstr ""
+msgstr "التصفية الافتراضية"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "الترميز المسموح به"
 
 msgid "Playback"
-msgstr ""
+msgstr "التشغيل"
 
 msgid "No playing video"
-msgstr ""
+msgstr "لا يوجد فيديو قيد التشغيل"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "إطارات متروكة"
 
 msgid "Detect again"
-msgstr ""
+msgstr "اكتشاف مرة أخرى"
 
 msgid "Copy report"
-msgstr ""
+msgstr "نسخ التقرير"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "تم النسخ دون أسماء المواقع"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -84,56 +84,60 @@ msgid "Software"
 msgstr "البرمجيات"
 
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "لا يوجد دعم للعتاد"
 
 msgid "Auto"
-msgstr ""
+msgstr "تلقائي"
 
 msgid "Always allow"
-msgstr ""
+msgstr "السماح دائمًا"
 
 msgid "Never allow"
-msgstr ""
+msgstr "عدم السماح أبدًا"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "إعادة تعيين التجاوزات"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "مسح البدائل"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "إعدادات الموقع والبدائل"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "قيود برنامج التشغيل"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"يمكن لوضع التكيف استعادة مشفّر قابل للتشغيل لموقع واحد لمدة 14 أيام. يعطّل "
+"الوضع الصارم هذه المحاولات. يتجاوز الوضع المعطّل جميع القواعد."
 
 msgid "Test playback"
-msgstr ""
+msgstr "اختبار التشغيل"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "يتنبّأ المتصفح بفكّ ترميز فعّال"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "لم يتم تأكيد فكّ الترميز الفعّال"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "فشل التشغيل"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"لا تكفي قيود برنامج التشغيل لإثبات أن فك الترميز يعمل. راجع قسمَي الوسائط "
+"والرسوميات في about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "تحقّق من حزمة مرشّح الترميز المثبّتة وبرنامج تشغيل الرسوميات."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -144,7 +148,7 @@ msgid "All"
 msgstr "الكل"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "مرشّح برامج الترميز في UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +156,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"يعرّض فقط مشفّرات الفيديو التي يمكن لهذه الآلة فكّ ترميزها في العتاد (VAAPI "
+"/ V4L2 mem2m) لصفحات الويب، حتى تتراجع المشغّلات إلى صيغة مدعومة بدلاً من "
+"التوقف عند صيغة غير مدعومة، ويعيد مشفّراً عندما تثبت الصفحة أنها لا تستطيع "
+"التشغيل بالقائمة المفلترة."
 
 msgid "Language"
 msgstr "اللغة"
 
 msgid "Browser language"
-msgstr ""
+msgstr "لغة المتصفح"

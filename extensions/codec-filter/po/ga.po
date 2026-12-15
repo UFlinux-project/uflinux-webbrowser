@@ -12,68 +12,68 @@ msgstr ""
 "Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= 6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Luasú físe"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Deighniú físe"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Aithníodh an chrua-earraí"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Torthaí crua-earraí sábháilte"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Díchumasaithe an scagaire"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Ag úsáid réamhshocruithe"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Ag feitheamh ar aithint…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Docht"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Oiriúnach"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Díchumasaithe"
 
 msgid "Use default"
-msgstr ""
+msgstr "Úsáid réamhshocruithe"
 
 msgid "This site"
-msgstr ""
+msgstr "An suíomh seo"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Scagaire réamhshocraithe"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Cóideanna ceadaithe"
 
 msgid "Playback"
-msgstr ""
+msgstr "Seinm"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Níl aon fhíseán á sheinm"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "frámaí caillte"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Aithin arís"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Cóipeáil an tuarascáil"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Cóipeáilte gan ainmneacha suímh"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Casta"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Hardware"
@@ -88,53 +88,58 @@ msgid "Unknown"
 msgstr "Anaithnid"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Níl tacaíocht chrua-earraí ann"
 
 msgid "Auto"
-msgstr ""
+msgstr "Uathoibríoch"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Ceadaigh i gcónaí"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ná ceadaigh riamh"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Athshocraigh forshcríbhneachtaí"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Glan cúltacaí"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Socruithe suímh agus cúltacaí"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Teorainneacha tiománaí"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Is féidir le mód oiriúnaithe codec imitheachta a athchur ar shuíomh amháin "
+"le haghaidh 14 lá. Díchumasaíonn an mód docht na iarrachtaí seo arís. "
+"Díchumasaíonn Díchumasaithe gach rialacha."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Tástáil imitheachta"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Tuairimíonn an brabhsálaí dhíchódú éifeachtach"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Níor deimhníodh dhíchódú éifeachtach"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Theip ar an imitheacht"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Ní deimhneann teorainneacha tiománaí dhíchódú gníomhach. Seiceáil eangaí na "
+"Meáin agus na Grafaice i mbreathnú:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Seiceáil pacáiste scagaire codec suiteáilte agus tiománaí grafaice."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -145,7 +150,7 @@ msgid "All"
 msgstr "Gach Feidhmchlár"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Scagaire Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -153,9 +158,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Nochtann sé na cóideanna físe amháin is féidir leis an ngléas seo dhíchódec "
+"i gcrua-earraí (VAAPI / V4L2 mem2m) do leathanaigh gréasáin, ionas go "
+"n-imeoidh cluairí ar ais go formáid tacaite in ionad stopadh ar cheann gan "
+"tacaíocht, agus tugann sé codec ar ais nuair a chruthaíonn leathanach nach "
+"féidir leis imirt leis an liosta scagthe."
 
 msgid "Language"
 msgstr "Teanga"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Teanga an bhrabhsálaí"

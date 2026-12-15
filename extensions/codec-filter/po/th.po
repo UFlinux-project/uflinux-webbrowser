@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "การเร่งความเร็ววิดีโอ"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "การวินิจฉัยวิดีโอ"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ตรวจพบฮาร์ดแวร์"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "บันทึกผลฮาร์ดแวร์แล้ว"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ปิดใช้งานการกรอง"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ใช้ค่าเริ่มต้น"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "กำลังรอการตรวจพบ…"
 
 msgid "Strict"
-msgstr ""
+msgstr "เข้มงวด"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "ปรับตัว"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "ปิด"
 
 msgid "Use default"
-msgstr ""
+msgstr "ใช้ค่าเริ่มต้น"
 
 msgid "This site"
-msgstr ""
+msgstr "เว็บไซต์นี้"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ตัวกรองเริ่มต้น"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "โคเด็กที่อนุญาต"
 
 msgid "Playback"
-msgstr ""
+msgstr "การเล่น"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ไม่เล่นวิดีโอ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "เฟรมที่หลุด"
 
 msgid "Detect again"
-msgstr ""
+msgstr "ตรวจจับอีกครั้ง"
 
 msgid "Copy report"
-msgstr ""
+msgstr "คัดลอกรายงาน"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "คัดลอกโดยไม่มีชื่อเว็บไซต์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "ขั้นสูง"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ฮาร์ดแวร์"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,66 @@ msgid "Unknown"
 msgstr "ไม่ทราบ"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "ไม่มีการสนับสนุนฮาร์ดแวร์"
 
 msgid "Auto"
-msgstr ""
+msgstr "อัตโนมัติ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "อนุญาตเสมอ"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ไม่อนุญาตเลย"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "รีเซ็ตการเหนือกว่า"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ล้างค่าฟอลแบ็ก"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "การตั้งค่าไซต์และค่าฟอลแบ็ก"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ขีดจำกัดไดรเวอร์"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"โหมดแบบปรับตัวสามารถคืนคอเด็กที่ใช้งานได้สำหรับไซต์หนึ่งเป็นเวลา 14 วัน "
+"โหมดเข้มงวดจะปิดการทดลองใหม่เหล่านี้ โหมดปิดใช้งานจะข้ามกฎทั้งหมด"
 
 msgid "Test playback"
-msgstr ""
+msgstr "ทดสอบการเล่น"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "เบราว์เซอร์คาดการณ์การถอดรหัสที่มีประสิทธิภาพ"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "การถอดรหัสที่มีประสิทธิภาพยังไม่ได้รับการยืนยัน"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "การเล่นล้มเหลว"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ขีดจำกัดไดรเวอร์ไม่ยืนยันการถอดรหัสที่กำลังทำงาน "
+"ตรวจสอบส่วนมีเดียและกราฟิกใน about:support"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ตรวจสอบแพ็กเกจตัวกรองคอเด็กที่ติดตั้งไว้และไดรเวอร์กราฟิก"
 
 msgid "None"
-msgstr ""
+msgstr "ไม่มี"
 
 msgid "All"
-msgstr ""
+msgstr "ทั้งหมด"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux ตัวกรองคอเด็ก"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"เปิดเผยเฉพาะโคเด็กวิดีโอที่เครื่องนี้สามารถถอดรหัสด้วยฮาร์ดแวร์ได้ (VAAPI / "
+"V4L2 mem2m) ให้กับหน้าเว็บ "
+"เพื่อให้โปรแกรมเล่นหันไปใช้รูปแบบที่รองรับแทนการค้างอยู่กับรูปแบบที่ไม่รองรับ"
+" "
+"และส่งคืนโคเด็กเมื่อหน้าเว็บพิสูจน์ได้ว่าไม่สามารถเล่นได้ด้วยรายการที่กรองแล้ว"
 
 msgid "Language"
 msgstr "ภาษา"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ภาษาของเบราว์เซอร์"

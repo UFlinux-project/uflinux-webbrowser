@@ -76,10 +76,10 @@ msgid "Advanced"
 msgstr "Sipepieus"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Materiel"
 
 msgid "Software"
-msgstr ""
+msgstr "Logiciyel"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
@@ -152,7 +152,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "Lingaedje"
 
 msgid "Browser language"
 msgstr ""

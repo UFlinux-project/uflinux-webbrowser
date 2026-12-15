@@ -82,7 +82,7 @@ msgid "Software"
 msgstr "Програм хангамж"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Үл мэдэгдэх"
 
 msgid "No hardware support"
 msgstr ""

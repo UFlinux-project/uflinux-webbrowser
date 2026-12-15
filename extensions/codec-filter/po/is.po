@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videóhröðun"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Videógreining"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Húarækt greind"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Safnaður útkoma húaræktar"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Sía óvirkt"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Notar sjálfgefið"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Bíður eftir greiningu…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Ströngt"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Sjálfvirk"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Nota ekki"
 
 msgid "Use default"
-msgstr ""
+msgstr "Nota sjálfgefið"
 
 msgid "This site"
-msgstr ""
+msgstr "Þessi vefsíða"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Sjálfgefin sía"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Leyfðir kóðarar"
 
 msgid "Playback"
-msgstr ""
+msgstr "Spilun"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Engin spiluð mynd"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "tapaðar myndir"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Greina aftur"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Afrita skýrslu"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Afritað án nafna vefsíða"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Ítarlegt"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Húarækt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,68 @@ msgid "Unknown"
 msgstr "Óþekkt"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Engin stuðningur við húarækt"
 
 msgid "Auto"
-msgstr ""
+msgstr "Sjálfvirk"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Leyfja alltaf"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Leyfja aldrei"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Endurstilla yfirskrif"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Hreinsa endurgjörð"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Vefvæðistillingar og endurgjörð"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Takmörkun stýriforrits"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Sjálfvirkur hamur getur endurheimt spilbart kóðunarform fyrir einn vefsvæð í"
+" 14 daga. Strangur hamur óvirkjar þessar endurprófanir. Nota ekki umgengir "
+"allar reglur."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Prófa spila"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Vafri spáir fyrir um skilvirka afkóðun"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Skilvirk afkóðun staðfest ekki"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Spila mistókst"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Takmörkun stýriforrits staðfestir ekki virka afkóðun. Athuga hlutina Miðlar "
+"og Myndefni í about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Athuga kóðunarformspakka og myndvörpunarstýriforrit sem er sett upp."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Ekkert"
 
 msgid "All"
-msgstr ""
+msgstr "Allt"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kóðunarformssíu"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Birtir aðeins myndkóðunarform sem þessi vélin getur afkóðað í húarækt (VAAPI"
+" / V4L2 mem2m) fyrir vefsíður, þannig að spilarar snúa til baka í studdt "
+"form í stað þess að stöðvast á óstuddu formi, og gefur kóðunarform til baka "
+"þegar síða sýnir fram á að hún geti ekki spilað með síuðan listanum."
 
 msgid "Language"
 msgstr "Tungumál"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Tungumál vafra"

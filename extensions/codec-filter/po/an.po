@@ -12,137 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Aceleración de video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnotico de video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware detectau"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Resultado de hardware guardau"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtración desactivada"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Usando predefiniu"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Esperando a la detección…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Estricto"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptativo"
 
 msgid "Off"
-msgstr ""
+msgstr "Desactivau"
 
 msgid "Use default"
-msgstr ""
+msgstr "Usar predefiniu"
 
 msgid "This site"
-msgstr ""
+msgstr "Ista pachina"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtro predefiniu"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Códigos permitius"
 
 msgid "Playback"
-msgstr ""
+msgstr "Reproducción"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Cualquier video en reproducción"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "cuaus perdius"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detectar de nuevo"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copiar informe"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copiau sin nombres de sitio"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Abanzadas"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Desconoixiu"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Sin soporte de hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatico"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Permitir siempre"
 
 msgid "Never allow"
-msgstr ""
+msgstr "No permitir nunca"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Reiniciar anulacions"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Borrar alternativas"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Configuracions de sitio y alternativas"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limitacions d'o driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"O modo adaptativo puede restaurar un codec reproductible ta un sitio por 14 "
+"días. O modo estricto desactiva estas reintentas. Desactivau ignora toz as "
+"reglas."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Probar reproducción"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "O navegador predec un descodificau eficient"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Descodificau eficient no confirmau"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "A reproducción ha fallau"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"As limitacions d'o driver no confirman un descodificau activo. Revisa as "
+"seccions de Medios y Graficos de about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Revisa o pachete de filtro de codecs instalau y o driver grafico."
 
 msgid "None"
-msgstr ""
+msgstr "Ningun"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
 msgstr "Todas"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Filtro de codecs UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Expón nomás os codecs de video que esta maquina puede descodificar en "
+"hardware (VAAPI / V4L2 mem2m) ta as pachinas web, ta que os reproductors "
+"recuyan a un formato compatible en lueu de atascar-se en un incompatible, y "
+"da un codec en torn cuan una pachina demuestra que no puede reproducir con a"
+" lista filtrada."
 
 msgid "Language"
 msgstr "Idioma"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Idioma d'o navegador"

@@ -12,70 +12,70 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Επιτάχυνση βίντεο"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Διαγνωστικά βίντεο"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Αναγνωρίστηκε υλικό"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Αποθηκεύτηκε αποτέλεσμα υλικού"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Η φιλτράρισμα είναι απενεργοποιημένο"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Χρήση προεπιλογών"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Αναμονή για αναγνώριση…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Αυστηρό"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Προσαρμοστικό"
 
 msgid "Off"
-msgstr ""
+msgstr "Απενεργοποιημένο"
 
 msgid "Use default"
-msgstr ""
+msgstr "Χρήση προεπιλογής"
 
 msgid "This site"
-msgstr ""
+msgstr "Αυτή η τοποθεσία"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Προεπιλεγμένο φίλτρο"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Επιτρεπόμενα κωδικοποιητικά"
 
 msgid "Playback"
-msgstr ""
+msgstr "Αναπαραγωγή"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Δεν αναπαράγεται βίντεο"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "χαμένα καρέ"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Αναγνώριση ξανά"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Αντιγραφή αναφοράς"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Αντιγράφηκε χωρίς ονόματα τοποθεσιών"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Προχωρημένες"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Υλικό"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,62 +86,69 @@ msgid "Unknown"
 msgstr "Άγνωστο"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Καμία υποστήριξη υλικού"
 
 msgid "Auto"
-msgstr ""
+msgstr "Αυτόματο"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Να επιτρέπεται πάντα"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Να μην επιτρέπεται ποτέ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Επαναφορά εξαιρέσεων"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Καθαρισμός εναλλακτικών"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Ρυθμίσεις τοποθεσιών και εναλλακτικά"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Περιορισμοί οδηγών"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Η προσαρμοστική λειτουργία μπορεί να επαναφέρει έναν αναπαραγόμενο "
+"κωδικοποιητή για μία τοποθεσία για 14 ημέρες. Η αυστηρή λειτουργία "
+"απενεργοποιεί αυτές τις επαναλήψεις. Η απενεργοποίηση παρακάμπτει όλους τους"
+" κανόνες."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Δοκιμή αναπαραγωγής"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Ο περιηγητής προβλέπει αποτελεσματική αποκωδικοποίηση"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Η αποτελεσματική αποκωδικοποίηση δεν επιβεβαιώθηκε"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Η αναπαραγωγή απέτυχε"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Οι περιορισμοί των οδηγών δεν επιβεβαιώνουν την ενεργή αποκωδικοποίηση. "
+"Ελέγξτε τις ενότητες Μέσων και Γραφικών της σελίδας about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Ελέγξτε το εγκατεστημένο πακέτο φίλτρου κωδικοποιητή και τον οδηγό γραφικών."
 
 msgid "None"
-msgstr ""
+msgstr "Κανένα"
 
 msgid "All"
-msgstr ""
+msgstr "Όλα"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Φίλτρο κωδικοποιητή UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Εκθέτει μόνο τους κωδικοποιητές βίντεο που μπορεί να αποκωδικοποιήσει αυτό "
+"το μηχάνημα σε υλικό (VAAPI / V4L2 mem2m) σε ιστοσελίδες, ώστε οι "
+"αναπαραγωγοί να επιστρέφουν σε μια υποστηριζόμενη μορφή αντί να σταματούν σε"
+" μια μη υποστηριζόμενη, και παρέχει έναν κωδικοποιητή πίσω όταν μια σελίδα "
+"αποδεικνύει ότι δεν μπορεί να αναπαράγει με τη φιλτραρισμένη λίστα."
 
 msgid "Language"
 msgstr "Γλώσσα"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Γλώσσα προγράμματος περιήγησης"

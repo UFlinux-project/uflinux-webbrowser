@@ -73,7 +73,7 @@ msgid "Copied without site names"
 msgstr ""
 
 msgid "Advanced"
-msgstr ""
+msgstr "အဆင့်မြင့်"
 
 msgid "Hardware"
 msgstr ""
@@ -83,7 +83,7 @@ msgid "Software"
 msgstr "ဆော့ဖ်ဝဲလ်"
 
 msgid "Unknown"
-msgstr ""
+msgstr "မသိ"
 
 msgid "No hardware support"
 msgstr ""
@@ -135,7 +135,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "မရှိ"
 
 msgid "All"
 msgstr ""
@@ -151,7 +151,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "ဘာသာစကား"
 
 msgid "Browser language"
 msgstr ""

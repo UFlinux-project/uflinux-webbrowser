@@ -12,70 +12,70 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ვიდეოს აჩქარება"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ვიდეოს დიაგნოსტიკა"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "აპარატული უზრუნველყოფა გამოვლენილია"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "აპარატული უზრუნველყოფის შედეგი შენახულია"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ფილტრაცია გამორთულია"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ნაგულისხმევის გამოყენება"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "გამოვლენის მოლოდინში…"
 
 msgid "Strict"
-msgstr ""
+msgstr "სტრიქტი"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "ადაპტიური"
 
 msgid "Off"
-msgstr ""
+msgstr "გამორთული"
 
 msgid "Use default"
-msgstr ""
+msgstr "ნაგულისხმევის გამოყენება"
 
 msgid "This site"
-msgstr ""
+msgstr "ეს საიტი"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ნაგულისხმევი ფილტრი"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "დაშვებული კოდეკები"
 
 msgid "Playback"
-msgstr ""
+msgstr "გადაცემა"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ვიდეო არ არის გადმოცემული"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "გადავარდნილი კადრები"
 
 msgid "Detect again"
-msgstr ""
+msgstr "გამოვლენის გამეორება"
 
 msgid "Copy report"
-msgstr ""
+msgstr "რეპორტის კოპირება"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "დაკოპირდა საიტის სახელების გარეშე"
 
 msgid "Advanced"
-msgstr ""
+msgstr "გაფართოებული"
 
 msgid "Hardware"
-msgstr ""
+msgstr "აპარატული უზრუნველყოფა"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -85,62 +85,67 @@ msgid "Unknown"
 msgstr "უცნობი"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "აპარატული უზრუნველყოფის გარეშე"
 
 msgid "Auto"
-msgstr ""
+msgstr "ავტომატური"
 
 msgid "Always allow"
-msgstr ""
+msgstr "ყოველთვის დაშვებული"
 
 msgid "Never allow"
-msgstr ""
+msgstr "არასოდეს დაშვებული"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "გადახედვების გადატვირთვა"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ალტერნატივების გასუფთავება"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "საიტის პარამეტრები და ალტერნატივები"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "დრაივერის შეზღუდვები"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"ადაპტური რეჟიმი შეუძლია აღადგინოს ერთი საიტისთვის მოთამაშე კოდეკი 14 დღის "
+"განმავლობაში. სტრიქტიული რეჟიმი ამ გამეორებებს გამორთავს. გამორთული "
+"მდგომარეობა ყველა წესს აგვეს."
 
 msgid "Test playback"
-msgstr ""
+msgstr "გადასაქმის ტესტი"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ბრაუზერი ეფექტურ დეკოდირებას წინასწარ განსაზღვრავს"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ეფექტური დეკოდირება დადასტურებული არ არის"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "გადასაქმა ვერ მოხერხდა"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"დრაივერის შეზღუდვები აქტიურ დეკოდირებას არ ადასტურებს. შეამოწმეთ "
+"about:support-ის მედიისა და გრაფიკის განყოფილებები."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "შეამოწმეთ დაყენებული კოდეკ ფილტრის პაკეტი და გრაფიკული დრაივერი."
 
 msgid "None"
 msgstr "არცერთი"
 
 msgid "All"
-msgstr ""
+msgstr "ყველა"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux კოდეკ ფილტრი"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -148,9 +153,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"აჩვენებს ვებგვერდებს მხოლოდ იმ ვიდეო კოდეკებს, რომლებსაც ამ კომპიუტერი "
+"აპარატულად (VAAPI / V4L2 mem2m) აშლით, რის გამოც მოთამაშეები გადადის "
+"მხარდაჭერილ ფორმატზე და არა უმხარდაჭერელზე, და დაუბრუნებს კოდეკს, როცა "
+"გვერდი აჩვენებს, რომ ვერ აკეთებს ფილტრირებულ სიაში არსებულ ფორმატებს."
 
 msgid "Language"
 msgstr "ენა"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ბრაუზერის ენა"

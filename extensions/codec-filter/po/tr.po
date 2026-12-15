@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Video hızlandırma"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Video tanı"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Donanım algılandı"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Kaydedilen donanım sonucu"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtreleme devre dışı"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Varsayılanlar kullanılıyor"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Algılama bekleniyor…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Katı"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Uyarlanabilir"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Kapalı"
 
 msgid "Use default"
-msgstr ""
+msgstr "Varsayılanı kullan"
 
 msgid "This site"
-msgstr ""
+msgstr "Bu site"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Varsayılan filtre"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "İzin verilen kodek'ler"
 
 msgid "Playback"
-msgstr ""
+msgstr "Oynatma"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Oynatılan video yok"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "atlanan kareler"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Yeniden algıla"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Raporu kopyala"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Site adları olmadan kopyalandı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Gelişmiş"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Donanım"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,62 +87,67 @@ msgid "Unknown"
 msgstr "Bilinmeyen"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Donanım desteği yok"
 
 msgid "Auto"
-msgstr ""
+msgstr "Otomatik"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Her zaman izin ver"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Asla izin verme"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Yazdırma geçersiz kılma ayarlarını sıfırla"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Yedekleri temizle"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Site ayarları ve yedekler"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Sürücü sınırları"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Uyarlanabilir mod, bir site için oynatılabilir bir kodeği 14 gün boyunca "
+"geri getirebilir. Katı mod bu yeniden denemeleri devre dışı bırakır. Kapalı "
+"tüm kuralları atlar."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Oynatmayı test et"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Tarayıcı verimli çözümleme tahmin ediyor"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Verimli çözümleme onaylanmadı"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Oynatma başarısız oldu"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Sürücü sınırları etkin çözümlemeyi onaylamıyor. about:support sayfasının "
+"Medya ve Grafik bölümlerini kontrol edin."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Yüklü kodek filtresi paketini ve grafik sürücüsünü kontrol edin."
 
 msgid "None"
 msgstr "Yok"
 
 msgid "All"
-msgstr ""
+msgstr "Tümü"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodek Filtresi"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Bu makinenin donanımda (VAAPI / V4L2 mem2m) çözebileceği video kodeklerini "
+"web sayfalarına açar, böylece oynatıcılar desteklenmeyen bir formatta "
+"takılmak yerine desteklenen bir formata geri döner ve bir sayfa filtrelenmiş"
+" listeyle oynatamadığını kanıtladığında bir kodeği geri verir."
 
 msgid "Language"
 msgstr "Dil"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Tarayıcı dili"

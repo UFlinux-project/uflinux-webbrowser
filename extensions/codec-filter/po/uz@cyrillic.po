@@ -18,38 +18,38 @@ msgid "Video diagnostics"
 msgstr ""
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Aппаратній тақдим этилган"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Аппаратній натижаси сақланди"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Филтрлаш оффлайн"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Стандартлардан фойдаланиш"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Тақдим этилишин кутув…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Қаттиқ"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Мослашувчан"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Ўчган"
 
 msgid "Use default"
-msgstr ""
+msgstr "Стандартний қоллан"
 
 msgid "This site"
-msgstr ""
+msgstr "Бу сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Стандарт филтр"
 
 msgid "Allowed codecs"
 msgstr ""
@@ -77,7 +77,7 @@ msgid "Advanced"
 msgstr "Қўшимча"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Аппарат таъминоти"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,7 +88,7 @@ msgid "Unknown"
 msgstr "Номаълум"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Aппарат qo‘llab-quvvatlashi yo‘q"
 
 msgid "Auto"
 msgstr ""
@@ -155,7 +155,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "Тил"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Браузер тили"

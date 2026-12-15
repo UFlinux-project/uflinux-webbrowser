@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Bideo azelerazioa"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Bideo diagnostikoa"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardwarea detektatuta"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Gordetako hardware emaitza"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Iragazketa desaktibatuta"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Lehenetsiak erabiltzen"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Detekzioaren zain…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Zorroztua"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Moldagarria"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Desaktibatuta"
 
 msgid "Use default"
-msgstr ""
+msgstr "Erabili lehenetsia"
 
 msgid "This site"
-msgstr ""
+msgstr "Gune hau"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Iragazki lehenetsia"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Baimendutako kodekak"
 
 msgid "Playback"
-msgstr ""
+msgstr "Erreprodukzioa"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ez dago bideratzen ari den bideorik"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "galdutako markak"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detektatu berriro"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopiatu txostena"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopiatu gabe izenburuak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Aurreratua"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardwarea"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,63 +88,68 @@ msgid "Unknown"
 msgstr "Ezezaguna"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Ez dago hardwarearen euskarriarik"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatikoa"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Baimendu beti"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ez baimendu inoiz"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Berrezarri gainidazketa"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Garbitu ordezkoak"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Gunearen ezarpenak eta ordezkoak"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Driverren mugak"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Moldagarri moduak gune baterako erreproduzitu daitekeen kodek bat "
+"berreskuratu dezake 14 egunetan. Zorroztu moduak saiakera hauek "
+"desaktibatzen ditu. Desaktibatuta moduak arau guztiak gainditzen ditu."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Erreprodukzio-proba"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Nabigatzaileak deskodekatzeko prozedura eraginkorra aurreikusten du"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Deskodekatzeko prozedura eraginkorra baieztatuta ez"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Erreprodukzioak huts egin du"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Driver mugak ez dira aktibo deskodekatzea baieztatzen. Begiratu "
+"about:support-en Multimedia eta Grafikak atalak."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Egiaztatu instalatutako kodek iragazki paketea eta grafikako drivera."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Bat ere ez"
 
 msgid "All"
-msgstr ""
+msgstr "Denak"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodek iragazkia"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Ezkutatzen ditu gune webetara makina honek hardware bidez (VAAPI / V4L2 "
+"mem2m) deskodetu ditzakeen bideo kodekak bakarrik, erreproduzitzaileek "
+"formatu eutsi batera itzul daitezen, eutsi ez den batean gelditu beharrean, "
+"eta kodek bat ematen du orrialde batek iragaztutako zerrendarekin ezin duela"
+" erreproduzitu frogatzen duenean."
 
 msgid "Language"
 msgstr "Hizkuntza"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Nabigatzailearen hizkuntza"

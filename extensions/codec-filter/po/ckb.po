@@ -83,7 +83,7 @@ msgid "Software"
 msgstr "نەرمەکاڵا"
 
 msgid "Unknown"
-msgstr ""
+msgstr "نەزانراو"
 
 msgid "No hardware support"
 msgstr ""
@@ -135,7 +135,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "هیچ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
@@ -152,7 +152,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "زمان"
 
 msgid "Browser language"
 msgstr ""

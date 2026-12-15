@@ -12,134 +12,139 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Pagpapabilis ng video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostiko ng video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Nakadetect na hardware"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Naiimbak na resulta ng hardware"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Hindi pinapayagan ang pag-filter"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Ginagamit ang mga default"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Naghihintay ng pag-detect…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Makataas"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptibo"
 
 msgid "Off"
-msgstr ""
+msgstr "Iwas"
 
 msgid "Use default"
-msgstr ""
+msgstr "Gumamit ng default"
 
 msgid "This site"
-msgstr ""
+msgstr "Ang site na ito"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Default na filter"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Mga pinapayagang codec"
 
 msgid "Playback"
-msgstr ""
+msgstr "Pagpapakita"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Walang nagpapakita na video"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "mga nawawalang frame"
 
 msgid "Detect again"
-msgstr ""
+msgstr "I-detect ulit"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopyahin ang ulat"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopyahin nang walang mga pangalan ng site"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Mataas"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Hindi alam"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Walang suporta sa hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Awtomatikong"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Palaging payagan"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Huwag payagan"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "I-reset ang mga override"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "I-clear ang mga fallback"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Mga setting ng site at fallback"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Mga limitasyon ng driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Ang adaptive mode ay maaaring ibalik ang playable na codec para sa isang "
+"site sa loob ng 14 araw. Ang strict mode ay nagde-disable ng mga retry na "
+"ito. Ang Off ay nag-i-bypass ng lahat ng mga patakaran."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Subukang mag-playback"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Pinag-uusapan ng browser ang epektibong pag-decode"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Hindi pa kinumpirma ang epektibong pag-decode"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Hindi tagumpay ang playback"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Hindi kinumpirma ng mga limitasyon ng driver ang aktibong pag-decode. Suriin"
+" ang mga seksyon ng Media at Graphics sa about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Suriin ang naka-install na codec filter package at graphics driver."
 
 msgid "None"
-msgstr ""
+msgstr "Wala"
 
 msgid "All"
-msgstr ""
+msgstr "Lahat"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filter ng Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -147,9 +152,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Ipinapakita lamang ang mga video codec na ma-decode ng hardware ng makina na"
+" ito (VAAPI / V4L2 mem2m) sa mga web page, upang bumalik ang mga player sa "
+"isang supported na format sa halip na huminto sa isang hindi supported na "
+"format, at ibinabalik ang isang codec kapag nagpatunay ang isang page na "
+"hindi ito mai-play gamit ang filtered na listahan."
 
 msgid "Language"
-msgstr ""
+msgstr "Wika"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Wika ng browser"

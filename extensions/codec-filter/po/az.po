@@ -12,138 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Video sürətləndirməsi"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Video diaqnostikası"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Aparat təchizatı aşkarlandı"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Yadda saxlanılan aparat təchizatı nəticəsi"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrasiya deaktivdir"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Standartlardan istifadə edilir"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Aşkarlanma gözlənilir…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Sərt"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Uyğunlaşan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Bağlı"
 
 msgid "Use default"
-msgstr ""
+msgstr "Standartdan istifadə et"
 
 msgid "This site"
-msgstr ""
+msgstr "Bu sayt"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Standart filtr"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "İcazə verilən kodeklər"
 
 msgid "Playback"
-msgstr ""
+msgstr "Baxış"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Oynadılan video yoxdur"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "atılan kadr"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Yenidən aşkarla"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Hesabatı kopyala"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Sayt adları olmadan kopyalandı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Qabaqcıl"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Aparat təchizatı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "Proqram"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Naməlum"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Aparat təchizatı dəstəyi yoxdur"
 
 msgid "Auto"
-msgstr ""
+msgstr "Avtomatik"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Həmişə icazə ver"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Heç vaxt icazə vermə"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Özəlləşdirmələri sıfırla"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Ehtiyat variantlarını təmizlə"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Sayt parametrləri və ehtiyat variantları"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Sürücü məhdudiyyətləri"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Uyğunlaşan rejim bir sayt üçün baxıla bilən kodəki 14 gün bərpa edə bilər. "
+"Sərt rejim bu təkrar cəhdləri qadağan edir. Bağlı bütün qaydaları atlayır."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Baxışı yoxla"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Brauzer səmərəli dekodlaşdırmanı proqnozlaşdırır"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Səmərəli dekodlaşdırma təsdiqlənməyib"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Baxış uğursuz oldu"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Sürücü məhdudiyyətləri aktiv dekodlaşdırmanı təsdiqləmir. about:support "
+"səhifəsindəki Media və Qrafika bölmələrini yoxlayın."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Quraşdırılmış kodək filtri paketini və qrafik sürücünü yoxlayın."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Heç biri"
 
 msgid "All"
-msgstr ""
+msgstr "Hamısı"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodək Filtri"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Veb səhifələrə yalnız bu maşının aparat təchizatında (VAAPI / V4L2 mem2m) "
+"dekodlaşdıra biləcəyi video kodəklərini göstərir, beləliklə pleyerlər "
+"dəstəklənməyən formatda donmaq əvəzinə dəstəklənən formata keçir və səhifə "
+"filtr olunmuş siyahı ilə baxa bilmədiyini sübut etdikdə kodəki geri "
+"qaytarır."
 
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Brauzer dili"

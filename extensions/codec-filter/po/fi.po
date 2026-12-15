@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videon kiihdytys"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Videon vianhaku"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Laitteisto havaittu"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Tallennettu laitteistotulos"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Suodatus poissa käytöstä"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Oletusarvoja käytössä"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Odottaa havaitsemista…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Korkea"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Sopeutuva"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Pois"
 
 msgid "Use default"
-msgstr ""
+msgstr "Käytä oletusta"
 
 msgid "This site"
-msgstr ""
+msgstr "Tämä sivusto"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Oletussuodatin"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Sallitut koodikoodit"
 
 msgid "Playback"
-msgstr ""
+msgstr "Toisto"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ei toistettavaa videota"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "hylättyjä kehyksiä"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Havaitse uudelleen"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopioi raportti"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopioitu ilman sivuston nimiä"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Lisäasetukset"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Laitteisto"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,67 @@ msgid "Unknown"
 msgstr "Tuntematon"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Ei laitteistotukea"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automaattinen"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Salli aina"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Älä koskaan salli"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Palauta oletukset"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Tyhjennä varavalinnat"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Sivuston asetukset ja varavalinnat"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Kuljettajan rajat"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Soveltava tila voi palauttaa toistettavan koodikkeen yhdelle sivustolle 14 "
+"päiväksi. Tiukka tila poistaa nämä uudelleenyritykset. Pois ohittaa kaikki "
+"säännöt."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testaa toistoa"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Selain ennustaa tehokasta dekoodausta"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Tehokas dekoodaus vahvistamaton"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Toisto epäonnistui"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Kuljettajan rajat eivät vahvista aktiivista dekoodausta. Tarkista Mediat ja "
+"Grafiikka -osiot osoitteessa about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Tarkista asennettu koodikkeen suodatinpaketti ja grafiikkakuljettaja."
 
 msgid "None"
-msgstr ""
+msgstr "Ei mitään"
 
 msgid "All"
-msgstr ""
+msgstr "Kaikki"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Koodikkeen suodatin"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Paljastaa verkkosivuille vain tämän koneen laitteistolla (VAAPI / V4L2 "
+"mem2m) voi dekoodata olevat videokoodekit, jolloin toistimet käyttävät "
+"tuettua muotoa tukemattoman sijaan ja pysähtymättä, ja palauttaa koodekin, "
+"jos sivu osoittaa ettei se pysty toistamaan suodatettua listaa."
 
 msgid "Language"
 msgstr "Kieli"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Selaimen kieli"

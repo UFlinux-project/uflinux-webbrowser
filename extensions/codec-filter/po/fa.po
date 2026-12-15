@@ -12,137 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "شتاب‌دهی ویدیو"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "عیب‌یابی ویدیو"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "سخت‌افزار شناسایی شد"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "نتیجه سخت‌افزار ذخیره شد"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "فیلتر غیرفعال است"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "از پیش‌فرض‌ها استفاده می‌شود"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "در انتظار شناسایی…"
 
 msgid "Strict"
-msgstr ""
+msgstr "سخت‌گیرانه"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "تطبیقی"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "خاموش"
 
 msgid "Use default"
-msgstr ""
+msgstr "استفاده از پیش‌فرض"
 
 msgid "This site"
-msgstr ""
+msgstr "این وب‌گاه"
 
 msgid "Default filter"
-msgstr ""
+msgstr "فیلتر پیش‌فرض"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "کدک‌های مجاز"
 
 msgid "Playback"
-msgstr ""
+msgstr "پخش"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ویدیویی در حال پخش نیست"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "فریم‌های حذف‌شده"
 
 msgid "Detect again"
-msgstr ""
+msgstr "شناسایی دوباره"
 
 msgid "Copy report"
-msgstr ""
+msgstr "کپی گزارش"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "کپی شد بدون نام وب‌گاه‌ها"
 
 msgid "Advanced"
-msgstr ""
+msgstr "پیشرفته"
 
 msgid "Hardware"
-msgstr ""
+msgstr "سخت‌افزار"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "نرم‌افزار"
 
 msgid "Unknown"
-msgstr ""
+msgstr "نامشخص"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "عدم پشتیبانی سخت‌افزاری"
 
 msgid "Auto"
-msgstr ""
+msgstr "خودکار"
 
 msgid "Always allow"
-msgstr ""
+msgstr "همیشه مجاز"
 
 msgid "Never allow"
-msgstr ""
+msgstr "هرگز مجاز"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "بازنشانی بازنویسی‌ها"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "پاک‌سازی حالت‌های جایگزین"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "تنظیمات سایت و حالت‌های جایگزین"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "محدودیت‌های درایور"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"حالت تطبیقی می‌تواند یک کدک قابل پخش را برای یک سایت به مدت 14 روز بازیابی "
+"کند. حالت سختگیرانه این تلاش‌های مجدد را غیرفعال می‌کند. خاموش همه قوانین را"
+" دور می‌زند."
 
 msgid "Test playback"
-msgstr ""
+msgstr "تست پخش"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "مرورگر رمزگشایی کارآمد را پیش‌بینی می‌کند"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "رمزگشایی کارآمد تأیید نشده است"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "پخش ناموفق بود"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"محدودیت‌های درایور رمزگشایی فعال را تأیید نمی‌کنند. بخش‌های رسانه و گرافیک "
+"در about:support را بررسی کنید."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "بسته فیلتر کدک نصب‌شده و درایور گرافیک را بررسی کنید."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "هیچ‌کدام"
 
 msgid "All"
-msgstr ""
+msgstr "همه"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "فیلتر کدک UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"فقط کدک‌های ویدیویی که این دستگاه می‌تواند آن‌ها را به صورت سخت‌افزاری "
+"رمزگشایی کند (VAAPI / V4L2 mem2m) را به صفحات وب ارائه می‌دهد، بنابراین "
+"پخش‌کننده‌ها به جای گیر کردن روی یک فرمت پشتیبانی‌نشده، به یک فرمت "
+"پشتیبانی‌شده برمی‌گردند و زمانی که یک صفحه ثابت کند نمی‌تواند با فهرست "
+"فیلترشده پخش شود، یک کدک را برمی‌گرداند."
 
 msgid "Language"
 msgstr "زبان"
 
 msgid "Browser language"
-msgstr ""
+msgstr "زبان مرورگر"

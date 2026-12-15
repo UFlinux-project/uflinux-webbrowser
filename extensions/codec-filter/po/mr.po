@@ -85,7 +85,7 @@ msgid "Software"
 msgstr "सॉफ्टवेअर"
 
 msgid "Unknown"
-msgstr ""
+msgstr "अपरिचित"
 
 msgid "No hardware support"
 msgstr ""
@@ -137,7 +137,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "काहिच नाही"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"

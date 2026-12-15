@@ -84,7 +84,7 @@ msgid "Software"
 msgstr "ਸਾਫਟਵੇਅਰ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ਅਣਪਛਾਤਾ"
 
 msgid "No hardware support"
 msgstr ""
@@ -136,7 +136,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "ਕੋਈ ਨਹੀਂ"
 
 msgid "All"
 msgstr ""

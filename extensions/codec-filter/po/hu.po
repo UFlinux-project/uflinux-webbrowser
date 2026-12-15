@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videó gyorsítás"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Videó diagnosztika"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardver észlelve"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Mentett hardveres eredmény"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Szűrés kikapcsolva"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Alapértelmezések használata"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Várakozás az észlelésre…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Szigorú"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptív"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Ki"
 
 msgid "Use default"
-msgstr ""
+msgstr "Alapértelmezett használata"
 
 msgid "This site"
-msgstr ""
+msgstr "Ez az oldal"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Alapértelmezett szűrő"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Engedélyezett kodekek"
 
 msgid "Playback"
-msgstr ""
+msgstr "Lejátszás"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Nincs lejátszott videó"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "kihagyott képkockák"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Újra észlelés"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Jelentés másolása"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Másolva oldalnevek nélkül"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Speciális"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardver"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,62 +87,69 @@ msgid "Unknown"
 msgstr "Ismeretlen"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Nincs hardveres támogatás"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatikus"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Mindig engedélyez"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Soha ne engedélyezze"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Túlbírálások visszaállítása"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Visszapesztések törlése"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Oldalbeállítások és visszapesztések"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Illesztőprogram-korlátok"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Az adaptív mód 14 napig visszaállíthatja a lejátszható kodeket egyetlen "
+"oldalon. A szigorú mód letiltja ezeket az újrapróbálkozásokat. A Ki mód "
+"megkerüli az összes szabályt."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Lejátszás tesztelése"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "A böngésző hatékony dekódolást jelez előre"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "A hatékony dekódolás nem megerősített"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "A lejátszás sikertelen"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Az illesztőprogram-korlátok nem erősítik meg az aktív dekódolást. "
+"Ellenőrizze a about:support oldal Média és Grafika szakaszait."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Ellenőrizze a telepített kodek-szűrő csomagot és a grafikus "
+"illesztőprogramot."
 
 msgid "None"
 msgstr "Nincs"
 
 msgid "All"
-msgstr ""
+msgstr "Összes"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodek-szűrő"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Csak azokat a videókodekeket teszi elérhetővé a weboldalak számára, "
+"amelyeket ez a gép hardveresen képes dekódolni (VAAPI / V4L2 mem2m), így a "
+"lejátszók egy támogatott formátumra váltanak vissza, ahelyett, hogy egy nem "
+"támogatott formátumnál elakadnának, és visszaad egy kodeket, ha egy oldal "
+"bizonyítja, hogy nem tud lejátszani a szűrt listával."
 
 msgid "Language"
 msgstr "Nyelv"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Böngésző nyelve"

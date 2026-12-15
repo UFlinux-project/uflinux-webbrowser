@@ -72,10 +72,10 @@ msgid "Copied without site names"
 msgstr ""
 
 msgid "Advanced"
-msgstr ""
+msgstr "Öňdebaryjy"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Enjam"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -152,7 +152,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "Dil"
 
 msgid "Browser language"
 msgstr ""

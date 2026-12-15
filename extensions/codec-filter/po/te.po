@@ -84,7 +84,7 @@ msgid "Software"
 msgstr "సాఫ్ట్‍వేర్‌"
 
 msgid "Unknown"
-msgstr ""
+msgstr "తెలియని"
 
 msgid "No hardware support"
 msgstr ""

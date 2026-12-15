@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ビデオアクセラレーション"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ビデオ診断"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ハードウェアを検出しました"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "保存されたハードウェア結果"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "フィルタリングが無効です"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "デフォルトを使用しています"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "検出を待機中…"
 
 msgid "Strict"
-msgstr ""
+msgstr "厳格"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "適応型"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "オフ"
 
 msgid "Use default"
-msgstr ""
+msgstr "デフォルトを使用"
 
 msgid "This site"
-msgstr ""
+msgstr "このサイト"
 
 msgid "Default filter"
-msgstr ""
+msgstr "デフォルトのフィルタ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "許可されたコーデック"
 
 msgid "Playback"
-msgstr ""
+msgstr "再生"
 
 msgid "No playing video"
-msgstr ""
+msgstr "再生中のビデオはありません"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ドロップされたフレーム"
 
 msgid "Detect again"
-msgstr ""
+msgstr "再検出"
 
 msgid "Copy report"
-msgstr ""
+msgstr "レポートをコピー"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "サイト名なしでコピーしました"
 
 msgid "Advanced"
-msgstr ""
+msgstr "詳細設定"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ハードウェア"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,66 @@ msgid "Unknown"
 msgstr "不明"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "ハードウェアサポートなし"
 
 msgid "Auto"
-msgstr ""
+msgstr "自動"
 
 msgid "Always allow"
-msgstr ""
+msgstr "常に許可"
 
 msgid "Never allow"
-msgstr ""
+msgstr "常に拒否"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "オーバーライドをリセット"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "フォールバックをクリア"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "サイト設定とフォールバック"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ドライバーの制限"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"適応モードでは、1つのサイトについて再生可能なコーデックを14日間復元できます。厳格モードではこれらの再試行が無効になります。オフではすべてのルールをバイパスします。"
 
 msgid "Test playback"
-msgstr ""
+msgstr "再生テスト"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ブラウザが効率的なデコードを予測"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "効率的なデコード未確認"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "再生に失敗しました"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ドライバーの制限では、アクティブなデコードを確認できません。about:support "
+"の「メディア」および「グラフィックス」セクションを確認してください。"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "インストールされたコーデックフィルターパッケージとグラフィックスドライバーを確認してください。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "なし"
 
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux コーデックフィルター"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +154,11 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"このマシンがハードウェアでデコードできるビデオコーデック（VAAPI / V4L2 mem2m）のみを Web "
+"ページに公開します。これにより、プレイヤーは非対応の形式で停止する代わりに、サポートされている形式にフォールバックし、ページがフィルタリングされたリストでは再生できないことを証明した場合にコーデックを返します。"
 
 msgid "Language"
 msgstr "言語"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ブラウザの言語"

@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videobeskytning"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Videodiagnostikk"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Maskinvare oppdaget"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Lagret maskinvare resultat"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrering deaktivert"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Bruker standardvalg"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Venter på oppdagelse…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Streng"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptiv"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Av"
 
 msgid "Use default"
-msgstr ""
+msgstr "Bruk standard"
 
 msgid "This site"
-msgstr ""
+msgstr "Denne nettsiden"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Standardfilter"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Tillatte kodek"
 
 msgid "Playback"
-msgstr ""
+msgstr "Avspilling"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ingen avspilling av video"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "bortkastede bilder"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Oppdag på nytt"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopier rapport"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopiert uten nettsidenavn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Avansert"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hukommelse"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,66 @@ msgid "Unknown"
 msgstr "Ukjent"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Ingen støtt for hukommelse"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatisk"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Tillat alltid"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Tillat aldri"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Tilbakestill overskrivelser"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Fjern reserverte valg"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Nettstedsinnstillinger og reserverte valg"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Grenser for drivere"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Tilpasningsmodus kan gjenopprette en avspillbar kodek for ett nettsted i 14 "
+"dager. Streng modus deaktiverer disse gjentakelsene. Av omgår alle regler."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Test avspilling"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Nettleseren forutser effektiv dekoding"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Effektiv dekoding bekreftet ikke"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Avspilling mislyktes"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Grenser for drivere bekrefter ikke aktiv dekoding. Kontroller avsnittene for"
+" medier og grafikk i about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Kontroller den installerte kodekfilterpakken og grafikkdriveren."
 
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux kodekfilter"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Eksponerer kun videokoder som denne maskinen kan dekode i maskinvare (VAAPI "
+"/ V4L2 mem2m) til nettsider, slik at avspillere bruker et støttet format i "
+"stedet for å stoppe opp på et ustøttet, og gir en kodek tilbake når en side "
+"viser at den ikke kan spille av med den filtrerte listen."
 
 msgid "Language"
 msgstr "Språk"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Språk i nettleseren"

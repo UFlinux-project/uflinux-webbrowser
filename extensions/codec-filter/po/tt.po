@@ -72,13 +72,13 @@ msgid "Copied without site names"
 msgstr ""
 
 msgid "Advanced"
-msgstr ""
+msgstr "Киңәйтелгән"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Аппарат"
 
 msgid "Software"
-msgstr ""
+msgstr "Программа"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
@@ -134,7 +134,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "Юк"
 
 msgid "All"
 msgstr ""
@@ -150,7 +150,7 @@ msgid ""
 msgstr ""
 
 msgid "Language"
-msgstr ""
+msgstr "Тел"
 
 msgid "Browser language"
 msgstr ""

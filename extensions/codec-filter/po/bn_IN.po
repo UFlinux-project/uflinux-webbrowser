@@ -70,7 +70,7 @@ msgid "Copy report"
 msgstr ""
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "সাইটের নাম ছাড়া কপি করা হয়েছে"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"

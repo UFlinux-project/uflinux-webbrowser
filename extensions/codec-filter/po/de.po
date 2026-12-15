@@ -146,3 +146,18 @@ msgstr "Sprache"
 
 msgid "Browser language"
 msgstr "Browsersprache"
+
+msgid "UFLinux Codec Filter"
+msgstr "UFLinux Codec-Filter"
+
+msgid ""
+"Exposes only the video codecs this machine can decode in hardware (VAAPI / "
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
+" of stalling on an unsupported one, and gives a codec back when a page "
+"proves it cannot play with the filtered list."
+msgstr ""
+"Stellt nur die Video-Codecs bereit, die dieser Computer per Hardware (VAAPI "
+"/ V4L2 mem2m) dekodieren kann, damit Webplayer auf ein unterstütztes Format "
+"zurückgreifen, anstatt bei einem nicht unterstützten Format zu stocken, und "
+"gibt einen Codec zurück, wenn eine Seite nachweist, dass sie mit der "
+"gefilterten Liste nicht abspielbar ist."

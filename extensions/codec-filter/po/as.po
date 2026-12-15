@@ -138,7 +138,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "ৰিক্ত"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"

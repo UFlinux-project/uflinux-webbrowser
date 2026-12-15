@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "भिडियो त्वरण"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "भिडियो निदान"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "हार्डवेयर पहिचान गरियो"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "हार्डवेयर नतिजा सुरक्षित गरियो"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "फिल्टरिङ अक्षम गरियो"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "पूर्वनिर्धारित प्रयोग गर्दै"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "पहिचानको लागि पर्खिँदै…"
 
 msgid "Strict"
-msgstr ""
+msgstr "कठोर"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "अनुकूली"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "बन्द"
 
 msgid "Use default"
-msgstr ""
+msgstr "पूर्वनिर्धारित प्रयोग गर्नुहोस्"
 
 msgid "This site"
-msgstr ""
+msgstr "यो साइट"
 
 msgid "Default filter"
-msgstr ""
+msgstr "पूर्वनिर्धारित फिल्टर"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "अनुमति प्राप्त कोडेकहरू"
 
 msgid "Playback"
-msgstr ""
+msgstr "प्लेब्याक"
 
 msgid "No playing video"
-msgstr ""
+msgstr "कुनै भिडियो चल्दै छैन"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "फ्रेमहरू गराइयो"
 
 msgid "Detect again"
-msgstr ""
+msgstr "फेरि पहिचान गर्नुहोस्"
 
 msgid "Copy report"
-msgstr ""
+msgstr "रिपोर्ट प्रतिलिपि गर्नुहोस्"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "साइटका नामहरू बिना प्रतिलिपि गरियो"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "उन्नत"
 
 msgid "Hardware"
-msgstr ""
+msgstr "हार्डवेयर"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,63 +88,67 @@ msgid "Unknown"
 msgstr "अज्ञात"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "हार्डवेयर समर्थन छैन"
 
 msgid "Auto"
-msgstr ""
+msgstr "स्वतः"
 
 msgid "Always allow"
-msgstr ""
+msgstr "सधैं अनुमति दिनुहोस्"
 
 msgid "Never allow"
-msgstr ""
+msgstr "कतै पनि अनुमति नदिनुहोस्"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ओभरराइडहरू रीसेट गर्नुहोस्"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "फलब्याकहरू हटाउनुहोस्"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "साइट सेटिङहरू र फलब्याकहरू"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ड्राइभर सीमाहरू"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"अनुकूली मोडले एक साइटका लागि 14 दिनसम्म चल्ने कोडेक पुनर्स्थापन गर्न सक्छ। "
+"कठोर मोडले यी पुनर्प्रयासहरू अक्षम गर्छ। बन्दले सबै नियमहरू बायपास गर्छ।"
 
 msgid "Test playback"
-msgstr ""
+msgstr "प्लेब्याक परीक्षण"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ब्राउजरले कुशल डिकोडिङको अनुमान गर्छ"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "कुशल डिकोडिङ पुष्टि हुन सकेन"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "प्लेब्याक असफल भयो"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ड्राइभर सीमाहरूले सक्रिय डिकोडिङ पुष्टि गर्दैनन्। about:support को मीडिया र "
+"ग्राफिक्स खण्डहरू जाँच गर्नुहोस्।"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "सथापित कोडेक फिल्टर प्याकेज र ग्राफिक्स ड्राइभर जाँच गर्नुहोस्।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "कुनै पनि होइन"
 
 msgid "All"
-msgstr ""
+msgstr "सबै"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux कोडेक फिल्टर"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +156,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"यो मेसिनले हार्डवेयरमा डिकोड गर्न सक्ने भिडियो कोडेकहरू (VAAPI / V4L2 mem2m)"
+" मात्र वेब पेजहरूमा प्रकट गर्छ, जसले गर्दा प्लेयरहरू अमिलेको फर्म्याटमा "
+"अड्किने सट्टा समर्थित फर्म्याटमा फर्किन्छन्, र यदि कुनै पेजले फिल्टर गरिएको "
+"सूचीसँग चलाउन नसक्ने प्रमाणित गर्छ भने कोडेक फिर्ता दिन्छ।"
 
 msgid "Language"
 msgstr "भाषा"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ब्राउजर भाषा"

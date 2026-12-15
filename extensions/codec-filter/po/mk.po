@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Акселерација на видео"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Видео дијагностика"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Откриен хардвер"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Зачуван резултат од хардверот"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Филтрирањето е оневозможено"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Се користат стандардни вредности"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Чекање на откривање…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Строг"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Адаптивен"
 
 msgid "Off"
-msgstr ""
+msgstr "Исклучено"
 
 msgid "Use default"
-msgstr ""
+msgstr "Користи стандардно"
 
 msgid "This site"
-msgstr ""
+msgstr "Оваа веб-страница"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Стандарден филтер"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Дозволени кодеци"
 
 msgid "Playback"
-msgstr ""
+msgstr "Плејбек"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Нема видео во репродукција"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "изгубени кадри"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Откриј повторно"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Копирај извештај"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Копирано без имиња на сајтови"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -88,63 +88,70 @@ msgid "Unknown"
 msgstr "Непознато"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Нема хардверска поддршка"
 
 msgid "Auto"
-msgstr ""
+msgstr "Автоматски"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Секогаш дозволи"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Никогаш не дозволи"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ресетирај ги преоптоварувањата"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Исчисти ги резервните опции"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Поставки за сајтови и резервни опции"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Ограничувања на управувачот"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптивниот режим може да врати репродуцирачки кодек за еден сајт за 14 "
+"дена. Строгиот режим ги оневозможува овие повторни обиди. Исклучено ги "
+"заобиколува сите правила."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Тестирај репродукција"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Прелистувачот предвидува ефикасно декодирање"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Ефикасното декодирање не е потврдено"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Репродукцијата не успеа"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Ограничувањата на управувачот не го потврдуваат активното декодирање. "
+"Проверете ги деловите за Медии и Графика во about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Проверете ја инсталираната пакетна програма за филтер на кодеци и "
+"управувачот за графика."
 
 msgid "None"
-msgstr ""
+msgstr "Нема"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
 msgstr "Сите"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Филтер за кодеци"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +159,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Ги изложува само видео-кодеците што оваа машина може да ги декодира со "
+"хардвер (VAAPI / V4L2 mem2m) на веб-страниците, така што плеерите се враќаат"
+" на поддржан формат наместо да застанат на неподдржан, и враќа кодек назад "
+"кога една страница докаже дека не може да репродуцира со филтрираниот "
+"список."
 
 msgid "Language"
 msgstr "Јазик"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Јазик на прелистувачот"

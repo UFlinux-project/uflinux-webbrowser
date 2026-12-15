@@ -12,137 +12,143 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videoversnelling"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Videodiagnostiek"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware gedetecteerd"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Opgeslagen hardware-resultaat"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtering uitgeschakeld"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Standaardwaarden in gebruik"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Wachten op detectie…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strikt"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptief"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Uit"
 
 msgid "Use default"
-msgstr ""
+msgstr "Standaard gebruiken"
 
 msgid "This site"
-msgstr ""
+msgstr "Deze site"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Standaardfilter"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Toegestane codecs"
 
 msgid "Playback"
-msgstr ""
+msgstr "Afspelen"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Geen video aan het afspelen"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "verloren frames"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Opnieuw detecteren"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Rapport kopiëren"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Gekopieerd zonder sitenamen"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Geavanceerd"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Onbekend"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Geen hardwareondersteuning"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatisch"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Altijd toestaan"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nooit toestaan"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Overschrijvingen wissen"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Fallbacks wissen"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Sitesinstellingen en fallbacks"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Beperkingen van de driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adaptieve modus kan een afspelbare codec voor één site herstellen gedurende "
+"14 dagen. Strikte modus schakelt deze opnieuw pogingen uit. Uit omzeilt alle"
+" regels."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Afspelen testen"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Browser voorspelt efficiënte decodering"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Efficiënte decodering niet bevestigd"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Afspelen mislukt"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Beperkingen van de driver bevestigen geen actieve decodering. Controleer de "
+"secties Media en Grafica in about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Controleer het geïnstalleerde codec-filterpakket en de grafische driver."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Geen"
 
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Codecfilter"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Maakt alleen de video-codecs beschikbaar die deze machine in de hardware kan"
+" decoderen (VAAPI / V4L2 mem2m) voor webpagina's, zodat afspeler-applicaties"
+" terugvallen op een ondersteund formaat in plaats van vast te lopen op een "
+"niet-ondersteund formaat, en geeft een codec terug wanneer een pagina "
+"aantoont dat deze niet kan afspelen met de gefilterde lijst."
 
 msgid "Language"
 msgstr "Taal"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Taal van de browser"

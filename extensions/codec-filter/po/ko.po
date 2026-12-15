@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "비디오 가속"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "비디오 진단"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "하드웨어 감지됨"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "저장된 하드웨어 결과"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "필터링 비활성화됨"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "기본값 사용 중"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "감지 대기 중…"
 
 msgid "Strict"
-msgstr ""
+msgstr "엄격"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "적응형"
 
 msgid "Off"
-msgstr ""
+msgstr "꺼짐"
 
 msgid "Use default"
-msgstr ""
+msgstr "기본값 사용"
 
 msgid "This site"
-msgstr ""
+msgstr "이 사이트"
 
 msgid "Default filter"
-msgstr ""
+msgstr "기본 필터"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "허용된 코덱"
 
 msgid "Playback"
-msgstr ""
+msgstr "재생"
 
 msgid "No playing video"
-msgstr ""
+msgstr "재생 중인 비디오 없음"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "프레임 드롭"
 
 msgid "Detect again"
-msgstr ""
+msgstr "다시 감지"
 
 msgid "Copy report"
-msgstr ""
+msgstr "보고서 복사"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "사이트 이름 없이 복사됨"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "고급"
 
 msgid "Hardware"
-msgstr ""
+msgstr "하드웨어"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,62 +86,64 @@ msgid "Unknown"
 msgstr "알 수 없음"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "하드웨어 지원 없음"
 
 msgid "Auto"
-msgstr ""
+msgstr "자동"
 
 msgid "Always allow"
-msgstr ""
+msgstr "항상 허용"
 
 msgid "Never allow"
-msgstr ""
+msgstr "절대 허용 안 함"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "오버라이드 초기화"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "폴백 지우기"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "사이트 설정 및 폴백"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "드라이버 제한"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"적응 모드에서는 14일 동안 한 사이트의 재생 가능한 코덱을 복원할 수 있습니다. 엄격 모드에서는 이러한 재시도가 비활성화됩니다. 꺼짐은"
+" 모든 규칙을 우회합니다."
 
 msgid "Test playback"
-msgstr ""
+msgstr "재생 테스트"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "브라우저가 효율적인 디코딩을 예측"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "효율적인 디코딩 미확인"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "재생 실패"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
-msgstr ""
+msgstr "드라이버 제한으로 활성 디코딩을 확인할 수 없습니다. about:support의 미디어 및 그래픽 섹션을 확인하세요."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "설치된 코덱 필터 패키지 및 그래픽 드라이버를 확인하세요."
 
 msgid "None"
 msgstr "없음"
 
 msgid "All"
-msgstr ""
+msgstr "전체"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux 코덱 필터"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +151,12 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"이 컴퓨터가 하드웨어로 디코딩할 수 있는 비디오 코덱(VAAPI / V4L2 mem2m)만 웹 페이지에 노출하여, 플레이어는 지원되지 "
+"않는 형식에서 멈추지 않고 지원되는 형식으로 폴백하도록 하며, 페이지가 필터된 목록으로 재생할 수 없음을 증명할 때 코덱을 다시 "
+"제공합니다."
 
 msgid "Language"
 msgstr "언어"
 
 msgid "Browser language"
-msgstr ""
+msgstr "브라우저 언어"

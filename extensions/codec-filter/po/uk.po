@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Апаратне прискерення відео"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Діагностика відео"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Виявлено апаратне забезпечення"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Збережено результат виявлення апаратного забезпечення"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Фільтрацію вимкнено"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Використовуються значення за замовчуванням"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Очікування виявлення…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Строгий"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Адаптивний"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Вимкнено"
 
 msgid "Use default"
-msgstr ""
+msgstr "Використати значення за замовчуванням"
 
 msgid "This site"
-msgstr ""
+msgstr "Цей сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Фільтр за замовчуванням"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Дозволені кодеки"
 
 msgid "Playback"
-msgstr ""
+msgstr "Відтворення"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Відео не відтворюється"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "кадрів втрачено"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Виявити знову"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Копіювати звіт"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Скопійовано без назв сайтів"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Додатково"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Апаратне забезпечення"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,68 @@ msgid "Unknown"
 msgstr "Невідомий"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Немає підтримки апаратного забезпечення"
 
 msgid "Auto"
-msgstr ""
+msgstr "Автоматично"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Завжди дозволяти"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ніколи не дозволяти"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Скинути перевизначення"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Очистити резервні варіанти"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Налаштування сайту та резервні варіанти"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Обмеження драйвера"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптивний режим може відновити придатний до відтворення кодек для одного "
+"сайту на 14 днів. Строгий режим вимикає ці повторні спроби. Вимкнено "
+"обходить усі правила."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Тест відтворення"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браузер прогнозує ефективне декодування"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Ефективне декодування не підтверджено"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Відтворення не вдалося"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Обмеження драйвера не підтверджують активне декодування. Перевірте розділи "
+"«Медіа» та «Графіка» на сторінці about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Перевірте встановлений пакет фільтра кодеків та драйвер графіки."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Немає"
 
 msgid "All"
-msgstr ""
+msgstr "Усі"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Фільтр кодеків UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Надає веб-сторінкам лише ті відеокодеки, які цей комп'ютер може декодувати "
+"на апаратному рівні (VAAPI / V4L2 mem2m), щоб плеєри переходили до "
+"підтримуваного формату замість зависання на непідтримуваному, і повертає "
+"кодек, коли сторінка доводить, що не може відтворювати його з "
+"відфільтрованим списком."
 
 msgid "Language"
 msgstr "Мова"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Мова браузера"

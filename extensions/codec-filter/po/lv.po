@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Video paātrinājums"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Video diagnostika"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Aparatūra noteikta"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Saglabāts aparatūras rezultāts"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrēšana izslēgta"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Izmanto noklusējuma iestatījumus"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Gaida noteikšanu…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Stingrs"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptīvs"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Izslēgts"
 
 msgid "Use default"
-msgstr ""
+msgstr "Izmantot noklusējumu"
 
 msgid "This site"
-msgstr ""
+msgstr "Šī vietne"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Noklusējuma filtrs"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Atļautie kodeki"
 
 msgid "Playback"
-msgstr ""
+msgstr "Atskaņošana"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Nav atskaņojama video"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "izlaistie kadri"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Noteikt vēlreiz"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopēt ziņojumu"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopēts bez vietņu nosaukumiem"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Paplašināti"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Aparatūra"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,67 @@ msgid "Unknown"
 msgstr "Nezināms"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Nav aparatūras atbalsta"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automātiski"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Vienmēr atļaut"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nekad neatļaut"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Atiestatīt pārslēgumus"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Notīrīt rezerves risinājumus"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Vietnes iestatījumi un rezerves risinājumi"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Draiveru ierobežojumi"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adaptīvajā režīmā vienas vietnes atskaņojamais kodeks var tikt atjaunots 14 "
+"dienas. Stingrajā režīmā šīs atkārtotās mēģinājumi ir izslēgti. Izslēgts "
+"režīms apiet visus noteikumus."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testa atskaņošana"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Pārlūks paredz efektīvu dekodēšanu"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Efektīvā dekodēšana nav apstiprināta"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Atskaņošanā radās kļūda"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Draivera ierobežojumi neapstiprina aktīvo dekodēšanu. Pārbaudiet sadaļas "
+"„Mediji” un „Grafika” lapā about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Pārbaudiet instalēto kodeku filtru paketi un grafikas draiveri."
 
 msgid "None"
-msgstr ""
+msgstr "Nekas"
 
 msgid "All"
-msgstr ""
+msgstr "Visi"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux kodeku filtrs"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Atklāj tīmekļa lapām tikai tos video kodekus, kurus šī ierīce spēj dekodēt "
+"aparatūrā (VAAPI / V4L2 mem2m), lai atskaņotāji pārietu uz atbalstītu "
+"formātu, nevis apstātos pie neatbalstīta, un atgrieztu kodeku, ja lapa "
+"pierāda, ka ar filtrēto sarakstu to nevar atskaņot."
 
 msgid "Language"
 msgstr "Valoda"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Pārlūka valoda"

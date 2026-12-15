@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "האצת וידאו"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "אבחון וידאו"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "החומרה זוהתה"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "תוצאת החומרה נשמרה"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "הסינון כבוי"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "משתמש בהגדרות ברירת המחדל"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "ממתין לזיהוי…"
 
 msgid "Strict"
-msgstr ""
+msgstr "מקפיד"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "מתאים"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "כבוי"
 
 msgid "Use default"
-msgstr ""
+msgstr "שימוש ברירת המחדל"
 
 msgid "This site"
-msgstr ""
+msgstr "אתר זה"
 
 msgid "Default filter"
-msgstr ""
+msgstr "מסנן ברירת המחדל"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "קודקים מורשים"
 
 msgid "Playback"
-msgstr ""
+msgstr "ניגון"
 
 msgid "No playing video"
-msgstr ""
+msgstr "אין וידאו מנוגן"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "פריימים שנפלו"
 
 msgid "Detect again"
-msgstr ""
+msgstr "זיהוי שוב"
 
 msgid "Copy report"
-msgstr ""
+msgstr "העתקת דוח"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "הועתק ללא שמות אתרים"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "מתקדם"
 
 msgid "Hardware"
-msgstr ""
+msgstr "חומרה"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,66 @@ msgid "Unknown"
 msgstr "לא ידוע"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "אין תמיכה בחומרה"
 
 msgid "Auto"
-msgstr ""
+msgstr "אוטומטי"
 
 msgid "Always allow"
-msgstr ""
+msgstr "לאפשר תמיד"
 
 msgid "Never allow"
-msgstr ""
+msgstr "לא לאפשר מעולם"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "איפוס החריגים"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ניקוי הגיבויים"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "הגדרות אתר וגיבויים"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "מגבלות דרייבר"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"מצב התאמה יכול לשחזר קודק נגן לאתר אחד למשך 14 ימים. מצב קפדני מנטרל "
+"ניסיונות אלה. כבוי עוקף את כל הכללים."
 
 msgid "Test playback"
-msgstr ""
+msgstr "בדיקת ניגון"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "הדפדפן מנבא פיענוח יעיל"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "פיענוח יעיל לא מאומת"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "הניגון נכשל"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"מגבלות דרייבר אינן מאשרות פיענוח פעיל. בדוק את סעיפי המדיה והגרפיקה "
+"ב-about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "בדוק את חבילת מסנן הקודקים המותקנת ואת דרייבר הגרפיקה."
 
 msgid "None"
-msgstr ""
+msgstr "אין"
 
 msgid "All"
-msgstr ""
+msgstr "הכל"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "מסנן קודקים UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +155,12 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"חושף לעמודי אינטרנט רק את קודקי הוידאו שניתן לפענח בחומרה במכונה זו (VAAPI /"
+" V4L2 mem2m), כך שנגנים יחזרו לפורמט נתמך במקום לקפוא על פורמט לא נתמך, "
+"ומחזיר קודק כאשר עמוד מוכיח שאינו יכול לנגן עם הרשימה המסוננת."
 
 msgid "Language"
 msgstr "שפה"
 
 msgid "Browser language"
-msgstr ""
+msgstr "שפה של הדפדפן"

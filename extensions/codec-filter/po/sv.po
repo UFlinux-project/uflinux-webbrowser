@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Videoaccelerering"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Videodiagnostik"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hårdvara upptäckt"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Sparat hårdvaruresultat"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrering inaktiverad"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Använder standardinställningar"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Väntar på upptäckt…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strikt"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Anpassningsbar"
 
 msgid "Off"
-msgstr ""
+msgstr "Av"
 
 msgid "Use default"
-msgstr ""
+msgstr "Använd standard"
 
 msgid "This site"
-msgstr ""
+msgstr "Denna webbplats"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Standardfilter"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Tillåtna kodare"
 
 msgid "Playback"
-msgstr ""
+msgstr "Uppspelning"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ingen video spelas upp"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "kassade bildrutor"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Upptäck igen"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopiera rapport"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopierat utan sajtnamn"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Avancerat"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hårdvara"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,62 +86,67 @@ msgid "Unknown"
 msgstr "Okänd"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Inget hårdvarustöd"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatisk"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Tillåt alltid"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Tillåt aldrig"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Återställ åsidosättningar"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Rensa reservalternativ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Sajtinställningar och reservalternativ"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Drivrutinsbegränsningar"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Anpassningsläget kan återställa en spelbar kodare för en sajt i 14 dagar. "
+"Strikt läge inaktiverar dessa försök. Av aktiverar inga regler."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testa uppspelning"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Webbläsaren förutspår effektiv avkodning"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Effektiv avkodning obekräftad"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Uppspelningen misslyckades"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Drivrutinsbegränsningar bekräftar inte aktiv avkodning. Kontrollera "
+"avsnitten Media och Graphics i about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Kontrollera det installerade paketet för kodarfilter och grafikdrivrutinen."
 
 msgid "None"
 msgstr "Inget"
 
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodarfilter"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +154,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Visar endast de videokodar som denna maskin kan avkoda i hårdvara (VAAPI / "
+"V4L2 mem2m) för websidor, så att spelare faller tillbaka på ett stöttat "
+"format istället för att fastna på ett ostödat, och ger tillbaka en kodare "
+"när en sida visar att den inte kan spela upp med den filtrerade listan."
 
 msgid "Language"
 msgstr "Språk"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Webbläsarspråk"

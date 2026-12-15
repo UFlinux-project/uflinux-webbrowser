@@ -12,137 +12,143 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Acceleration de video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostic de video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware detectate"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Resultato de hardware salvate"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtration disactivate"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Usante le valores predefinite"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Attendente le detection…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Stricte"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptive"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Disactivate"
 
 msgid "Use default"
-msgstr ""
+msgstr "Usar le valor predefinite"
 
 msgid "This site"
-msgstr ""
+msgstr "Iste sito"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtro predefinite"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codices permittite"
 
 msgid "Playback"
-msgstr ""
+msgstr "Reproduction"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Nulle video in reproduction"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "quadros perdite"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detectar de novo"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copiar le reporto"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copiate sin le nomines del sitos"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Avantiate"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Incognite"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Sin supporto de hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatic"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Sempre permittite"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nunquam permittite"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Reinitialisar le superationes"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Limpiar le retrocessos"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Configuraiones de sito e retrocessos"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limitos del conductores"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Le modo adaptive pote restaurar un codec reproductibile pro un sito pro 14 "
+"dies. Le modo stricto disactiva iste re-tentativas. Disactivate omne "
+"regulas."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Probar le reproduction"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Le navigator predice un decodification efficiente"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Decodification efficiente non confirmate"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Le reproduction ha fallite"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Le limitos del conductores non confirma le decodification active. Verifica "
+"le sectiones Media e Graphics de about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Verifica le pacchetto de filtro de codec installate e le conductor graphic."
 
 msgid "None"
-msgstr ""
+msgstr "Nulle"
 
 msgid "All"
-msgstr ""
+msgstr "Tote"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filtro de Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Expose solmente le codecs de video que iste machina pote decodificar in "
+"hardware (VAAPI / V4L2 mem2m) al paginas web, de modo que le reproductores "
+"retrocede a un formato supportate in vice de stancar se sur un formato non "
+"supportate, e rende un codec quando un pagina prova que illo non pote "
+"reproducer con le lista filtrate."
 
 msgid "Language"
 msgstr "Lingua"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Lingua del navigator"

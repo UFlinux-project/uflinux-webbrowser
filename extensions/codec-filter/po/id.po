@@ -12,136 +12,141 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Percepatan video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostik video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Perangkat keras terdeteksi"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Hasil perangkat keras tersimpan"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Penyaringan dinonaktifkan"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Menggunakan bawaan"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Menunggu deteksi…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Ketat"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptif"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Mati"
 
 msgid "Use default"
-msgstr ""
+msgstr "Gunakan bawaan"
 
 msgid "This site"
-msgstr ""
+msgstr "Situs ini"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filter bawaan"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codec yang diizinkan"
 
 msgid "Playback"
-msgstr ""
+msgstr "Pemutaran"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Tidak ada video yang diputar"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "frame terlewat"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Deteksi lagi"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Salin laporan"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Disalin tanpa nama situs"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Lanjutan"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Perangkat Keras"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "Perangkat Lunak"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tidak diketahui"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Tidak ada dukungan perangkat keras"
 
 msgid "Auto"
-msgstr ""
+msgstr "Otomatis"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Selalu izinkan"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Jangan pernah izinkan"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Atur ulang penimpaan"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Bersihkan cadangan"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Pengaturan situs dan cadangan"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Batas penggerak"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Mode adaptif dapat memulihkan codec yang dapat diputar untuk satu situs "
+"selama 14 hari. Mode ketat menonaktifkan percobaan ulang ini. Mati melewati "
+"semua aturan."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Uji pemutaran"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Peramban memprediksi dekode yang efisien"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Dekode efisien belum dikonfirmasi"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Pemutaran gagal"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Batas penggerak tidak mengonfirmasi dekode aktif. Periksa bagian Media dan "
+"Grafis di about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Periksa paket filter codec dan penggerak grafis yang terinstal."
 
 msgid "None"
-msgstr ""
+msgstr "Tidak ada"
 
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filter Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +154,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Hanya menampilkan codec video yang dapat didekode secara perangkat keras "
+"(VAAPI / V4L2 mem2m) oleh mesin ini ke halaman web, sehingga pemutar beralih"
+" ke format yang didukung alih-alih macet pada format yang tidak didukung, "
+"dan mengembalikan codec ketika halaman membuktikan bahwa tidak dapat diputar"
+" dengan daftar yang difilter."
 
 msgid "Language"
 msgstr "Bahasa"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Bahasa peramban"

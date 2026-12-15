@@ -84,7 +84,7 @@ msgid "Software"
 msgstr "Bathar-bog"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Chan eil fhios"
 
 msgid "No hardware support"
 msgstr ""

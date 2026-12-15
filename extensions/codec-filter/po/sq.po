@@ -12,136 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Nëshpejtim videoje"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostikim videoje"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "U zbulua pajisje"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Rezultati i ruajtur i pajisjeve"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrimi u çaktivizua"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Duke përdorur vlerat e paracaktuara"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Duke pritur zbulimin…"
 
 msgid "Strict"
-msgstr ""
+msgstr "I rreptë"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "I përshtatshëm"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Çaktivizuar"
 
 msgid "Use default"
-msgstr ""
+msgstr "Përdor paracaktimin"
 
 msgid "This site"
-msgstr ""
+msgstr "Kjo faqe"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtr i paracaktuar"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Kodeket e lejuara"
 
 msgid "Playback"
-msgstr ""
+msgstr "Luajtja"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Nuk ka video që luhet"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "kadro të humbura"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Zbulo përsëri"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopjo raportin"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "U kopjua pa emrat e faqeve"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Detajuar"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Pajisjet"
 
 msgid "Software"
-msgstr ""
+msgstr "Programet"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nuk njihet"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Nuk ka mbështetje nga pajisjet"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatik"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Lejo gjithmonë"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Mos lejo kurrë"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Rikthe mbivendosjet"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Pastro zëvendësimet"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Cilësimet e faqes dhe zëvendësimet"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Kufizimet e drejtuesit"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Modaliteti i përshtatshëm mund të rikthejë një kodek të luajshëm për një "
+"faqe për 14 ditë. Modaliteti i rreptë i çaktivizon këto ripërpjekje. "
+"Çaktivizuar i anashkalon të gjitha rregullat."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testo luajtjen"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Shfletuesi parashikon shifrim efikas"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Shifrimi efikas nuk u konfirmua"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Luajtja dështoi"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Kufizimet e drejtuesit nuk konfirmojnë shifrimin aktiv. Kontrolloni "
+"seksionet Media dhe Graphics në about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Kontrolloni paketën e filtrit të kodekut dhe drejtuesin grafik të instaluar."
 
 msgid "None"
-msgstr ""
+msgstr "Asnjë"
 
 msgid "All"
-msgstr ""
+msgstr "Të gjitha"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filtr Kodeku"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Zbulon vetëm kodeket video që ky kompjuter mund t'i shifrojë me pajisje "
+"(VAAPI / V4L2 mem2m) për faqet e uebit, kështu që lexuesit kthehen te një "
+"format i mbështetur në vend që të ngelen në një të pambështetur, dhe i kthen"
+" një kodek kur një faqe provon se nuk mund të luajë me listën e filtruar."
 
 msgid "Language"
-msgstr ""
+msgstr "Gjuha"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Gjuha e shfletuesit"

@@ -12,136 +12,141 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Tăng tốc video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Chẩn đoán video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Đã phát hiện phần cứng"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Đã lưu kết quả phần cứng"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Đã tắt bộ lọc"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Đang dùng mặc định"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Đang chờ phát hiện…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Nghiêm ngặt"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Thích ứng"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Tắt"
 
 msgid "Use default"
-msgstr ""
+msgstr "Dùng mặc định"
 
 msgid "This site"
-msgstr ""
+msgstr "Trang web này"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Bộ lọc mặc định"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Bộ mã hóa được phép"
 
 msgid "Playback"
-msgstr ""
+msgstr "Phát"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Không có video nào đang phát"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "khung bị bỏ"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Phát hiện lại"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Sao chép báo cáo"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Đã sao chép không kèm tên trang web"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Nâng cao"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Phần cứng"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "Phần mềm"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Không xác định"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Không có hỗ trợ phần cứng"
 
 msgid "Auto"
-msgstr ""
+msgstr "Tự động"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Luôn cho phép"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Không bao giờ cho phép"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Đặt lại các ghi đè"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Xóa các phương án dự phòng"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Cài đặt trang web và phương án dự phòng"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Giới hạn trình điều khiển"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Chế độ thích ứng có thể khôi phục codec có thể phát cho một trang web trong "
+"14 ngày. Chế độ nghiêm khắc vô hiệu hóa các thử lại này. Tắt bỏ qua tất cả "
+"các quy tắc."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Kiểm tra phát"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Trình duyệt dự đoán giải mã hiệu quả"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Chưa xác nhận giải mã hiệu quả"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Phát thất bại"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Giới hạn trình điều khiển không xác nhận giải mã đang hoạt động. Kiểm tra "
+"các phần Media và Graphics của about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Kiểm tra gói bộ lọc codec đã cài đặt và trình điều khiển đồ họa."
 
 msgid "None"
-msgstr ""
+msgstr "Không có"
 
 msgid "All"
-msgstr ""
+msgstr "Tất cả"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Bộ lọc Codec UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +154,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Chỉ hiển thị các codec video mà máy này có thể giải mã bằng phần cứng (VAAPI"
+" / V4L2 mem2m) cho các trang web, để trình phát chuyển sang định dạng được "
+"hỗ trợ thay vì bị treo ở định dạng không được hỗ trợ, và cấp lại một codec "
+"khi trang chứng minh rằng nó không thể phát với danh sách đã lọc."
 
 msgid "Language"
 msgstr "Ngôn ngữ"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Ngôn ngữ trình duyệt"

@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Абмеркаванне відэа"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Дыягностыка відэа"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Выяўлена апаратнае забеспячэнне"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Вынік апаратнага забеспячэння захаваны"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Фільтрацыя адключана"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Выкарыстоўваюцца значэнні па змаўчанні"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Чакаем выяўлення…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Строгае"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Адаптыўнае"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Выключана"
 
 msgid "Use default"
-msgstr ""
+msgstr "Выкарыстаць значэнне па змаўчанні"
 
 msgid "This site"
-msgstr ""
+msgstr "Гэты сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Фільтр па змаўчанні"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Дазволеныя кадокі"
 
 msgid "Playback"
-msgstr ""
+msgstr "Прайграванне"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Няма прайгранага відэа"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "прапушчаныя кадры"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Выявіць зноў"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Скапіяваць справаздачу"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Скапіявана без назваў сайтаў"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Пашыраныя"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Апаратнае забеспячэнне"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,62 +87,66 @@ msgid "Unknown"
 msgstr "Невядома"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Немагчымае апаратнае забеспячэнне"
 
 msgid "Auto"
-msgstr ""
+msgstr "Аўтаматычна"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Заўсёды дазваляць"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ніколі не дазваляць"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Скінуць выключэнні"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Ачысціць запасныя варыянты"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Налады сайта і запасныя варыянты"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Абмежаванні драйвера"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптыўны рэжым можа аднавіць працаздольны кадек для аднаго сайта на 14 "
+"дзён. Строгі рэжым адключае гэтыя паўторы. Выключана абыходзіць усе правілы."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Праверка прайгравання"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браўзер прадказвае эфектыўнае дэкадаванне"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Эфектыўнае дэкадаванне не пацверджана"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Прайграванне не ўдалося"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Абмежаванні драйвера не пацвярджаюць актыўнае дэкадаванне. Праверце раздзелы"
+" «Медыя» і «Графіка» ў about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Праверце ўсталяваны пакет фільтра кадека і драйвер графікі."
 
 msgid "None"
-msgstr ""
+msgstr "Няма"
 
 msgid "All"
-msgstr ""
+msgstr "Усе"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Фільтр кадека UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +154,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Паказвае вэб-старонкам толькі відэакодэкі, якія гэты камп’ютар можа "
+"дэкадаваць апаратна (VAAPI / V4L2 mem2m). Дзякуючы гэтаму прайгравальнікі "
+"выбіраюць падтрыманы фармат і не завісаюць на непадтрыманым. Калі старонка "
+"не можа ўзнавіць відэа з абмежаваным спісам, патрэбны кодэк зноў становіцца "
+"даступным."
 
 msgid "Language"
 msgstr "Мова"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Мова браўзера"

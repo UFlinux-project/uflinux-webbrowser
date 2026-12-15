@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Video akcelerácia"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Video diagnostika"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Zistený hardvér"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Uložený výsledok hardvéru"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrovanie je vypnuté"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Používajú sa predvolené hodnoty"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Čaká sa na zistenie…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Prísne"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptívne"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Vypnuté"
 
 msgid "Use default"
-msgstr ""
+msgstr "Použiť predvolené"
 
 msgid "This site"
-msgstr ""
+msgstr "Toto miesto"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Predvolený filter"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Povolené kodeky"
 
 msgid "Playback"
-msgstr ""
+msgstr "Prehrávanie"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Neprehráva sa žiadne video"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "stratené snímky"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Zistiť znova"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopírovať report"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Skopírované bez názvov miest"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Pokročilé"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardvér"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,66 @@ msgid "Unknown"
 msgstr "Neznámy"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Žiadna hardvérová podpora"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automaticky"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Vždy povoliť"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nikdy nepovoliť"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Obnoviť prepísania"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Vymazať záložné možnosti"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Nastavenia lokality a záložné možnosti"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Obmedzenia ovládača"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adaptívny režim môže obnoviť prehrávateľný kodek pre jednu lokalitu na 14 "
+"dní. Prísny režim tieto opakovania zakáže. Vypnuté obíde všetky pravidlá."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Test prehrávania"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Prehliadač predpovedá efektívne dekodovanie"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Efektívne dekodovanie nepotvrdené"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Prehrávanie zlyhalo"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Obmedzenia ovládača nepotvrdzujú aktívne dekodovanie. Skontrolujte sekcie "
+"Média a Grafika v about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Skontrolujte nainštalovaný balík filtra kodekov a grafický ovládač."
 
 msgid "None"
-msgstr ""
+msgstr "Žiadne"
 
 msgid "All"
-msgstr ""
+msgstr "Všetko"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filter kodekov"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Zobrazuje webovým stránkam iba video kodeky, ktoré tento počítač vie "
+"dekódovať v hardvéri (VAAPI / V4L2 mem2m), takže prehrávače sa vrátia k "
+"podporovanému formátu namiesto zaseknutia na nepodporovanom, a vráti kodek "
+"späť, keď stránka preukáže, že s filtrovaným zoznamom nie je schopná "
+"prehrávať."
 
 msgid "Language"
 msgstr "Jazyk"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Jazyk prehliadača"

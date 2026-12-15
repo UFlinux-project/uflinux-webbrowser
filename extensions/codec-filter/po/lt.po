@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && (n % 100 < 11 || n % 100 > 19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : 2;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Vaizdo pagreitis"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Vaizdo diagnostika"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Aparatinė įranga aptikta"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Išsaugotas aparatinės įrangos rezultatas"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtravimas išjungtas"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Naudojami numatytieji nustatymai"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Laukiama, kol bus aptikta…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Griežtas"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Prisitaikantis"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Išjungta"
 
 msgid "Use default"
-msgstr ""
+msgstr "Naudoti numatytąjį"
 
 msgid "This site"
-msgstr ""
+msgstr "Ši svetainė"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Numatytasis filtras"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Leidžiami kodekai"
 
 msgid "Playback"
-msgstr ""
+msgstr "Atkūrimas"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Vaizdo atkūrimas nevyksta"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "praleisti kadrai"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Aptikti iš naujo"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopijuoti ataskaitą"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Nukopijuota be svetainių pavadinimų"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Išplėstinės"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Aparatinė įranga"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,62 +87,67 @@ msgid "Unknown"
 msgstr "Nežinomas"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Nėra aparatinės įrangos palaikymo"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatinis"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Visada leisti"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Niekada neleisti"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Atstatyti perrašymus"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Išvalyti atsarginius variantus"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Svetainės nustatymai ir atsarginiai variantai"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Vairuotojo apribojimai"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Prisitaikomoji režimu gali atkurti grojamą koduoklį vienai svetainei 14 "
+"dienų. Griežtas režimas išjungia šiuos pakartojimus. Išjungta apeina visus "
+"taisykles."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Išbandyti grotuvą"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Naršyklė prognozuoja efektyvų dekodavimą"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Efektyvus dekodavimas nepatvirtintas"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Groti nepavyko"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Vairuotojo apribojimai nepatvirtina aktyvaus dekodavimo. Patikrinkite "
+"„about:support“ „Media“ ir „Graphics“ skiltis."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Patikrinkite įdiegtą koduoklių filtro paketą ir grafikos vairuotoją."
 
 msgid "None"
-msgstr ""
+msgstr "Nėra"
 
 msgid "All"
-msgstr ""
+msgstr "Visi"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux koduoklių filtras"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Atveria tik tuos vaizdo kodekus, kuriuos šis kompiuteris gali dekoduoti "
+"aparatiškai (VAAPI / V4L2 mem2m), svetainėms, kad grotuvai pereitų prie "
+"palaikomo formato, o ne sustotų nepalaikomo formato, ir grąžintų kodeką, kai"
+" svetainė įrodo, kad negali grobti su filtruotu sąrašu."
 
 msgid "Language"
 msgstr "Kalba"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Naršyklės kalba"

@@ -12,70 +12,70 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 >= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Accelerare video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnosticare video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware detectat"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Rezultat hardware salvat"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrare dezactivată"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Se folosim valorile implicite"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Așteptare pentru detectare…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strict"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptiv"
 
 msgid "Off"
-msgstr ""
+msgstr "Oprit"
 
 msgid "Use default"
-msgstr ""
+msgstr "Folosește implicitul"
 
 msgid "This site"
-msgstr ""
+msgstr "Acest site"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtru implicit"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codecs permise"
 
 msgid "Playback"
-msgstr ""
+msgstr "Redare"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Niciun video în redare"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "cadre pierdute"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detectează din nou"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copiază raportul"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copiat fără numele site-urilor"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Avansat"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,62 +86,67 @@ msgid "Unknown"
 msgstr "Necunoscut"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Fără suport hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automat"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Permite întotdeauna"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nu permite niciodată"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Resetează suprascrierile"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Șterge valorile implicite"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Setări site și valori implicite"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limite driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Modul adaptiv poate restabili un codec redareabil pentru un site timp de 14 "
+"zile. Modul strict dezactivează aceste reîncercări. Oprit ocolește toate "
+"regulile."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testare redare"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Navegadorul prezice decodare eficientă"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Decodare eficientă neconfirmată"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Redarea a eșuat"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Limitele driverului nu confirmă decodarea activă. Verificați secțiunile "
+"Media și Graphics din about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Verificați pachetul de filtre de codec instalat și driverul grafic."
 
 msgid "None"
-msgstr ""
+msgstr "Niciunul"
 
 msgid "All"
-msgstr ""
+msgstr "Toate"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Filtru de codec UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +154,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Expune paginilor web doar codectele video pe care acest le poate decoda în "
+"hardware (VAAPI / V4L2 mem2m), astfel încât redatoarele să recurgă la un "
+"format acceptat în loc să se blocheze pe unul nesuportat, și oferă un codec "
+"înapoi atunci când o pagină dovedește că nu poate reda cu lista filtrată."
 
 msgid "Language"
 msgstr "Limba"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Limba browserului"

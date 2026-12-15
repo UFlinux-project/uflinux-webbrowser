@@ -137,7 +137,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "Ոչ մի"
 
 msgid "All"
 msgstr ""

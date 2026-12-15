@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Accélération vidéo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostics vidéo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Matériel détecté"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Résultat matériel enregistré"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrage désactivé"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Utilisation des valeurs par défaut"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "En attente de la détection…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strict"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptatif"
 
 msgid "Off"
-msgstr ""
+msgstr "Désactivé"
 
 msgid "Use default"
-msgstr ""
+msgstr "Utiliser la valeur par défaut"
 
 msgid "This site"
-msgstr ""
+msgstr "Ce site"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtre par défaut"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codecs autorisés"
 
 msgid "Playback"
-msgstr ""
+msgstr "Lecture"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Aucune vidéo en lecture"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "images perdues"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Détecter à nouveau"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copier le rapport"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copié sans les noms de sites"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Avancé"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Matériel"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,62 +86,68 @@ msgid "Unknown"
 msgstr "Inconnu"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Aucun support matériel"
 
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Toujours autoriser"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ne jamais autoriser"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Réinitialiser les substitutions"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Effacer les valeurs de secours"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Paramètres du site et valeurs de secours"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limites du pilote"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Le mode adaptatif peut rétablir un codec jouable pour un site pendant 14 "
+"jours. Le mode strict désactive ces nouvelles tentatives. Désactivé "
+"contourne toutes les règles."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Tester la lecture"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Le navigateur prédit un décodage efficace"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Décodage efficace non confirmé"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Échec de la lecture"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Les limites du pilote ne confirment pas le décodage actif. Vérifiez les "
+"sections Média et Graphiques de about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Vérifiez le paquet de filtre de codec installé et le pilote graphique."
 
 msgid "None"
 msgstr "Aucun"
 
 msgid "All"
-msgstr ""
+msgstr "Tous"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Filtre de codec UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"N'expose aux pages web que les codecs vidéo que cette machine peut décoder "
+"en matériel (VAAPI / V4L2 mem2m), afin que les lecteurs basculent sur un "
+"format pris en charge au lieu de bloquer sur un format non pris en charge, "
+"et restitue un codec lorsqu'une page prouve qu'elle ne peut pas lire avec la"
+" liste filtrée."
 
 msgid "Language"
 msgstr "Langue"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Langue du navigateur"

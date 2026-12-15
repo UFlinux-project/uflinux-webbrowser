@@ -12,127 +12,131 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Percepatan video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostik video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Perkakasan dikesan"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Keputusan perkakasan disimpan"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Penapisan dilumpuhkan"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Menggunakan lalai"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Menunggu pengesanan…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Tegas"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptif"
 
 msgid "Off"
-msgstr ""
+msgstr "Tutup"
 
 msgid "Use default"
-msgstr ""
+msgstr "Guna lalai"
 
 msgid "This site"
-msgstr ""
+msgstr "Laman web ini"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Penapis lalai"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Kodex dibenarkan"
 
 msgid "Playback"
-msgstr ""
+msgstr "Main balik"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Tiada video dimainkan"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "bingkai terlempar"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Kesan semula"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Salin laporan"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Disalin tanpa nama tapak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Lanjutan"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Perkakasan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "Perisian"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tidak diketahui"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Tiada sokongan perkakasan"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatik"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Sentiasa benarkan"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Jangan benarkan"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Set semula penimpaan"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Kosongkan sandaran"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Tetapan tapak dan sandaran"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Had pemacu"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Mod adaptif boleh memulihkan kodek boleh main untuk satu tapak selama 14 "
+"hari. Mod ketat melarang percubaan semula ini. Luar pusing semua peraturan."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Uji main balik"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Pelayar meramalkan penguraian cekap"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Penguraian cekap tidak disahkan"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Main balik gagal"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Had pemacu tidak mengesahkan penguraian aktif. Semak bahagian Media dan "
+"Grafik dalam about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Semak pakej penapis kodek dan pemacu grafik yang dipasang."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -143,7 +147,7 @@ msgid "All"
 msgstr "Semua"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Penapis Kodek UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Mendedahkan hanya kodek video yang boleh diuraikan oleh mesin ini dalam "
+"perkakasan (VAAPI / V4L2 mem2m) kepada halaman web, supaya pemain kembali ke"
+" format disokong berbanding terhenti pada yang tidak disokong, dan "
+"memberikan kodek semula apabila halaman membuktikan ia tidak boleh main "
+"dengan senarai ditapis."
 
 msgid "Language"
-msgstr ""
+msgstr "Bahasa"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Bahasa pelayar"

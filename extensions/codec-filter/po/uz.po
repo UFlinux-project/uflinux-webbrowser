@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Video tezlashtirish"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Video diagnostikasi"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Aппарат qurilma aniqlandi"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Aппарат qurilma natijasi saqlandi"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrlash o‘chirilgan"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Standartlar qo‘llanilmoqda"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Aniqlashni kutmoqda…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Qat’iy"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Moslashuvchan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Oʻchirilgan"
 
 msgid "Use default"
-msgstr ""
+msgstr "Standartni qo‘llash"
 
 msgid "This site"
-msgstr ""
+msgstr "Ushbu sayt"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Standart filtr"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Ruxsat etilgan kodeklar"
 
 msgid "Playback"
-msgstr ""
+msgstr "Qayta o‘ynatish"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Video o‘ynatilmaydi"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "tushib qolgan kadrlar"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Qayta aniqlash"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Hisobotni nusxalash"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Sayt nomlari sansiz nusxalandi"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Qoʻshimcha"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Apparat taʼminoti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,62 +87,67 @@ msgid "Unknown"
 msgstr "Nomaʼlum"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Aппарат qo‘llab-quvvatlashi yo‘q"
 
 msgid "Auto"
-msgstr ""
+msgstr "Avtomatik"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Har doim ruxsat berish"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Hech qachon ruxsat bermaslik"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Boshqaruvlarni qayta tiklash"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Aniq zaxira variantlar"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Sayt sozlamalari va zaxira variantlar"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Draiver cheklovlari"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adaptiv rejim bir sayt uchun 14 kun davomida o‘ynatiladigan kodekni tiklashi"
+" mumkin. Qat’iy rejim bu qayta urinishlarni o‘chiradi. Off barcha "
+"qoidalardan chetlanadi."
 
 msgid "Test playback"
-msgstr ""
+msgstr "O‘ynatishni sinash"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Brauzer samarali dekodlashni bashorat qiladi"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Samarali dekodlash tasdiqlanmagan"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "O‘ynatish muvaffaqiyatsiz bo‘ldi"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Draiver cheklovlari faol dekodlashni tasdiqlamaydi. about:support "
+"sahifasining Media va Graphics bo‘limlarini tekshiring."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "O‘rnatilgan kodek filtr paketi va grafika draiverini tekshiring."
 
 msgid "None"
-msgstr ""
+msgstr "Yoʻq"
 
 msgid "All"
-msgstr ""
+msgstr "Barcha"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodek filtr"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Faqat ushbu mashina apparatda dekodlashi mumkin bo‘lgan video kodeklarini "
+"(VAAPI / V4L2 mem2m) veb-sahifalarga ochib beradi, shu tufayli pleerlar "
+"qo‘llab-quvvatlanmaydigan formatda to‘xtab qolish o‘rniga qo‘llab-"
+"quvvatlanadigan formatga o‘tadi va sahifa filtrlangan ro‘yxat bilan o‘ynata "
+"olmasligini ko‘rsatganda kodekni qaytaradi."
 
 msgid "Language"
-msgstr ""
+msgstr "Til"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Brauzer tili"

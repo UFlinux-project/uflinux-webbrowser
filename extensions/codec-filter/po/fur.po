@@ -12,137 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Accelerazion video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostiche video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware identificât"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Risultât hardware salvât"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrazion disativade"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Doprant predefinits"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "In atese de identificazion…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strit"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptîf"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Distudât"
 
 msgid "Use default"
-msgstr ""
+msgstr "Dopre predefinit"
 
 msgid "This site"
-msgstr ""
+msgstr "Cheste pagjine"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtr predefinit"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codec permess"
 
 msgid "Playback"
-msgstr ""
+msgstr "Riprodution"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Nissun video in riprodution"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "cjadudis di frames"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Identifiche di gnûf"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copie il rielat"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copiât cence nons dai sîts"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Avanzadis"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "No cognossût"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Nissun supuart hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatic"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Permet sempre"
 
 msgid "Never allow"
-msgstr ""
+msgstr "No permet mai"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Imposte di gnûf lis sovraposizions"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Nete lis risors di ricors"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Impostazions dal sit e risors di ricors"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limitis dal driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Il modalitât adattîf al pues restaurâ un codec riprodutibil par un sît par "
+"14 dîs. Il modalitât strit al disativarà chestis riprovis. Distudât al "
+"scjate dutis lis reglis."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Prove la riproduzion"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Il navigadôr al previôt un decodificazion eficiente"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Decodificazion eficiente no confermate"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "La riproduzion e je fallide"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"I limitis dal driver no a confermin la decodificazion ative. Controle lis "
+"sezions Media e Grafiche di about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Controle il pacaç di filtr codec instalât e il driver grafic."
 
 msgid "None"
-msgstr ""
+msgstr "Nissun"
 
 msgid "All"
-msgstr ""
+msgstr "Ducj"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filtr Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Al mostre dome i codec video che cheste machine e pues decodificâ in "
+"hardware (VAAPI / V4L2 mem2m) aes pagjinis web, in maniere che i letri a "
+"tornin a un format supuartât invezit di fermâsi su un no supuartât, e al "
+"torne a dâ un codec cuant che une pagjine e provê che no e pues jessi "
+"riprodude cun la liste filtrade."
 
 msgid "Language"
 msgstr "Lenghe"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Lenghe dal navigadôr"

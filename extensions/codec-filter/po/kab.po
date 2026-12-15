@@ -136,7 +136,7 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
 msgid "None"
-msgstr ""
+msgstr "Ula d yiwen"
 
 msgid "All"
 msgstr ""

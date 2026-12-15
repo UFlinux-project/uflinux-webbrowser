@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : (n % 100 == 3 || n % 100 == 4) ? 2 : 3;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Pospeševanje videa"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostika videa"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Opazovana oprema"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Shranjen rezultat opreme"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtriranje onemogočeno"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Uporaba privzetih nastavitev"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Čakanje na zaznavo…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strogo"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Prilagodljivo"
 
 msgid "Off"
-msgstr ""
+msgstr "Izklopljeno"
 
 msgid "Use default"
-msgstr ""
+msgstr "Uporabi privzeto"
 
 msgid "This site"
-msgstr ""
+msgstr "Ta spletni site"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Podrazumevani filter"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Dovoljeni kodeki"
 
 msgid "Playback"
-msgstr ""
+msgstr "Predvajanje"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ne predvajati videa"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "izpuščeni kadri"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Ponovno preveri"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopiraj poročilo"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopirano brez imen spletnih mest"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Napredno"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Strojna oprema"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,68 @@ msgid "Unknown"
 msgstr "Neznano"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Brez podpore za strojno opremo"
 
 msgid "Auto"
-msgstr ""
+msgstr "Avtomatsko"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Vedno dovoli"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nikoli ne dovoli"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ponastavitev preklicuje prevlade"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Izbrisi varnostnih rešitev"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Nastavitve spletne lokacije in varnostne rešitve"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Omejitve gonilnika"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Prilagodljiv način lahko za eno spletno lokacijo 14 dni obnovi uporabljiv "
+"kodek. Strogi način onemogoči te ponovne poskuse. Izklopljen način zaobiđe "
+"vse pravila."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Test predvajanja"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Brskalnik napoveduje učinkovito dekodiranje"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Učinkovito dekodiranje ni potrjeno"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Predvajanje ni uspelo"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Omejitve gonilnika ne potrjujejo aktivnega dekodiranja. Preverite razdelki "
+"Mediji in grafični sistem v about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Preverite nameščeni paket filtrirnih kodekov in grafični gonilnik."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Brez"
 
 msgid "All"
-msgstr ""
+msgstr "Vsi"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filter kodekov"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Spletnim stranem razkriva le video kodeke, ki jih ta naprava lahko dekodira "
+"na strojni ravni (VAAPI / V4L2 mem2m), tako da se predvajalniki preusmerijo "
+"na podprt format namesto da bi se ustavili pri nepodprtem, in kodek vrne "
+"nazaj, ko stran ugotovi, da ga ne more predvajati z filtriranim seznamom."
 
 msgid "Language"
 msgstr "Jezik"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Jezik brskalnika"
