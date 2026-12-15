@@ -7,7 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
-      - run: dnf -qy install git make gettext python3
+      # diffutils: the container ships git without `diff`. The checkout belongs to
+      # the runner's uid, which differs from the container user's, so git only
+      # trusts the workspace once it is named.
+      - run: dnf -qy install git make gettext python3 diffutils
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Extract and validate translations
         working-directory: extensions/codec-filter/po
@@ -16,4 +19,4 @@ jobs:
           make pot
           make check
           make install DESTDIR="$RUNNER_TEMP/stage"
-          git diff --exit-code -- '*.pot'
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot'
