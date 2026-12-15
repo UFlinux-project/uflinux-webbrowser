@@ -11,11 +11,11 @@ committed preference file, and a Firefox policy file.
 
 ## What you get
 
-- Latest stable Firefox, built against Alpine's system libraries wherever
+- Firefox ESR pinned by `config/sources.lock.json`, built against Alpine's system libraries wherever
   Firefox supports it.
-- [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme)
-  and [uBlock Origin](https://github.com/gorhill/uBlock) installed as
-  system extensions, both as separate subpackages.
+- The launcher seeds [firefox-gnome-theme](https://github.com/rafaelmardojai/firefox-gnome-theme)
+  into the browser profile. [uBlock Origin](https://github.com/gorhill/uBlock)
+  is installed as a system extension from the required `-ublock` subpackage.
 - LibreWolf-style privacy defaults: no telemetry, no Normandy, no studies, no
   Pocket, no Firefox Accounts/Sync, no container/virtual-domain identity
   separation, no DNS-over-HTTPS (the system resolver is used), no captive
