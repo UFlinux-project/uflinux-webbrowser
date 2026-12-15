@@ -1,10 +1,7 @@
 # Packaging Makefile for the UFLinux codec-filter extension.
 #
-# Plain make + Info-ZIP + POSIX shell. No build step: the extension itself is
-# already plain HTML/CSS/JS, so "building" it means zipping a fixed set of files
-# into a deterministic archive. `check-xpi` needs only python3; `check-startup`
-# is the one target that needs node, and nothing that builds or installs the
-# add-on runs it (the lint job does).
+# Python and gettext generate Firefox locale files before Info-ZIP packs the
+# extension. Node is only required by the JavaScript tests.
 #
 # Targets
 #   make xpi               build a deterministic codec-filter@uflinux.xpi
@@ -74,6 +71,7 @@ xpi:
 		mkdir -p $(STAGE)/`dirname $$f`; \
 		cp -p "$$f" "$(STAGE)/$$f"; \
 	done; \
+	$(PYTHON) po/build.py $(STAGE); \
 	if test -n '$(SOURCE_DATE_EPOCH)'; then \
 		ts=`date -u -d '@$(SOURCE_DATE_EPOCH)' +%Y%m%d%H%M.%S 2>/dev/null \
 		  || date -u -r $(SOURCE_DATE_EPOCH) +%Y%m%d%H%M.%S 2>/dev/null \

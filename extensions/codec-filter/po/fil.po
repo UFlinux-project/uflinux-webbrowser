@@ -1,0 +1,155 @@
+# Translations for uflinux-codec-filter.
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-codec-filter\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Filipino\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
+
+msgid "Video acceleration"
+msgstr ""
+
+msgid "Video diagnostics"
+msgstr ""
+
+msgid "Hardware detected"
+msgstr ""
+
+msgid "Saved hardware result"
+msgstr ""
+
+msgid "Filtering disabled"
+msgstr ""
+
+msgid "Using defaults"
+msgstr ""
+
+msgid "Waiting for detection…"
+msgstr ""
+
+msgid "Strict"
+msgstr ""
+
+msgid "Adaptive"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Use default"
+msgstr ""
+
+msgid "This site"
+msgstr ""
+
+msgid "Default filter"
+msgstr ""
+
+msgid "Allowed codecs"
+msgstr ""
+
+msgid "Playback"
+msgstr ""
+
+msgid "No playing video"
+msgstr ""
+
+msgid "dropped frames"
+msgstr ""
+
+msgid "Detect again"
+msgstr ""
+
+msgid "Copy report"
+msgstr ""
+
+msgid "Copied without site names"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Hardware"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "No hardware support"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Always allow"
+msgstr ""
+
+msgid "Never allow"
+msgstr ""
+
+msgid "Reset overrides"
+msgstr ""
+
+msgid "Clear fallbacks"
+msgstr ""
+
+msgid "Site settings and fallbacks"
+msgstr ""
+
+msgid "Driver limits"
+msgstr ""
+
+msgid ""
+"Adaptive mode can restore a playable codec for one site for 14 days. Strict "
+"mode disables these retries. Off bypasses all rules."
+msgstr ""
+
+msgid "Test playback"
+msgstr ""
+
+msgid "Browser predicts efficient decoding"
+msgstr ""
+
+msgid "Efficient decoding unconfirmed"
+msgstr ""
+
+msgid "Playback failed"
+msgstr ""
+
+msgid ""
+"Driver limits do not confirm active decoding. Check the Media and Graphics "
+"sections of about:support."
+msgstr ""
+
+msgid "Check the installed codec filter package and graphics driver."
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "UFLinux Codec Filter"
+msgstr ""
+
+msgid ""
+"Exposes only the video codecs this machine can decode in hardware (VAAPI / "
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
+" of stalling on an unsupported one, and gives a codec back when a page "
+"proves it cannot play with the filtered list."
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Browser language"
+msgstr ""

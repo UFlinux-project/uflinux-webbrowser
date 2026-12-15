@@ -1,0 +1,148 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-codec-filter\n"
+"PO-Revision-Date: 2026-12-14 12:00+0100\n"
+"Last-Translator: UFlinux contributors\n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Video acceleration"
+msgstr "Videobeschleunigung"
+
+msgid "Video diagnostics"
+msgstr "Videodiagnose"
+
+msgid "Hardware detected"
+msgstr "Hardware erkannt"
+
+msgid "Saved hardware result"
+msgstr "Gespeichertes Ergebnis"
+
+msgid "Filtering disabled"
+msgstr "Filter deaktiviert"
+
+msgid "Using defaults"
+msgstr "Standardwerte aktiv"
+
+msgid "Waiting for detection…"
+msgstr "Erkennung läuft…"
+
+msgid "Strict"
+msgstr "Strikt"
+
+msgid "Adaptive"
+msgstr "Adaptiv"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Use default"
+msgstr "Standard verwenden"
+
+msgid "This site"
+msgstr "Diese Website"
+
+msgid "Default filter"
+msgstr "Standardfilter"
+
+msgid "Allowed codecs"
+msgstr "Erlaubte Codecs"
+
+msgid "Playback"
+msgstr "Wiedergabe"
+
+msgid "No playing video"
+msgstr "Keine Videowiedergabe"
+
+msgid "dropped frames"
+msgstr "ausgelassene Frames"
+
+msgid "Detect again"
+msgstr "Erneut erkennen"
+
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
+msgid "Copied without site names"
+msgstr "Ohne Websitenamen kopiert"
+
+msgid "Advanced"
+msgstr "Erweitert"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Unknown"
+msgstr "Unbekannt"
+
+msgid "No hardware support"
+msgstr "Keine Hardwareunterstützung"
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "Always allow"
+msgstr "Immer erlauben"
+
+msgid "Never allow"
+msgstr "Nie erlauben"
+
+msgid "Reset overrides"
+msgstr "Ausnahmen zurücksetzen"
+
+msgid "Clear fallbacks"
+msgstr "Ersatzcodecs löschen"
+
+msgid "Site settings and fallbacks"
+msgstr "Website-Einstellungen und Ausnahmen"
+
+msgid "Driver limits"
+msgstr "Treibergrenzen"
+
+msgid ""
+"Adaptive mode can restore a playable codec for one site for 14 days. Strict "
+"mode disables these retries. Off bypasses all rules."
+msgstr ""
+"Adaptiv erlaubt bei Bedarf einen Codec für 14 Tage pro Website. Strikt "
+"verhindert diese Versuche. Aus deaktiviert alle Regeln."
+
+msgid "Test playback"
+msgstr "Wiedergabe testen"
+
+msgid "Browser predicts efficient decoding"
+msgstr "Browser erwartet effiziente Dekodierung"
+
+msgid "Efficient decoding unconfirmed"
+msgstr "Effiziente Dekodierung unbestätigt"
+
+msgid "Playback failed"
+msgstr "Wiedergabe fehlgeschlagen"
+
+msgid ""
+"Driver limits do not confirm active decoding. Check the Media and Graphics "
+"sections of about:support."
+msgstr ""
+"Treibergrenzen bestätigen keine aktive Dekodierung. Siehe Medien und Grafik "
+"auf about:support."
+
+msgid "Check the installed codec filter package and graphics driver."
+msgstr "Codec-Filterpaket und Grafiktreiber prüfen."
+
+msgid "None"
+msgstr "Keine"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Browser language"
+msgstr "Browsersprache"

@@ -3,9 +3,7 @@
 const byId = id => document.getElementById(id);
 const modes = ["adaptive", "strict", "unrestricted"];
 let origin = "", tabId, state, quality;
-document.documentElement.lang = language;
-document.title = tr("diagnostics");
-document.querySelectorAll("[data-text]").forEach(el => { el.textContent = tr(el.dataset.text); });
+
 
 function choices(select, keys) {
   select.replaceChildren(...keys.map(k => new Option(tr(k), k)));
@@ -119,16 +117,22 @@ byId("copy").onclick = async () => {
 browser.storage.onChanged.addListener(changes => {
   if (changes.probeCache) run();
 });
-run(async () => {
-  const [tab] = await browser.tabs.query({active:true, currentWindow:true});
-  if (tab && /^https?:/.test(tab.url)) {
-    origin = new URL(tab.url).origin;
-    tabId = tab.id;
-    quality = await browser.tabs.sendMessage(tabId, {type:"playback-quality"}, {frameId:0}).catch(() => null);
-  } else {
-    byId("advanced").open = true;
-    byId("open").hidden = true;
-  }
+initializeTranslations(byId("display-locale")).catch(() => {
+  document.documentElement.lang = browser.i18n.getUILanguage();
+}).then(() => {
+  document.title = tr("diagnostics");
+  document.querySelectorAll("[data-text]").forEach(el => { el.textContent = tr(el.dataset.text); });
+  run(async () => {
+    const [tab] = await browser.tabs.query({active:true, currentWindow:true});
+    if (tab && /^https?:/.test(tab.url)) {
+      origin = new URL(tab.url).origin;
+      tabId = tab.id;
+      quality = await browser.tabs.sendMessage(tabId, {type:"playback-quality"}, {frameId:0}).catch(() => null);
+    } else {
+      byId("advanced").open = true;
+      byId("open").hidden = true;
+    }
+  });
 });
 
 // Exercise the browser decoder independently of the DRM device scan.

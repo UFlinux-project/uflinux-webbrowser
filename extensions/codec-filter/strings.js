@@ -1,52 +1,34 @@
-// Shared by the browser menu, toolbar popup and full diagnostics page.
-const language = browser.i18n.getUILanguage().split("-")[0];
-const translations = {
-  title: ["Video acceleration", "Akcelerace videa", "Videobeschleunigung"],
-  diagnostics: ["Video diagnostics", "Diagnostika videa", "Videodiagnose"],
-  native: ["Hardware detected", "Hardware rozpoznán", "Hardware erkannt"],
-  snapshot: ["Saved hardware result", "Uložené výsledky", "Gespeichertes Ergebnis"],
-  skipped: ["Filtering disabled", "Filtrování vypnuto", "Filter deaktiviert"],
-  bundled: ["Using defaults", "Výchozí nastavení", "Standardwerte aktiv"],
-  none: ["Waiting for detection…", "Čekám na detekci…", "Erkennung läuft…"],
-  strict: ["Strict", "Přísné", "Strikt"],
-  adaptive: ["Adaptive", "Adaptivní", "Adaptiv"],
-  unrestricted: ["Off", "Vypnuto", "Aus"],
-  inherit: ["Use default", "Použít výchozí", "Standard verwenden"],
-  site: ["This site", "Tento web", "Diese Website"],
-  global: ["Default filter", "Výchozí filtr", "Standardfilter"],
-  active: ["Allowed codecs", "Povolené kodeky", "Erlaubte Codecs"],
-  playback: ["Playback", "Přehrávání", "Wiedergabe"],
-  idle: ["No playing video", "Žádné přehrávané video", "Keine Videowiedergabe"],
-  dropped: ["dropped frames", "vynechané snímky", "ausgelassene Frames"],
-  retry: ["Detect again", "Znovu rozpoznat", "Erneut erkennen"],
-  copy: ["Copy report", "Kopírovat zprávu", "Bericht kopieren"],
-  copied: ["Copied without site names", "Zkopírováno bez názvů webů", "Ohne Websitenamen kopiert"],
-  settings: ["Advanced", "Pokročilé", "Erweitert"],
-  hardware: ["Hardware", "Hardware", "Hardware"],
-  software: ["Software", "Software", "Software"],
-  unknown: ["Unknown", "Neznámé", "Unbekannt"],
-  missing: ["No hardware support", "Bez hardwarové podpory", "Keine Hardwareunterstützung"],
-  auto: ["Auto", "Automaticky", "Automatisch"],
-  yes: ["Always allow", "Vždy povolit", "Immer erlauben"],
-  no: ["Never allow", "Nikdy nepovolit", "Nie erlauben"],
-  reset: ["Reset overrides", "Obnovit volby kodeků", "Ausnahmen zurücksetzen"],
-  clear: ["Clear fallbacks", "Smazat náhradní volby", "Ersatzcodecs löschen"],
-  exceptions: ["Site settings and fallbacks", "Nastavení webů a výjimky", "Website-Einstellungen und Ausnahmen"],
-  limits: ["Driver limits", "Limity ovladače", "Treibergrenzen"],
-  help: ["Adaptive mode can restore a playable codec for one site for 14 days. Strict mode disables these retries. Off bypasses all rules.",
-    "Adaptivní režim může na 14 dní povolit kodek pro konkrétní web. Přísný režim výjimky nepovoluje. Vypnutí zruší veškeré filtrování.",
-    "Adaptiv erlaubt bei Bedarf einen Codec für 14 Tage pro Website. Strikt verhindert diese Versuche. Aus deaktiviert alle Regeln."],
-  test: ["Test playback", "Otestovat přehrávání", "Wiedergabe testen"],
-  efficient: ["Browser predicts efficient decoding", "Prohlížeč očekává úsporné dekódování", "Browser erwartet effiziente Dekodierung"],
-  standard: ["Efficient decoding unconfirmed", "Úsporné dekódování nepotvrzeno", "Effiziente Dekodierung unbestätigt"],
-  unavailable: ["Playback failed", "Přehrávání selhalo", "Wiedergabe fehlgeschlagen"],
-  decoder: ["Driver limits do not confirm active decoding. Check the Media and Graphics sections of about:support.",
-    "Limity ovladače nepotvrzují aktivní dekódování. Viz Média a Grafika na about:support.",
-    "Treibergrenzen bestätigen keine aktive Dekodierung. Siehe Medien und Grafik auf about:support."],
-  failed: ["Check the installed codec filter package and graphics driver.", "Zkontrolujte balíček filtru kodeků a ovladač grafiky.", "Codec-Filterpaket und Grafiktreiber prüfen."],
-  noneAllowed: ["None", "Žádné", "Keine"],
-  all: ["All", "Všechny", "Alle"]
-};
+let selectedMessages = {};
+let language = "en";
+
+// Extension pages can use a locale that the browser UI itself does not offer.
+async function initializeTranslations(select) {
+  const request = path => fetch(browser.runtime.getURL(path)).then(response => response.json());
+  const [locales, {displayLocale}] = await Promise.all([
+    request("locales.json"), browser.storage.local.get("displayLocale")
+  ]);
+  const selected = Object.hasOwn(locales, displayLocale) ? locales[displayLocale] : null;
+  language = selected?.tag ?? browser.i18n.getUILanguage();
+  if (selected) {
+    selectedMessages = await request(`_locales/${selected.tag.replaceAll("-", "_")}/messages.json`);
+  }
+  document.documentElement.lang = language;
+  document.documentElement.dir = selected?.dir
+    ?? (locales[Object.keys(locales).find(code =>
+      locales[code].tag.toLowerCase() === language.toLowerCase() || code === language.split("-")[0])]?.dir ?? "ltr");
+  select.replaceChildren(new Option(tr("browserLanguage"), ""));
+  for (const [code, locale] of Object.entries(locales).sort(([, a], [, b]) => a.name.localeCompare(b.name))) {
+    const option = new Option(locale.name, code);
+    option.lang = locale.tag;
+    select.add(option);
+  }
+  select.value = selected ? displayLocale : "";
+  select.onchange = async () => {
+    await browser.storage.local.set({displayLocale: select.value});
+    location.reload();
+  };
+}
+
 function tr(key) {
-  return translations[key]?.[({cs:1, de:2})[language] || 0] || key;
+  return selectedMessages[key]?.message || browser.i18n.getMessage(key) || key;
 }

@@ -1,0 +1,162 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-codec-filter\n"
+"PO-Revision-Date: 2026-12-14 12:00+0100\n"
+"Last-Translator: UFlinux contributors\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Video acceleration"
+msgstr "Akcelerace videa"
+
+msgid "Video diagnostics"
+msgstr "Diagnostika videa"
+
+msgid "Hardware detected"
+msgstr "Hardware rozpoznán"
+
+msgid "Saved hardware result"
+msgstr "Uložené výsledky"
+
+msgid "Filtering disabled"
+msgstr "Filtrování vypnuto"
+
+msgid "Using defaults"
+msgstr "Výchozí nastavení"
+
+msgid "Waiting for detection…"
+msgstr "Čekám na detekci…"
+
+msgid "Strict"
+msgstr "Přísné"
+
+msgid "Adaptive"
+msgstr "Adaptivní"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Use default"
+msgstr "Použít výchozí"
+
+msgid "This site"
+msgstr "Tento web"
+
+msgid "Default filter"
+msgstr "Výchozí filtr"
+
+msgid "Allowed codecs"
+msgstr "Povolené kodeky"
+
+msgid "Playback"
+msgstr "Přehrávání"
+
+msgid "No playing video"
+msgstr "Žádné přehrávané video"
+
+msgid "dropped frames"
+msgstr "vynechané snímky"
+
+msgid "Detect again"
+msgstr "Znovu rozpoznat"
+
+msgid "Copy report"
+msgstr "Kopírovat zprávu"
+
+msgid "Copied without site names"
+msgstr "Zkopírováno bez názvů webů"
+
+msgid "Advanced"
+msgstr "Pokročilé"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Unknown"
+msgstr "Neznámé"
+
+msgid "No hardware support"
+msgstr "Bez hardwarové podpory"
+
+msgid "Auto"
+msgstr "Automaticky"
+
+msgid "Always allow"
+msgstr "Vždy povolit"
+
+msgid "Never allow"
+msgstr "Nikdy nepovolit"
+
+msgid "Reset overrides"
+msgstr "Obnovit volby kodeků"
+
+msgid "Clear fallbacks"
+msgstr "Smazat náhradní volby"
+
+msgid "Site settings and fallbacks"
+msgstr "Nastavení webů a výjimky"
+
+msgid "Driver limits"
+msgstr "Limity ovladače"
+
+msgid ""
+"Adaptive mode can restore a playable codec for one site for 14 days. Strict "
+"mode disables these retries. Off bypasses all rules."
+msgstr ""
+"Adaptivní režim může na 14 dní povolit kodek pro konkrétní web. Přísný režim"
+" výjimky nepovoluje. Vypnutí zruší veškeré filtrování."
+
+msgid "Test playback"
+msgstr "Otestovat přehrávání"
+
+msgid "Browser predicts efficient decoding"
+msgstr "Prohlížeč očekává úsporné dekódování"
+
+msgid "Efficient decoding unconfirmed"
+msgstr "Úsporné dekódování nepotvrzeno"
+
+msgid "Playback failed"
+msgstr "Přehrávání selhalo"
+
+msgid ""
+"Driver limits do not confirm active decoding. Check the Media and Graphics "
+"sections of about:support."
+msgstr ""
+"Limity ovladače nepotvrzují aktivní dekódování. Viz Média a Grafika na "
+"about:support."
+
+msgid "Check the installed codec filter package and graphics driver."
+msgstr "Zkontrolujte balíček filtru kodeků a ovladač grafiky."
+
+msgid "None"
+msgstr "Žádné"
+
+msgid "All"
+msgstr "Všechny"
+
+msgid "UFLinux Codec Filter"
+msgstr "Filtr kodeků UFLinux"
+
+msgid ""
+"Exposes only the video codecs this machine can decode in hardware (VAAPI / "
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
+" of stalling on an unsupported one, and gives a codec back when a page "
+"proves it cannot play with the filtered list."
+msgstr ""
+"Webovým stránkám nabízí pouze video kodeky s podporou hardwarového "
+"dekódování (VAAPI / V4L2 mem2m). Pokud přehrávání s omezeným výběrem selže, "
+"filtr může kodek pro danou stránku znovu povolit."
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Browser language"
+msgstr "Jazyk prohlížeče"
