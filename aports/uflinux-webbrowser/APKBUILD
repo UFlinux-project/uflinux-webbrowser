@@ -39,7 +39,9 @@ _releasedate=2026-12-13
 # version and an ESR base — without inventing a version scheme the index would
 # not sort sanely.
 #
-pkgrel=0
+# r1: the codec filter's add-on is now localized, so its package and the browser's
+# appdata changed without Firefox itself moving. Same ESR, new revision.
+pkgrel=1
 pkgdesc="Web Browser"
 url="https://www.mozilla.firefox"
 arch="all !s390x !armhf !armv7 !loongarch64"
