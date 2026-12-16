@@ -1,0 +1,113 @@
+name: Complete v153.9.0-r3 from audited browser builds
+on: workflow_dispatch
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    name: Audit and package APKv3
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+      # One apks.tar per arch, each in its own directory: merge-multiple would
+      # collapse them onto the same filename.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49806195306
+          pattern: apks-*
+          path: apks
+      - name: Validate and stage the expected APKs
+        env:
+          MATRIX: '{"include":[{"arch":"x86_64"},{"arch":"aarch64"},{"arch":"ppc64le"},{"arch":"riscv64"}]}'
+        run: python3 ci/collect-apks.py "$MATRIX" apks artifacts/in
+      # Audit the abuild staging archives before packaging.
+      - name: Restore builder image
+        id: image-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+        with:
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
+      - name: Ensure builder image
+        env:
+          OCI: docker
+          IMAGE_CACHE: ${{ github.workspace }}/.image-cache/image.tar
+        run: ./ci/ci-image.sh x86_64
+      - name: Audit and assemble native packages
+        env:
+          OCI: docker
+        run: ./ci/collect.sh
+      - name: Save builder image
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
+        with:
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: compressed-assets
+          path: artifacts/out
+          compression-level: 0
+          if-no-files-found: error
+
+  sign:
+    environment: apk-signing
+    name: detached signatures
+    needs: collect
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.9
+        with:
+          name: compressed-assets
+          path: assets
+      - name: Install verified apk-tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          install -m755 "$(PYTHONPATH=scripts python3 -c 'import apk3;print(apk3.binary())')" "$RUNNER_TEMP/bin/apk"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Sign and verify
+        env:
+          OCI: docker
+          UFLINUX_APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
+        run: |
+          set -eu
+          export KEYS_DIR="$RUNNER_TEMP/trusted"
+          ./scripts/sign-apk.sh sign assets/*.apk
+          ./scripts/sign-apk.sh detach assets/*.apk
+          ./scripts/sign-apk.sh verify-detach assets/*.apk
+          (cd assets && sha256sum ./*.apk >SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: release-assets
+          path: assets
+          compression-level: 0
+          if-no-files-found: error
+
+  release:
+    name: Upload release
+    needs: sign
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: release-assets
+          path: assets
+      - name: Upload and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v153.9.0-r3
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = 4b6b578bce53ec7393e83a52c924a3f6ebbeef35
+          gh api "repos/$GITHUB_REPOSITORY/releases/484972407" | jq -e '.draft and .tag_name == "v153.9.0-r3"'
+          gh release upload "$tag" assets/* --clobber
+          gh release edit "$tag" --draft=false
