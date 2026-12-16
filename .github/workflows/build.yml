@@ -271,7 +271,9 @@ jobs:
               fi
             done
           else
-            gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$tag" \
+            target=()
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then target=(--verify-tag); fi
+            gh release create "$tag" --draft "${target[@]}" --title "$tag" \
               --notes "UFLinux Web Browser APK packages and EC P-384 signatures."
           fi
           gh release upload "$tag" assets/* --clobber
