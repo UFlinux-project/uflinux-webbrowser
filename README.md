@@ -72,10 +72,8 @@ throwaway key from the builder image, and the EC P-384 release signature is
 applied afterwards by `scripts/sign-apk.sh` — see
 [docs/signing.md](docs/signing.md).
 
-To turn the packages from `artifacts/in` into signed, compressed release
-assets, run `UFLINUX_APK_SIGNING_KEY_FILE=... ./ci/collect.sh`. It does the
-same audit, signing and `zstd` compression as the `collect` CI job, inside the
-builder image, and writes the results to `artifacts/out`.
+Run `./ci/collect.sh` to audit the build and produce native APKv3 assets.
+The protected signing job applies native and detached signatures.
 
 ## Checks
 
@@ -91,7 +89,7 @@ shellcheck ci/*.sh scripts/*.sh
 
 Releases publish compressed APKs, detached EC P-384 signatures, and
 `SHA256SUMS`. The verification key is
-[`keys/uflinux-webbrowser.ec384.pub`](keys/uflinux-webbrowser.ec384.pub);
+[`keys/uflinux-2026.ec384.pub`](keys/uflinux-2026.ec384.pub);
 see [docs/signing.md](docs/signing.md).
 
 Public version tags require packages for x86_64, aarch64, ppc64le, and riscv64. The
