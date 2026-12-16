@@ -1,48 +1,11 @@
 #!/bin/sh
-# Sign a built .apk for the UFLinux repository, and sign the release assets.
-#
-# Two signatures, because they answer two different questions.
-#
-#   1. The in-package signature. apk v2 carries signature streams inside the gzip
-#      container and `apk add` rejects an unsigned package. The stream types are
-#      named RSA and RSA256, but the payload is whatever `openssl dgst -sign`
-#      wrote, so - exactly as UFLinux's own builder.py does - we carry the EC
-#      P-384 signature *inside* the RSA256 stream; apk-tools verifies it against
-#      the .pub key in /etc/apk/keys. The digest covers the *compressed* control
-#      stream byte for byte, which is why apk-control.py splices streams without
-#      recompressing them. abuild's own throwaway signature is replaced, not
-#      added to: a client reports UNTRUSTED for any signature whose key it does
-#      not know.
-#   2. The detached signature over the zstd release asset (`<asset>.sig`), plain
-#      `openssl dgst -sha384 -sign`, so a third party can verify a download
-#      without any apk tooling.
-#
-# abuild-sign is driven with -k/-p (not PACKAGER_PRIVKEY, which the abuild config
-# files override), and the signature stream name comes from the public key's
-# basename, so the key file *must* be named uflinux-webbrowser.ec384(.pub). The
-# private key is never committed; CI supplies it as PEM text in the
-# UFLINUX_APK_SIGNING_KEY secret and this script writes it to a 0600 temp file
-# that is removed on exit.
-#
-# Usage:
-#   sign-apk.sh sign    <file.apk>...      # rewrite the in-package signature
-#   sign-apk.sh verify  <file.apk>...      # apk verify + assert our key signed it
-#   sign-apk.sh detach  <file>...          # write <file>.sig
-#   sign-apk.sh verify-detach <file>...    # check <file>.sig
-#   sign-apk.sh keygen                     # create a keypair (development only)
-#
-# Env:
-#   UFLINUX_APK_SIGNING_KEY       PEM private key text (preferred in CI)
-#   UFLINUX_APK_SIGNING_KEY_FILE  path to the key, if the text is inconvenient
-#   UFLINUX_APK_PUBKEY            defaults to keys/uflinux-webbrowser.ec384.pub
-#   KEYS_DIR                      where verify looks for trusted keys; /etc/apk/keys
-
+# Sign native APKv3 browser assets and their detached signatures.
 set -eu
 
 scriptdir=$(cd -- "$(dirname -- "$0")/.." && pwd)
-pubkey=${UFLINUX_APK_PUBKEY:-$scriptdir/keys/uflinux-webbrowser.ec384.pub}
+pubkey=${UFLINUX_APK_PUBKEY:-$scriptdir/keys/uflinux-2026.ec384.pub}
 keys_dir=${KEYS_DIR:-/etc/apk/keys}
-keyname=uflinux-webbrowser.ec384
+keyname=uflinux-2026.ec384
 keydir=""
 keyfile=${UFLINUX_APK_SIGNING_KEY_FILE:-}
 
@@ -117,54 +80,15 @@ assert_key_type() {
 }
 
 sign_one() {
-	apk=$1
-	[ -f "$apk" ] || {
-		echo "sign-apk: no such file: $apk" >&2
-		return 1
-	}
-	dir=$(mktemp -d)
-	chmod 700 "$dir"
-
-	python3 "$scriptdir/scripts/apk-control.py" extract-control "$apk" "$dir/control.tar.gz"
-	# abuild-sign rewrites control.tar.gz in place, adding .SIGN.RSA256.<keyname>.
-	# The key is passed with -k/-p, not PACKAGER_PRIVKEY: abuild reads
-	# /etc/abuild.conf and ~/.abuild/abuild.conf, and PACKAGER_PRIVKEY there
-	# silently wins over the environment, which would sign with the builder's
-	# throwaway key instead of the release key. -p is only used for its basename,
-	# which names the signature stream.
-	abuild-sign -q -t RSA256 -k "$keyfile" -p "$pubkey" "$dir/control.tar.gz"
-	python3 "$scriptdir/scripts/apk-control.py" replace-control "$apk" "$dir/control.tar.gz"
-	rm -rf "$dir"
-	printf 'signed   %s\n' "$apk"
+    apk adbsign --reset-signatures --allow-untrusted --compression zstd:9 --sign-key "$keyfile" "$1"
+    verify_one "$1"
 }
 
 verify_one() {
-	apk=$1
-	[ -f "$apk" ] || {
-		echo "sign-apk: no such file: $apk" >&2
-		return 1
-	}
-	require_pubkey
-	# apk resolves a trusted key by filename alone.
-	mkdir -p "$keys_dir" 2>/dev/null || true
-	if [ ! -w "$keys_dir" ]; then
-		echo "sign-apk: $keys_dir not writable; set KEYS_DIR to a writable directory" >&2
-		return 1
-	fi
-	[ -f "$keys_dir/$keyname.pub" ] || cp "$pubkey" "$keys_dir/$keyname.pub"
-	apk verify --keys-dir "$keys_dir" "$apk" >/dev/null || {
-		echo "sign-apk: apk verify failed for $apk" >&2
-		return 1
-	}
-	# The stream is named after the key file, `.pub` suffix included.
-	if ! python3 "$scriptdir/scripts/apk-control.py" list-signatures "$apk" |
-		grep -qx ".SIGN.RSA256.$keyname.pub"; then
-		echo "sign-apk: $apk was not signed with $keyname" >&2
-		python3 "$scriptdir/scripts/apk-control.py" list-signatures "$apk" |
-			sed 's/^/         /' >&2
-		return 1
-	fi
-	printf 'verified %s\n' "$apk"
+    require_pubkey
+    mkdir -p "$keys_dir"
+    cp "$pubkey" "$keys_dir/$keyname.pub"
+    apk --keys-dir "$keys_dir" verify "$1"
 }
 
 detach_sign() {

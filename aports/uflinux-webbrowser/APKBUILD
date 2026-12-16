@@ -44,7 +44,7 @@ _releasedate=2026-12-13
 #
 # r2: the add-on's catalogs were refreshed and the languages it never carried were
 # dropped, so the add-on's package changed again with Firefox where it was.
-pkgrel=2
+pkgrel=3
 pkgdesc="Web Browser"
 url="https://www.mozilla.firefox"
 arch="all !s390x !armhf !armv7 !loongarch64"

@@ -157,7 +157,7 @@ jobs:
       bolt: ${{ matrix.bolt }}
 
   collect:
-    name: sign and compress
+    name: Audit and package APKv3
     needs: [matrix, architecture]
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
@@ -174,8 +174,7 @@ jobs:
         env:
           MATRIX: ${{ needs.matrix.outputs.rows }}
         run: python3 ci/collect-apks.py "$MATRIX" apks artifacts/in
-      # abuild-sign and `apk verify` are not packaged for Ubuntu, so the audit,
-      # the signing and the verification run inside the Alpine builder image.
+      # Audit the abuild staging archives before packaging.
       - name: Restore builder image
         id: image-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v4.2.0
@@ -187,10 +186,9 @@ jobs:
           OCI: docker
           IMAGE_CACHE: ${{ github.workspace }}/.image-cache/image.tar
         run: ./ci/ci-image.sh x86_64
-      - name: Sign, verify and compress
+      - name: Audit and assemble native packages
         env:
           OCI: docker
-          UFLINUX_APK_SIGNING_KEY: ${{ secrets.UFLINUX_APK_SIGNING_KEY }}
         run: ./ci/collect.sh
       - name: Save builder image
         if: steps.image-cache.outputs.cache-hit != 'true'
@@ -206,6 +204,7 @@ jobs:
           if-no-files-found: error
 
   sign:
+    environment: apk-signing
     name: detached signatures
     needs: collect
     runs-on: ubuntu-26.04
@@ -216,15 +215,22 @@ jobs:
         with:
           name: compressed-assets
           path: assets
+      - name: Install verified apk-tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          install -m755 "$(PYTHONPATH=scripts python3 -c 'import apk3;print(apk3.binary())')" "$RUNNER_TEMP/bin/apk"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Sign and verify
         env:
           OCI: docker
-          UFLINUX_APK_SIGNING_KEY: ${{ secrets.UFLINUX_APK_SIGNING_KEY }}
+          UFLINUX_APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
         run: |
           set -eu
-          ./scripts/sign-apk.sh detach assets/*.zst
-          ./scripts/sign-apk.sh verify-detach assets/*.zst
-          (cd assets && sha256sum ./*.apk.zst >SHA256SUMS && cat SHA256SUMS)
+          export KEYS_DIR="$RUNNER_TEMP/trusted"
+          ./scripts/sign-apk.sh sign assets/*.apk
+          ./scripts/sign-apk.sh detach assets/*.apk
+          ./scripts/sign-apk.sh verify-detach assets/*.apk
+          (cd assets && sha256sum ./*.apk >SHA256SUMS && cat SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
         with:
           name: release-assets
