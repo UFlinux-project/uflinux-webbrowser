@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n == 3 ? 3 : n == 6 ? 4 : 5);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Cyflymu fideo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnosteg fideo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Caledwedd wedi'i ganfod"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Canlyniad caledwedd wedi'i gadw"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Hidlo wedi'i analluogi"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Defnyddio gosodiadau diofyn"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Yn aros am ganfod…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Llym"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Addasol"
 
 msgid "Off"
-msgstr ""
+msgstr "I ffwrdd"
 
 msgid "Use default"
-msgstr ""
+msgstr "Defnyddio gosodiad diofyn"
 
 msgid "This site"
-msgstr ""
+msgstr "Y wefan hon"
 
 msgid "Default filter"
-msgstr ""
+msgstr "hidlydd diofyn"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "codiau fideo a ganiateir"
 
 msgid "Playback"
-msgstr ""
+msgstr "chwarae"
 
 msgid "No playing video"
-msgstr ""
+msgstr "dim fideo'n cael ei chwarae"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "fframiau a gollwyd"
 
 msgid "Detect again"
-msgstr ""
+msgstr "canfod eto"
 
 msgid "Copy report"
-msgstr ""
+msgstr "copïo adroddiad"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "copiwyd heb enwau safleoedd"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Uwch"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Caledwedd"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,68 @@ msgid "Unknown"
 msgstr "Anhysbys"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "dim cymorth caledwedd"
 
 msgid "Auto"
-msgstr ""
+msgstr "awtomatig"
 
 msgid "Always allow"
-msgstr ""
+msgstr "caniatáu bob amser"
 
 msgid "Never allow"
-msgstr ""
+msgstr "peidio byth â chaniatáu"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ailosod drosysgrifau"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Clirio atebion wrth gefn"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Gosodiadau safle ac atebion wrth gefn"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Terfynau gyrrwr"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Gall modd addasol adfer codec y gellir ei chwarae ar gyfer un safle am 14 "
+"diwrnod. Mae modd llym yn analluogi'r ailgeisiadau hyn. Mae Off yn hepgor "
+"pob rheol."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Profi chwarae"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Mae'r porwr yn rhagfynegi dadgodio effeithlon"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Dadgodio effeithlon heb ei gadarnhau"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Methiodd chwarae"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Nid yw terfynau gyrrwr yn cadarnhau dadgodio gweithredol. Gwiriwch adrannau "
+"Cyfryngau a Graffeg yn about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Gwiriwch y pecyn hidlydd codec wedi'i osod a'r gyrrwr graffeg."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Dim"
 
 msgid "All"
-msgstr ""
+msgstr "I gyd"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux hidlydd codiwr-dadgyfrwrdd"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Mae'n datgelu i dudalennau gwe dim ond y codwyr-dadgyfrwrdd fideo y gall y "
+"peiriant hwn eu dadgodio mewn caledwedd (VAAPI / V4L2 mem2m), fel bod "
+"chwaraewyr yn troi at fformat a gefnogir yn lle aros yn sownd ar un nad yw'n"
+" cael ei gefnogi, ac yn dychwelyd codiwr-dadgyfrwrdd pan fydd tudalen yn "
+"profi na all chwarae gyda'r rhestr wedi'i hidlo."
 
 msgid "Language"
-msgstr ""
+msgstr "Iaith"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Iaith porwr"

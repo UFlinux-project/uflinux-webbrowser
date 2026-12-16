@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Przyspieszenie wideo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostyka wideo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Sprzęt wykryty"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Zapisany wynik sprzętu"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtracja wyłączona"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Użycie ustawień domyślnych"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Czekanie na wykrycie…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Ścisły"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptacyjny"
 
 msgid "Off"
-msgstr ""
+msgstr "Wyłączone"
 
 msgid "Use default"
-msgstr ""
+msgstr "Użyć domyślnego"
 
 msgid "This site"
-msgstr ""
+msgstr "Ta strona"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtr domyślny"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Dozwolone kodeki"
 
 msgid "Playback"
-msgstr ""
+msgstr "Odtwarzanie"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Nie odtwarzać wideo"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "pominięte klatki"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Wykryć ponownie"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Skopiować raport"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Skopjowano bez nazw stron"
 
 msgid "Advanced"
 msgstr "Zaawansowane"
@@ -84,62 +84,67 @@ msgid "Unknown"
 msgstr "Nieznane"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Brak wsparcia sprzętowego"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatycznie"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Zawsze zezwalać"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Nigdy nie zezwalać"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Zresetowanie nadpisów"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Wyczytanie fallbacków"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Ustawienia strony i fallbacki"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Ograniczenia sterownika"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Tryb adaptacyjny može przywrócić działający kodek dla jednej strony na 14 "
+"dni. Tryb ścisły wyłącza te próby ponowne. Wyłączone omija wszystkie zasady."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Test odtwarzania"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Przeglądarka przewiduje wydajne dekodowanie"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Wydajne dekodowanie niepotwierdzone"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Odtwarzanie nie powiodło się"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Ograniczenia sterownika nie potwierdzają aktywnego dekodowania. Sprawdź "
+"sekcje Media i Graphics w about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Sprawdź zainstalowany pakiet filtrów kodeków oraz sterownik graficzny."
 
 msgid "None"
 msgstr "Żodyn"
 
 msgid "All"
-msgstr ""
+msgstr "Wszystko"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filter kodeka"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -147,9 +152,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Udostępnia stronom www tylko te kodeki wideo, które ten komputer potrafi "
+"dekodować sprzętowo (VAAPI / V4L2 mem2m), tak aby odtwarzacze przechodziły "
+"na obsługiwany format zamiast zawieszać się przy nieobsługiwanym, a także "
+"zwraca kodek, gdy strona wykaże, że nie potrafi odtwarzać z filtrowaną "
+"listą."
 
 msgid "Language"
 msgstr "Gŏdka"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Język przeglądarki"

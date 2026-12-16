@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ۋىدېئو تېزلىتىش"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ۋىدېئو دىئاگنوستىكىسى"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ئاپپاراتلىق قۇرۇلما بايقالدى"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ئاپپاراتلىق قۇرۇلما نەتىجىسى ساقلاندى"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "سۈزگۈچ ئۆچۈرۈلدى"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ئەسلىدىكىلەرنى ئىشلىتىش"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "بايقاشنى كۈتۈۋاتىدۇ…"
 
 msgid "Strict"
-msgstr ""
+msgstr "قاتتىق"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "ماسلىشىشچان"
 
 msgid "Off"
-msgstr ""
+msgstr "ئۆچ"
 
 msgid "Use default"
-msgstr ""
+msgstr "ئەسلىدىكىنى ئىشلىتىش"
 
 msgid "This site"
-msgstr ""
+msgstr "بۇ سايت"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ئەسلىي فىلتېر"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "رۇخسەت قىلىنغان كودېكلار"
 
 msgid "Playback"
-msgstr ""
+msgstr "قويۇش"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ۋىدېئو قويۇلمايدۇ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "يوقىتىلغان فرېيملار"
 
 msgid "Detect again"
-msgstr ""
+msgstr "قايتا ئانىقلاش"
 
 msgid "Copy report"
-msgstr ""
+msgstr "دوكلاتنى كۆچۈرۈش"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "سايت ناملىرىسىز كۆچۈرۈلدى"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "ئالىي"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ئاپپاراتلىق قۇرۇلما"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,68 @@ msgid "Unknown"
 msgstr "يوچۇن"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "ئاپپاراتلىق قوللاش يوق"
 
 msgid "Auto"
-msgstr ""
+msgstr "ئاپتوماتىك"
 
 msgid "Always allow"
-msgstr ""
+msgstr "ھەمىشە رۇخسەت قىلىش"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ھەرگىز رۇخسەت قىلماسلىق"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "قايتا تەڭشەش ئۈستىنلەشتۈرۈشلەرنى بىكار قىلىدۇ"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "زاپاس ۋارىيانتلارنى تازىلايدۇ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "سايت تەڭشەكلىرى ۋە زاپاس ۋارىيانتلار"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "درايۋېر چەكلىمىلىرى"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"ماسلىشىشچان رېژىم بىر سايت ئۈچۈن 14 كۈنگىچە ئوينىغىلى بولىدىغان كودېكنى "
+"ئەسلىگە كەلتۈرەلەيدۇ. قاتتىق رېژىم بۇ قايتا ئۇرۇنلاشتۇرۇشلارنى ئۆچۈرۈپ "
+"قويىدۇ. ئۆچۈرۈلگەن ھالەت بارلىق قائىدىلەردىن چەتلەشتۈرىدۇ."
 
 msgid "Test playback"
-msgstr ""
+msgstr "ئوينىتىشنى سىناش"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "براۋزېر ئۈنۈملۈك دېكودلاشنى مۆلچەرلەيدۇ"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ئۈنۈملۈك دېكودلاش جەزملەشتۈرۈلمىدى"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ئوينىتىش مۇۋەپپەقىيەتسىز بولدى"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"درايۋېر چەكلىمىلىرى ئاكتىپ دېكودلاشنى جەزملەشتۈرمەيدۇ. about:support نىڭ "
+"Media ۋە Graphics بۆلەكلىرىنى تەكشۈرۈڭ."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ئورنى"
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "يوق"
 
 msgid "All"
-msgstr ""
+msgstr "ھەممىسى"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux كودېك فىلترى"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"پەقەت بۇ ماشىنا ئاپپاراتلىق جەھەتتىن دېكودلايالايدىغان ۋىدېو كودېكلىرىنى "
+"(VAAPI / V4L2 mem2m) تور بېتلىرىگە ئاشكارىلايدۇ، شۇڭا پلېيەرلەر "
+"قوللىمايدىغان فورماتتا توختاپ قالماستىن، قوللىنىلىدىغان فورماتقا ئۆتىدۇ؛ ھەم"
+" بىر بېت فىلترلەنگەن تىزىملىك بىلەن قويالمايدىغانلىقىنى ئىسپاتلىغاندا، "
+"كودېكنى قايتۇرىدۇ."
 
 msgid "Language"
 msgstr "تىل"
 
 msgid "Browser language"
-msgstr ""
+msgstr "براۋزېر تىلى"

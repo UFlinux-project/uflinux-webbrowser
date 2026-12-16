@@ -30,7 +30,7 @@ msgid "Using defaults"
 msgstr "Výchozí nastavení"
 
 msgid "Waiting for detection…"
-msgstr "Čekám na detekci…"
+msgstr "Probíhá rozpoznávání hardwaru…"
 
 msgid "Strict"
 msgstr "Přísné"

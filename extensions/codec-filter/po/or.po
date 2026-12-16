@@ -12,65 +12,65 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ଭିଡିଓ ତ୍ୱରଣ"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ଭିଡିଓ ନିଦାନ"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ହାର୍ଡୱେର୍ ଚିହ୍ନଟ ହୋଇଛି"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ହାର୍ଡୱେର୍ ଫଳାଫଳ ସଂରକ୍ଷିତ"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ଫିଲ୍ଟରିଂ ନିଷ୍କ୍ରିୟ"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ଡିଫଲ୍ଟ ବ୍ୟବହାର କରୁଛି"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "ଚିହ୍ନଟ ପ"
 
 msgid "Strict"
-msgstr ""
+msgstr "କଠୋର"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "ଅନୁକୂଳନଶୀଳ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "ଅଫ"
 
 msgid "Use default"
-msgstr ""
+msgstr "ଡିଫଲ୍ଟ ବ୍ୟବହାର କର"
 
 msgid "This site"
-msgstr ""
+msgstr "ଏହି ସାଇଟ"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ଡିଫଲ୍ଟ ଫିଲ୍ଟର"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "ଅନୁମତିପ୍ରାପ୍ତ କୋଡେକ୍‌ଗୁଡ଼ିକ"
 
 msgid "Playback"
-msgstr ""
+msgstr "ପ୍ଲେବ୍ୟାକ୍"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ଭିଡିଓ ଚଲାଇବା ନାହିଁ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ଡ୍ରପ୍ ହୋଇଥିବା ଫ୍ରେମ୍‌ଗୁଡ଼ିକ"
 
 msgid "Detect again"
-msgstr ""
+msgstr "ପୁନଃ ଚିହ୍ନଟ କର"
 
 msgid "Copy report"
-msgstr ""
+msgstr "ରିପୋର୍ଟ କପି କର"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "ସ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -89,53 +89,59 @@ msgid "Unknown"
 msgstr "ଅଜଣା"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "କୌଣସି ହାର୍ଡୱେର୍ ସମର୍ଥନ ନାହିଁ"
 
 msgid "Auto"
-msgstr ""
+msgstr "ସ୍ୱୟଂଚାଳିତ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "ସର୍ବଦା"
 
 msgid "Never allow"
-msgstr ""
+msgstr "କେବେ ଅନୁମତି ଦିଅ ନାହିଁ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ରିସେଟ୍ ଓଭରରାଇଡ୍‌ଗୁଡ଼ିକ"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ସ୍ପଷ୍ଟ ଫଲବ୍ୟାକ୍‌ଗୁଡ଼ିକ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "ସାଇଟ୍ ସେଟିଂସ୍ ଏବଂ ଫଲବ୍ୟାକ୍‌ଗୁଡ଼ିକ"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ଡ୍ରାଇଭର ସୀମାଗୁଡ଼ିକ"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"ଅଡାପ୍ଟିଭ୍ ମୋଡ୍ ଏକ ସାଇଟ୍ ପାଇଁ 14 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଏକ ଚଲାଇହେଉଥିବା କୋଡେକ୍ "
+"ପୁନଃସ୍ଥାପିତ କରିପାରେ। ଷ୍ଟ୍ରିକ୍ଟ୍ ମୋଡ୍ ଏହି ପୁନଃପ୍ରୟାସଗୁଡ଼ିକୁ ଅକ୍ଷମ କରେ। ଅଫ୍ "
+"ସମସ୍ତ ନିୟମକୁ ବାଇପାସ୍ କରେ।"
 
 msgid "Test playback"
-msgstr ""
+msgstr "ପ୍ଲେବ୍ୟାକ୍ ପରୀକ୍ଷା"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ବ୍ରାଉଜର୍ ଦକ୍ଷ ଡିକୋଡିଂର ପୂର୍ବାନୁମା"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ଦକ୍ଷ ଡିକୋଡିଂ ଅନନିର୍ଣ୍ଣୟିତ"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ପ୍ଲେବ୍ୟାକ୍ ବିଫଳ ହୋଇଛି"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ଡ୍ରାଇଭର ସୀମାଗୁଡ଼ିକ ସକ୍ରିୟ ଡିକୋଡିଂକୁ ନିଶ୍ଚିତ କରେ ନାହିଁ। about:support ର Media"
+" ଏବଂ Graphics ବିଭାଗଗୁଡ଼ିକ ଯାଞ୍ଚ କରନ୍ତୁ।"
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"ଇନଷ୍ଟଲ କରାଯାଇଥିବା କୋଡେକ୍ ଫିଲ୍ଟର ପ୍ୟାକେଜ୍ ଏବଂ ଗ୍ରାଫିକ୍ସ ଡ୍ରାଇଭର ଯାଞ୍ଚ କରନ୍ତୁ।"
 
 msgid "None"
 msgstr "କିଛି ନୁହେଁ"
@@ -145,7 +151,7 @@ msgid "All"
 msgstr "ସମସ୍ତ"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux କୋଡେକ୍ ଫିଲ୍ଟର"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -153,9 +159,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"ଏହି ମେସିନ୍ ହାର୍ଡୱେୟାରରେ (VAAPI / V4L2 mem2m) ଡିକୋଡ୍ କରିପାରୁଥିବା ଭିଡିଓ "
+"କୋଡେକଗୁଡ଼ିକୁ କେବଳ ୱେବ୍ ପୃଷ୍ଠାଗୁଡ଼ିକ ପାଇଁ ପ୍ରକାଶ କରେ, ଯାହାଫଳରେ ପ୍ଲେୟରଗୁଡ଼ିକ "
+"ସମର୍ଥିତ ଫର୍ମାଟ୍‌କୁ ଯାଆନ୍ତି, ସମର୍ଥିତ ନୁହେଁ ଏପରି ଫର୍ମାଟ୍‌ରେ ଅଟକି ନ ରହି, ଏବଂ "
+"ଯେତେବେଳେ କୌଣସି ପୃଷ୍ଠା ପ୍ରମାଣ କରେ ଯେ ଏହା ଫିଲ୍ଟର କରାଯାଇଥିବା ତାଲିକା ସହିତ "
+"ଚାଲିପାରିବ ନାହିଁ, ସେତେବେଳେ ସେହି କୋଡେକ୍‌କୁ ଫେରାଇ ଦିଏ।"
 
 msgid "Language"
 msgstr "ଭାଷା"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ବ୍ରାଉଜର ଭାଷା"

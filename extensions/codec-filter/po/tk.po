@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Wideo tizleşdirme"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Wideo diagnostikasy"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Apparat kesgitlendi"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Apparatyň netijesi saklandy"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Süzgüç öçürildi"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Adaty sazlamalar ulanylýar"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Kesgitleme üçin garaşylýar…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Berk"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Uýgunlaşýan"
 
 msgid "Off"
-msgstr ""
+msgstr "Öçük"
 
 msgid "Use default"
-msgstr ""
+msgstr "Adaty sazlamany ulan"
 
 msgid "This site"
-msgstr ""
+msgstr "Bu saýt"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Adaty filtr"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "rugsat berlen kodlar"
 
 msgid "Playback"
-msgstr ""
+msgstr "Oýnatmak"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Wideo oýnatylmaýar"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ýitirilen kadrlar"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Täzeden kesgitle"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Hasabaty göçür"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Saýt atlary bolmazdan göçürildi"
 
 msgid "Advanced"
 msgstr "Öňdebaryjy"
@@ -86,63 +86,68 @@ msgid "Unknown"
 msgstr "Natanyş"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Apparat goldawy ýok"
 
 msgid "Auto"
-msgstr ""
+msgstr "Awtomatik"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Hemişe rugsat bermek"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Hiç wagt rugsat bermek"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Reset üstünden ýazmalar"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Zawodlaýyn çözgütleri arassala"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Saýt sazlamalary we zawodlaýyn çözgütler"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Draywer çäklendirmeleri"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Uýgunlaşýan režim bir saýt üçin 14 gün dowamynda oýnalyp bilinýän kodeki "
+"dikeldip biler. Berk režim bu gaýtalamalary öçürýär. Öçürilen režim ähli "
+"düzgünleri aýlaýar."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Oýnatmagy barla"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Brauzer netijeli dekodlamagy çaklaýar"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Netijeli dekodlama tassyklanmady"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Oýnatma şowsuz boldy"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Draywer çäklendirmeleri işjeň dekodlamany tassyklamaýar. about:support "
+"saýtynyň Media we Graphics bölümlerine serediň."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Ornaşdyrylan kodek filtr paketini we grafika draywerini barlaň."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Hiç"
 
 msgid "All"
-msgstr ""
+msgstr "Ähli"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodek filtr"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Diňe bu enjamyň apparat taýdan dekodirip bilýän wideo kodeklerni (VAAPI / "
+"V4L2 mem2m) web sahypalara açýar, şeýlelik bilen oýnadyjylar goldanmaýan "
+"formatda saklanmak ýerine goldanýan formata geçýärler, we sahypa filtrlenen "
+"sanaw bilen oýnap bilmeýändigini subut edende kodeki yzyna berýär."
 
 msgid "Language"
 msgstr "Dil"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Brauzeriň dili"

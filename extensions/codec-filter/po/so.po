@@ -12,134 +12,139 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Xawaareynta fiidyaha"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Ogaanshaha fiidyaha"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Qalab la ogaaday"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Natiijada qalabka la kaydiyay"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Sifaynta waa la damiyay"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Isticmaalka caadiga ah"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Sugitaanka ogaanshaha…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Adag"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "La qabsanaya"
 
 msgid "Off"
-msgstr ""
+msgstr "Waa damis"
 
 msgid "Use default"
-msgstr ""
+msgstr "Isticmaal caadiga ah"
 
 msgid "This site"
-msgstr ""
+msgstr "Goobtan"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filter-ka caadiga ah"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codec-yada la oggolaaday"
 
 msgid "Playback"
-msgstr ""
+msgstr "Ciyaarista"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ma jiro fiidiyoow la ciyaarinayo"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "frame-yo la waayay"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Mar kale ogaado"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Nuqul ka samee warbixinta"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Waxaa la nuqulay iyada oo aan magacyada goobaha lahayn"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Horumarsan"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Qalab"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Lama garanayo"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Ma jiro taageero hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Otomaatig"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Had iyo jeer oggolow"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Marnaba ha ogolaan"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Dib u dejinta waxay ka gudubtaa"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Tirtir fallback-yada"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Goobaha goobta iyo fallback-yada"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Xaddidaadaha darawalka"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Habka la qabsiga wuxuu soo celin karaa codec la ciyaari karo oo loogu "
+"talagalay hal goob muddo 14 maalmood ah. Habka adag wuxuu joojiyaa dib-u-"
+"isku-dayadan. Off wuxuu ka gudbaa dhammaan xeerarka."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Tijaabi ciyaarta"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Browser-ku wuxuu saadaalinayaa fureyn hufan"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Fureyn hufan lama xaqiijin"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Ciyaartu way guuldareysatay"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Xaddidaadaha darawalka ma xaqiijiyaan fureyn firfircoon. Hubi qaybaha Media "
+"iyo Graphics ee about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Hubi xirmada filter-ka codec ee la rakibay iyo darawalka garaafyada."
 
 msgid "None"
-msgstr ""
+msgstr "Midna"
 
 msgid "All"
-msgstr ""
+msgstr "Dhammaan"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filter-ka Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -147,9 +152,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Waxay bogagga webka u soo bandhigtaa oo keliya codec-yada fiidyaha ee "
+"mishiinkani si hardware ah u furi karo (VAAPI / V4L2 mem2m), sidaas darteed "
+"ciyaartoydu waxay u leexdaan qaab la taageeray halkii ay ku hakad geli "
+"lahaayeen mid aan la taageerin, waxayna codec dib ugu celisaa marka boggu "
+"caddeeyo inuusan ku ciyaari karin liiska la shaandheeyay."
 
 msgid "Language"
 msgstr "Luqad"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Luqadda browser-ka"

@@ -12,65 +12,65 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=((((n == 0)) || ((n == 1))) ? 0 : 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Суръатбахшии видео"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Диагностикаи видео"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Сахтафзор ошкор шуд"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Натиҷаи сахтафзор захира шуд"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Филтркунии ғайрифаъол"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Истифодаи параметрҳои пешфарз"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Интизори ошкорсозӣ…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Қатъӣ"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Мутобиқшаванда"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Хомӯш"
 
 msgid "Use default"
-msgstr ""
+msgstr "Параметри пешфарзро истифода бар"
 
 msgid "This site"
-msgstr ""
+msgstr "Ин сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Филтри пешфарз"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Кодекҳои иҷозатдодашуда"
 
 msgid "Playback"
-msgstr ""
+msgstr "Пахш"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Пахши видео нест"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "кадрҳои аз даст рафта"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Боз муайян кун"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Нусхабардории ҳисобот"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Бидуни номҳои сайтҳо нусхабардорӣ шуд"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -89,53 +89,58 @@ msgid "Unknown"
 msgstr "Номаълум"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Дастгирии сахтафзор нест"
 
 msgid "Auto"
-msgstr ""
+msgstr "Автоматикӣ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Ҳамеша иҷозат деҳ"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ҳеҷ гоҳ иҷозат надеҳ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Бознигаронии тағйирот"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Режимҳои эҳтиётӣ (fallbacks)-и равшан"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Танзимоти сайт ва режимҳои эҳтиётӣ"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Маҳдудиятҳои драйвер"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Ҳолати мутобиқшаванда метавонад барои як сайт барои 14 рӯз кодеки қобили "
+"пахшро барқарор кунад. Ҳолати қатъӣ ин кӯшишҳои такрориро ғайрифаъол "
+"мекунад. Ҳолати хомӯш ҳамаи қоидаларо убур мекунад."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Санҷиши пахш"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Мураҷаъӣ пешбинии декодкунии самаранокро мекунад"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Декодкунии самаранок тасдиқнашуда аст"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Пахш ноком шуд"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Маҳдудиятҳои драйвер декодкунии фаъолро тасдиқ намекунанд. Бахшҳои Media ва "
+"Graphics-и about:support-ро санҷед."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Бастаи филтри кодеки насбшуда ва драйвери графикаро санҷед."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -146,7 +151,7 @@ msgid "All"
 msgstr "Ҳама"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Филтри кодек"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -154,9 +159,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Танҳо кодекҳои видеоеро, ки ин дастгоҳ метавонад дар сахтафзор декод кунад "
+"(VAAPI / V4L2 mem2m), ба саҳифаҳои веб нишон медиҳад, бинобар ин плеерҳо ба "
+"формати дастгирӣшаванда мегузаранд, ба ҷои он ки дар формати "
+"дастгирӣнашаванда банд шаванд, ва ҳангоме ки саҳифа исбот мекунад, ки "
+"наметавонад бо рӯйхати филтршуда пахш кунад, кодекро бармегардонад."
 
 msgid "Language"
 msgstr "Забон"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Забони браузер"

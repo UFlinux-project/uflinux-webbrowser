@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Akcelado de video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnozo de video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardvaro detektita"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Konservita rezulto pri hardvaro"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrado malŝaltita"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Uzado de defaŭltaj agordoj"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Atendado de detekto…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Streĉa"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptiĝema"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Malŝaltita"
 
 msgid "Use default"
-msgstr ""
+msgstr "Uzi defaŭltan"
 
 msgid "This site"
-msgstr ""
+msgstr "Ĉi tiu retejo"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Defaŭlta filtrilo"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Permesitaj kodiloj"
 
 msgid "Playback"
-msgstr ""
+msgstr "Ludado"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Ne ludi videon"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "forlasitaj kadroj"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detekti denove"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Kopii raporton"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Kopiita sen nomoj de retejoj"
 
 msgid "Advanced"
 msgstr "Altnivela"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardvaro"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,69 @@ msgid "Unknown"
 msgstr "Nekonata"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Neniu subteno de aparataro"
 
 msgid "Auto"
-msgstr ""
+msgstr "Aŭtomata"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Ĉiam permesi"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Neniam permesi"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Reagordi superregulojn"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Forigi rezervajn opciojn"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Agordoj de retejo kaj rezervaj opcioj"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limoj de pelilo"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"La adapta reĝimo povas restarigi ludeblan kodigilon por unu retejo dum 14 "
+"tagoj. La strikta reĝimo malŝaltas ĉi tiujn riprovojn. Malŝaltita forpasis "
+"ĉiujn regulojn."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Testi ludadon"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "La retumilo antaŭvidas efikan dekodadon"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Efika dekodado ne konfirmita"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Ludado malsukcesis"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"La limoj de pelilo ne konfirmas aktivan dekodadon. Kontrolu la sekciojn Pri "
+"Medio kaj Grafiko de about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Kontrolu la instalitan paketon de kodigila filtrilo kaj la grafikan pelilon."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Neniu"
 
 msgid "All"
-msgstr ""
+msgstr "Ĉiuj"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kodigila Filtrilo"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +157,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Malkaŝas al retpaĝoj nur la videokodojn, kiujn ĉi tiu maŝino povas dekodi "
+"per aparataro (VAAPI / V4L2 mem2m), tiel ke ludiloj turniĝas al subtenata "
+"formato anstataŭ halti pro nesubtenata formato, kaj redonas kodon kiam paĝo "
+"montras, ke ĝi ne povas ludi per la filtrita listo."
 
 msgid "Language"
 msgstr "Lingvo"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Lingvo de retumilo"

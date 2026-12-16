@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "වීඩියෝ වේගවත් කිරීම"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "වීඩියෝ රෝග විනිශ්චය"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "අත්තිවාරකය හඳුනාගෙන ඇත"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "අත්තිවාරක ප්‍රතිඵලය සුරැකීම"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "පෙරහන අක්‍රීයයි"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "පෙරනිමි භාවිතා කිරීම"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "හඳුනාගැනීම සඳහා බලා සිටීම…"
 
 msgid "Strict"
-msgstr ""
+msgstr "දැඩි"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "අන"
 
 msgid "Off"
-msgstr ""
+msgstr "නිවාඩු"
 
 msgid "Use default"
-msgstr ""
+msgstr "පෙරනිමිය භාවිතා කරන්න"
 
 msgid "This site"
-msgstr ""
+msgstr "මෙම වෙබ් අඩවිය"
 
 msgid "Default filter"
-msgstr ""
+msgstr "පෙරනිමි පෙරහන"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "අවසර දී ඇති කෝඩෙක්ස්"
 
 msgid "Playback"
-msgstr ""
+msgstr "ප්‍රදර්ශනය"
 
 msgid "No playing video"
-msgstr ""
+msgstr "වීඩියෝ ප්‍රදර්ශනය නැත"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "අහිමි වූ ෆ්‍රේම්"
 
 msgid "Detect again"
-msgstr ""
+msgstr "නැවත හඳුනා ගන්න"
 
 msgid "Copy report"
-msgstr ""
+msgstr "වාර්තාව පිටපත් කරන්න"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "වෙබ් අඩවි නම් නොමැතිව පිටපත් කරන ලදී"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "උසස්"
 
 msgid "Hardware"
-msgstr ""
+msgstr "හාඩ්වෙයර්"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,53 +87,58 @@ msgid "Unknown"
 msgstr "නොදන්නා"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "අභ්‍"
 
 msgid "Auto"
-msgstr ""
+msgstr "ස්වයංක්‍රී"
 
 msgid "Always allow"
-msgstr ""
+msgstr "සැමවිටම අවසර දෙන්න"
 
 msgid "Never allow"
-msgstr ""
+msgstr "කිසිදා අවසර නොදෙන්න"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "නැවත සකස් කිරීම මගින් අභිබවා යාම් අවලංගු වේ"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ෆෝල්බැක් පිරිසිදු කරන්න"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "සයිට් සැකසුම් සහ ෆෝල්බැක්"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ඩ්‍රයිවර් සීමා"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"අනුවර්තන මාදිලියට සයිට් එකක් සඳහා දින 14ක් පුරා ක්‍රීඩා කළ හැකි කෝඩෙක් "
+"ප්‍රතිසාධනය කළ හැක. දැඩි මාදිලිය මෙම නැවත උත්සාහයන් අක්‍රීය කරයි. ඕෆ් සියලු "
+"නියම මඟහරියි."
 
 msgid "Test playback"
-msgstr ""
+msgstr "ප්‍රතිදර්ශන පරීක්ෂා කරන්න"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "බ්‍රවුසරය කා"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "කාර්යක්ෂම ඩීකෝඩිං තහවුරු නොවීය"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ප්ලේබැක් අසාර්ථක විය"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ඩ්රයිවර් සීමාවන් සක්රීය ඩීකෝඩිං තහවුරු නොකරයි. about:support හි Media සහ "
+"Graphics කොටස"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ස්ථාපිත කෝඩෙක් පෙරහන් ඇසුරුම සහ ග්‍රැෆික්ස් ධාවකය පරීක්ෂා කරන්න."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -144,7 +149,7 @@ msgid "All"
 msgstr "සියල්ල"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux කෝඩෙක් පෙරහන"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"මෙම යන්ත්‍රය හාඩ්වෙයර් මගින් විකේතනය කළ හැකි වීඩියෝ කෝඩෙක්වලම පමණක් (VAAPI /"
+" V4L2 mem2m) වෙබ් පිටුවලට හෙළිදරව් කරයි; එමගින් ප්ලේයර්වල් සහාය නොදක්වන "
+"ආකෘතියක් මත අක්‍රීය වීමට වෙනුවට සහාය දක්වන ආකෘතියකට හැරේ. තවද, පිටුවක් "
+"පෙරහන් කළ ලැයිස්තුව සමඟ එය වාදනය කළ නොහැකි බව ඔප්පු කළ විට කෝඩෙක් ආපසු ලබා "
+"දෙයි."
 
 msgid "Language"
-msgstr ""
+msgstr "භාෂාව"
 
 msgid "Browser language"
-msgstr ""
+msgstr "බ්‍රවුසර භාෂාව"

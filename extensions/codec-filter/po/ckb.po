@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "خێراکردنی ڤیدیۆ"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "دیاگنۆستیکی ڤیدیۆ"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "هاردوێر دۆزرایەوە"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ئەنجامی هاردوێر پاشەکەوت کرا"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "فلتەرکردن ناچالاکە"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "بەکارهێنانی بنەڕەتییەکان"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "چاوەڕوانی دۆزینەوە..."
 
 msgid "Strict"
-msgstr ""
+msgstr "توند"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "خۆگونجاو"
 
 msgid "Off"
-msgstr ""
+msgstr "کوژابووەوە"
 
 msgid "Use default"
-msgstr ""
+msgstr "بنەڕەتی بەکاربهێنە"
 
 msgid "This site"
-msgstr ""
+msgstr "ئەم ماڵپەڕە"
 
 msgid "Default filter"
-msgstr ""
+msgstr "فلتەری بنەڕەتی"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "کۆدەکەکانی ڕێگەپێدراو"
 
 msgid "Playback"
-msgstr ""
+msgstr "پلەیبەک"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ڤیدیۆیەک نابخوێنرێتەوە"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "فرێمە لەدەستچووەکان"
 
 msgid "Detect again"
-msgstr ""
+msgstr "دووبارە بدۆزەرەوە"
 
 msgid "Copy report"
-msgstr ""
+msgstr "ڕاپۆرت کۆپی بکە"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "بەبێ ناوی ماڵپەڕ کۆپی کرا"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "پەرەسەندوو"
 
 msgid "Hardware"
-msgstr ""
+msgstr "هاردوێر"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,53 +86,58 @@ msgid "Unknown"
 msgstr "نەزانراو"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "پشتگیری هاردوێری نییە"
 
 msgid "Auto"
-msgstr ""
+msgstr "خۆکار"
 
 msgid "Always allow"
-msgstr ""
+msgstr "هەمیشە ڕێگەپێبدە"
 
 msgid "Never allow"
-msgstr ""
+msgstr "هەرگیز ڕێگەپێمەدە"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ڕیسێتکردن سەرپەرشتی دەکات"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "فالباکەکان پاک دەکاتەوە"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "ڕێکخستنەکانی سایت و فالباکەکان"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "سنوورەکانی درایڤەر"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"دۆخی خۆگونجاو دەتوانێت کۆدێکێکی گونجاو بۆ یەک سایت بۆ ماوەی 14 ڕۆژ "
+"بگەڕێنێتەوە. دۆخی توند ئەم هەوڵە دووبارەکانە ناچالاک دەکات. دۆخی کوژابوو لە "
+"هەموو یاساکان تێدەپەڕێت."
 
 msgid "Test playback"
-msgstr ""
+msgstr "تاقیکردنەوەی پلەیبەک"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "براوزەر پێشبینی دیکۆدکردنی کارا دەکات"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "دیکۆدکردنی کارا پشتڕاست نەکراوەتەوە"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "پلەیبەک شکستی هێنا"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"سنوورەکانی درایڤەر دیکۆدکردنی چالاک پشتڕاست ناکەنەوە. بەشەکانی میدیا و "
+"گرافیک لە about:support بپشکنە."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "پاکێجی فلتەری کۆدێک و درایڤەری گرافیکی دامەزراو بپشکنە."
 
 msgid "None"
 msgstr "هیچ"
@@ -142,7 +147,7 @@ msgid "All"
 msgstr "هەمووی"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux فلتەری کۆدێک"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"تەنها کۆدێکەکانی ڤیدیۆ دەخاتە ڕووی لاپەڕەکانی وێب کە ئەم ئامێرە دەتوانێت بە "
+"هاردوێر شیکاریان بکات (VAAPI / V4L2 mem2m)، بۆیە پلێیرەکان دەگەڕێنەوە بۆ "
+"فۆرماتێکی پشتگیریکراو لە جیاتی ئەوەی لەسەر فۆرماتێکی نەپشتگیریکراو بەسترێن، "
+"و کۆدێکێک دەگەڕێنێتەوە کاتێک لاپەڕەیەک دەریدەخات کە ناتوانێت بە ل"
 
 msgid "Language"
 msgstr "زمان"
 
 msgid "Browser language"
-msgstr ""
+msgstr "زمانی براوزەر"

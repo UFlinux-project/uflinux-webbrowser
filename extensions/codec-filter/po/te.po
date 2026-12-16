@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "వీడియో వేగవర్ధనం"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "వీడియో డయాగ్నస్టిక్స్"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "హార్డ్‌వేర్ గుర్తించబడింది"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "హార్డ్‌వేర్ ఫలితం సేవ్ చేయబడింది"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ఫిల్టరింగ్ నిలిపివేయబడింది"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "డిఫాల్ట్‌లను ఉపయోగిస్తున్నారు"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "గుర్తింపు కో"
 
 msgid "Strict"
-msgstr ""
+msgstr "కఠినమైన"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "అనుసరణాత్మక"
 
 msgid "Off"
-msgstr ""
+msgstr "ఆఫ్"
 
 msgid "Use default"
-msgstr ""
+msgstr "డిఫాల్ట్‌ను ఉపయోగించు"
 
 msgid "This site"
-msgstr ""
+msgstr "ఈ సైట్"
 
 msgid "Default filter"
-msgstr ""
+msgstr "డిఫాల్ట్ ఫిల్టర్"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "అనుమతించబడిన కోడెక్‌లు"
 
 msgid "Playback"
-msgstr ""
+msgstr "ప్లేబ్యాక్"
 
 msgid "No playing video"
-msgstr ""
+msgstr "వీడియో ప్లే చేయబడటం లేదు"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "డ్రాప్డ్ ఫ్రేమ్‌లు"
 
 msgid "Detect again"
-msgstr ""
+msgstr "మళ్లీ గుర్తించు"
 
 msgid "Copy report"
-msgstr ""
+msgstr "నివేదికను కాపీ చేయి"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "సైట్ పేర్లు లేకుండా కాపీ చేయబడింది"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -87,53 +87,58 @@ msgid "Unknown"
 msgstr "తెలియని"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "హార"
 
 msgid "Auto"
-msgstr ""
+msgstr "ఆటో"
 
 msgid "Always allow"
-msgstr ""
+msgstr "ఎల్లప్పుడూ అనుమతించు"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ఎప్పుడూ అనుమతించకు"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "రీసెట్ ఓవర్‌రైడ్‌లు"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ఫాల్‌బ్యాక్‌లను క్లియర్ చేయండి"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "సైట్ సెట్టింగ్‌లు మరియు ఫాల్‌బ్యాక్‌లు"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "డ్రైవర్ పరిమితులు"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"అడాప్టివ్ మోడ్ ఒక సైట్ కోసం 14 రోజుల పాటు ప్లే చేయగల కోడెక్‌ను "
+"పునరుద్ధరించగలదు. స్ట్రిక్ట్ మోడ్ ఈ రీట్రైలను నిష్క్రియం చేస్తుంది. ఆఫ్ "
+"అన్ని నియమాలను బైపాస్ చేస్తుంది."
 
 msgid "Test playback"
-msgstr ""
+msgstr "ప్లేబ్యాక్‌ను పరీక్షించండి"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "బ్రౌజర్ సమర్థవంత"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "సమర్థవంతమైన డీకోడింగ్ నిర్"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ప్లేబ్యాక్ విఫలమైంది"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"డ్రైవర్ పరిమితులు యాక్టివ్ డీకోడింగ్‌ను నిర్ధారించవు. about:supportలోని "
+"మీడియా మరియు గ్రాఫిక్స్ విభాగాలను తనిఖీ చేయండి."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ఇన్‌స్టాల్ చేసి"
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -144,7 +149,7 @@ msgid "All"
 msgstr "అన్ని"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux కోడెక్ ఫిల్టర్"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"ఈ యంత్రం హార్డ్‌వేర్‌లో (VAAPI / V4L2 mem2m) డీకోడ్ చేయగల వీడియో కోడెక్‌లను "
+"మాత్రమే వెబ్ పేజీలకు బహిర్గతం చేస్తుంది; దీనివల్ల ప్లేయర్లు మద్దతు లేని "
+"ఫార్మాట్‌పై ఆగిపోకుండా మద్దతు ఉన్న ఫార్మాట్‌కు మారతాయి, అలాగే ఒక పేజీ "
+"ఫిల్టర్ చేసిన జాబితాతో ఆ కోడెక్‌ను ప్లే చేయలేదని నిరూపించినప్పుడు ఆ "
+"కోడెక్‌ను తిరిగి ఇస్తుంది."
 
 msgid "Language"
 msgstr "భాష"
 
 msgid "Browser language"
-msgstr ""
+msgstr "బ్రౌజర్ భాష"

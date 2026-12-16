@@ -162,4 +162,4 @@ msgid "Language"
 msgstr "زبان"
 
 msgid "Browser language"
-msgstr ""
+msgstr "براؤزر زبان"

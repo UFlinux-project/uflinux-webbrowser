@@ -12,70 +12,70 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Видеоны хурдасгал"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Видеоны оношлогоо"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Техник хангамж илрүүлэгдсэн"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Техник хангамжийн үр дүн хадгалагдсан"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Шүүлтүүр идэвхгүй"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Стандарт тохиргоог ашиглаж байна"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Илрүүлэлтийг хүлээж байна…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Хатуу"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Дасан зохицох"
 
 msgid "Off"
-msgstr ""
+msgstr "Унтраалсан"
 
 msgid "Use default"
-msgstr ""
+msgstr "Стандартыг ашигла"
 
 msgid "This site"
-msgstr ""
+msgstr "Энэ вэбсайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Өнгөрсөн тохиргооны шүүлтүүр"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Зөвшөөрөгдсөн кодекууд"
 
 msgid "Playback"
-msgstr ""
+msgstr "Тоглуулалт"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Видео тоглуулахгүй"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "алдагдсан фреймүүд"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Дахин илрүүл"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Тайлан хуулах"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Сайтын нэргүйгээр хуулсан"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Дэвшилтэт"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Техник хангамж"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -85,63 +85,69 @@ msgid "Unknown"
 msgstr "Үл мэдэгдэх"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Техник хангамжийн дэмжлэг байхгүй"
 
 msgid "Auto"
-msgstr ""
+msgstr "Автомат"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Үргэлж зөвшөөр"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Хэзээ ч зөвшөөрөхгүй"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ресетлэх нь давамгайлалыг цуцална"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Фолбэкийг цэвэрлэнэ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Сайтын тохиргоо ба фолбэк"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Драйверийн хязгаарлалт"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптив горим нь нэг сайтын хувьд 14 хоногийн турш тоглох боломжтой кодекийг"
+" сэргээж чадна. Хатуу горим нь эдгээр дахин оролдлогыг идэвхгүй болгоно. "
+"Унтраалсан горим нь бүх дүрмийг тойрч гарна."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Тоглуулалтыг туршина"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браузер нь үр ашигтай декодчиллыг урьдчилан таамаглана"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Үр ашигтай декодчилал батлагдаагүй"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Тоглуулалт бүтэлгүйтсэн"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Драйверийн хязгаарлалт нь идэвхтэй декодчиллыг баталгаажуулахгүй. "
+"about:support-ийн Медиа ба График хэсгүүдийг шалгана уу."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Суулгасан кодек шүүлтүүрийн багц болон графикийн драйверыг шалгана уу."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Алга (none)"
 
 msgid "All"
-msgstr ""
+msgstr "Бүгд"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Кодекийн шүүлтүүр"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Энэ машин техник хангамжаар декодлох боломжтой видео кодекуудыг л (VAAPI / "
+"V4L2 mem2m) вэб хуудсуудад ил гаргадаг тул тоглуулагчид дэмжигдэхгүй формат "
+"дээр тогтож зогсохын оронд дэмжигдэх формат руу шилжинэ, мөн хуудас "
+"шүүлтүүрлэсэн жагсаалтаар тоглох боломжгүй гэдгээ нотолбол кодекийг буцаан "
+"өгнө."
 
 msgid "Language"
-msgstr ""
+msgstr "Хэл"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Хөтчийн хэл"

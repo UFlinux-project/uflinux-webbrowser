@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Accélération vidéo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostic vidéo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Matériel détecté"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Résultat matériel sauvegardé"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrage désactivé"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Utilisation des valeurs par défaut"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "En attente de la détection…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Stricte"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptatif"
 
 msgid "Off"
-msgstr ""
+msgstr "Éteint"
 
 msgid "Use default"
-msgstr ""
+msgstr "Utiliser la valeur par défaut"
 
 msgid "This site"
-msgstr ""
+msgstr "Ce site"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtre par défaut"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Codecs autorisés"
 
 msgid "Playback"
-msgstr ""
+msgstr "Lecture"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Aucun vidéo en lecture"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "images manquantes"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Détecter à nouvo"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copier le rapport"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copié sans noms de sites"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -86,63 +86,69 @@ msgid "Unknown"
 msgstr "Nén cnoxhou"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Aucun support hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Toujours autoriser"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Jamais autoriser"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Réinitialiser les surcharges"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Effacer les fallbacks"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Paramètres du site et fallbacks"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limites du pilote"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Le mode adaptatif peut rétablir un codec jouable pour un site pendant 14 "
+"jours. Le mode strict désactive ces tentatives. Off contourne toutes les "
+"règles."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Tester la lecture"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Le navigateur prédit un décodage efficace"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Décodage efficace non confirmé"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Échec de la lecture"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Les limites du pilote ne confirment pas un décodage actif. Vérifiez les "
+"sections Média et Graphismes d'about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Vérifiez le paquet de filtres de codec installé et le pilote graphique."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Nole"
 
 msgid "All"
-msgstr ""
+msgstr "Tous"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filtre de codecs"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Expose uniquement les codecs vidéo que cette machine peut décoder en "
+"hardware (VAAPI / V4L2 mem2m) aux pages web, de sorte que les lecteurs "
+"passent à un format supporté au lieu de planter sur un format non supporté, "
+"et rend un codec lorsqu'une page démontre qu'elle ne peut pas le lire avec "
+"la liste filtrée."
 
 msgid "Language"
 msgstr "Lingaedje"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Langage du navigateur"

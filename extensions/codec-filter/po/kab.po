@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Akselerasyon tal-vidyo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostik tal-vidyo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware iddetejtat"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Riżultat tal-hardware maħżun"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrazzjoni diżattivata"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Użu tal-valuri default"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Stennija għad-detezzjoni…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Strett"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adattiv"
 
 msgid "Off"
-msgstr ""
+msgstr "Mitfi"
 
 msgid "Use default"
-msgstr ""
+msgstr "Uża l-valur default"
 
 msgid "This site"
-msgstr ""
+msgstr "Dan is-sit"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtr ደረጃዊ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Kòdèkss li jistgħu jintużaw"
 
 msgid "Playback"
-msgstr ""
+msgstr "Daqq"
 
 msgid "No playing video"
-msgstr ""
+msgstr "L-ebda vidjo ma jiġi ddawwar"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "frameijiet mitlufa"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Iddetektja mill-ġdid"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Ikkopja r-rapport"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Ġie kkopjat mingħajr ismijiet tas-siti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Talqayt"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,62 +87,67 @@ msgid "Unknown"
 msgstr "Arussin"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "L-ebda appoġġ hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Auto⟦1⟧"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Dejjem aċċetta"
 
 msgid "Never allow"
-msgstr ""
+msgstr "M'hemmx derba tħalli"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ir-reset jilgħab fuq il-preferenzi"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Ħassar il-fallbacks"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Settings tas-sit u l-fallbacks"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Limiti tad-driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Il-modalità adaptiva tista' terġa' tistabbilixxi codec li jista' jiġi "
+"riprodott għal sit wieħed għal 14-il jum. Il-modalità stretta tiddiżattiva "
+"dawn ir-riprovi. Off teskejjel il-regoli kollha."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Ittestja r-riproduzzjoni"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Il-browser jbassar dekodifikazzjoni effiċjenti"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Id-dekodifikazzjoni effiċjenti mhix ikkonfermata"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Ir-riproduzzjoni falliet"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Il-limiti tad-driver ma jikkonfermawx dekodifikazzjoni attiva. Iċċekkja "
+"s-sezzjonijiet Media u Graphics ta' about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Iċċekkja l-pakkett tal-filtru codec installat u d-driver tal-grafika."
 
 msgid "None"
 msgstr "Ula d yiwen"
 
 msgid "All"
-msgstr ""
+msgstr "Kollo"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Filtreur de codecs"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Iwexxer biss d l web pages les codecs vidéo li yekkren ddekodéy dins l "
+"hardware (VAAPI / V4L2 mem2m) pa machin, sabi l players yidder d format "
+"appuyé olyat d mazal d format mizappuyé, e yiwedder codec lè page tewwi li "
+"ma yekkrenx jwéy b la liste filtrée."
 
 msgid "Language"
 msgstr "Tutlayt"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Langage browser"

@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 || n == 11) ? 0 : (n == 2 || n == 12) ? 1 : (n >= 3 && n <= 10 || n >= 13 && n <= 19) ? 2 : 3;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Luathachadh bhidio"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnosachd bhidio"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Bathar-cruaidh air a lorg"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Toradh bathar-cruaidh air a shàbhaladh"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Sìoladh air a chur dheth"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "A' cleachdadh roghainnean bunaiteach"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "A' feitheamh ri lorg…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Teann"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Freagarrach"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Dheth"
 
 msgid "Use default"
-msgstr ""
+msgstr "Cleachd roghainn bhunaiteach"
 
 msgid "This site"
-msgstr ""
+msgstr "An làrach seo"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Sìoladair bunaiteach"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Còdaichean ceadaichte"
 
 msgid "Playback"
-msgstr ""
+msgstr "Cluich"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Na cluich bhidio"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "frèamaichean air an leigeil seachad"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Lorg a-rithist"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copaich aithisg"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Chaidh a chopaigeadh gun ainmean làraich"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Adhartach"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Bathar-cruaidh"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,70 @@ msgid "Unknown"
 msgstr "Chan eil fhios"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Gun taic bathar-cruaidh"
 
 msgid "Auto"
-msgstr ""
+msgstr "Fèin-ghluasadach"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Cead a-riamh"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Na cead a-riamh"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ath-shuidhich thar-chuiridhean"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Fallbackan soilleir"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Ruidhlichean làraich agus fallbackan"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Crìochan draibhear"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Faodaidh modh freagarrach codec a ghabhas cluich ath-shuidheachadh airson "
+"aon làrach airson 14 latha. Bidh modh teann a' cur na h-ath-thricidhean sin "
+"dheth. Tha Off a' dol seachad air a h-uile riaghailt."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Cluich deuchainneach"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Tha am brabhsair a' ro-innse dì-chòdachadh èifeachdach"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Chan eil dì-chòdachadh èifeachdach air a dhearbhadh"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Dh'fhàillig cluich"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Chan eil crìochan draibhear a' dearbhadh dì-chòdachadh gnìomhach. Thoir sùil"
+" air earrannan Meadhan agus Grafaig ann an about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Thoir sùil air a' phasgan sìoltachain codec a chaidh a stàladh agus air "
+"draibhear grafaig."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Chan eil gin"
 
 msgid "All"
-msgstr ""
+msgstr "Uile"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Sìoltachan Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +158,15 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Chan eil e a’ nochdadh do dhuilleagan-lìn ach na còdan-bhidio as urrainn don"
+" inneal seo an dì-chòdachadh ann an bathar-cruaidh (VAAPI / V4L2 mem2m), gus"
+" am bi cluicheadairean a’ tilleadh gu cruth a tha air a chumail taiceach an "
+"àite a bhith a’ stad air fear nach eil air a chumail taiceach, agus bheir e "
+"còd-bhidio air ais nuair a sheallas duilleag nach urrainn dha cluich leis an"
+" liosta sìoltaichte."
 
 msgid "Language"
-msgstr ""
+msgstr "Cànan"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Cànan a’ bhrobhsair"

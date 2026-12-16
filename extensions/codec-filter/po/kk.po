@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Бейне жылдамдату"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Бейне диагностикасы"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Аппараттық құрал анықталды"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Аппараттық құрал нәтижесі сақталды"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Сүзу өшірілген"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Әдепкі мәндерді пайдалану"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Анықтау күтілуде…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Қатаң"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Бейімделмелі"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Сөнд"
 
 msgid "Use default"
-msgstr ""
+msgstr "Әдепкіні пайдалану"
 
 msgid "This site"
-msgstr ""
+msgstr "Осы сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Әдепкі сүзгі"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Рұқсат етілген кодектер"
 
 msgid "Playback"
-msgstr ""
+msgstr "Ойнату"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Бейне ойнатылмайды"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "жоғалған кадрлар"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Қайта анықтау"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Есепті көшіру"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Сайт атауларынсыз көшірілді"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Кеңейтілген"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Аппараттық құралдар"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,63 +88,68 @@ msgid "Unknown"
 msgstr "Белгісіз"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Аппараттық қолдау жоқ"
 
 msgid "Auto"
-msgstr ""
+msgstr "Авто"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Әрқашан рұқсат ету"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ешқашан рұқсат етпеу"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Басымдықтарды қалпына келтіру"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Резервтік нұсқаларды тазалау"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Сайт параметрлері және резервтік нұсқалар"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Драйвер шектеулері"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Бейімделген режим бір сайт үшін 14 күнге ойнатуға жарамды кодекті қалпына "
+"келтіре алады. Қатаң режим бұл қайта әрекеттерді өшіреді. Офф барлық "
+"ережелерден айналып өтеді."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Ойнатуды сынау"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браузер тиімді декодтауды болжайды"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Тиімді декодтау расталмаған"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Ойнату сәтсіз аяқталды"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Драйвер шектеулері белсенді декодтауды растамайды. about:support-тегі Медиа "
+"және графика бөлімдерін тексеріңіз."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Орнатылған кодек сүзгісі пакеті мен графика драйверін тексеріңіз."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Ешнәрсе"
 
 msgid "All"
-msgstr ""
+msgstr "Барлығы"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Кодек сүзгісі"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -152,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Осы машина аппараттық жағынан декодтауы мүмкін видеокодектердің тек оларын "
+"ғана (VAAPI / V4L2 mem2m) веб-беттерге ашады, сондықтан плеерлер қолдау "
+"көрсетілмейтін форматта тоқтап қалудың орнына қолдау көрсетілетін форматқа "
+"ауысады, және бет сүзілген тізіммен ойната алмайтынын дәлелдегенде кодекті "
+"қайтарады."
 
 msgid "Language"
 msgstr "Тіл"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Браузер тілі"

@@ -12,135 +12,139 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "የቪዲዮ ፍጥነት ማጠናከር"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "የቪዲዮ ምርመራ"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ሃርድዌር ተለይቷል"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "የሃርድዌር ውጤት ተቀመጠ"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ማጣራት አልተከፈተም"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "መደበኛ ቅንብሮችን መጠቀም"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "ለመለየት በመጠበቅ…"
 
 msgid "Strict"
-msgstr ""
+msgstr "ጥብቅ"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "ተስማሚ"
 
 msgid "Off"
-msgstr ""
+msgstr "ዘግይቶ"
 
 msgid "Use default"
-msgstr ""
+msgstr "መደበኛውን ተጠቀ"
 
 msgid "This site"
-msgstr ""
+msgstr "ይህ ጣቢያ"
 
 msgid "Default filter"
-msgstr ""
+msgstr "የመጀመሪያ ማጣሪያ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "የሚፈቀዱ ኮዶች"
 
 msgid "Playback"
-msgstr ""
+msgstr "ማጫወት"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ቪዲዮ አለመጫወት"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "የጠፉ ፍሬሞች"
 
 msgid "Detect again"
-msgstr ""
+msgstr "እንደገና መለየት"
 
 msgid "Copy report"
-msgstr ""
+msgstr "ሪፖርቱን ማግለል"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "የጣቢያ ስሞች ሳይኖሩ ተገልቷል"
 
 msgid "Advanced"
-msgstr ""
+msgstr "የላቀ"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ሃርድዌር"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
 msgstr "ሶፍትዌር"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ያልታወቀ"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "የሃርድዌር ድጋፍ የለም"
 
 msgid "Auto"
-msgstr ""
+msgstr "ራስ-ሰር"
 
 msgid "Always allow"
-msgstr ""
+msgstr "ሁልጊዜ ፈቅድ"
 
 msgid "Never allow"
-msgstr ""
+msgstr "በፍጹም አትፈቅድ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ሪሴት የሚያስተካክሉ ነገሮችን ይቀይራል"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "የመጠባበቂያ አማራጮችን ያጸዳል"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "የጣቢያ ቅንብሮች እና የመጠባበቂያ አማራጮች"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "የድራይቨር ገደቦች"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"አዳፕቲቭ ሁነታ ለአንድ ጣቢያ ለ14 ቀናት ሊጫወት የሚችል ኮድክ መመለስ ይችላል። ጥብቅ ሁነታ እነዚህን ድግግሞሾች "
+"ያገድባል። ኦፍ ሁሉንም ደንቦች ያስቀራል።"
 
 msgid "Test playback"
-msgstr ""
+msgstr "የመጫወቻ ሙከራ"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ብራውዘር ቀልጣፋ ዲኮዲንግን ይተነብያል"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ቀ"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "የመጫወት ሂደት አልተሳካም"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"የድራይቨር ገደቦች ንቁ ዲኮዲንግን አያረጋግጡም። የMedia እና Graphics ክፍሎችን በabout:support ውስጥ "
+"ያረጋግጡ።"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "የ"
 
 msgid "None"
-msgstr ""
+msgstr "ምንም"
 
 msgid "All"
-msgstr ""
+msgstr "ሁሉም"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux የኮድክ ማጣሪያ"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -148,9 +152,11 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"ይህ ማሽን በሃርድዌር መፍታት የሚችላቸውን የቪዲዮ ኮድኮች ብቻ (VAAPI / V4L2 mem2m) ለድረ-ገጾች ይጋልጣል፤ "
+"በዚህም መጫወቻዎች በማይደገፍ ቅርጸት ላይ እንዳይቆሙ ደግፈው በሚታወቀ"
 
 msgid "Language"
-msgstr ""
+msgstr "ቋንቋ"
 
 msgid "Browser language"
-msgstr ""
+msgstr "የብራውዘር ቋንቋ"

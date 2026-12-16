@@ -12,126 +12,132 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Видеону ылдамдатуу"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Видеодиагностика"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Аппараттык камсыздоо аныкталды"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Аппараттык камсыздоонун жыйынтыгы сакталды"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Фильтрлөө өчүрүлдү"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Стандарттык параметрлер колдонулууда"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Аныктоо үчүн күтүү…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Катуу"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Адаптивдик"
 
 msgid "Off"
-msgstr ""
+msgstr "Өчүк"
 
 msgid "Use default"
-msgstr ""
+msgstr "Стандарттыкты колдонуу"
 
 msgid "This site"
-msgstr ""
+msgstr "Бул сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Демейки фильтр"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Уруксат берилген кодектер"
 
 msgid "Playback"
-msgstr ""
+msgstr "Ойнотуу"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Видео ойнотулбайт"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "жоголгон кадрлар"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Кайра аныктоо"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Эсепти көчүрүү"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Сайттардын аталыштарысыз көчүрүлдү"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Илгерилетилген"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Аппараттык камсыздоо"
 
 msgid "Software"
-msgstr ""
+msgstr "Программалык камсыздоо"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "Белгисиз"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Аппараттык колдоо жок"
 
 msgid "Auto"
-msgstr ""
+msgstr "Авто"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Дайыма уруксат бер"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Эч качан уруксат бербе"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ресеттоо үстөмдүктөрдү жокко чыгарат"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Резервдик варианттарды тазалайт"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Сайттын жөндөөлөрү жана резервдик варианттар"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Драйвердин чектөөлөрү"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптивдик режим бир сайт үчүн 14 күнгө ойноого жарактуу кодекти калыбына "
+"келтире алат. Катуу режим бул кайра аракеттерди өчүрөт. Өчүрүлгөн режим "
+"бардык эрежелерден четтейт."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Ойнотууну текшерүү"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браузер натыйжалуу декоддоону болжолдойт"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Натыйжалуу декоддоо ырасталган эмес"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Ойнотуу ийгиликсиз болду"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Драйвердин чектөөлөрү активдүү декоддоону ырастабайт. about:support "
+"баракчасынын Медиа жана графика бөлүмдөрүн текшериңиз."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Орнотулган кодек фильтри пакетин жана графикалык драйверди текшериңиз."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -142,7 +148,7 @@ msgid "All"
 msgstr "Баары"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Кодек фильтри"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Бул машина аппараттык жактан декоддой ала турган видеокодекторлордун (VAAPI "
+"/ V4L2 mem2m) гана веб-баракчаларга ачылышын камсыз кылат, ошондуктан "
+"ойноткучтар колдоого алынбаган форматта токтоп калуунун ордуна колдоого "
+"алынган форматка өтүшөт, жана баракча фильтрленген тизме менен ойнотууга "
+"болбой турганын далилдегенде кодекторду кайтарат."
 
 msgid "Language"
 msgstr "Тил"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Браузердин тили"

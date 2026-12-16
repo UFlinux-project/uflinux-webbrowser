@@ -12,134 +12,138 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ווידעאָ־אַקסעלעראַציע"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ווידעאָ־דיאַגנאָסטיק"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "האַרדווער דעטעקטירט"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "האַרדווער־רעזולטאַט געראַטעוועט"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "פֿילטרירן אויסגעשאַלט"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ניצן די פּרעדעפֿינירטע איינשטעלונגען"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "וואַרט אויף דעטעקציע…"
 
 msgid "Strict"
-msgstr ""
+msgstr "שטרענג"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "אַדאַפּטיוו"
 
 msgid "Off"
-msgstr ""
+msgstr "אויס"
 
 msgid "Use default"
-msgstr ""
+msgstr "ניצן פּרעדעפֿינירט"
 
 msgid "This site"
-msgstr ""
+msgstr "די דאָזיקע ווע"
 
 msgid "Default filter"
-msgstr ""
+msgstr "דיפאָלט־פֿילטער"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "ערלויבטע קאָדעקסן"
 
 msgid "Playback"
-msgstr ""
+msgstr "אָפּשפּילן"
 
 msgid "No playing video"
-msgstr ""
+msgstr "נישט אָפּשפּילן ווידעאָ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "פֿאַרלוירענע פֿריימען"
 
 msgid "Detect again"
-msgstr ""
+msgstr "דעטעקטירן נאָך אַ מאָל"
 
 msgid "Copy report"
-msgstr ""
+msgstr "קאָפּירן באַריכט"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "געקאָפּירט אָן סייט־נעמען"
 
 msgid "Advanced"
-msgstr ""
+msgstr "פֿאָרגעשריטענע"
 
 msgid "Hardware"
-msgstr ""
+msgstr "האַרדווער"
 
 msgid "Software"
-msgstr ""
+msgstr "סאָפֿטווער"
 
 msgid "Unknown"
-msgstr ""
+msgstr "אומבאַקאַנט"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "נישט קיין האַרדווער־שטיצע"
 
 msgid "Auto"
-msgstr ""
+msgstr "אויטאָ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "שטענדיק ערלויבן"
 
 msgid "Never allow"
-msgstr ""
+msgstr "קיינמאָל נישט ערלויבן"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ריסעט איבערשרייבט איבעררייסונגען"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "לייקענען פאלבאקסן"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "סייט־סעטינגס און פאלבאקסן"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "דריווער־באגרענעצונגען"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"אדאפטיוו מאדוס קען צוריקשטעלן א פלייאבארן קאדעק פאר איין סייט פאר 14 טעג. "
+"שטרענג מאדוס דיסאייבלט די דאזיקע ריטרייס. אויף איבערשרייט אלע כּללים."
 
 msgid "Test playback"
-msgstr ""
+msgstr "פרובירן אויסשפילן"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "בלעטערער פארויסזאגט עפעקטיווע דעקאדירונג"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "עפעקטיווע דעקאדירונג אומבאשטעטיקט"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "אויסשפילן איז דורכגעפאלן"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"דריווער־באגרענעצונגען באשטעטיקן נישט אקטיווע דעקאדירונג. קוק אין די מעדיע־ "
+"און גראפיקס־אפטיילונגען פון about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "פּרוביר דעם אינסטאַלירטן קאָדעק־פֿילטער־פּאַקעט און גראַפֿיקס־דריווע"
 
 msgid "None"
-msgstr ""
+msgstr "נישטאָ"
 
 msgid "All"
-msgstr ""
+msgstr "אַלע"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux קאָדעק־פֿילטער"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -147,9 +151,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"שטעלט צו וועב־בלעטער נאָר די ווידעאָ־קאָדעקס וואָס די דאָזיקע מאַשין קען אין"
+" האַרדווער דעקאָדירן (VAAPI / V4L2 mem2m), אַזוי אַז שפּילערס גייען איבער "
+"אויף אַ געשטיצטן פֿאָרמאַט אַנשטאָט זיך אָפּשטעלן אויף אַ נישט־געשטיצטן, און"
+" גי"
 
 msgid "Language"
-msgstr ""
+msgstr "שפּראַך"
 
 msgid "Browser language"
-msgstr ""
+msgstr "בלעטערער־שפּראַך"

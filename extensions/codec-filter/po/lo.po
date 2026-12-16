@@ -12,137 +12,141 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ການເລັ່ງວິດີໂອ"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ການວິນິດໄສວິດີໂອ"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ຮັບຮູ້ຮາດແວແລ້ວ"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ຜົນຮາດແວທີ່ບັນທຶກໄວ້"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ການກັ່ນຕອງຖືກປິດໃຊ້ງານ"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ໃຊ້ຄ່າທຳມະດາ"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "ກຳລັງລໍຖ້າການຮັບຮູ້…"
 
 msgid "Strict"
-msgstr ""
+msgstr "ເຂັ້ມງວດ"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "ປັບຕົວ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "ປິດ"
 
 msgid "Use default"
-msgstr ""
+msgstr "ໃຊ້"
 
 msgid "This site"
-msgstr ""
+msgstr "ເວັບໄຊນີ້"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ຕົວກອງຄ່າເລີ່ມຕົ້ນ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "ຄອດເອັກທີ່ອະນຸຍາດ"
 
 msgid "Playback"
-msgstr ""
+msgstr "ການຫຼິ້ນ"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ບໍ່ຫຼິ້ນວິດີໂອ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ເຟຣມທີ່ຖືກລະເວັ້ນ"
 
 msgid "Detect again"
-msgstr ""
+msgstr "ກວດຈັບຄືນໃໝ່"
 
 msgid "Copy report"
-msgstr ""
+msgstr "ຄັດລອກລາຍງານ"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "ຄັດລອກໂດຍບໍ່ມີຊື່ເວັບໄຊ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "ຂັ້ນສູງ"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ຮາດແວ"
 
 msgid "Software"
-msgstr ""
+msgstr "ຊອບແວ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown"
 msgstr "ບໍ່ຮູ້ຈັກ"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "ບໍ່ມີການສະໜັບສະໜູນດ້ານຮາດແວ"
 
 msgid "Auto"
-msgstr ""
+msgstr "ອັດຕະໂນມັດ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "ອະນຸຍາດສະເໝ"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ຢ່າອະນຸຍາດເລີຍ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ຣີເຊັດການອ້າງຄວາມສູງກວ່າ"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າສຳຮອງທີ່ຊັດເຈນ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "ການຕັ້ງຄ່າເວັບໄຊ ແລະ ການຕັ້ງຄ່າສຳຮອງ"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ຂີດຈຳກັດຂອງໄດຣເວີ"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"ໂໝດປັບຕົວສາມາດຟື້ນຟູໂຄເດັກທີ່ສາມາດຫຼິ້ນໄດ້ສຳລັບເວັບໄຊໜຶ່ງເປັນເວລາ 14 ມື້. "
+"ໂໝດເຂັ້ມງວດຈະປິດການພະຍາຍາມຄືນເຫຼົ່ານີ້. ໂໝດປິດຈະລ້ຽງກົດລະບຽບທັງໝົດ."
 
 msgid "Test playback"
-msgstr ""
+msgstr "ທົດສອບການຫຼິ້ນ"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ເບຣວເຊີຄາດຄະເນການຖອດລະຫ"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ການຖອດລະຫັດຢ່າງມີປະສິດທິພາບ ຍັງບໍ່ໄດ້ຮັບການຢືນຢັນ"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ການຫຼິ້ນລົ້ມເຫຼວ"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ຂໍ້ຈຳກັດຂອງຜູ້ຂັບບໍ່ໄດ້ຢືນຢັນການຖອດລະຫັດທີ່ກຳລັງເຮັດວຽກ. ກວດເບິ່ງພາກສ່ວນ "
+"Media ແລະ Graphics ໃນ about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ກວດເບິ່ງຊຸດຕົວກອງ codec ທີ່ຕິດຕັ້ງແລ້ວ ແລະ ດຣາເວີກຣາຟິກ."
 
 msgid "None"
-msgstr ""
+msgstr "ບໍ່ມີ"
 
 msgid "All"
-msgstr ""
+msgstr "ທັງໝົດ"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "ຕົວກອງໂຄເດັກ UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +154,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"ເປີດເຜີຍພຽງແຕ່ໂຄດເອັກວິດີໂອທີ່ເຄື່ອງນີ້ສາມາດຖອດລະຫັດໄດ້ໃນຮາດແວ (VAAPI / V4L2"
+" mem2m) ໃຫ້ໜ້າເວັບ ດັ່ງນັ້ນໂປຣແກເຊີຈຶ່ງຫັນໄປໃຊ້ຟອມທີ່ຮອງຮັບ "
+"ແທນທີ່ຈະຢຸດຊະງັກຢູ່ຟອມທີ່ບໍ່ຮອງຮັບ ແລະ ສົ່ງໂຄດເອັກກັບມາ "
+"ເມື່ອໜ້າໜຶ່ງພິສູດວ່າບໍ່ສາມາດຫຼິ້ນໄດ້ດ້ວຍລາຍການທີ່ກັ່ນຕອງແລ້ວ."
 
 msgid "Language"
-msgstr ""
+msgstr "ພາສາ"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ພາສາຂອງເບີເຊີ"

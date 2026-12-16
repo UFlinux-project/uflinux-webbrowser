@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Lezkirina vîdyoyê"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Teşhîsa vîdyoyê"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware hat dîtin"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Encama hardware hat tomarkirin"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Fîlterkirin neçalak e"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Bikaranîna nirxên standard"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Li benda tespîtê ye…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Tund"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptîf"
 
 msgid "Off"
-msgstr ""
+msgstr "Neçalak"
 
 msgid "Use default"
-msgstr ""
+msgstr "Nirxa standard bikar bîne"
 
 msgid "This site"
-msgstr ""
+msgstr "Ev malper"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Fîltera standard"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Kodekên destûrdayî"
 
 msgid "Playback"
-msgstr ""
+msgstr "Lêdan"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Vîdyoyek nayê lêdan"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "çarçoveyên winda"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Dîsa tespît bike"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Raporê kopî bike"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Bê navên malperan hate kopîkirin"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Pêşketî"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -87,63 +87,68 @@ msgid "Unknown"
 msgstr "Nenas"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Piştgiriya hardware tune"
 
 msgid "Auto"
-msgstr ""
+msgstr "Otomatîk"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Her tim destûr bide"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Qet destûr nede"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Reset serdestiyên jorîn betal dike"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Fallbackan paqij bike"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Mîhengên malperê û fallbackan"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Sînorên driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Moda adaptîf dikare ji bo yek malperê ji bo 14 rojan kodeksek ku lê tê "
+"lîstin vegerîne. Moda hişk van dubareyan neçalak dike. Off hemû rêgezan "
+"derbas dike."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Lêdana lîstikê biceribîne"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Browser dekodkirina bikêr pêşbîn dike"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Dekodkirina bikêr nehatiye piştrast kirin"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Lêdana lîstikê têk çû"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Sînorên driver dekodkirina çalak piştrast nakin. Beşên Media û Graphics yên "
+"about:support kontrol bike."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Pakêta fîltera kodekê ya sazkirî û drivera grafîkê kontrol bike."
 
 msgid "None"
-msgstr ""
+msgstr "Tiştek tune"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
 msgstr "Hemû"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Fîltera Kodeka"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Tenê kodekên vîdyoyê yên ku ev makîne dikare bi hardware dekod bike (VAAPI /"
+" V4L2 mem2m) ji rûpelên web re eşkere dike, da ku lîstikvan berê xwe bidin "
+"formatek piştgirîkirî li şûna ku li ser formatek nepiştgirîkirî bisekinin, û"
+" dema ku rûpelek nîşan bide ku nikare bi lîsteya fîlterkirî re lê bilîze, "
+"kodekek vedigerîne."
 
 msgid "Language"
 msgstr "Ziman"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Zimanê gerokê"

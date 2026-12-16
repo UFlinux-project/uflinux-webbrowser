@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Видео тизләтү"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Видео диагностикасы"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Аппарат әзерлеге ачыкланды"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Аппарат нәтиҗәсе сакланды"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Фильтрлау бетерелде"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Гадәти кыйммәтләр кулланыла"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Ачыклау өчен көтелә…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Катгый"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Адаптив"
 
 msgid "Off"
-msgstr ""
+msgstr "Сүндерелгән"
 
 msgid "Use default"
-msgstr ""
+msgstr "Гадәти кыйммәтне куллан"
 
 msgid "This site"
-msgstr ""
+msgstr "Бу сайт"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Стандарт фильтр"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Рөхсәт ителгән кодеклар"
 
 msgid "Playback"
-msgstr ""
+msgstr "Уйнату"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Видео уйнатылмый"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "югалтылган кадрлар"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Кабат ачыклау"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Хисапны күчерү"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Сайт исемнәре булмыйча күчерелде"
 
 msgid "Advanced"
 msgstr "Киңәйтелгән"
@@ -85,62 +85,67 @@ msgid "Unknown"
 msgstr "Bilgesez"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Аппарат ярдәме юк"
 
 msgid "Auto"
-msgstr ""
+msgstr "Автоматик"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Һәрвакыт рөхсәт ит"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Беркайчан да рөхсәт итмә"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Ресетлау өстенлекләрен юкка чыгара"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Резерв вариантларны бетерә"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Сайт көйләүләре һәм резерв вариантлар"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Драйвер чикләүләре"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптив режим бер сайт өчен 14 көнгә уйнарга мөмкин булган кодекны торгыза "
+"ала. Катгый режим бу кабатлануларны сүндерә. Сүндерелгән режим барлык "
+"кагыйдәләрне үтәп китә."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Уйнатуны сынау"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браузер нәтиҗәле декодлауны фаразлый"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Нәтиҗәле декодлау расланмаган"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Уйнату уңышсыз булды"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Драйвер чикләүләре актив декодлауны расламый. about:support сайтындагы Медиа"
+" һәм графика бүлекләрен тикшерегез."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Урнаштырылган кодек фильтр пакетын һәм графика драйверын тикшерегез."
 
 msgid "None"
 msgstr "Юк"
 
 msgid "All"
-msgstr ""
+msgstr "Барысы"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Кодек фильтры"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -148,9 +153,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Веб-битләргә бу машина аппарат ярдәмендә декодлая ала торган видеокодекларны"
+" гына ача (VAAPI / V4L2 mem2m), шуның аркасында плеерлар ярдәм ителмәгән "
+"форматта туктап калмыйча, ярдәм ителгән форматка күчә, ә бит фильтрланган "
+"исемлек белән уйната алмавын раслагач, кодекны кире кайтара."
 
 msgid "Language"
 msgstr "Тел"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Браузер теле"

@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "வீடியோ வேகமூட்டல்"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "வீடியோ நோயறிதல்"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ஹார்ட்வேர் கண்டறியப்பட்டது"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ஹார்ட்வேர் முடிவு சேமிக்கப்பட்டது"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "வடிகட்டல் முடக்கப்பட்டுள்ளது"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "இயல்புநிலைகளைப் பயன்படுத்துதல்"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "கண்டறிதலுக்காகக் காத்திருப்பது…"
 
 msgid "Strict"
-msgstr ""
+msgstr "கடுமையானது"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "தகவமைப்பு"
 
 msgid "Off"
-msgstr ""
+msgstr "அணை"
 
 msgid "Use default"
-msgstr ""
+msgstr "இயல்புநிலையைப் பயன்படுத்து"
 
 msgid "This site"
-msgstr ""
+msgstr "இந்தத் தளம்"
 
 msgid "Default filter"
-msgstr ""
+msgstr "இயல்புநிலை வடிகட்டி"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "அனுமதிக்கப்பட்ட கோடெக்ஸ்கள்"
 
 msgid "Playback"
-msgstr ""
+msgstr "இயக்கம்"
 
 msgid "No playing video"
-msgstr ""
+msgstr "வீடியோ இயக்கப்படவில்லை"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "துறக்கப்பட்ட ஃபிரேம்கள்"
 
 msgid "Detect again"
-msgstr ""
+msgstr "மீண்டும் கண்டறியுங்கள்"
 
 msgid "Copy report"
-msgstr ""
+msgstr "அறிக்கையை நகலெடு"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "தளப் பெயர்கள் இல்லாமல் நகலெடுக்கப்பட்டது"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -87,53 +87,58 @@ msgid "Unknown"
 msgstr "தெரியாத"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "வன்பொருள் ஆதரவு இல்லை"
 
 msgid "Auto"
-msgstr ""
+msgstr "தான"
 
 msgid "Always allow"
-msgstr ""
+msgstr "எப்போதும் அனுமதி"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ஒருபோதும் அனுமதிக்காதே"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ரீசெட் ஓவர்ரைடுகள்"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ஃபால்பேக்குகளை அழிக்கவும்"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "தள அமைப்புகள் மற்றும் ஃபால்பேக்குகள்"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "டிரைவர் வரம்புகள்"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"அடாப்டிவ் மோடு ஒரு தளத்திற்கு 14 நாட்களுக்கு விளையாடக்கூடிய கோடெக்கை "
+"மீட்டெடுக்க முடியும். ஸ்ட்ரிக்ட் மோடு இந்த மறுமுயற்சிகளை முடக்குகிறது. ஆஃப் "
+"எல்லா விதிகளையும் தவிர்க்கிறது."
 
 msgid "Test playback"
-msgstr ""
+msgstr "இயக்கச் சோதனை"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "உலாவி திறமையான டிகோடிங்கை முன்கணிக்கிறது"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "திறமையான டிகோடிங் உறுதிப்படுத்தப்படவில்லை"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "இயக்கம் தோல்வியடைந்தது"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"டிரைவர் வரம்புகள் செயலில் உள்ள டிகோடிங்கை உறுதிப்படுத்தாது. about:support-"
+"இன் மீடியா மற்றும் கிராஃபிக்ஸ் பிரிவுகளைச் சரிபார்க்கவும்."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "நிறுவப்பட்ட கோடெக் ஃபில்டர்"
 
 msgid "None"
 msgstr "எதுவுமில்லை"
@@ -143,7 +148,7 @@ msgid "All"
 msgstr "எல்லா"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux கோடெக் ஃபில்டர்"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"இந்த இயந்திரம் வன்பொருளில் டிகோட் செய்யக்கூடிய வீடியோ கோடெக்குகளை மட்டும் "
+"(VAAPI / V4L2 mem2m) வலைப்பக்கங்களுக்கு வெளிப்படுத்துகிறது; இதனால் "
+"பிளேயர்கள் ஆதரவற்ற வடிவத்தில் நின்றுபோவதற்குப் பதிலாக ஆதரிக்கப்படும் "
+"வடிவத்திற்கு மாறுகின்றன, மேலும் ஒரு பக்கம் வடிகட்டப்பட்ட பட்டியலுடன் அதை "
+"இயக்க முடியாது என்பதை நிரூபிக்கும்போது ஒரு கோடெக்கை மீண்டும் வழங்குகிறது."
 
 msgid "Language"
 msgstr "மொழி"
 
 msgid "Browser language"
-msgstr ""
+msgstr "உலாவி மொழி"

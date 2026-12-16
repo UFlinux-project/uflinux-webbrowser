@@ -12,136 +12,142 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Kuongeza kasi ya video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Utambuzi wa video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Vifaa vimegunduliwa"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Matokeo ya vifaa yamehifadhiwa"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Uchujaji umezimwa"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Kutumia viwango vya awali"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Inasubiri utambuzi…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Mkali"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Unaobadilika"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Zima"
 
 msgid "Use default"
-msgstr ""
+msgstr "Tumia kiwango cha awali"
 
 msgid "This site"
-msgstr ""
+msgstr "Tovuti hii"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Chujio cha awali"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Vikoodeki vinavyoruhusiwa"
 
 msgid "Playback"
-msgstr ""
+msgstr "Uchezaji"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Usicheze video"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "fremu zilizopotea"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Gundua tena"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Nakili ripoti"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Imenakiliwa bila majina ya tovuti"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Juu"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Vifaa"
 
 msgid "Software"
-msgstr ""
+msgstr "Programu"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Haijulikani"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Hakuna msaada wa vifaa"
 
 msgid "Auto"
-msgstr ""
+msgstr "Kiotomatiki"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Ruhusu kila wakati"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Usiruhusu kamwe"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Rejesha marekebisho"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Vipengele vya nyongeza vya dharura vilivyofafanuliwa"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Mipangilio ya tovuti na vipengele vya nyongeza vya dharura"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Vikomo vya driver"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Hali inayojirekebisha inaweza kurudisha codec inayoweza kutumika kwa tovuti "
+"moja kwa siku 14. Hali ngumu huzima jaribio hizi za kurudia. Hali ya \"Off\""
+" huwapita kanuni zote."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Jaribio la uchezaji"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Kivinjari kinatabiri ufafanuzi wenye ufanisi"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Ufafanuzi wenye ufanisi haujathibitishwa"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Uchezaji ulishindikana"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Vikomo vya driver havithibitishi ufafanuzi unaofanya kazi. Angalia sehemu za"
+" Media na Graphics za about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"Angalia paketi ya kichujio cha codec iliyosakinishwa na driver ya picha."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Hakuna"
 
 msgid "All"
-msgstr ""
+msgstr "Yote"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Kichujio cha Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Huonyesha kwa kurasa za wavuti tu vikoodeki vya video ambavyo mashine hii "
+"inaweza kuvifafanua kwa maunzi (VAAPI / V4L2 mem2m), hivyo vichezaji hurejea"
+" kwenye umbizo linaloungwa mkono badala ya kukwama kwenye lile lisiloungwa "
+"mkono, na hurudisha kikoodeki wakati ukurasa unathibitisha kuwa hauwezi "
+"kucheza kwa orodha iliyochujwa."
 
 msgid "Language"
-msgstr ""
+msgstr "Lugha"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Lugha ya kivinjari"

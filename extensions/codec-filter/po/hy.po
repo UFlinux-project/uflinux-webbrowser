@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Տեսանյութի արագացում"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Տեսանյութի ախտորոշում"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Սարքավորումը հայտնաբերվել է"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Սարքավորման արդյունքը պահպանվել է"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Զտումը անջատված է"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Օգտագործվում են լռելյայն կարգավորումները"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Ս"
 
 msgid "Strict"
-msgstr ""
+msgstr "Միասնական"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Ադապտիվ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "Անջատել"
 
 msgid "Use default"
-msgstr ""
+msgstr "Օգտագործել լռելյայնը"
 
 msgid "This site"
-msgstr ""
+msgstr "Այս կայքը"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Լռելյ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Թույլատրված կոդեկներ"
 
 msgid "Playback"
-msgstr ""
+msgstr "Նվագարկում"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Տեսանյութ չնվագարկել"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "բաց թողնված կադրեր"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Նորից հայտնաբերել"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Պատճենել հաշվետվությունը"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Պատճենվել է առանց կայքերի անվանումների"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "Առաջավոր"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Ապարատային"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,62 +88,67 @@ msgid "Unknown"
 msgstr "Անհայտ"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Սա"
 
 msgid "Auto"
-msgstr ""
+msgstr "Ավտո"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Միշտ թույլատրել"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Երբեք չթույլատրել"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Վերակայել գերիշխող կարգավոր"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Պարզ ֆոլբੈքներ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Տեղակայանքի կարգավորումներ և ֆոլբੈքներ"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Դրայվերի սահմանափակումներ"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Ադապտիվ ռեժիմը կարող է վերականգնել նվագարկելի կոդեկ մեկ տեղակայանքի համար 14"
+" օրով։ Խիստ ռեժիմը անջատում է այս վերափորձերը։ «Անջատված»-ը շրջանցում է "
+"բոլոր կանոնները։"
 
 msgid "Test playback"
-msgstr ""
+msgstr "Նվագարկում փորձարկել"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Բրաուզերը կանխատեսում է ար"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Արդյունավետ վերծանում՝ չհաստատված"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Նվագարկումը ձախողվեց"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Դրայվերի սահմանափակումները չեն հաստատում ակտիվ ապակոդավորումը։ Ստուգեք "
+"about:support-ի Media և Graphics բաժինները։"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Ստուգեք տեղադրված codec"
 
 msgid "None"
 msgstr "Ոչ մի"
 
 msgid "All"
-msgstr ""
+msgstr "Բոլոր"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Կոդեկի զտիչ"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +156,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Վեբ էջերին բացահայտում է միայն այն վիդեո կոդեկները, որոնք այս մեքենան կարող "
+"է ապակոդավորել ապարատային մակարդակում (VAAPI / V4L2 mem2m), որպեսզի "
+"նվագարկիչները անցնեն աջակցվող ձևաչափի, փոխանակ կանգ առնեն չաջակցվողի վրա, և "
+"կոդեկը հետ է տալիս, երբ էջը ցույց է տալիս, որ չի կարող նվագարկել զտված "
+"ցանկով։"
 
 msgid "Language"
-msgstr ""
+msgstr "Լեզու"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Դիտարկիչի լեզու"

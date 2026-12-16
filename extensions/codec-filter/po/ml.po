@@ -12,64 +12,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "വീഡിയോ ത്വരണം"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "വീഡിയോ ഡയഗ്നോസ്റ്റിക്സ്"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ഹാർഡ്വെയർ കണ്ടെത്തി"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ഹാർഡ്വെയർ ഫലം സേവ് ചെയ്തു"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ഫിൽട്ടറിംഗ് നിർജ്ജീവമാക്കി"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ഡിഫോൾട്ടുകൾ ഉപയോഗിക്കുന്നു"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "കണ്ടെത്തൽ വേണ്ടി കാത്തിരിക്കുന്നു…"
 
 msgid "Strict"
-msgstr ""
+msgstr "കർശനം"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "അഡാ"
 
 msgid "Off"
-msgstr ""
+msgstr "ഓഫ്"
 
 msgid "Use default"
-msgstr ""
+msgstr "ഡിഫോൾട്ട് ഉപയോഗിക്കുക"
 
 msgid "This site"
-msgstr ""
+msgstr "ഈ സൈറ്റ്"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ഡിഫോൾട്ട് ഫിൽട്ടർ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "അനുവദിച്ച കോഡെക്കുകൾ"
 
 msgid "Playback"
-msgstr ""
+msgstr "പ്ലേബാക്ക്"
 
 msgid "No playing video"
-msgstr ""
+msgstr "വീഡിയോ പ്ലേ ചെയ്യില്ല"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "തുറന്നുവീഴ്ത്തിയ ഫ്രെയിമുകൾ"
 
 msgid "Detect again"
-msgstr ""
+msgstr "വീണ്ടും കണ്ടെത്തുക"
 
 msgid "Copy report"
-msgstr ""
+msgstr "റിപ്പോർട്ട് നകലെടുക്കുക"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "സൈറ്റ് പേരുകളില്ലാതെ നകലെടുത്തു"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -87,53 +87,59 @@ msgid "Unknown"
 msgstr "അപരിചിതം"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "ഹാർഡ"
 
 msgid "Auto"
-msgstr ""
+msgstr "ഓട്ടോ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "എപ്പോഴും അനുവദിക്ക"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ഒരിക്കലും അനുവദിക്കരുത്"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "റീസെറ്റ് ഓവർറൈഡുകൾ"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ഫോൾബാക്കുകൾ ക്ലിയർ ചെയ്യുക"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "സൈറ്റ് ക്രമീകരണങ്ങളും ഫോൾബാക്കുകളും"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ഡ്രൈവർ പരിമിതികൾ"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"അഡാപ്റ്റീവ് മോഡ് ഒരു സൈറ്റിന് 14 ദിവസത്തേക്ക് പ്ലേ ചെയ്യാവുന്ന ഒരു കോഡെക്ക് "
+"പുനഃസ്ഥാപിക്കാം. സ്ട്രിക്ട് മോഡ് ഈ റീട്രയൽസ് നിർവീര്യമാക്കുന്നു. ഓഫ് എല്ലാ "
+"നിയമങ്ങളെയും ഒഴിവാക്കുന്നു."
 
 msgid "Test playback"
-msgstr ""
+msgstr "പ്ലേബാക്ക് പരീക്ഷിക്കുക"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ബ്രൗസർ കാര്യക്ഷമമായ ഡീകോഡിംഗ് പ്രവചിക്കു"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "കാര്യക്ഷമമായ ഡീകോഡിംഗ് സ്ഥിരീകരിക്കപ്പെട്ടിട്ടില്ല"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "പ്ലേബാക്ക് പരാജയപ്പെട്ടു"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ഡ്രൈവർ പരിമിതികൾ സജീവ ഡീകോഡിംഗ് സ്ഥിരീകരിക്കുന്നില്ല. about:support-ലെ Media"
+" ഉം Graphics ഉം എന്ന വിഭാഗങ്ങൾ പരിശോധിക്കുക."
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
+"ഇൻസ്റ്റാൾ ചെയ്ത കോഡെക് ഫിൽട്ടർ പാക്കേജും ഗ്രാഫിക്സ് ഡ്രൈവറും പരിശോധിക്കുക."
 
 msgid "None"
 msgstr "ഒന്നുമില്ല"
@@ -143,7 +149,7 @@ msgid "All"
 msgstr "എല്ലാം"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux കോഡെക് ഫിൽട്ടർ"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -151,9 +157,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"ഈ യന്ത്രം ഹാർഡ്വെയറിൽ ഡീകോഡ് ചെയ്യാൻ കഴിയുന്ന വീഡിയോ കോഡെക്കുകൾ മാത്രം "
+"(VAAPI / V4L2 mem2m) വെബ് പേജുകൾക്ക് അറിയിക്കുന്നു; അതുവഴി പ്ലേയറുകൾ "
+"പിന്തുണയ്ക്കപ്പെടുന്ന ഫോർമാറ്റിലേക്ക് തിരിയുന്നു, പിന്തുണയില്ലാത്ത "
+"ഫോർമാറ്റിൽ തടസ്സപ്പെടുന്നതിന് പകരം; കൂടാതെ, ഒരു പേജ് ഫിൽട്ടർ ചെയ്ത ലിസ്റ്റിൽ"
+" അത് പ്ലേ ചെയ്യാൻ കഴിയില്ലെന്ന് തെളിയുമ്പോൾ ഒരു കോഡെക്ക് മടങ്ങി നൽകുന്നു."
 
 msgid "Language"
 msgstr "ഭാഷ"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ബ്രൗസർ ഭാഷ"

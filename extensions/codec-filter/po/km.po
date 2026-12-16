@@ -12,72 +12,72 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ការបង្កើនល្បឿនវីដេអូ"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ការធ្វើរោគវិនិច្ឆ័យវីដេអូ"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ឧបករណ៍រឹងត្រូវបានរកឃើញ"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "លទ្ធផលឧបករណ៍រឹងបានរក្សាទុក"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ការតម្រងត្រូវបានបិទ"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "កំពុងប្រើតម្លៃលំនាំដើម"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "កំពុងរង់ចាំការរកឃើញ…"
 
 msgid "Strict"
-msgstr ""
+msgstr "តឹងរ៉ឹង"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "សម្របខ្លួន"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "បិទ"
 
 msgid "Use default"
-msgstr ""
+msgstr "ប្រើលំនាំដើម"
 
 msgid "This site"
-msgstr ""
+msgstr "គេហទំព័រនេះ"
 
 msgid "Default filter"
-msgstr ""
+msgstr "តម្រងលំនាំដើម"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "កូដេកដែលអនុញ្ញាត"
 
 msgid "Playback"
-msgstr ""
+msgstr "ការចាក់បញ្ចាំង"
 
 msgid "No playing video"
-msgstr ""
+msgstr "មិនចាក់វីដេអូ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ហ្វ្រេមដែលបាត់"
 
 msgid "Detect again"
-msgstr ""
+msgstr "រកឃើញឡើងវិញ"
 
 msgid "Copy report"
-msgstr ""
+msgstr "ចម្លងរបាយការណ៍"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "បានចម្លងដោយគ្មានឈ្មោះគេហទំព័រ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
 msgstr "កម្រិត​ខ្ពស់"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ហាដវែរ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -88,53 +88,57 @@ msgid "Unknown"
 msgstr "មិន​ស្គាល់"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "គ្មានការគាំទ្រផ្នែករឹង"
 
 msgid "Auto"
-msgstr ""
+msgstr "ស្វ័យប្រវត្តិ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "អនុញ្ញាតជានិច្ច"
 
 msgid "Never allow"
-msgstr ""
+msgstr "មិនអនុ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "រំកិលការជំនួសឡើងវិញ"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ការប្តូរទៅជម្រើសបម្រុងឱ្យច្បាស់"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "ការកំណត់គេហទំព័រ និងជម្រើសបម្រុង"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ដែនកំណត់ឌ្រាយវ័រ"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"របៀបបត់បែនអាចស្តារកូដិកដែលអាចចាក់បានសម្រាប់គេហទំព័រមួយ រយៈពេល 14 ថ្ងៃ។ "
+"របៀបតឹងរ៉ឹងបិទការព្យាយាមឡើងវិញទាំងនេះ។ របៀបបិទមិនអនុវត្តតាមច្បាប់ទាំងអស់។"
 
 msgid "Test playback"
-msgstr ""
+msgstr "សាកល្បងការចាក់"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "កម្មវិធីរុករកព្យាករណ៍ការឌីកូដប្រកបដោយប្រសិទ្ធភាព"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ការឌីកូដប្រកបដោយប្រសិទ្ធភាពមិនទាន់បានបញ្ជាក់"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ការចាក់បរាជ័យ"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"ដែនកំណត់ឌ្រាយវ័រមិនបញ្ជាក់ពីការឌីកូដសកម្មទេ។ សូមពិនិត្យផ្នែកមេឌៀ "
+"និងក្រាហ្វិកនៃ about:support។"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "សូមពិនិត្យកញ្ចប"
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -145,7 +149,7 @@ msgid "All"
 msgstr "ទាំងអស់"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "តម្រង Codec UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -153,9 +157,13 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"បង្ហាញតែកូដិកវីដេអូដែលម៉ាស៊ីននេះអាចឌីកូដដោយផ្នែករឹង (VAAPI / V4L2 mem2m) "
+"ទៅកាន់ទំព័រវេប ដូច្នេះកម្មវិធីចាក់នឹងប្តូរទៅប្រើទម្រង់ដែលគាំទ្រ "
+"ជំនួសឱ្យការជាប់គាំងលើទម្រង់ដែលមិនគាំទ្រ ហើយបញ្ជូនកូដិកត្រឡប់វិញ "
+"នៅពេលទំព័របង្ហាញថាវាមិនអាចចាក់ដោយប្រើបញ្ជីដែលបានត្រងនោះបាន។"
 
 msgid "Language"
 msgstr "ភាសា"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ភាសារបស់កម្មវិធីរុករក"

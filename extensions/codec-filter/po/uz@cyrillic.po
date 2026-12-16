@@ -12,10 +12,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Видео тезлаштириш"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Видео диагностикаси"
 
 msgid "Hardware detected"
 msgstr "Aппаратній тақдим этилган"
@@ -52,25 +52,25 @@ msgid "Default filter"
 msgstr "Стандарт филтр"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Рухсат этилган кодеклар"
 
 msgid "Playback"
-msgstr ""
+msgstr "Қайта ўйнатиш"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Видео ўйнатилмайди"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "тушиб қолган кадрлар"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Қайта аниқлаш"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Ҳисоботни нусхалаш"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Сайт номлари сансиз нусхаланди"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -91,50 +91,55 @@ msgid "No hardware support"
 msgstr "Aппарат qo‘llab-quvvatlashi yo‘q"
 
 msgid "Auto"
-msgstr ""
+msgstr "Автоматик"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Ҳар доим рухсат бериш"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Ҳеч қачон рухсат бермаслик"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Бошқарувларни қайта тиклаш"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Аниқ захира вариантлар"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Сайт созламалари ва захира вариантлар"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Драйвер cheklovlari"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Адаптив режим бир сайт учун 14 кун давомида ўйнатиладиган кодекни тиклаши "
+"мумкин. Қатъий режим бу қайта уринишларни ўчиради. Офф барча қоидалардан "
+"четланади."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Ўйнатишни синаш"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Браузер самарали декодлашни башорат қилади"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Самарали декодлаш тасдиқланмаган"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Ўйнатиш муваффақиятсиз бўлди"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Драивер чекловлари фаол декодлашни тасдиқламайди. абоут:суппорт саҳифасининг"
+" Медиа ва Грапҳицс бўлимларини текширинг."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Ўрнатилган кодек филтр пакети ва графика драиверини текширинг."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
@@ -145,7 +150,7 @@ msgid "All"
 msgstr "Барча"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Кодек филтр"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -153,6 +158,11 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Фақат ушбу машина аппаратда декодлаши мумкин бўлган видео кодекларини (ВААПИ"
+" / В4Л2 мем2м) веб-саҳифаларга очиб беради, шу туфайли плеерлар қўллаб-"
+"қувватланмайдиган форматда тўхтаб қолиш ўрнига қўллаб-қувватланадиган "
+"форматга ўтади ва саҳифа филтрланган рўйхат билан ўйната олмаслигини "
+"кўрсатганда кодекни қайтаради."
 
 msgid "Language"
 msgstr "Тил"

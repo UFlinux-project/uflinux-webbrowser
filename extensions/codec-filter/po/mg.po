@@ -12,70 +12,70 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Fanafainganana video"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnostika video"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware hita"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Valin'ny hardware voatahiry"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Fanasivana tsy miasa"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Mampiasa ny sanda mahazatra"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Miandry ny famantarana…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Hentitra"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Mifanaraka"
 
 msgid "Off"
-msgstr ""
+msgstr "Tsy miasa"
 
 msgid "Use default"
-msgstr ""
+msgstr "Ampiasao ny sanda mahazatra"
 
 msgid "This site"
-msgstr ""
+msgstr "Ity tranokala ity"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Sivana mahazatra"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Kodéka azo ekena"
 
 msgid "Playback"
-msgstr ""
+msgstr "Fampandehanana"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Tsy misy fampandehanana horonan-tsary"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "frame very"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Hamantatra indray"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Dika mitovy amin'ny tatitra"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Nokopiana tsy misy anaran'ny tranokala"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Mandroso"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Fitaovana"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,63 +86,68 @@ msgid "Unknown"
 msgstr "Tsy fantatra"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Tsy misy fanohanana hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automatika"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Avela mandrakariva"
 
 msgid "Never allow"
-msgstr ""
+msgstr "Aza avela mihitsy"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Avereno amin'ny laoniny ny fanovana"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Esory ny safidy solon-kevitra"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Fandrindrana tranokala sy safidy solon-kevitra"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Fetran'ny mpamily"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Ny fomba adaptive dia afaka mamerina codec azo lalaina ho an'ny tranokala "
+"iray mandritra ny 14 andro. Ny fomba henjana dia manakana ireo fanandramana "
+"indray ireo. Ny Off dia mandalo ny fitsipika rehetra."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Andramo ny fampielezana"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "Ny mpitety tranonkala dia maminavina famakafakana mahomby"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Tsy voamarina ny famakafakana mahomby"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "Tsy nahomby ny fampielezana"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Ny fetran'ny mpamily dia tsy manamarina famakafakana mavitrika. Jereo ny "
+"fizarana Media sy Graphics ao amin'ny about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Jereo ny fonosana sivana codec napetraka sy ny mpamily grafika."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Tsy misy"
 
 msgid "All"
-msgstr ""
+msgstr "Rehetra"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux Sivana Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -150,9 +155,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"Mampiseho ho an'ny pejy web ny codec video ihany azon'ity milina ity "
+"dikan'ny kaody amin'ny fitaovana (VAAPI / V4L2 mem2m), ka miverina amin'ny "
+"endrika tohanana ny mpilalao fa tsy mijanona amin'ny endrika tsy tohanana, "
+"ary mamerina ny codec rehefa hita fa tsy afaka milalao amin'ny lisitra "
+"voasivana ny pejy."
 
 msgid "Language"
-msgstr ""
+msgstr "Fiteny"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Fitenin'ny navigateur"

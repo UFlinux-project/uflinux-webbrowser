@@ -12,71 +12,71 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ဗီဒီယို အရှိန်မြှင့်ခြင်း"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ဗီဒီယို စစ်ဆေးခြင်း"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "ဟာ့ဒ်ဝဲကို တွေ့ရှိပြီ"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "ဟာ့ဒ်ဝဲ ရလဒ်ကို သိမ်းဆည်းပြီး"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "စစ်ထုတ်ခြင်းကို ပိတ်ထားသည်"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "မူလသတ်မှတ်ချက်များကို အသုံးပြုနေသည်"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "ရှာဖွ"
 
 msgid "Strict"
-msgstr ""
+msgstr "တင်းကြပ်သော"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "လိုက်လျောညီထွေရှိသော"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "ပိတ်"
 
 msgid "Use default"
-msgstr ""
+msgstr "မူလအတိုင်း အသုံးပြုရန်"
 
 msgid "This site"
-msgstr ""
+msgstr "ဤဆိုက်"
 
 msgid "Default filter"
-msgstr ""
+msgstr "မူလစစ်ထုတ်ကိရိယာ"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "ခွင့်ပြုထားသော codecs"
 
 msgid "Playback"
-msgstr ""
+msgstr "ဖွင့်ပြသခြင်း"
 
 msgid "No playing video"
-msgstr ""
+msgstr "ဗီဒီယို မဖွင့်ပြသရ"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ပျောက်ဆုံးသွားသော frames"
 
 msgid "Detect again"
-msgstr ""
+msgstr "ထပ်မံစစ်ဆေးရန်"
 
 msgid "Copy report"
-msgstr ""
+msgstr "အစီရင်ခံစာ ကူးယူရန်"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "site အမည်များမပါဘဲ ကူးယူထားသည်"
 
 msgid "Advanced"
 msgstr "အဆင့်မြင့်"
 
 msgid "Hardware"
-msgstr ""
+msgstr "ဟာ့ဒ်ဝဲ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Software"
@@ -86,62 +86,67 @@ msgid "Unknown"
 msgstr "မသိ"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "hardware ပံ့ပိုးမှု မရှိပါ"
 
 msgid "Auto"
-msgstr ""
+msgstr "အလိုအလျ"
 
 msgid "Always allow"
-msgstr ""
+msgstr "အမြဲခွင့်ပြုပါ"
 
 msgid "Never allow"
-msgstr ""
+msgstr "ဘယ်တော့မှ ခွင့်မပြုပါ"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ပြန်လည်သတ်မှတ်ခြင်းက ဦးစားပေးချက်များကို ပယ်"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ဖော့လ်ဘက်များကို ရှင်းလင်းပါ"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "ဆိုက်ဆက်တင်များနှင့် ဖော့လ်ဘက်များ"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ဒရိုင်ဗာ ကန့်သတ်ချက်များ"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
 msgstr ""
+"Adaptive mode သည် ဆိုက်တစ်ခုအတွက် ၁၄ ရက်ကြာ ဖွင့်ကြည့်နိုင်သော codec "
+"တစ်ခုကို ပြန်လည်ရယူပေးနိုင်သည်။ Strict mode သည် ဤပြန်လည်ကြိုးစားမှုများကို "
+"ပိတ်ထားသည်။ Off သည် စည်းမျဉ်းအားလုံးကို ရှောင်ကြဉ်သည်။"
 
 msgid "Test playback"
-msgstr ""
+msgstr "ဖွင့်ကြည့်မှုကို စမ်းသပ်ပါ"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ဘရောက်ဇာသည် ထိရောက်သော ဒီကုဒ်လုပ်ခြင်းကို ခန့်မှန်းသည်"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "ထိရောက်သော ဒီကုဒ်လုပ်ခြင်း အတည်မပြုရသေး"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "ပြန်လည်ဖွင့်ခြင်း မအောင်မြင်ခဲ့ပါ"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
+"Driver ကန့်သတ်ချက်များသည် အသက်ဝင်နေသော decoding ကို အတည်မပြုပါ။ "
+"about:support ၏ Media နှင့် Graphics ကဏ္ဍများကို စစ်ဆေးပါ။"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ထည့်သွင်းထာ"
 
 msgid "None"
 msgstr "မရှိ"
 
 msgid "All"
-msgstr ""
+msgstr "အားလုံး"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux ကုဒ်အက်ဖ်ဖစ်တာ"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
@@ -149,9 +154,14 @@ msgid ""
 " of stalling on an unsupported one, and gives a codec back when a page "
 "proves it cannot play with the filtered list."
 msgstr ""
+"ဤစက်သည် ဟာ့ဒ်ဝဲအနေဖြင့် ဒီကုဒ်လုပ်နိုင်သော ဗီဒီယိုကုဒ်များ (VAAPI / V4L2 "
+"mem2m) ကိုသာ ဝဘ်စာမျက်နှာများထံ ဖော်ပြပေးသည်။ ထို့ကြောင့် ပလေယာများသည် "
+"မပံ့ပိုးသော ဖော်မတ်တစ်ခုတွင် ရပ်တန့်မနေဘဲ ပံ့ပိုးထားသော ဖော်မတ်တစ်ခုသို့ "
+"ကူးပြောင်းအသုံးပြုနိုင်ပြီး၊ စာမျက်နှာတစ်ခုက စစ်ထုတ်ထားသော စာရင်းဖြင့် "
+"မဖွင့်နိုင်ကြောင်း သက်သေပြလာသည့်အခါ ထိုကုဒ်ကို ပြန်လည်ပေးအပ်သည်။"
 
 msgid "Language"
 msgstr "ဘာသာစကား"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ဘရောက်ဇာ ဘာသာစကား"
