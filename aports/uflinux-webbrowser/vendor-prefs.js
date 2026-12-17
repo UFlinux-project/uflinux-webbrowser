@@ -323,6 +323,9 @@ pref("gnomeTheme.hideSingleTab", true);
  *      rather than a fact about the install. */
 pref("browser.uflinux.showFirefoxView", false);
 
+// Show the sidebar toolbar button with horizontal tabs.
+pref("browser.uflinux.showSidebarButton", false);
+
 /*  * identity.fxaccounts.enabled
  *      The account button (and with it Sync, the menu's account row, and the
  *      send-tab views) is off. This is exactly what the DisableFirefoxAccounts

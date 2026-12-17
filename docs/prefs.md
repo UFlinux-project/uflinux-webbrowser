@@ -66,7 +66,7 @@ the comment block in `vendor-prefs.js`. `scripts/check-theme.sh` compares that l
 against the theme's own `configuration/user.js` on every build, so an upstream
 requirement we do not ship fails the build instead of shipping as a defect.
 
-**The theme's options, and two widgets**
+**Browser chrome**
 - `gnomeTheme.hideSingleTab = true` — one of the theme's own options, which are
   ordinary preferences guarded by `@media -moz-pref(...)` in its CSS. With one tab
   open the strip collapses instead of sitting as 100% chrome over a single page, and
@@ -75,6 +75,8 @@ requirement we do not ship fails the build instead of shipping as a defect.
   The launcher preserves existing profile stylesheets unless passed `--reset-theme`.
 - `sidebar.verticalTabs = false` keeps horizontal tabs by default. The sidebar
   provides the optional vertical layout. Private windows have a purple accent.
+- `browser.uflinux.showSidebarButton = false` hides the sidebar toolbar button
+  with horizontal tabs. Set it to `true` in `about:config` to show the button.
 - `browser.uflinux.showFirefoxView = false` — hides the Firefox View button. This
   one is not a Firefox name and never was: 153 gates that button on nothing at all
   (it is a plain `removable="true"` toolbarbutton), and the pref that used to control
@@ -86,10 +88,9 @@ requirement we do not ship fails the build instead of shipping as a defect.
   a lock so that a user who wants Sync turns it on rather than editing a root-owned
   file and finding it greyed out.
 
-The first and second are names this Firefox has never heard of, which
-`scripts/check-prefs.sh` reports as *kept-although-absent* rather than letting them
-pass as real: chrome CSS matches `@media -moz-pref(...)` on an undefined name exactly
-as well as on a defined one, so the check would otherwise be blind to them.
+The theme option and the two `browser.uflinux.*` preferences are read by chrome
+CSS. `scripts/check-prefs.sh` lists them as *kept-although-absent* because they are
+defined downstream.
 
 ## `policies.json`
 
