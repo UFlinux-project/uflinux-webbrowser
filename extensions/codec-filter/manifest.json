@@ -20,6 +20,7 @@
   "background": {
     "scripts": [
       "strings.js",
+      "constants.js",
       "background.js"
     ]
   },
@@ -29,14 +30,13 @@
         "<all_urls>"
       ],
       "js": [
+        "constants.js",
         "content/bootstrap.js",
         "content/mediacapabilities.js",
         "content/sdp.js",
         "content/playback.js"
       ],
       "run_at": "document_start",
-      "all_frames": true,
-      "match_about_blank": true,
       "world": "MAIN"
     },
     {
@@ -44,6 +44,7 @@
         "<all_urls>"
       ],
       "js": [
+        "constants.js",
         "content/fallback-relay.js"
       ],
       "run_at": "document_start",

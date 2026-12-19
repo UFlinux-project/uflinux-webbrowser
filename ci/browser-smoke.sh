@@ -3,7 +3,9 @@
 set -eu
 work=$(mktemp -d)
 server='' browser=''
-# shellcheck disable=SC2329
+# Referenced only from the trap, so shellcheck sees the body as unreachable
+# (SC2317) and the function as unused (SC2329); both are true and both are fine.
+# shellcheck disable=SC2317,SC2329
 cleanup() {
 	[ -z "$browser" ] || kill "$browser" 2>/dev/null || :
 	[ -z "$server" ] || kill "$server" 2>/dev/null || :

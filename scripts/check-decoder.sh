@@ -5,7 +5,9 @@ set -eu
 app=${UFLINUX_WEBBROWSER_APPDIR:-/usr/lib/uflinux-webbrowser}
 work=$(mktemp -d)
 pid=
-# shellcheck disable=SC2329
+# Referenced only from the trap, so shellcheck sees the body as unreachable
+# (SC2317) and the function as unused (SC2329); both are true and both are fine.
+# shellcheck disable=SC2317,SC2329
 cleanup() {
 	if [ -n "$pid" ]; then
 		kill "$pid" 2>/dev/null || :

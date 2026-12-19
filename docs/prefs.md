@@ -21,8 +21,11 @@ stopped existing reads as "feature is on" the moment the base moves.
   pressure instead of swapping the whole process.
 - `network.trr.mode = 0` — plain system resolver. No built-in DoH provider, no
   mode 2/3 fallback (see `0120-uflinux-system-dns.patch`).
-- `media.videocontrols.*` — 14 entries: the video-overlay surface is trimmed to
-  the controls that survive `0130-uflinux-pip-off.patch`.
+- `media.videocontrols.picture-in-picture.*` — 5 entries: the feature itself and the
+  three doors into it (video hover toggle, audio toggle, urlbar button), plus the
+  first-use marker. The rest of the tree describes the behaviour of a player this
+  build cannot open: `0130-uflinux-pip-off.patch` takes the add-on out of the build
+  and the `PictureInPicture` policy locks the master switch.
 
 **Telemetry and studies**
 `toolkit.telemetry.enabled`, `datareporting.healthreport.uploadEnabled`,
@@ -98,7 +101,7 @@ Deployed to the system `distribution/` directory, so they win over anything the
 user or a sync sets. `DisableTelemetry`, `DisableFirefoxStudies`,
 `DisableRemoteImprovements`, `UserMessaging`, `FirefoxSuggest`, `FirefoxHome`,
 `AIControls`, `VisualSearchEnabled`,
-`DisablePocket`, `NetworkPrediction`, `DNSOverHTTPS`, `Preferences` (locked
+`DisablePocket`, `NetworkPrediction`, `Preferences` (locked
 values), `PictureInPicture`, `NoDefaultBookmarks`, `DontCheckDefaultBrowser`,
 `DisableProfileImport`, `DisableFeedbackCommands`, `OverrideFirstRunPage`,
 `OverridePostUpdatePage`, `EnableTrackingProtection`, `HttpsOnlyMode`,
@@ -112,6 +115,13 @@ unsigned xpis we ship would fail with `SIGNEDSTATE_REQUIRED` and — because the
 profile location outranks the application one — shadow the working builtin copies.
 Both add-ons ship once, in `browser/extensions/`. The reasoning is in
 `extensions/codec-filter/README.md`.
+
+There is no `DNSOverHTTPS` policy either, and that one is a conflict rather than a
+scope problem: `Enabled: false` makes the engine write `network.trr.mode = 5` itself,
+while the `Preferences` policy locks the same pref at `0`. Two policies, one pref, two
+answers, and the winner decided by the order the engine walks the object's keys. The
+`Preferences` form is the one that can state both the value and that the user may not
+change it, so it is the one that stays; see the note at the top of `policies.json`.
 
 Neither one arrives pinned to the toolbar. uBlock Origin's own manifest asks for
 `"default_area": "navbar"`, and Firefox reads that as the widget's initial placement
@@ -151,7 +161,7 @@ rather than quietly reintroducing an annoyance.
 | `0100-uflinux-branding` | `MOZ_APP_DISPLAYNAME` becomes "Web Browser"; `brand.ftl`/`brand.properties` lose the vendor name. Branding is compile-time, so no pref can do this. |
 | `0110-uflinux-no-annoyances` | the About:Welcome setup button and the ASRouter newtab hook — unconditional entries in a BrowserGlue idle-task list, so there is no runtime off-switch at that level. |
 | `0120-uflinux-system-dns` | `network.trr.default_provider_uri` is a static pref that lets TRRService auto-configure Cloudflare DoH; the patch deletes it, so nothing can reach a resolver the system does not know about. |
-| `0130-uflinux-pip-off` | the PiP UI: video toggle, urlbar button, keyboard shortcut. The PiP system add-on is built unconditionally and its entry points are build-graph and markup, not prefs. |
+| `0130-uflinux-pip-off` | the PiP system add-on's entry in `browser/extensions/moz.build`, so there is no component to load. Its entry points are build-graph and markup, not prefs: every `media.videocontrols.picture-in-picture.*` default in the world still leaves the add-on's own startup code to un-hide the urlbar button. |
 
 `0140-uflinux-gkcodecs-system-av1` is the odd one out: it removes nothing and is a
 build fix rather than a policy. `--with-system-av1` leaves `media/libaom` out of the
@@ -170,13 +180,17 @@ reused, but `0140-uflinux-vaapi-codecs` once added a
 default, which reads correctly and does nothing: a WebExtension cannot read a
 Firefox preference, and the probe that decides the real answer is a C program with
 no pref service. The list now lives in exactly one place,
-`extensions/codec-filter/codecs.json`, with the content script's fallback derived
-from it and `make check-xpi` asserting the two agree.
+`extensions/codec-filter/codecs.json`; the add-on's own copy of it is the contract in
+`extensions/codec-filter/constants.js`, which every realm loads before it needs it,
+and `make check-xpi` fails when the two disagree.
 
 Patch `0150-uflinux-new-tab` changes the default placement and migrates an
-existing Forward/Reload and tab strip/New Tab pair once. Firefox retains its
-normal graphics driver checks and software fallback. Use `scripts/check-decoder.sh`
-in a desktop session to log the decoder chosen for the bundled H.264 sample.
+existing profile's nav bar once: the button is *inserted* before
+`stop-reload-button` rather than written over it, so a migrated profile keeps the
+widget it had and gains the one it did not, and the same list is what a new profile
+starts from. Firefox retains its normal graphics driver checks and software fallback.
+Use `scripts/check-decoder.sh` in a desktop session to log the decoder chosen for the
+bundled H.264 sample.
 
 The remaining eleven patches (`abseil-cpp.patch`, `fix-rust-target.patch`,
 `lfs64.patch`, `musl-no-linux-prctl.patch`, `rust-lto-thin.patch`,

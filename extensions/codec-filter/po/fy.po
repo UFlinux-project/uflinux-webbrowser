@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Frisian\n"
@@ -136,12 +137,19 @@ msgstr ""
 "en Graphics-seksjes fan about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
-"Kontrolearje it ynstallearre codec-filterpakket en de grafyske driver."
+msgstr "Kontrolearje it ynstallearre codec-filterpakket en de grafyske driver."
+
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "De hardware-scan hat net antwurde, dus de codec-list hjirûnder is de ynboude standert."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Gjin"
+
+msgid "No site has a rule of its own yet."
+msgstr "Noch gjin inke side hat in eigen regel."
 
 msgid "All"
 msgstr "Alles"
@@ -151,13 +159,13 @@ msgstr "UFLinux Codec-filter"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Lit allinnich de fideocodecs út dy't dizze masine yn 'e hardware (VAAPI / "
-"V4L2 mem2m) kin ûntsyfere oan websiden, sadat spilers weromfalle op in stipe"
-" formaat ynplaksto't se stekke op in net-stipe formaat, en jout in codec "
+"V4L2 mem2m) kin ûntsyfere oan websiden, sadat spilers weromfalle op in stipe "
+"formaat ynplaksto't se stekke op in net-stipe formaat, en jout in codec "
 "werom as in side bewiist dat it mei de gefiltere list net kin spylje."
 
 msgid "Language"

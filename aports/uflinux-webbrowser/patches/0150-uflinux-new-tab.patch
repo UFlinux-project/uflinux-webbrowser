@@ -1,3 +1,30 @@
+# UFLinux: put the native new-tab button in the nav bar instead of the tab strip
+# Why: one button, one place, in both tab orientations. Upstream ships it in the
+#      tab strip and its own vertical-tabs code moves it into the nav bar (see
+#      customVerticalNavbarPlacements in this file); we want the nav-bar position
+#      either way, so the strip keeps a single tab-creating affordance and the
+#      button does not change appearance and address on a preference flip.
+# Upstreamable: no - placement preference; upstream deliberately places it in the
+#      strip for horizontal tabs.
+#
+# Notes:
+#  * Two kinds of change. The default placements are edited so a new profile gets
+#    the layout, and an existing profile gets a one-time migration of its saved
+#    customization state, gated on browser.uflinux.newTabInNavbar so it runs once.
+#  * The migration only touches a state that still has the default shape: the
+#    button after tabbrowser-tabs in the strip, stop-reload-button after
+#    forward-button in the nav bar, and no new-tab-button in the nav bar already.
+#    A profile the user has customized is left alone, however it is customized.
+#  * It splices the widget in rather than assigning to the index. `nav[reload] =
+#    "new-tab-button"` overwrites stop-reload-button, so an existing profile lost
+#    its stop/reload button and gained a second way to open a tab; inserting keeps
+#    both, and matches what the default placements below do.
+#  * The removeWidgetFromArea("new-tab-button") calls in the two vertical-tabs
+#    paths are dropped rather than guarded. They exist to undo the strip placement
+#    when the nav bar takes over; the button starts in the nav bar here, so there
+#    is nothing to undo and the call would remove the button we just placed.
+# (Lines before the first "--- " are ignored by patch.)
+
 --- a/browser/components/customizableui/CustomizableUI.sys.mjs
 +++ b/browser/components/customizableui/CustomizableUI.sys.mjs
 @@ -329,4 +329,20 @@
@@ -13,7 +40,7 @@
 +      if (reload > 0 && nav[reload - 1] == "forward-button" &&
 +          plus > 0 && strip[plus - 1] == "tabbrowser-tabs" &&
 +          !nav.includes("new-tab-button")) {
-+        nav[reload] = "new-tab-button";
++        nav.splice(reload, 0, "new-tab-button");
 +        strip.splice(plus, 1);
 +        Services.prefs.setCharPref(kPrefCustomizationState, JSON.stringify(gSavedState));
 +      }
@@ -21,27 +48,26 @@
 +    }
      this.updateForNewVersion();
      this.updateForNewProtonVersion();
-@@ -357,5 +373,5 @@
+@@ -357,5 +373,6 @@
        "back-button",
        "forward-button",
--      "stop-reload-button",
 +      "new-tab-button",
+       "stop-reload-button",
        Services.policies.isAllowed("removeHomeButtonByDefault")
          ? null
-@@ -406,5 +422,4 @@
+@@ -406,4 +423,3 @@
            "firefox-view-button",
            "tabbrowser-tabs",
 -          "new-tab-button",
            "alltabs-button",
-         ],
-@@ -5177,6 +5192,4 @@
+@@ -5177,6 +5193,4 @@
      }
  
 -    // Remove new tab from AREA_NAVBAR when vertical tabs enabled.
 -    this.removeWidgetFromArea("new-tab-button");
  
      // If we've ended up with a non-default CUI state and vertical tabs enabled, ensure
-@@ -5358,6 +5371,4 @@
+@@ -5358,6 +5372,4 @@
          CustomizableUI.addWidgetToArea(id, CustomizableUI.AREA_NAVBAR);
        }
 -      // Remove new tab from nav-bar when vertical tabs enabled

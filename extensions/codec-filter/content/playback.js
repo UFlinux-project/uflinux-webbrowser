@@ -44,12 +44,21 @@
   }
   window[FLAG] = true;
 
-  /* Has to equal STORAGE_KEY in content/bootstrap.js: this script widens the
-   * document's own copy by writing that key, and `make check-xpi` compares the two
-   * constants, because a mismatch would mean a fallback that writes a key nobody
-   * reads - invisible at runtime in exactly the way the worst bugs are. */
-  var STORAGE_KEY = "uflinux.codecfilter.allow";
-  var CHANNEL = "__uflinuxCodecFilter";
+  /* The contract this script shares with the bootstrap that reads the key, the
+   * relay that forwards what is written here, and the background that owns the
+   * same state: one file, constants.js, listed first in this world's script list.
+   * Nothing below repeats a value, because the failure mode of a second copy is a
+   * fallback that writes a key nobody reads - invisible at runtime in exactly the
+   * way the worst bugs are, and `make check-xpi` is what proves the file is
+   * loaded, not this comment. */
+  var CONTRACT = globalThis.__uflinuxCodecFilterContract;
+  if (!CONTRACT || typeof CONTRACT.storageKey !== "string" ||
+      typeof CONTRACT.channel !== "string" ||
+      typeof CONTRACT.relaxTtlSeconds !== "number") {
+    return; // No contract loaded: widen nothing rather than guess which key to widen.
+  }
+  var STORAGE_KEY = CONTRACT.storageKey;
+  var CHANNEL = CONTRACT.channel;
   var STATE_KEY = "__uflinuxCodecFilterVideo";
 
   var TICK_MS = 1000;
@@ -60,7 +69,10 @@
   var STARVE_WINDOWS = 2;
   var STARVE_WINDOWS_LIVE = 3; // a live edge stalls for honest reasons more often
   var GRACE_TICKS = 4;         // after widening, give the player time to notice
-  var RELAX_TTL_S = 14 * 86400;
+  /* Same two weeks the background expires its own copy with, from the contract: a
+   * document that kept a relaxation a day longer than the worker would serve a
+   * codec the next navigation takes away again. */
+  var RELAX_TTL_S = CONTRACT.relaxTtlSeconds;
   var BUFFER_AHEAD_S = 0.5;
   var MAX_ATTEMPTS = 3;
 
@@ -170,7 +182,11 @@
       var entry = cfg.relaxed[origin] && typeof cfg.relaxed[origin] === "object"
         ? cfg.relaxed[origin] : {};
       cfg.version = 2;
-      cfg.relaxed = {};
+      /* Only this origin's key is replaced, never the map. Replacing the map looks
+       * equivalent and is not: the other entries are other sites' earned fallbacks,
+       * read out of this same document's localStorage, and wiping them means a site
+       * that failed last week is filtered as strictly as one that never did, for as
+       * long as it takes the site that just failed to load something. */
       var have = Array.isArray(entry.families) ? entry.families.slice(0) : [];
       for (var i = 0; i < families.length; i++) {
         if (have.indexOf(families[i]) === -1) {

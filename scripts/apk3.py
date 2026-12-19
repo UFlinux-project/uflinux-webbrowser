@@ -1,11 +1,9 @@
 """Shared UFLinux APKv3 tooling. The bootstrap manifest is verified before use."""
 import hashlib
 import json
-import os
 from pathlib import Path
 import platform
 import re
-import shutil
 import subprocess as sp
 import tarfile
 import tempfile

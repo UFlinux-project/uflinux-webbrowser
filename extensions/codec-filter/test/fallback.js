@@ -21,9 +21,18 @@ const vm = require("vm");
 
 const DIR = __dirname.replace(/\/test$/, "");
 const SRC = fs.readFileSync(path.join(DIR, "content", "playback.js"), "utf8");
-const KEY = "uflinux.codecfilter.allow";
+const CONTRACT_SRC = fs.readFileSync(path.join(DIR, "constants.js"), "utf8");
+
+/* The storage key and the message channel are the shipped ones, read out of the file the
+ * scripts themselves read them from: a test that repeats a constant checks its own copy
+ * rather than the thing users run. */
+const CONTRACT_BOX = {};
+CONTRACT_BOX.globalThis = CONTRACT_BOX;
+vm.runInNewContext(CONTRACT_SRC, CONTRACT_BOX);
+const CONTRACT = CONTRACT_BOX.__uflinuxCodecFilterContract;
+const KEY = CONTRACT.storageKey;
 const ORIGIN = "https://www.youtube.com";
-const CHANNEL = "__uflinuxCodecFilter";
+const CHANNEL = CONTRACT.channel;
 
 function video(o) {
   const overrides = o || {};
@@ -108,6 +117,9 @@ function load(opts) {
   };
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
+  /* The contract before the monitor, in the order the manifest lists them for this
+   * world; without it the monitor refuses to patch anything, which is the point. */
+  vm.runInContext(CONTRACT_SRC, sandbox);
   vm.runInContext(SRC, sandbox);
 
   env.win = win;

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Turkmen\n"
@@ -139,9 +140,17 @@ msgstr ""
 msgid "Check the installed codec filter package and graphics driver."
 msgstr "Ornaşdyrylan kodek filtr paketini we grafika draywerini barlaň."
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "Apparat skanerlemesi jogap bermedi, şonuň üçin aşakdaky kodek sanawy özünde bar bolan adaty sanawdyr."
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Hiç"
+
+msgid "No site has a rule of its own yet."
+msgstr "Häzirçe hiç bir saýtyň öz düzgüni ýok."
 
 msgid "All"
 msgstr "Ähli"
@@ -151,9 +160,9 @@ msgstr "UFLinux Kodek filtr"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Diňe bu enjamyň apparat taýdan dekodirip bilýän wideo kodeklerni (VAAPI / "
 "V4L2 mem2m) web sahypalara açýar, şeýlelik bilen oýnadyjylar goldanmaýan "

@@ -1,10 +1,12 @@
 # UFLinux Web Browser - menu entry.
 #
-# Template: the APKBUILD runs it through envsubst and installs the result as
-# usr/share/applications/webbrowser.desktop. envsubst expands every shell
-# variable reference, so this file deliberately contains no dollar sign at
-# all - the field codes below use the desktop-entry percent forms, which
-# envsubst leaves alone.
+# Installed verbatim as usr/share/applications/webbrowser.desktop: the recipe
+# copies this file with `install`, it does not render it. The .in suffix is what
+# the upstream recipe calls a desktop template, and the name is kept so the two
+# files are comparable; nothing here is substituted. That also means a dollar sign
+# added to this file is a literal dollar sign, and the only way it stops being one
+# is a rendering step, which would then have to name the variables it may expand
+# (see the appdata step in the APKBUILD for why a bare envsubst is not enough).
 #
 # Name/GenericName are the translated, human strings; the package is called
 # uflinux-webbrowser and the binary webbrowser, but users should see
@@ -14,6 +16,14 @@
 # StartupWMClass must match the WM_CLASS the binary actually sets. Firefox
 # derives it from the program name, and the launcher is called webbrowser,
 # so "webbrowser" is the only value that makes taskbar grouping work.
+#
+# Keyword lists end with a semicolon: the desktop-entry spec says every keyword is
+# terminated, not separated, so an unterminated last keyword is a malformed value,
+# not a list of five. desktop-file-validate reports it as a warning rather than an
+# error, which is how it survived: nothing in the build or in
+# scripts/verify-package.sh looks at the entry beyond its Icon=, so the only thing
+# that ever read this line was a desktop environment's search index, which reads
+# "Explorer" as a keyword that runs off the end of the field.
 
 [Desktop Entry]
 Name=Web Browser
@@ -25,7 +35,9 @@ GenericName[de]=Webbrowser
 Comment=Browse the World Wide Web
 Comment[cs]=Procházet web
 Comment[de]=Im Internet surfen
-Keywords=Internet;WWW;Browser;Web;Explorer
+Keywords=Internet;WWW;Browser;Web;Explorer;
+Keywords[cs]=Internet;WWW;Prohlížeč;Web;Procházení;
+Keywords[de]=Internet;WWW;Browser;Web;Explorer;
 Exec=webbrowser %U
 TryExec=webbrowser
 Terminal=false

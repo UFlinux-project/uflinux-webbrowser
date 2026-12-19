@@ -61,16 +61,24 @@ appdir=usr/lib/uflinux-webbrowser
 
 fail=0
 skip=0
+# Checks that actually ran, in either direction: a pass or a verdict, as opposed to
+# a check this host could not perform. The pass condition at the end is a ratio of
+# these two, so both have to be counted here.
+ran=0
 # The -dbg split strips .comment out of the shipped binaries, so the toolchain
 # marker can only be seen there; these track where it was found.
 lto_seen=0
 marker_missing=''
 
 note() { printf '  %s\n' "$*"; }
-ok() { printf '  ok    %s\n' "$*"; }
+ok() {
+	printf '  ok    %s\n' "$*"
+	ran=$((ran + 1))
+}
 bad() {
 	printf '  FAIL  %s\n' "$*" >&2
 	fail=$((fail + 1))
+	ran=$((ran + 1))
 }
 miss() {
 	printf '  skip  %s\n' "$*" >&2
@@ -131,8 +139,11 @@ for apk in "$@"; do
 	*) bad "archive name $file does not match pkgname $pkgname" ;;
 	esac
 
-	# The main package is the one named after its origin; the -dbg split
-	# keeps the origin too, so it is excluded explicitly.
+	# The main package is the one named exactly after its origin. The -dbg split
+	# keeps the origin but not the name, so it drops out of this comparison by
+	# itself; nothing here excludes it by hand. The one place that does name -dbg
+	# is the marker check below: a missing .comment is a failure there and "stripped,
+	# the marker lives in -dbg" anywhere else.
 	is_main=0
 	[ "$pkgname" = "$origin" ] && is_main=1
 
@@ -151,14 +162,22 @@ for apk in "$@"; do
 		if extract "$apk" "$root"; then
 			binaries=$(find "$root" -type f \( -name '*.so*' -o -perm -u+x \) |
 				grep -Ev '\.(xpi|css|js|json|png|svg|desktop|ini|list|html|txt)$' || true)
+			# Every ELF file, one path per read, from a file rather than a command
+			# substitution: `for f in $(...)' splits on whitespace, so a member whose
+			# name contains a space became two nonexistent paths and two silent misses.
+			# The list is redirected in rather than piped so the loop stays in this
+			# shell and both `break' and `marker' survive it.
+			elflist="$tmpdir/elf-list.$pkgname"
+			printf '%s\n' "$binaries" >"$elflist"
 			marker=0
-			for f in $(printf '%s\n' "$binaries" | head -20); do
+			while IFS= read -r f; do
+				[ -f "$f" ] || continue
 				if readelf -p .comment "$f" 2>/dev/null |
 					grep -qi 'clang version'; then
 					marker=1
 					break
 				fi
-			done
+			done <"$elflist"
 			if [ -z "$binaries" ]; then
 				note "no ELF files (metadata package)"
 			elif [ "$marker" -eq 1 ]; then
@@ -400,10 +419,18 @@ for p in $marker_missing; do
 	fi
 done
 
-printf '\nverify-package: %d failure(s), %d skipped check(s)\n' "$fail" "$skip"
+printf '\nverify-package: %d failure(s), %d check(s) ran, %d skipped\n' "$fail" "$ran" "$skip"
 [ "$fail" -eq 0 ] || exit 1
-# A run where nothing could be checked is not a pass.
-[ "$skip" -lt 3 ] || {
-	echo "verify-package: too many checks skipped to be meaningful" >&2
+# A run where nothing could be checked is not a pass - but "nothing" has to be said
+# in terms of what these counters count. `skip' is skipped checks: one per package
+# when a host tool is missing, one per unreadable file, so it grows with the number
+# of packages handed to the script. The fixed limit used here (`[ "$skip" -lt 3 ]')
+# meant whatever the package count happened to be: a two-package run with no readelf
+# at all - every ELF check in the run, blind - passed, and a four-package run that
+# had merely lost one readable file failed. Comparing the two counters says the same
+# thing at any package count: the run is meaningful while it settled more than it
+# gave up on.
+[ "$ran" -gt "$skip" ] || {
+	echo "verify-package: $skip check(s) skipped and only $ran ran: too little was verified to mean anything" >&2
 	exit 77
 }

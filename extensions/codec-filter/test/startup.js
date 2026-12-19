@@ -21,6 +21,10 @@ const path = require("path");
 const vm = require("vm");
 
 const DIR = __dirname.replace(/\/test$/, "");
+/* Loaded first, in the same context, in the order the manifest lists the worker's
+ * scripts: background.js reads the shared contract at load and refuses to run without
+ * it, so a harness that skipped the file would be testing the refusal. */
+const CONTRACT = fs.readFileSync(path.join(DIR, "constants.js"), "utf8");
 const SRC = fs.readFileSync(path.join(DIR, "background.js"), "utf8");
 const CATALOGUE = JSON.parse(fs.readFileSync(path.join(DIR, "codecs.json"), "utf8"));
 
@@ -122,6 +126,7 @@ function load(opts) {
   };
   sandbox.globalThis = sandbox;
   vm.createContext(sandbox);
+  vm.runInContext(CONTRACT, sandbox);
   vm.runInContext(SRC, sandbox);
   env.browser = browser;
   return env;

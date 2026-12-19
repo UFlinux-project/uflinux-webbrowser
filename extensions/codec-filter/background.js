@@ -28,6 +28,21 @@
  * without a build failure.
  */
 var HOST = "uflinux_codec_filter_host";
+
+/*
+ * The values this worker shares with the two content-script worlds, from constants.js,
+ * which the manifest loads before this file. A missing contract is not a degraded
+ * startup, it is a broken package: every relaxation would be stamped with an end date of
+ * NaN and dropped the next time anything reads it, and the answer given when codecs.json
+ * itself cannot be read would be `undefined` rather than a list. A filter that quietly
+ * never relaxes anything is exactly the failure this file goes out of its way to make
+ * loud, so it fails at load, in the one place a browser shows it.
+ */
+if (!globalThis.__uflinuxCodecFilterContract) {
+  throw new Error("codec-filter: constants.js did not load, so nothing here knows the shared keys");
+}
+var CONTRACT = globalThis.__uflinuxCodecFilterContract;
+
 // Storage keys. PREFS is the user's choice, PROBE_CACHE what the options page reads,
 // SNAPSHOT (below) the allow-list's head start on the next session.
 var PREFS = "prefs";
@@ -48,7 +63,7 @@ var SNAPSHOT_MAX_AGE_S = 86400;
  * Only configFor(origin) leaves the extension. Never send the full map.
  */
 var RELAX = "relax";
-var RELAX_MAX_AGE_S = 1209600; // two weeks: long enough to stop paying for the same failure every session
+var RELAX_MAX_AGE_S = CONTRACT.relaxTtlSeconds; // two weeks: long enough to stop paying for the same failure every session
 var RELAX_MAX_ATTEMPTS = 3;    // after this the origin is left alone, widened but not retried
 
 /* strict: never react to a failing player. adaptive: the default, react once per
@@ -73,10 +88,6 @@ var reloadGuard = {};
  * answers.
  */
 var PROBE_TIMEOUT_MS = 15000;
-
-// Families that are always fine to advertise regardless of hardware, read from
-// codecs.json; kept here as a last-ditch constant in case even that fetch fails.
-var ALWAYS_OK_FALLBACK = ["vp8", "theora"];
 
 var state = {
   allow: null, // null => do not filter
@@ -316,24 +327,51 @@ function normaliseRelaxations(stored, catalogue) {
   return out;
 }
 
-/* What a page is told about fallbacks: the live set, with anything expired gone. */
+/*
+ * The relaxation map exactly as it was last handed to storage, serialised, or null when
+ * nothing has been written this session.
+ *
+ * liveRelaxations() is a read path - it runs for every published allow-list, for every
+ * badge refresh and for every options-page refresh - and pruning has to reach storage or
+ * a site that failed once is exempt forever, so it has to be able to write. Comparing
+ * against what is already stored is what stops "nothing changed" from being a write.
+ * Without the comparison an expired entry is never removed from the in-memory map, so
+ * every later call finds it, calls the map dirty and writes the same bytes again - and
+ * the write fires the options page's storage.onChanged, which asks for the state again,
+ * which calls updateBadge(), which calls this. One stale entry was a write loop with a
+ * page refresh in the middle of it.
+ */
+var relaxStored = null;
+
+/*
+ * What a page is told about fallbacks: the live set, with anything expired gone.
+ *
+ * Two views, not one. What is stored is every unexpired entry; what is returned is the
+ * subset the current mode and the user's overrides actually allow, because a page must not
+ * be told about a fallback that is in force. They are not the same map and must not be
+ * confused: writing the returned view back would delete a site's earned codec the moment
+ * somebody switches to strict mode, which is the state the next switch back out of it
+ * needs. Only expiry prunes.
+ */
 function liveRelaxations() {
   var now = nowSeconds();
   var out = {};
-  var dirty = false;
+  var kept = {};
   for (var origin in relaxations) {
-    if (!configFor(origin).relaxed[origin]) {
+    if (relaxations[origin].until <= now) {
       continue;
     }
-    if (relaxations[origin].until > now) {
+    kept[origin] = relaxations[origin];
+    if (configFor(origin).relaxed[origin]) {
       out[origin] = relaxations[origin];
-    } else {
-      dirty = true;
     }
   }
-  if (dirty) {
-    // Pruning has to reach storage too, or a site that failed once is exempt forever.
-    browser.storage.local.set(makeEntry(RELAX, out)).catch(function () {
+  var serialised = JSON.stringify(kept);
+  if (serialised !== relaxStored) {
+    relaxStored = serialised;
+    browser.storage.local.set(makeEntry(RELAX, kept)).catch(function (err) {
+      relaxStored = null; // A write that did not land must not be believed forever.
+      log("relaxation write failed", err && err.message);
       return null;
     });
   }
@@ -394,6 +432,10 @@ function recordRelaxation(origin, families, reason) {
 function clearRelaxations() {
   relaxations = {};
   reloadGuard = {};
+  /* An absent key and an empty map are the same thing to every reader, so the belief
+   * about what is stored has to say "empty" rather than "unknown" here, or the next
+   * publish would write back a map that was just removed. */
+  relaxStored = "{}";
   return browser.storage.local.remove(RELAX).catch(function () {
     return null;
   });
@@ -522,9 +564,12 @@ function applyProbeResult(result, source, keepError) {
     state.overrides = prefs.overrides;
 
     if (!catalogue) {
-      // No catalogue: fall back to the built-in minimum so pages still work.
+      /* No catalogue: fall back to the built-in minimum so pages still work. That is the
+       * contract's default list, the same one a session's first document is filtered
+       * with - the families codecs.json marks default_allowed or allow_without_hardware -
+       * rather than a second copy of that decision, spelled a second way. */
       state.source = "none";
-      state.allow = state.allowAll ? null : ALWAYS_OK_FALLBACK.concat(["h264", "vp9.0", "vp9.2"])
+      state.allow = state.allowAll ? null : CONTRACT.defaultAllowList
         .filter(f => prefs.overrides[f] !== false);
       state.families = [];
       state.devices = result && Array.isArray(result.devices) ? result.devices : [];
@@ -718,6 +763,9 @@ function startup() {
        * second of a session has to be filtered with the fallbacks it has already
        * earned, or every session starts by paying for the same failure again. */
       relaxations = normaliseRelaxations(stored[RELAX], results[1]);
+      /* Believed stored until something actually changes: what was just read is on disk
+       * in this exact shape, so the first read path has no reason to write it back. */
+      relaxStored = JSON.stringify(relaxations);
       phase("storage read");
 
       /* A snapshot first, before the probe: the point is that the first document of

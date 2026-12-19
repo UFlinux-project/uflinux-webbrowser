@@ -6,7 +6,7 @@
  * user must not be able to flip a value (system DNS mode) the lock comes from
  * distribution/policies.json, which is applied on the locked branch.
  *
- * Every pref name below was verified against the Firefox 153.8.0 ESR sources
+ * Every pref name below was verified against the Firefox 153.9.0 ESR sources
  * (browser/app/profile/firefox.js, modules/libpref/init/all.js and
  * modules/libpref/init/StaticPrefList.yaml) with scripts/check-prefs.sh, which
  * re-runs that check for both this file and policies.json against an unpacked
@@ -28,37 +28,38 @@ pref("browser.tabs.unloadOnLowMemory", true);
  * 2. Picture-in-Picture fully off — explicit user ask
  * ===================================================================== */
 
-/* LibreWolf leaves PiP on; we want the feature gone, not merely hidden (see
- * patches/0007-pip-off.patch, which removes the UI). Every switch in the
- * media.videocontrols.picture-in-picture.* tree that exists in 153 is set, so
- * neither the video hover button, the audio toggle, the urlbar button, the
- * keyboard route, a tab switch nor an occlusion window can pop a PiP player. */
+/* LibreWolf leaves PiP on; we want the feature gone, not merely hidden. Three
+ * things reach for it and only two of them carry weight: patches/0130 takes the
+ * pictureinpicture system add-on out of the build, policies.json locks the master
+ * switch, and this section is the default for a profile that has not been touched.
+ *
+ * Only the names with a visible consequence are set. The four below are the
+ * feature itself and the three doors into it — the video hover button, the audio
+ * toggle, the urlbar button. What is *not* set here is the rest of the tree:
+ * keyboard routing, what happens on a tab switch or an occlusion, auto-close,
+ * playback speed, the caption controls, respect-disablePictureInPicture. Those are
+ * behaviours of a player that this build can never open, so each was a default
+ * describing a screen the user cannot reach — and each is one more name
+ * check-prefs.sh has to keep alive against the next ESR. Two of the dropped names
+ * (enable-when-occluded.enabled, playback-speed.enabled) are not defined by 153 at
+ * all: they sat on the deliberate-absence list so the checker would not call them
+ * errors, which is the cost of writing defaults for a feature that is off. */
 pref("media.videocontrols.picture-in-picture.enabled", false);
 pref("media.videocontrols.picture-in-picture.video-toggle.enabled", false);
 pref("media.videocontrols.picture-in-picture.audio-toggle.enabled", false);
 pref("media.videocontrols.picture-in-picture.urlbar-button.enabled", false);
-pref("media.videocontrols.picture-in-picture.keyboard-controls.enabled", false);
-pref("media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled", false);
-pref("media.videocontrols.picture-in-picture.enable-when-occluded.enabled", false);
-pref("media.videocontrols.picture-in-picture.auto-close.enabled", false);
-pref("media.videocontrols.picture-in-picture.playback-speed.enabled", false);
-pref("media.videocontrols.picture-in-picture.improved-video-controls.enabled", false);
-pref("media.videocontrols.picture-in-picture.display-text-tracks.enabled", false);
-pref("media.videocontrols.picture-in-picture.display-text-tracks.toggle.enabled", false);
-/* Honour sites' own disablePictureInPicture attribute as well, so nothing can
- * opt back in from page content. */
-pref("media.videocontrols.picture-in-picture.respect-disablePictureInPicture", true);
-/* Mark the toggle as already used: it suppresses the first-use animation and
- * the "try PiP" affordance if a user re-enables the toggle by hand. */
+/* Mark the toggle as already used: it suppresses the first-use animation and the
+ * "try PiP" affordance in the one case where a user re-enables the toggle by hand,
+ * which is the only case in which any PiP UI can appear here. */
 pref("media.videocontrols.picture-in-picture.video-toggle.has-used", true);
 
 /* DROPPED: media.videocontrols.picture-in-picture.show-picture-in-picture-prompt
- * does not exist in 153 (the PiP confirmation prompt was removed upstream).
- * Two names above this comment are newer-Firefox spellings that 153 does not
- * define (the occlusion and playback-speed switches). They are kept because an
- * unknown default costs nothing and they take effect the moment the base moves,
- * and scripts/check-prefs.sh lists them as deliberately absent rather than
- * letting them pass as real. */
+ * does not exist in 153 (the PiP confirmation prompt was removed upstream), and the
+ * occlusion and playback-speed switches are newer-Firefox spellings that 153 does
+ * not define either. None of them is set any more, so none of them is on
+ * check-prefs.sh's deliberate-absence list either — that list now only excuses names
+ * this file actually declares, and the script fails if an entry in it stops being
+ * one. */
 
 /* =====================================================================
  * 3. System DNS only — explicit user ask
@@ -67,9 +68,11 @@ pref("media.videocontrols.picture-in-picture.video-toggle.has-used", true);
 /* mode 0 = off: no TRR, no DoH, no fallback to the platform resolver being
  * bypassed. This is the one value the user must not flip, because a UI change
  * to mode 2/3/5 would silently route lookups away from the system resolver and
- * its split-hview/VPN setup. vendor.js cannot lock, so policies.json ships
- * "DNSOverHTTPS": {"Enabled": false, "Locked": true} plus a locked
- * network.trr.mode in the "Preferences" policy. */
+ * its split-hview/VPN setup. vendor.js cannot lock, so the lock comes from the
+ * "Preferences" policy in policies.json, which locks this same name at this same
+ * value. The DNSOverHTTPS policy is deliberately not used as well: it writes
+ * network.trr.mode = 5 on its own, which is a second, different answer for the one
+ * pref that must not be wrong here. See the note in policies.json. */
 pref("network.trr.mode", 0);
 
 /* Everything else that resolves or pre-resolves ahead of the user: DNS

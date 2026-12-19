@@ -16,8 +16,19 @@ FROM ${BASE_IMAGE}
 # The LLVM major the build has to use, passed by ci/container.sh from the
 # recipe's own _llvmver. Naming the packages from it means the image, the recipe
 # and the cross wrappers cannot disagree about a major version after a baseline
-# move; the default is here only so a hand-run build still works.
-ARG LLVM_VERSION=23
+# move. There is deliberately no default: a default here is a second copy of
+# _llvmver, and a second copy is the drift this file's own comment warns about -
+# it would keep building an image for a major the recipe no longer names, with
+# the unversioned `clang` package quietly standing in for the versioned one that
+# was never installed. ci/container.sh always passes it; anything else that
+# builds this file has to as well, and the RUN below fails loudly if it does not.
+ARG LLVM_VERSION
+
+# An unset or empty ARG still expands, so every `clang${LLVM_VERSION}` below would
+# quietly collapse to the unversioned `clang` and the image would claim a major the
+# recipe never chose. Ask the question before installing 300 packages on an answer
+# of "nothing".
+RUN : "${LLVM_VERSION:?LLVM_VERSION must name the LLVM major from the recipe's _llvmver}"
 
 # Toolchain. Firefox pins clang/lld/llvm to one major version (Alpine's recipe
 # uses _llvmver and calls clang-23); both the unversioned and the versioned names

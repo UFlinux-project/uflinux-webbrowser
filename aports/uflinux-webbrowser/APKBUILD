@@ -33,7 +33,7 @@ pkgver=153.9.0
 # config/sources.lock.json — bump it together with pkgver.
 _releasedate=2026-12-13
 # The upstream major changed, so this is a version, not a revision. Note that
-# 153.8.0 sorts *below* the 161.0 that was released from this repository: an
+# 153.9.0 sorts *below* the 161.0 that was released from this repository: an
 # installed 161.0 sees the ESR as a downgrade, and `apk add` needs --allow-downgrades
 # (or a remove + add). There is no way to keep both properties — a monotonic
 # version and an ESR base — without inventing a version scheme the index would
@@ -46,7 +46,13 @@ _releasedate=2026-12-13
 # dropped, so the add-on's package changed again with Firefox where it was.
 pkgrel=4
 pkgdesc="Web Browser"
-url="https://www.mozilla.firefox"
+# The repository, because the product has no site of its own: `apk info` shows
+# this as the project URL, and the old value (https://www.mozilla.firefox) was not
+# a URL at all — "mozilla.firefox" is not a registered domain, so the link a user
+# can click from `apk info` resolved to nothing. Pointing it at Mozilla would be
+# worse than the repository: this is our packaging, and upstream has no idea it
+# exists.
+url="https://github.com/UFlinux-project/uflinux-webbrowser"
 arch="all !s390x !armhf !armv7 !loongarch64"
 license="MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later"
 _llvmver=23
@@ -84,7 +90,7 @@ sonameprefix="$pkgname:"
 provides="webbrowser"
 replaces="firefox"
 # The source tarball unpacks to firefox-$pkgver, not $pkgname-$pkgver. The channel
-# suffix the distfile carries (firefox-153.8.0esr.source.tar.xz) is not part of the
+# suffix the distfile carries (firefox-153.9.0esr.source.tar.xz) is not part of the
 # directory name, so this stays $pkgver without it.
 builddir="$srcdir/firefox-$pkgver"
 
@@ -102,6 +108,13 @@ builddir="$srcdir/firefox-$pkgver"
 # /usr/lib/firefox/browser/defaults/preferences/firefox-defaults.js. We do not
 # ship /usr/lib/firefox, so that file is inert for us and we do not depend on
 # it: the same intent is covered by vendor-prefs.js + policies.json below.
+# -ublock and -codec-filter are pinned to this exact build, the same way the two
+# subpackages pin their way back here (see depends= in ublock() and codec_filter()).
+# Unpinned, apk is free to keep the old add-on package across a browser upgrade:
+# the codec filter's native host and its extension talk over a manifest path and a
+# storage key that changed shape in r1, and the pair is only ever built and tested
+# together. A version-less dependency is the one combination that ships without
+# ever having been compiled side by side.
 depends="
 	ffmpeg-libavcodec
 	pciutils-libs
@@ -110,9 +123,9 @@ depends="
 	icu-data-full
 	!firefox
 	!firefox-esr
-	uflinux-webbrowser-ublock
+	uflinux-webbrowser-ublock=$pkgver-r$pkgrel
 	so:libgbm.so.1
-	uflinux-webbrowser-codec-filter
+	uflinux-webbrowser-codec-filter=$pkgver-r$pkgrel
 	"
 
 # Alpine's list, plus:
@@ -244,7 +257,6 @@ source="
 	firefox.desktop.in
 	stab.h
 	webbrowser
-	mozilla-location.keys
 	patches/abseil-cpp.patch
 	patches/cc-alpine-targets.patch
 	patches/fix-fortify-system-wrappers.patch
@@ -293,15 +305,14 @@ ff5bb7b923a8d30c0a4c9c9cf8372e18475a03973e2879491e1019952bf03ae1d4f2bc9cea60ed33
 8583a6cf7ccf861232728e463527713e021371fa2b2b301e22079d25a23dee9136971a4d15ad1d4de3525b4530e075c9d5e9b0f63fbeceb1b967913e4cb1c5f9  ublock-origin-1.71.0.tar.gz
 3a26b7f97a43fffd306f6fe368f7c4ed4cec1128c3cf22ba96058d57b22abb12e204cb087d0602312d3e8f4993d141a1239038cd38b461b0316dbca8842f994c  uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
 e90a7da300566bb90c1daf44be888b8e7ece170a636b6d4458dd8c9457948fbb7fa150ef5ccb7a6f1b9a86e47b6b7929692ec98b9cf0f179e9cddded81e836f9  uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
-1dcbd7e1b0e50913451c3995f92d43f1f25d5a08492aee2421ecefe57251cd4a69aa8e98395db70e0f5b8f66ea5db550e4a4fb07ca5ee2f8fda19c11fb5c8118  mozconfig.in
-9e556baa145c761d6e4f93c885b3f8bf74982f7ddb91ffe53c7ad8d7ad29b98c3b1daf946a434a1b1c156d01026037535a6caaf6132122056bb7c357055fda5a  vendor-prefs.js
+6df0d2548ec7b6036931b78454dd4cf82a27ae089c9529455015cd2c8367340d50f0f9801c013367594abbca8b24c7c793e65a6a959868940cb035b9257e75c6  mozconfig.in
+39688e4aec319ac6c78955c0ebfebacd4ff938b112cad4ec827daab7fb2b915e91b392cbb41eeea5365f4ab891fc6bb8c6111ec74751b809b00c478e8288c0c3  vendor-prefs.js
 e7ffc3dcf2862afea7624bbe7cd534269e146fbe2070521ebd2ab8c0852c8c60925362c717de41577f05b1bb51e2777d21db7d040e2507ffe0dec6bacd43fae9  uflinux-chrome.css
-a22ade713a4ea3ceeda2b02182585ab0f75f2e0ca8b09d7e00ff6af5be445a647c9f33946497daf61b69c1935569ddae01a2390939f8fedc371efb60971166de  distribution.ini
-c6e23cc5f5a1d7c5573ef51cf85294b0b8708680b9ef06550531fe6f860fa4dae8ccd341d5f2099a1b14c90216b8ed97272809850d5550c77fe237d0e501365f  policies.json
-fb56b94e9bb0b64e2ba7a2b4f49254494794b1995b88b46f4415cf8d0748be26cfcd7be207091cf45f8b1896d3ed9f41226bf7cfdffb330852b7f7e4b11c1ca0  firefox.desktop.in
+3006f66481aa9414d00dde6777bb1dce5689a6dfd6dc67f0e5842f2b9658d50ec01e5b74071f69a9acd847c31480db8f2197c7b74dac7390d541bc1cb87081c3  distribution.ini
+ad35b4a38417ae4cc0e1e8d1b60dca81148a7b7135cdf5afa4856d59c0156d291560503a77c92b69c3e345768d94e0daff9159d627273b9e24fae28231d25134  policies.json
+6c1b967ac83d51feb5d5940944fd9fc0a6e2b6cc8b09c60c2a5420e245aa33fa79d891ad15836cde2d89ff0edce1ae35e0aa560f0484d3d36d2b01c9c8e7a73a  firefox.desktop.in
 0b3f1e4b9fdc868e4738b5c81fd6c6128ce8885b260affcb9a65ff9d164d7232626ce1291aaea70132b3e3124f5e13fef4d39326b8e7173e362a823722a85127  stab.h
 c405909670ab10a109fb12193f0275a094a48916369f8e701eb2eaba9e9647ea087e5777e7b5156e5df578b3942d0dafd8297d0d436d746b931df49574cca5c0  webbrowser
-4473759f878d2176c6f279d7c6efb4c76d9b9d7e534a42449003d14211e395ea0d61c07d2ed13d61d4787f3ec953e284f58106553e2a850a8e1769578bf97f24  mozilla-location.keys
 2dca53d5a11b373bfaddb41335ec42917373d8041733785d52f963b538a148c78ae17f27a79e8d1fd26277e551870b361bd863184664c113281cc43ef5472774  abseil-cpp.patch
 5cc75f955ec9b4e23bf9260eec9bae3db4aa779790306f2c53bc506267b3804c9b4fdcd9126b11adcf1b0e5ea11b29285ab5b6c7ce0d9666c9e289f9f4ccf043  cc-alpine-targets.patch
 f6f31e4447a5f778c3ed0cc3f552366b1cfed5e690488e7e895e6700ecec69354dcdec9100c5423be4ce57cdb1899c578ad2a05fff0d21ec1abb6b8bce5ca57d  fix-fortify-system-wrappers.patch
@@ -319,9 +330,9 @@ a7a7e0efe7541fe7f17cb8979bba6ed07c659c6fcd63efa1fef5a4f550c10c9c921bdcd16ec358fb
 fa67bc3f95e3684c61aac347cdbfbf8019b5655057111c258918577194f891ba8fa4b8f9eee666e02fcf395c2b5299751ef1e728c27eba49627fc99d6b2b24ae  0100-uflinux-branding.patch
 75965dcc01b4cbeea8d2e8376e1815576063edb60093d5154ffc608eb358a7c32cf2c07e8bd8d6a3ae3c83cf28e9baaf86fd34b096d2a4b2eb6d1ce1684f4f8f  0110-uflinux-no-annoyances.patch
 2329b9664c827f5c44fe7cf3caf36cede1bfed040b202fb6a07fb4d6e012473b09a39a68935e3172d41364f26d9a5e799090d5d5d6f6c1a47147653dc5e397c6  0120-uflinux-system-dns.patch
-92a64e19d52ca6d58687a9663a22c46f79973f32972f8dd5a9b574238c8f997f7d80df06988be81360574d59466494b2c810b994c16dc5303955fe44b4302576  0130-uflinux-pip-off.patch
-5617a62e2297e8e9c4523f8e2512b0c065922abe7b45bb9b4a1c4cd21336dc77a77ec399b76199871e39e3f87c010dcd71f3530cd85b640f098f7a2483280cc6  0140-uflinux-gkcodecs-system-av1.patch
-9f61738f4d7ef4152febccf386d05e1f62331b7757d7926a4c06fc5f010df6abc1b6b01b511b215c2afc87b88125346185a472499aa72087e12946abf3eb4496  0150-uflinux-new-tab.patch
+0614e22a572b2d9215387b912fdfd69508d76c534df5641d00630af077fbaa9a8cd7048a778aa169872079d3b5352461b15b81e2d3d639362a04f36fc036b6d5  0130-uflinux-pip-off.patch
+b897f95b089ef1241c879b02e2595306fffec88b173daea36d75a0210dec163b3e7aacb82739791de41d0524b9018134c3a96f8d377a108452cfd14078cb2568  0140-uflinux-gkcodecs-system-av1.patch
+ad6741dbbd92f82f2a0d6d9f6f2a4ac0b13e85473cbbcfb115492d187316e8a407c5330a282ff70c7276249d79c368869a0d1c9f912e46a21c4843e9b7adc003  0150-uflinux-new-tab.patch
 "
 
 # abuild applies every patch listed in $source, in order, with `patch -p1`
@@ -380,11 +391,6 @@ prepare() {
 	# compile a vendored crate whose files moved.
 	_clear_vendor_checksums rustix
 
-	# Location API key (base64 in the aport so it is not a binary blob).
-	# mach refuses to configure without it when --with-mozilla-api-keyfile
-	# is given, so decode it here rather than in build().
-	base64 -d "$srcdir"/mozilla-location.keys > "$builddir"/mozilla-api-key
-
 	# The application icon, drawn into $srcdir/artwork for install() to lay out.
 	# Generated rather than committed as eleven binary blobs: the script is pure
 	# Python with no rasteriser dependency, it takes a few seconds, and its output
@@ -395,8 +401,17 @@ prepare() {
 
 	# The codec-filter native host probe is built from the repository, which
 	# is mounted read-only at $_repo in CI. Copy it into $builddir so
-	# the in-tree build has somewhere to write. Idempotent.
+	# the in-tree build has somewhere to write.
+	#
+	# The stamp next to the tree is build()'s only reason to skip the compile, so it
+	# has to be removed with the tree it describes: the copy below is a fresh one with
+	# nothing compiled in it, and a stamp that outlives the binary it stands for turns
+	# the next build() into "already done" and package() into an install rule for a
+	# file that was never written. `abuild clean` deletes both by accident of where
+	# they live; the reruns that do not (a resumed phase, or prepare followed by
+	# build) are the ones that would have shipped it.
 	rm -rf "$builddir"/codec-host
+	rm -f "$PWD"/.abuild-codec-stamp
 	cp -a "$_repo/extensions/codec-filter" "$builddir"/codec-host
 }
 
@@ -417,6 +432,27 @@ build() {
 	export MOZ_PROFILING_FLAG="" MOZ_CROSS_FLAGS="" MOZ_PRR_FLAG=--enable-packed-relative-relocs
 	export MOZ_BOLT_LDFLAGS="" MOZ_PGO_FLAGS=""
 	local cpu_flags="" probe_cc="$CC" probe_ldflags="$LDFLAGS"
+	# How wide this build may run, in one place. abuild decides the job count (`-j',
+	# or the runner's core count) and exports it as JOBS; the two places that said
+	# `4' — MOZ_PARALLEL_BUILD in mozconfig.in and --thinlto-jobs below — overrode
+	# that decision, so a 32-core PGO builder spent its LTO stage on four threads
+	# and a two-core one got no say either way. The cap that is worth having is
+	# memory rather than cores: clang holds roughly 1 GiB of bitcode per thread
+	# while it links libxul, so the width never exceeds what this container can
+	# actually give the link. Read from /proc when it is readable; a kernel that
+	# will not say leaves the job count alone.
+	local jobs="${JOBS:-$(nproc 2>/dev/null || echo 4)}"
+	local mem_gib
+	case "$jobs" in ''|*[!0-9]*) jobs=4 ;; esac
+	mem_gib="$(awk '/^MemAvailable:/ {printf "%d", $2 / 1048576}' /proc/meminfo 2>/dev/null)" || mem_gib=""
+	case "$mem_gib" in ''|*[!0-9]*) mem_gib="" ;; esac
+	if [ -n "$mem_gib" ] && [ "$mem_gib" -gt 0 ] && [ "$jobs" -gt "$mem_gib" ]; then
+		jobs="$mem_gib"
+	fi
+	if [ "$jobs" -lt 1 ]; then
+		jobs=1
+	fi
+	export MOZ_PARALLEL_BUILD="$jobs"
 	case "$CARCH" in
 	x86) cpu_flags="-latomic" ;;
 	ppc64le)
@@ -438,7 +474,6 @@ build() {
 	export CFLAGS="${CFLAGS/-fstack-clash-protection/} $cpu_flags"
 	export CXXFLAGS="${CXXFLAGS/-fstack-clash-protection/} $cpu_flags"
 	export MOZ_OPT_FLAGS="$CFLAGS -g0 -O2"
-	export MOZ_KEYFILE="$builddir/mozilla-api-key"
 
 	case "${UFLINUX_BUILD_MODE:-plain}" in
 	plain) ;;
@@ -506,7 +541,7 @@ ac_add_options --with-pgo-jarlog=$profiles/jarlog"
 		;;
 	*) error "unknown UFLINUX_BUILD_MODE: $UFLINUX_BUILD_MODE"; return 1 ;;
 	esac
-	export MOZ_LDFLAGS="$LDFLAGS -Wl,-rpath,$_mozappdir $MOZ_BOLT_LDFLAGS -Wl,--thinlto-jobs=4"
+	export MOZ_LDFLAGS="$LDFLAGS -Wl,-rpath,$_mozappdir $MOZ_BOLT_LDFLAGS -Wl,--thinlto-jobs=$MOZ_PARALLEL_BUILD"
 	if [ -n "$MOZ_BOLT_LDFLAGS" ]; then
 		# Whether the linker takes the flags only this mode adds is answerable in
 		# a second, and expensive to learn four hours late, at the end of the link
@@ -643,12 +678,53 @@ package() {
 		"$pkgdir"/$_mozappdir/browser/defaults/preferences/vendor.js
 
 	# Appstream metadata, generated from the template upstream ships.
+	#
+	# envsubst is given the list of names it may substitute. With no list it rewrites
+	# every $WORD in the file, and the template is upstream's, written for the flatpak
+	# tooling: a $HOME, a $PATH or a shell positional in a release note would be
+	# replaced from the build environment, and the description users read in a software
+	# centre would then describe the runner rather than the browser. It was already
+	# doing the same thing quietly to the one name this recipe does want: the template
+	# asks for $PKG_VERSION, this file exported $VERSION, and a bare envsubst renders
+	# an unset name as nothing rather than as an error, so the shipped release entry
+	# has been `<release version="" date="..."/>'. Naming the two names is what makes
+	# that a build failure instead of an empty attribute.
+	#
+	# The two identity fields are rewritten afterwards, because the software centre
+	# reads them as addresses: <id> is the key a catalogue indexes the component under
+	# and <launchable> names the desktop entry it starts. As upstream wrote them they
+	# both say org.mozilla.firefox, and this package is neither: it installs
+	# usr/share/applications/webbrowser.desktop and no org.mozilla.firefox.desktop at
+	# all, so the launchable is a dangling reference and the id is a component indexed
+	# under a name that also belongs to a browser this package conflicts with.
+	# appstreamcli 1.0.5 reports the id/file-name mismatch at pedantic level rather
+	# than as an error, so this is not a validator failure being dodged - the rewrite
+	# is what makes the file describe the package that carries it.
 	mkdir -p "$pkgdir"/usr/share/metainfo/
-	export VERSION="$pkgver"
+	export PKG_VERSION="$pkgver"
 	export DATE="$_releasedate"
-	envsubst \
+	envsubst '$PKG_VERSION $DATE' \
 		< "$builddir"/browser/installer/linux/app/flatpak/files/share/appdata/org.mozilla.firefox.appdata.xml.in \
+		| sed -e 's|<id>org\.mozilla\.firefox</id>|<id>org.uflinux.webbrowser</id>|' \
+			-e 's|<launchable type="desktop-id">org\.mozilla\.firefox\.desktop</launchable>|<launchable type="desktop-id">webbrowser.desktop</launchable>|' \
 		> "$pkgdir"/usr/share/metainfo/org.uflinux.webbrowser.appdata.xml
+	# And prove the two substitutions fired. A sed that matches nothing is the same
+	# class of failure as the bare envsubst this replaces: a file that renders,
+	# looks fine, and is wrong. Upstream renaming either line has to be loud, and so
+	# does upstream changing the placeholder form: envsubst expands $NAME and not
+	# autoconf's @NAME@, so a template that switched form would render a release entry
+	# carrying a literal placeholder - which no installer can compare, and which
+	# appstreamcli reports as a version, not as a failure.
+	if grep -q '\$PKG_VERSION\|\$DATE' \
+		"$pkgdir"/usr/share/metainfo/org.uflinux.webbrowser.appdata.xml; then
+		error "appdata still carries an unsubstituted placeholder (envsubst knows \$NAME, not @NAME@)"
+	fi
+	grep -q '<id>org\.uflinux\.webbrowser</id>' \
+		"$pkgdir"/usr/share/metainfo/org.uflinux.webbrowser.appdata.xml ||
+		error "appdata template no longer has the <id> line the recipe rewrites"
+	grep -q '<launchable type="desktop-id">webbrowser\.desktop</launchable>' \
+		"$pkgdir"/usr/share/metainfo/org.uflinux.webbrowser.appdata.xml ||
+		error "appdata template no longer has the <launchable> line the recipe rewrites"
 
 	# The launcher owns the profile-migration and theme-seeding behaviour, so
 	# it is the entry point; firefox-bin becomes a symlink to it so that

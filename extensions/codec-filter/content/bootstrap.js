@@ -2,14 +2,23 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "uflinux.codecfilter.allow";
+  /* The shared contract: constants.js is first in this world's script list, so it is
+   * already there. If it is not, there is no key to read and no list to fall back to, and
+   * the right answer is to leave the document alone rather than filter it on a guess. */
+  var CONTRACT = globalThis.__uflinuxCodecFilterContract;
+  if (!CONTRACT || typeof CONTRACT.storageKey !== "string" ||
+      !Array.isArray(CONTRACT.defaultAllowList)) {
+    return;
+  }
+
   var BOOTSTRAP_FLAG = "__uflinuxCodecFilterBootstrapped";
 
-  /* Mirrors codecs.json: every family whose default_allowed or
-   * allow_without_hardware is true. No AV1, no HEVC, no VP9.1: those need
-   * hardware, and a document that has not seen the probe result has no evidence
-   * of any. */
-  var DEFAULT_ALLOW_LIST = ["h264", "vp8", "vp9.0", "vp9.2", "theora"];
+  /* The key the worker publishes under and the list a document is filtered with before
+   * any answer arrives. Both come from the contract rather than from a copy kept here:
+   * this script is the reader of a key two other scripts write, and the shipped default
+   * has to be the list codecs.json decides, not a second opinion on it. */
+  var STORAGE_KEY = CONTRACT.storageKey;
+  var DEFAULT_ALLOW_LIST = CONTRACT.defaultAllowList;
 
   // Idempotent: content scripts can be re-injected (reload, iframe reuse).
   if (window[BOOTSTRAP_FLAG]) {

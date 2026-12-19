@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Kirghiz\n"
@@ -136,12 +137,19 @@ msgstr ""
 "баракчасынын Медиа жана графика бөлүмдөрүн текшериңиз."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
-"Орнотулган кодек фильтри пакетин жана графикалык драйверди текшериңиз."
+msgstr "Орнотулган кодек фильтри пакетин жана графикалык драйверди текшериңиз."
+
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "Аппараттык сканерлөө жооп бербей калды, ошондуктан төмөндөгү кодектер тизмеси орнотулган демейки тизме."
 
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Жок"
+
+msgid "No site has a rule of its own yet."
+msgstr "Азырынча эч бир сайттын өз эрежеси жок."
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
@@ -152,12 +160,12 @@ msgstr "UFLinux Кодек фильтри"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
-"Бул машина аппараттык жактан декоддой ала турган видеокодекторлордун (VAAPI "
-"/ V4L2 mem2m) гана веб-баракчаларга ачылышын камсыз кылат, ошондуктан "
+"Бул машина аппараттык жактан декоддой ала турган видеокодекторлордун "
+"(VAAPI / V4L2 mem2m) гана веб-баракчаларга ачылышын камсыз кылат, ошондуктан "
 "ойноткучтар колдоого алынбаган форматта токтоп калуунун ордуна колдоого "
 "алынган форматка өтүшөт, жана баракча фильтрленген тизме менен ойнотууга "
 "болбой турганын далилдегенде кодекторду кайтарат."

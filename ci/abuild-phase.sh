@@ -235,7 +235,7 @@ if [ -n "${APKS_OUTPUT:-}" ]; then
 	rm -rf "$apkstage"
 	mkdir -p "$apkstage"
 	# busybox find has no -printf, and the paths look like
-	# ./x86_64/uflinux-webbrowser-153.8.0-r1.apk once $repo is stripped.
+	# ./x86_64/uflinux-webbrowser-153.9.0-r1.apk once $repo is stripped.
 	find "$REPODEST" -name '*.apk' |
 		while read -r apk; do
 			apkarch=$(basename "$(dirname "$apk")")

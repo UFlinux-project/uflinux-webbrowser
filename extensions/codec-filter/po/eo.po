@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Esperanto\n"
@@ -141,9 +142,17 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 "Kontrolu la instalitan paketon de kodigila filtrilo kaj la grafikan pelilon."
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "La hardvara skaneo ne respondis, do la suba listo de kodigiloj estas la enkonstruita defaŭlto."
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Neniu"
+
+msgid "No site has a rule of its own yet."
+msgstr "Ankoraŭ neniu retejo havas propran regulon."
 
 msgid "All"
 msgstr "Ĉiuj"
@@ -153,9 +162,9 @@ msgstr "UFLinux Kodigila Filtrilo"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Malkaŝas al retpaĝoj nur la videokodojn, kiujn ĉi tiu maŝino povas dekodi "
 "per aparataro (VAAPI / V4L2 mem2m), tiel ke ludiloj turniĝas al subtenata "

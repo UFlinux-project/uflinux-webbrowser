@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Malay\n"
@@ -138,9 +139,17 @@ msgstr ""
 msgid "Check the installed codec filter package and graphics driver."
 msgstr "Semak pakej penapis kodek dan pemacu grafik yang dipasang."
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "Imbasan perkakasan tidak menjawab, jadi senarai kodek di bawah ialah lalai yang terbina dalam."
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Tiada"
+
+msgid "No site has a rule of its own yet."
+msgstr "Belum ada tapak yang mempunyai peraturan sendiri."
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
@@ -151,15 +160,15 @@ msgstr "Penapis Kodek UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Mendedahkan hanya kodek video yang boleh diuraikan oleh mesin ini dalam "
-"perkakasan (VAAPI / V4L2 mem2m) kepada halaman web, supaya pemain kembali ke"
-" format disokong berbanding terhenti pada yang tidak disokong, dan "
-"memberikan kodek semula apabila halaman membuktikan ia tidak boleh main "
-"dengan senarai ditapis."
+"perkakasan (VAAPI / V4L2 mem2m) kepada halaman web, supaya pemain kembali ke "
+"format disokong berbanding terhenti pada yang tidak disokong, dan memberikan "
+"kodek semula apabila halaman membuktikan ia tidak boleh main dengan senarai "
+"ditapis."
 
 msgid "Language"
 msgstr "Bahasa"

@@ -7,10 +7,34 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/apks"
 tar -xf "$archive" -C "$work/apks"
+# Every glob names the architecture the package carries, because the artifact tar
+# holds one copy per architecture side by side - ci/abuild-phase.sh splices the
+# repository directory name into the file name for exactly that reason - and a
+# wildcard would let the check pass on whichever copy find happens to return first.
+# -ublock is the exception, and an exception by recipe rather than by accident:
+# subpackages= declares it :noarch, abuild writes noarch packages under noarch/, and
+# ci/collect-apks.py asserts the same split. Writing "noarch" out instead of leaving
+# the arch off is what makes this check notice if it ever stops being noarch.
 app=$(find "$work/apks" -name "uflinux-webbrowser-[0-9]*.$arch.apk")
 probe=$(find "$work/apks" -name "uflinux-webbrowser-codec-filter-*.$arch.apk")
-blocker=$(find "$work/apks" -name 'uflinux-webbrowser-ublock-*.apk')
-test -f "$app" && test -f "$probe" && test -f "$blocker"
+blocker=$(find "$work/apks" -name 'uflinux-webbrowser-ublock-*.noarch.apk')
+# And say which one is missing. `test -f "$app"' on an empty result fails silently
+# under set -e, so the job log shows a nonzero exit and no file name; two matches
+# fail as "too many arguments", which is no more informative.
+for want in "main package:$arch:$app" "codec filter:$arch:$probe" "uBlock Origin:noarch:$blocker"; do
+	label=${want%%:*}
+	rest=${want#*:}
+	wantarch=${rest%%:*}
+	path=${rest#*:}
+	if [ -z "$path" ]; then
+		echo "smoke: no $label package ($wantarch) in $archive" >&2
+		exit 1
+	fi
+	if [ ! -f "$path" ]; then
+		echo "smoke: $label package is not a readable file: $path" >&2
+		exit 1
+	fi
+done
 
 case "$arch" in
 	x86_64) machine='Advanced Micro Devices X86-64' ;;

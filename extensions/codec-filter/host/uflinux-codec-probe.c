@@ -168,6 +168,19 @@ static void devlist_init(DevList *l)
 	l->cap = 0;
 }
 
+/*
+ * Firefox drops a native-messaging message over 1 MB rather than delivering the
+ * first megabyte of it, so an answer that grows without bound is not a big answer,
+ * it is no answer at all: the browser sees a host that produced nothing and denies
+ * every family that needs hardware. One device entry is a few hundred bytes, so the
+ * cap below is orders of magnitude above the number of render and mem2m nodes a
+ * machine has, and the number left out goes into the document instead of being
+ * silently dropped, so "there are few devices" and "the list was cut short" stay
+ * two different answers.
+ */
+#define MAX_DEVICES 32
+static int devices_dropped;
+
 /* Takes ownership of `json`; NULL means "nothing to add". */
 static void devlist_add(DevList *l, char *json)
 {
@@ -175,6 +188,11 @@ static void devlist_add(DevList *l, char *json)
 
 	if (json == NULL)
 		return;
+	if (l->n >= MAX_DEVICES) {
+		devices_dropped++;
+		free(json);
+		return;
+	}
 	if (l->n == l->cap) {
 		size_t want = l->cap ? l->cap * 2 : 8;
 		grown = realloc(l->items, want * sizeof(*grown));
@@ -329,6 +347,7 @@ static void collect_drivers_from(const char *dir)
 		size_t len = strlen(ent->d_name);
 		size_t namelen;
 		int seen = 0;
+		int n;
 		int i;
 
 		if (len <= DRIVER_SUFFIX_LEN ||
@@ -352,8 +371,17 @@ static void collect_drivers_from(const char *dir)
 
 		memcpy(drivers[num_drivers].name, ent->d_name, namelen);
 		drivers[num_drivers].name[namelen] = '\0';
-		if (snprintf(drivers[num_drivers].path, sizeof(drivers[num_drivers].path),
-			     "%s/%s", dir, ent->d_name) < 0)
+		/* snprintf reports the length it *would* have written, so a positive
+		 * return is not the same thing as a whole path: a clipped one names a
+		 * file that does not exist, and the driver would then be opened, fail,
+		 * and be recorded as a broken driver rather than as what it is, a
+		 * candidate too long to name. The directories here are fixed and file
+		 * names are capped by NAME_MAX, so this cannot fire on a machine anyone
+		 * has; skipping the candidate is still the cheaper answer than keeping a
+		 * half-written path in a table the whole probe trusts. */
+		n = snprintf(drivers[num_drivers].path, sizeof(drivers[num_drivers].path),
+			     "%s/%s", dir, ent->d_name);
+		if (n < 0 || (size_t)n >= sizeof(drivers[num_drivers].path))
 			continue;
 		num_drivers++;
 	}
@@ -433,21 +461,42 @@ struct profile_probe {
 #if defined(__GNUC__)
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #endif
+/*
+ * Profiles newer than the oldest libva this is expected to build against are guarded,
+ * exactly as the V4L2 fourcc table below guards the stateless formats. `#ifdef` cannot
+ * answer the question for these: they are enumerators, not macros, so the preprocessor
+ * never sees them, and the only thing in the headers that knows whether this one has
+ * them is the header's own version. VA_CHECK_VERSION compares against the VA-API
+ * version, which is libva's package minor version - libva 2.18 is VA-API 1.18 - and
+ * the pairs below are the releases that added each profile: 2.7 (AV1), 2.18 (10-bit
+ * H.264), 2.23 (4:2:2 H.264 and the second AV1 profile, both from December 2025, which
+ * is older headers than a stable distribution can still carry). An unguarded enumerator
+ * is not a cosmetic problem: it is a hard compile error, so the probe stops building on
+ * the machine that has the older headers rather than the newer hardware.
+ */
 static const struct profile_probe profile_probes[] = {
 	{ VAProfileH264Baseline,            FAM_H264,   66 },
 	{ VAProfileH264Main,                FAM_H264,   77 },
 	{ VAProfileH264High,                FAM_H264,   100 },
 	{ VAProfileH264ConstrainedBaseline, FAM_H264,   66 },
+#if VA_CHECK_VERSION(1, 18, 0)
 	{ VAProfileH264High10,              FAM_H264,   110 },
+#endif
+#if VA_CHECK_VERSION(1, 23, 0)
 	{ VAProfileH264High422,             FAM_H264,   122 },
+#endif
 	{ VAProfileVP8Version0_3,           FAM_VP8,    0 },
 	{ VAProfileVP9Profile0,             FAM_VP9_0,  0 },
 	{ VAProfileVP9Profile1,             FAM_VP9_1,  1 },
 	{ VAProfileVP9Profile2,             FAM_VP9_2,  2 },
 	{ VAProfileVP9Profile3,             FAM_VP9_3,  3 },
+#if VA_CHECK_VERSION(1, 7, 0)
 	{ VAProfileAV1Profile0,             FAM_AV1,    0 },
 	{ VAProfileAV1Profile1,             FAM_AV1,    1 },
+#endif
+#if VA_CHECK_VERSION(1, 23, 0)
 	{ VAProfileAV1Profile2,             FAM_AV1,    2 },
+#endif
 	{ VAProfileHEVCMain,                FAM_HEVC,   1 },
 	{ VAProfileHEVCMain10,              FAM_HEVC,   2 },
 	{ VAProfileHEVCMain12,              FAM_HEVC,   4 },
@@ -1085,6 +1134,8 @@ static char *build_json(DevList *devices, unsigned int mask, const char *error)
 
 	buf_addf(&doc, "  \"fingerprint\": \"%s\",\n", fingerprint);
 	buf_addf(&doc, "  \"probed_at\": %lld", (long long)time(NULL));
+	if (devices_dropped)
+		buf_addf(&doc, ",\n  \"devices_dropped\": %d", devices_dropped);
 	if (error != NULL) {
 		buf_addf(&doc, ",\n  \"error\": ");
 		buf_add_json_string(&doc, error);

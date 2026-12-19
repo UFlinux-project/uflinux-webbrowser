@@ -137,7 +137,15 @@ msgstr ""
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr ""
+
 msgid "None"
+msgstr ""
+
+msgid "No site has a rule of its own yet."
 msgstr ""
 
 msgid "All"

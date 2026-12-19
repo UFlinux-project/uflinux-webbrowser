@@ -23,8 +23,14 @@ while [ "$#" -gt 0 ]; do
 	esac
 done
 
-[ -n "$objdir" ] && [ -n "$pkgdist" ] && [ -n "$out" ] ||
+# An if, not `A && B && C || die': the || branch is reached when any one of the
+# three is unset, which is what is wanted here, but the && chain says something
+# narrower than it does - the usage message would also fire if a later command in
+# the chain failed, and the next three lines already check the directories one at a
+# time, so this spells the same shape.
+if [ -z "$objdir" ] || [ -z "$pkgdist" ] || [ -z "$out" ]; then
 	die "usage: train.sh --objdir DIR --pkg-dist DIR --out DIR"
+fi
 [ -d "$objdir" ] || die "no such objdir: $objdir"
 [ -d "$pkgdist" ] || die "no such pkg-dist: $pkgdist"
 mkdir -p "$out"

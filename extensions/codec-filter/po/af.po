@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Afrikaans\n"
@@ -142,9 +143,17 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 "Kontroleer die geïnstalleerde kodekfiltarpakket en grafikastuurprogram."
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "Die hardwareskandering het nie geantwoord nie, dus is die kodeklys hieronder die ingeboude verstek."
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Geen"
+
+msgid "No site has a rule of its own yet."
+msgstr "Nog geen werf het 'n eie reël nie."
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
@@ -155,14 +164,14 @@ msgstr "UFLinux Kodekfiltter"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Stel slegs die video-kodeks bloot wat hierdie masjien in hardeware kan "
 "ontkodeer (VAAPI / V4L2 mem2m) vir webbladsye, sodat spelers terugval na 'n "
-"ondersteunde formaat in plaas van stil te staan op 'n onondersteunde een, en"
-" gee 'n kodek terug wanneer 'n bladsy bewys dit kan nie speel met die "
+"ondersteunde formaat in plaas van stil te staan op 'n onondersteunde een, en "
+"gee 'n kodek terug wanneer 'n bladsy bewys dit kan nie speel met die "
 "gefiltreerde lys nie."
 
 msgid "Language"

@@ -14,7 +14,7 @@
 #
 # The source dir is what abuild unpacks the pinned tarball into (the APKBUILD's
 # $srcdir/firefox-<pkgver>), so any of these work:
-#   ./scripts/check-prefs.sh /tmp/firefox-153.8.0
+#   ./scripts/check-prefs.sh /tmp/firefox-153.9.0
 #   abuild unpack && ./scripts/check-prefs.sh "$SRCDIR/firefox-$(pkgver)"
 #
 # Exit status: 0 when every name exists, 1 when any name is unknown, 2 on a usage
@@ -46,16 +46,14 @@ import sys
 src, pref_file, policy_file = sys.argv[1], sys.argv[2], sys.argv[3]
 
 # Kept although this major does not define them: (name, why). Anything absent and
-# unlisted here fails the run.
+# unlisted here fails the run - and so does an entry here that the vendor file no
+# longer declares, because an excuse for a pref that is not set is how a removed
+# default keeps looking deliberate after the reason for it was deleted.
 KNOWN_ABSENT = {
     # Mirrored verbatim from the distro's firefox-defaults.js so the two files
     # cannot disagree; the browser ignores an unknown default.
     "browser.tabs.firefox-view": "parity with the distro defaults file",
     "browser.tabs.vertical": "parity with the distro defaults file",
-    # Added on the fast train; setting them costs nothing and they apply the moment
-    # the base moves to a major that has them.
-    "media.videocontrols.picture-in-picture.enable-when-occluded.enabled": "newer-Firefox name, kept for forward compatibility",
-    "media.videocontrols.picture-in-picture.playback-speed.enabled": "newer-Firefox name, kept for forward compatibility",
     # Not Firefox's names at all, and that is the point of them: a pref Firefox has
     # never heard of is how a theme option and a distro switch are expressed on the
     # default branch. These are read by chrome CSS (@media -moz-pref), which matches
@@ -94,6 +92,10 @@ if duplicate:
 missing = sorted(set(wanted) - names)
 expected = [n for n in missing if n in KNOWN_ABSENT]
 unexpected = [n for n in missing if n not in KNOWN_ABSENT]
+# An excuse with nothing to excuse: on the deliberate-absence list, no longer
+# declared. Fails the run, so the list cannot accumulate the defaults some earlier
+# revision stopped shipping.
+stale = sorted(set(KNOWN_ABSENT) - set(wanted))
 
 print("check-prefs: tree %s" % src)
 print("check-prefs: %d pref names declared in %d files" % (len(names), len(corpus_files)))
@@ -102,6 +104,8 @@ for name in expected:
     print("  kept-although-absent  %-62s (%s)" % (name, KNOWN_ABSENT[name]))
 for name in unexpected:
     print("  MISSING               %s" % name)
+for name in stale:
+    print("  EXCUSE-UNUSED         %s (on the deliberate-absence list, not declared)" % name)
 
 # ------------------------------------------------------------- policies -----
 schema_path = os.path.join(
@@ -111,8 +115,15 @@ policy_missing = []
 if os.path.exists(schema_path):
     schema = json.load(open(schema_path, encoding="utf-8"))
     declared = set(schema.get("properties", {}))
-    used = [k for k in json.load(open(policy_file, encoding="utf-8"))["policies"]
-            if not k.startswith("_")]
+    # Every key of the policies object, with no exemption for a leading underscore.
+    # The engine walks JSON.parse(file).policies and reports any name the schema does
+    # not declare as "Unknown policy: <name>" on about:policies' Errors tab, an
+    # underscore-prefixed one exactly like any other - policies.json says so itself.
+    # Skipping _-prefixed keys here waved through precisely the typo the file warns
+    # about (a misspelled _DNSOverHTTPS, say) by calling it a comment. Comments live
+    # outside the policies object, where the engine never looks, which is why the
+    # file's own "_comment" key is not in this list and needs no exemption.
+    used = list(json.load(open(policy_file, encoding="utf-8"))["policies"])
     policy_missing = sorted(k for k in used if k not in declared)
     print("check-prefs: %d of %d policy names verified" % (
         len(used) - len(policy_missing), len(used)))
@@ -121,5 +132,5 @@ if os.path.exists(schema_path):
 else:
     print("check-prefs: no policies-schema.json in this tree, policies not checked")
 
-sys.exit(1 if unexpected or policy_missing else 0)
+sys.exit(1 if unexpected or policy_missing or stale else 0)
 PY

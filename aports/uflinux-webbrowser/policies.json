@@ -5,7 +5,7 @@
     "UFLinux Web Browser - enterprise policies.",
     "Installed as $_mozappdir/distribution/policies.json.",
     "Every policy name below was checked against the policy schema shipped in the",
-    "Firefox 153.8.0 ESR sources,",
+    "Firefox 153.9.0 ESR sources,",
     "browser/components/enterprisepolicies/schemas/policies-schema.json, and",
     "scripts/check-prefs.sh re-runs that check against an unpacked tree. Policies",
     "are the only way to *lock* a value here: vendor-prefs.js can only set",
@@ -19,6 +19,18 @@
     "with an underscore is no more exempt than any other unknown name. The",
     "schema's silence about additionalProperties governs the contents of a",
     "policy's own object, not which policy names exist.",
+    "",
+    "No DNSOverHTTPS policy, deliberately, even though \"no DoH\" is exactly what",
+    "we want. That policy does not merely forbid DoH: Enabled:false makes it",
+    "write network.trr.mode = 5 itself, and the Preferences policy below locks the",
+    "same pref at 0. Two policies, one pref, two values. Which one a user ends up",
+    "with is the order the engine happens to walk these keys in - the lock wins",
+    "today because Preferences is listed after DNSOverHTTPS - so the thing holding",
+    "the resolver choice together is the position of an entry in a JSON object.",
+    "The Preferences form is the one that stays: it is the only form that can",
+    "state both the value and that the user may not change it, which is what the",
+    "split-DNS and VPN requirement actually needs (see vendor-prefs.js, section 3,",
+    "for why mode 0 rather than mode 5).",
     "",
     "No ExtensionSettings stanza, deliberately.",
     "Both shipped add-ons (uBlock Origin in -ublock, the codec filter in",
@@ -35,11 +47,6 @@
 
   "policies": {
     "NetworkPrediction": false,
-
-    "DNSOverHTTPS": {
-      "Enabled": false,
-      "Locked": true
-    },
 
     "Preferences": {
       "network.trr.mode": {

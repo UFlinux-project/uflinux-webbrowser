@@ -21,7 +21,7 @@
 # MOZ_SYSTEM_LIBAOM_{CFLAGS,LIBS} (media/ffvpx/libavcodec/moz.build does
 # exactly that).
 #
-# Applies to 153.8.0esr. Upstream: the guard belongs in gkcodecs/moz.build and
+# Applies to 153.9.0esr. Upstream: the guard belongs in gkcodecs/moz.build and
 # gkcodecs.symbols; worth sending to firefox-builders.
 --- a/config/external/gkcodecs/gkcodecs.symbols
 +++ b/config/external/gkcodecs/gkcodecs.symbols

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Walloon\n"
@@ -140,9 +141,17 @@ msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 "Vérifiez le paquet de filtres de codec installé et le pilote graphique."
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "Li scan do matériel n' a nén respondou, donca l' liste di codecs ci-dzo, c' est li valeur par défaut di-stalêye."
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Nole"
+
+msgid "No site has a rule of its own yet."
+msgstr "Co nou site k' a s' prôpe règle."
 
 msgid "All"
 msgstr "Tous"
@@ -152,9 +161,9 @@ msgstr "UFLinux Filtre de codecs"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Expose uniquement les codecs vidéo que cette machine peut décoder en "
 "hardware (VAAPI / V4L2 mem2m) aux pages web, de sorte que les lecteurs "

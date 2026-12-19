@@ -1,4 +1,4 @@
-# mozconfig.in — mozconfig template for the UFLinux "Web Browser" (Firefox 153.8.0 ESR).
+# mozconfig.in — mozconfig template for the UFLinux "Web Browser" (Firefox 153.9.0 ESR).
 #
 # APKBUILD exports the host and target compiler settings, then renders this
 # template with envsubst. Empty fragments turn off optional configure flags.
@@ -32,7 +32,11 @@ ac_add_options --disable-bootstrap
 # Cargo incremental compilation caches are pure build-time bloat and defeat
 # reproducible object paths.
 ac_add_options --disable-cargo-incremental
-mk_add_options MOZ_PARALLEL_BUILD=4
+# Compile width comes from the recipe rather than from a literal here: build() in
+# the APKBUILD takes abuild's own job count and caps it by the memory this container
+# can give a ThinLTO link, then exports it. A `4' in this file used to hold a 32-core
+# PGO builder to four threads and left a two-core runner with no say of its own.
+mk_add_options MOZ_PARALLEL_BUILD=${MOZ_PARALLEL_BUILD}
 
 # Full flag sets come from the APKBUILD so abuild's hardening defaults, the
 # ThinLTO job cap, the rpath and the BOLT link flags stay in one place.
@@ -95,7 +99,7 @@ ac_add_options --enable-necko-wifi
 
 # System libraries — the complete set Firefox can link dynamically
 # ===========================================================================
-# Every --with-system-* option Firefox 153.8.0 ESR actually defines. Anything not on
+# Every --with-system-* option Firefox 153.9.0 ESR actually defines. Anything not on
 # this list is vendored in-tree and CANNOT be switched to a shared library:
 # there is no --with-system-{bz2,zstd,harfbuzz,freetype,graphite,dav1d,sqlite,
 # opus,vorbis,ogg} in the Firefox build system at all (verified against
@@ -217,8 +221,15 @@ $MOZ_CROSS_FLAGS
 # WASM sandboxing sysroot (wasi-sdk).
 ac_add_options --with-wasi-sysroot=/usr/share/wasi-sysroot
 
-# Mozilla location services key (see MOZ_KEYFILE in the header).
-ac_add_options --with-mozilla-api-keyfile=$MOZ_KEYFILE
+# No --with-mozilla-api-keyfile. The one file that could be passed here held a
+# placeholder, not a key, and a placeholder is worse than nothing: the build then
+# reports the network geolocation provider as configured, and every lookup goes
+# out anonymous — the location service answers an unknown client as it answers a
+# rate-limited one, so the failure surfaces as geolocation that is quietly wrong
+# rather than as a feature that is absent. With no key compiled in, the provider
+# has no credentials to use and the feature is off where it should be off.
+# --enable-necko-wifi above stays: it is the wifi scanner plumbing, and it costs
+# nothing while no provider is willing to send the scan anywhere.
 
 # Separate objdir per config guess so a cross/native mix-up cannot reuse
 # stale objects. Expanded by mozconfig.py / base.py, not by envsubst.

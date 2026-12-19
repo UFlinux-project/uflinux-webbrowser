@@ -5,13 +5,29 @@ permissions:
 jobs:
   catalogs:
     runs-on: ubuntu-latest
-    container: fedora:latest
+    # Pinned, not `latest`: a gettext or glibc change in a new Fedora release would
+    # otherwise change what `msgfmt --check` accepts and break an otherwise green tree.
+    # Bump together with the other repos' localization workflows.
+    container: fedora:45
     steps:
       # diffutils: the container ships git without `diff`. The checkout belongs to
       # the runner's uid, which differs from the container user's, so git only
       # trusts the workspace once it is named.
       - run: dnf -qy install git make gettext python3 diffutils
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # gettext 0.24 is where xgettext learned Rust, and 0.26 is what flags a braced msgid
+      # `rust-format` and then insists every placeholder survive translation. An older msgfmt
+      # calls a catalogue like this one valid and lets a translation drop a placeholder that
+      # the running program then prints at the user, so the version is a gate, not a note.
+      - name: Require a gettext that can check these catalogs
+        run: |
+          set -eu
+          version=$(msgfmt --version | head -1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
+          echo "gettext $version"
+          if [ "$(printf '%s\n0.24\n' "$version" | sort -V | head -1)" != "0.24" ]; then
+            echo "gettext $version cannot extract Rust strings or check rust-format placeholders"
+            exit 1
+          fi
       - name: Extract and validate translations
         working-directory: extensions/codec-filter/po
         run: |
@@ -19,4 +35,15 @@ jobs:
           make pot
           make check
           make install DESTDIR="$RUNNER_TEMP/stage"
-          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot'
+          # What ships is the compiled catalog, not the source: msgfmt --check is happy
+          # with a catalog whose every message is untranslated, and a catalog like that
+          # installs as a .mo that answers with the English fallback, which looks like a
+          # language that works and is one that does not.
+          while read -r locale; do
+            case "$locale" in \#*|"") continue;; esac
+            test -s "$RUNNER_TEMP/stage/usr/share/locale/$locale/LC_MESSAGES/uflinux-codec-filter.mo"
+          done < GNOME-LINGUAS
+          # Both, not just the template: a step that rewrites a catalog (an added
+          # `make update`, a re-wrapped msgstr) is a change to a shipped file, and the
+          # template alone would go quiet about it.
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot' '*.po'

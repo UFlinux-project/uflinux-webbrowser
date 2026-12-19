@@ -1,4 +1,4 @@
-# UFLinux: remove Picture-in-Picture UI (video toggle, urlbar button, keyboard)
+# UFLinux: take Picture-in-Picture out of the build
 # Why: the PiP system add-on is built unconditionally and its entry points are
 #      build-graph and markup, not prefs - media.videocontrols.picture-in-
 #      picture.video-toggle.enabled only hides the hover toggle but leaves the
@@ -8,15 +8,27 @@
 # Upstreamable: no - product decision; upstream ships PiP in every build.
 #
 # Notes:
-#  * browser/themes/shared/screenshots.inc.xhtml (suggested in the plan) no
-#    longer exists in 153; the urlbar button lives in
-#    browser/base/content/navigator-toolbox.inc.xhtml instead.
-#  * The pictureInPictureToggle/pictureInPictureOverlay markup in
-#    videocontrols.js is kept: the widget JS dereferences those elements
-#    unconditionally and would throw if they were removed. Forcing the desktop
-#    pipToggleEnabled getter to false means the toggle is never created.
-#  * navigator-toolbox.js still references #picture-in-picture-button; with the
-#    hbox gone those lookups are harmless no-ops.
+#  * One hunk, and it is the one no preference can express. The two UI hunks this
+#    patch used to carry are gone as redundant, not as wrong:
+#      - browser/base/content/navigator-toolbox.inc.xhtml: the
+#        #picture-in-picture-button hbox is markup the pictureinpicture add-on
+#        un-hides, and the add-on is no longer built, so the hbox stays hidden
+#        forever. Deleting it changed the source, not the browser.
+#      - toolkit/content/widgets/videocontrols.js: the patch forced the
+#        pipToggleEnabled getter to false. The upstream getter ANDs
+#        video-toggle.enabled with picture-in-picture.enabled, and both are false
+#        by default here (vendor-prefs.js section 2) with the feature itself
+#        locked off by the PictureInPicture policy in policies.json, so the getter
+#        already answers false. The override only mattered for a pref someone
+#        could flip by hand, and the widget it protects is in an add-on that is
+#        not built either.
+#    Both files move on every ESR point release, so dropping them is also what
+#    keeps this patch applicable across a bump.
+#  * What still holds the feature down, in this order: this hunk (no component to
+#    load), the PictureInPicture policy (locks the master switch), vendor-prefs.js
+#    section 2 (the default for an untouched profile).
+#  * browser/themes/shared/screenshots.inc.xhtml (suggested in the plan) no longer
+#    exists in 153; that is why the urlbar markup is in navigator-toolbox.inc.xhtml.
 # (Lines before the first "--- " are ignored by patch.)
 
 --- a/browser/extensions/moz.build
@@ -29,36 +41,3 @@
      "search-detection",
      "newtab",
  ]
---- a/browser/base/content/navigator-toolbox.inc.xhtml
-+++ b/browser/base/content/navigator-toolbox.inc.xhtml
-@@ -370,13 +370,6 @@
-               <image id="reader-mode-button-icon"
-                       class="urlbar-icon"/>
-             </hbox>
--            <hbox id="picture-in-picture-button"
--                  class="urlbar-page-action"
--                  role="button"
--                  hidden="true">
--              <image id="picture-in-picture-button-icon"
--                      class="urlbar-icon"/>
--            </hbox>
-             <hbox id="taskbar-tabs-button"
-                   class="urlbar-page-action"
-                   role="button"
---- a/toolkit/content/widgets/videocontrols.js
-+++ b/toolkit/content/widgets/videocontrols.js
-@@ -2500,11 +2500,9 @@
-       },
- 
-       get pipToggleEnabled() {
--        return (
--          this.prefs[
--            "media.videocontrols.picture-in-picture.video-toggle.enabled"
--          ] && this.prefs["media.videocontrols.picture-in-picture.enabled"]
--        );
-+        // UFLinux: PiP is removed from this build (0130-uflinux-pip-off.patch);
-+        // keep the getter so the widget code that reads it still works.
-+        return false;
-       },
- 
-       get positionDurationBox() {

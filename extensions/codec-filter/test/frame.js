@@ -25,11 +25,15 @@ const runtime = {
   connect: () => ({onMessage: {addListener(fn) { push = fn; }}}),
   onMessage: {addListener() {}}
 };
+/* One sandbox for all of them, and constants.js first, as the manifest lists it: the
+ * bootstrap and the relay read the contract it defines, and a fresh sandbox per
+ * vm.runInNewContext call would give each script its own copy of "the world" instead of
+ * the one world they share through `window` and the contract. */
+const sandbox = { window, Event, CustomEvent: Event, browser: { runtime } };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../constants.js"), "utf8"), sandbox);
 for (const name of ["bootstrap", "mediacapabilities", "fallback-relay"]) {
-  const script = path.join(__dirname, "../content", name + ".js");
-  vm.runInNewContext(fs.readFileSync(script, "utf8"), {
-    window, Event, CustomEvent:Event, browser:{runtime}
-  });
+  vm.runInNewContext(
+    fs.readFileSync(path.join(__dirname, "../content", name + ".js"), "utf8"), sandbox);
 }
 const allowed = codec => window.MediaSource.isTypeSupported('video/mp4; codecs="' + codec + '"');
 assert.equal(cached, null, "remove legacy multi-site state");

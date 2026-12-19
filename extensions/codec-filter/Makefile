@@ -50,7 +50,7 @@ PROBE_DIR := host
 # Everything that belongs inside the xpi. host/ (the C probe and the native
 # manifest template), test/ (the node harness) and this Makefile are packaging
 # inputs, not content.
-XPI_FILES := manifest.json codecs.json README.md strings.js background.js \
+XPI_FILES := manifest.json codecs.json README.md strings.js constants.js background.js \
              content/bootstrap.js content/mediacapabilities.js content/sdp.js \
              content/playback.js content/fallback-relay.js \
              options/options.html options/options.js options/check.mp4 options/check.webm
@@ -112,19 +112,50 @@ check-xpi: xpi
 	min_=m['browser_specific_settings']['gecko']['strict_min_version']; \
 	assert int(min_.split('.')[0])>=128, 'strict_min_version %s is below 128, which world:MAIN requires' % min_; \
 	print('ok: permissions and strict_min_version consistent with world:MAIN')"
-	# The content script's shipped default must be the catalogue's defaults, or a
-	# document that loads before the probe answers filters with a list nobody
-	# chose. Checked against the bytes inside the archive, not the working tree.
+	# The values more than one realm needs are written once, in constants.js, which the
+	# manifest lists before every script that reads it: the three realms cannot import
+	# each other (the content scripts are classic scripts in the page's own realm, where
+	# a module is a global the page can rewrite and `import()` resolves too late for a
+	# document filtered at document_start), so sharing is one script evaluated first.
+	# What that buys is only real if the build checks the three ways it can rot: the
+	# file loaded after the script that reads it, its default list not being the one
+	# codecs.json decides, and a consumer keeping its own copy of a value anyway - a key
+	# written under one name and read under another is a fallback nobody sees, and a list
+	# kept twice is a document filtered on a list nobody chose.
 	@$(PYTHON) -c "import json,re,zipfile; \
 	z=zipfile.ZipFile('$(OUT)'); \
+	m=json.loads(z.read('manifest.json')); \
+	bg=m['background']['scripts']; \
+	assert 'constants.js' in bg and bg.index('constants.js') < bg.index('background.js'), \
+	  'the worker must load constants.js before background.js, which reads it at load: %s' % bg; \
+	assert all(cs['js'] and cs['js'][0]=='constants.js' for cs in m['content_scripts']), \
+	  'constants.js has to be the first script of every content-script world, got %s' % \
+	  [cs['js'] for cs in m['content_scripts']]; \
+	src=z.read('constants.js').decode('utf-8'); \
 	cat=json.loads(z.read('codecs.json')); \
 	want=sorted(f['family'] for f in cat['families'] if f.get('default_allowed') or f.get('allow_without_hardware')); \
-	src=z.read('content/bootstrap.js').decode('utf-8'); \
-	m=re.search(r'DEFAULT_ALLOW_LIST = \[([^]]*)\]', src); \
-	assert m, 'DEFAULT_ALLOW_LIST not found in the shipped content/bootstrap.js'; \
-	got=sorted(re.findall(r'\"([a-z0-9.]+)\"', m.group(1))); \
-	assert got==want, 'shipped default allow-list %s != codecs.json defaults %s' % (got, want); \
-	print('ok: default allow-list matches codecs.json: %s' % ' '.join(want))"
+	lst=re.search(r'defaultAllowList: Object\.freeze\(\[([^]]*)\]\)', src); \
+	assert lst, 'constants.js: defaultAllowList not found'; \
+	got=sorted(re.findall(r'\"([a-z0-9.]+)\"', lst.group(1))); \
+	assert got==want, 'contract default allow-list %s != codecs.json defaults %s' % (got, want); \
+	ttl=re.search(r'relaxTtlSeconds: ([0-9*()\s]+)\n', src); \
+	assert ttl and eval(ttl.group(1))==14*86400, \
+	  'relaxTtlSeconds is what the options page promises in prose (\"for 14 days\"), so it has to stay two weeks, got %s' % \
+	  (ttl and ttl.group(1).strip()); \
+	reads={'content/bootstrap.js': ['CONTRACT.storageKey', 'CONTRACT.defaultAllowList'], \
+	       'content/playback.js': ['CONTRACT.storageKey', 'CONTRACT.relaxTtlSeconds'], \
+	       'content/fallback-relay.js': ['CONTRACT.channel', 'CONTRACT.storageKey'], \
+	       'background.js': ['CONTRACT.relaxTtlSeconds', 'CONTRACT.defaultAllowList']}; \
+	silent=[f+':'+v for f, vs in sorted(reads.items()) for v in vs \
+	        if v not in z.read(f).decode('utf-8')]; \
+	assert not silent, 'these scripts must read the contract instead of keeping a copy: %s' % silent; \
+	names=[n for n in z.namelist() if n.endswith('.js')]; \
+	copies=[(n, v) for n in names for v in ('uflinux.codecfilter.allow', '__uflinuxCodecFilter') \
+	        if '\"' + v + '\"' in z.read(n).decode('utf-8')]; \
+	assert set(n for n, v in copies)=={'constants.js'} and \
+	  set(v for n, v in copies)=={'uflinux.codecfilter.allow', '__uflinuxCodecFilter'}, \
+	  'a shared value is spelled out somewhere other than constants.js: %s' % sorted(copies); \
+	print('ok: constants.js loads first everywhere, matches codecs.json (%s), and is the only copy of the shared values' % ' '.join(want))"
 	# The native host registration, which fails silently in the worst way. Firefox
 	# looks the host up as "<name>.json" under native-messaging-hosts/ and validates
 	# that name before it spawns anything - word characters only, with dots allowed
@@ -149,26 +180,22 @@ check-xpi: xpi
 	assert data['type']=='stdio', 'native manifest type %r is not stdio' % data['type']; \
 	assert '$(EXT_ID)' in data.get('allowed_extensions',[]), 'native manifest does not allow $(EXT_ID)'; \
 	print('ok: native host %s is named the same everywhere and Firefox would load it' % host)"
-	# Two more mistakes that are invisible at runtime: a content script the manifest
-	# names but the archive does not carry (the add-on installs, looks enabled, and
-	# that piece never runs), and the localStorage key drifting apart between the
-	# bootstrap that reads it and the playback monitor that writes a fallback into
-	# it, which would leave a fallback writing a key nobody on the other end looks
-	# at. Both worlds have to be present too: the monitor cannot reach browser.* and
-	# the relay cannot see the page's answers, so either one alone filters nothing.
-	@$(PYTHON) -c "import json,re,zipfile; \
+	# Two mistakes that are invisible at runtime: a content script the manifest names but
+	# the archive does not carry (the add-on installs, looks enabled, and that piece never
+	# runs), and a world missing entirely - the monitor cannot reach browser.* and the
+	# relay cannot see the page's answers, so either one alone filters nothing. The
+	# localStorage key is not checked here any more because it cannot drift: the check
+	# above is what guarantees there is one copy of it to drift from.
+	@$(PYTHON) -c "import json,zipfile; \
 	z=zipfile.ZipFile('$(OUT)'); \
 	names=set(z.namelist()); \
 	m=json.loads(z.read('manifest.json')); \
 	scripts=[js for cs in m['content_scripts'] for js in cs['js']]; \
 	missing=[s for s in scripts if s not in names]; \
 	assert not missing, 'manifest content scripts missing from the archive: %s' % missing; \
-	found=[re.search(r'STORAGE_KEY = \"([^\"]+)\"', z.read(f).decode('utf-8')) for f in ('content/bootstrap.js','content/playback.js')]; \
-	assert all(found), 'STORAGE_KEY constant not found in both content/bootstrap.js and content/playback.js'; \
-	assert len(set(g.group(1) for g in found))==1, 'the bootstrap and the playback monitor disagree about the localStorage key'; \
 	worlds=set(cs.get('world','ISOLATED') for cs in m['content_scripts']); \
 	assert worlds==set(['MAIN','ISOLATED']), 'the fallback needs a MAIN-world monitor and an ISOLATED-world uplink, got %s' % sorted(worlds); \
-	print('ok: %d content scripts ship across %s, and the localStorage key agrees' % (len(scripts), '/'.join(sorted(worlds))))"
+	print('ok: %d content scripts ship across %s' % (len(scripts), '/'.join(sorted(worlds))))"
 
 # ----------------------------------------------------------- behaviour ------
 # What background.js does on a session start, against stubbed WebExtension APIs:

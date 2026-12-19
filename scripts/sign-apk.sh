@@ -103,10 +103,13 @@ detach_sign() {
 
 detach_verify() {
 	file=$1
-	[ -f "$file" ] && [ -f "$file.sig" ] || {
+	# An if, not `A && B || { ... }': with the && chain, a missing $file.sig runs
+	# the error branch for the right reason, but so would a $file whose own test
+	# failed for any other reason, and `A && B || C' reads as if C were only about B.
+	if [ ! -f "$file" ] || [ ! -f "$file.sig" ]; then
 		echo "sign-apk: need $file and $file.sig" >&2
 		return 1
-	}
+	fi
 	require_pubkey
 	openssl dgst -sha384 -verify "$pubkey" -signature "$file.sig" "$file"
 }

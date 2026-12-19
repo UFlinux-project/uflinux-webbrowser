@@ -3,8 +3,7 @@
   "aports": {
     "$comment": "Alpine aports commit our APKBUILD and musl patch series are forked from. UFLinux pins Alpine 3.25.0.",
     "alpine_release": "3.25.0",
-    "commit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
-    "browser_pkgver": "153.8.0"
+    "commit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892"
   },
   "rootfs": {
     "$comment": "Alpine's minirootfs for the locked release, per architecture. The image the build runs in is normally the official alpine:<release> tag; when Docker Hub has not published it yet, ci/container.sh imports this tarball instead, so the build base is pinned by hash rather than by a registry tag's release schedule. Same tarballs the distro repository builds its root filesystems from.",

@@ -40,7 +40,16 @@ function render() {
     " · " + new Date(s.probedAt * 1000).toLocaleString() : "");
   byId("devices").textContent = s.devices.map(d =>
     [d.kind.toUpperCase(), d.driver, d.pci || d.node].join(" · ")).join(" / ");
-  if (s.error && s.source !== "skipped") byId("status").textContent = tr("failed") + " " + s.error;
+  if (s.error && s.source !== "skipped") {
+    /* The host's own words are a protocol string, not a message: a vaInitialize
+     * status, or "probe failed", or the name of a node that would not open. Shown
+     * verbatim it is untranslated by construction and reads as gibberish to anyone
+     * who has not read the C, so it goes to the console for the person who has, and
+     * it is already in the copied report; the page says the one thing that is true
+     * whatever the host happened to say. */
+    console.warn("codec-filter: host reported:", s.error);
+    byId("status").textContent = tr("probeError");
+  }
   byId("mode").value = s.mode;
   byId("site-mode").value = s.siteMode || "inherit";
   byId("current").hidden = !origin;
@@ -74,7 +83,11 @@ function render() {
     row(byId("exceptions"), site, ["inherit", ...modes], s.sites[site] || "inherit",
       mode => siteMode(site, mode), s.relax[site]?.families.join(", "));
   }
-  if (!sites.size) byId("exceptions").textContent = tr("noneAllowed");
+  /* Its own message, not the one that means "no codec is allowed": this is the list
+   * of sites that have a rule of their own, and an empty one of those is the normal,
+   * healthy state. Reusing the other label here told the user that nothing may play,
+   * under a heading about site rules, on a browser filtering nothing per site. */
+  if (!sites.size) byId("exceptions").textContent = tr("noSites");
   byId("limits").textContent = s.devices.flatMap(d => (d.profiles || []).map(p => {
     const depths = [8, 10, 12].filter(n => p.depths & (1 << n)).join("/");
     return [d.driver, p.family, p.id === undefined ? "" : "P" + p.id, depths ? depths + " bit" : "",

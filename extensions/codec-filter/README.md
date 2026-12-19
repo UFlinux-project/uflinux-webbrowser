@@ -25,7 +25,11 @@ Open **Tools → Video diagnostics** or use the extension popup. The popup shows
 the current HTTP(S) site's allowed codecs, filter mode and a snapshot of the
 playing video's frame counters in the main document. The full page lists
 driver limits, saved site rules and exceptions. **Copy report** excludes URLs,
-site exceptions and the cache key. The UI supports English, Czech and German.
+site exceptions and the cache key. Every string here is translated from the
+catalogs in `po/` (see `po/README.md` for the pipeline and `locales.json` for
+the list the language menu offers); English is the fallback for any string a
+catalog is missing, and Czech is the one catalog `make check` requires to be
+complete.
 
 **Test playback** plays a one-second local H.264 clip on machines advertising
 H.264, or VP8 otherwise. The result shows dropped frames and the browser's
@@ -50,13 +54,22 @@ device nodes, kernel, driver libraries and probe executable. A match avoids
 initializing the drivers again. A mismatch runs a full scan and invalidates
 the old result even if the new scan fails. **Detect again** forces a full scan.
 
-Every HTTP(S) frame has its own isolated relay. The background script uses the
+The patch layer runs in the top document, not in every frame. A frame the user
+cannot see has no badge to explain a denial and no popup to relax it, and four
+patched scripts in every ad iframe of a news page is four patched scripts nobody
+can account for. An embedded player that is told about everything Firefox
+supports behaves the way it did before this add-on existed: a software decode,
+not a broken page.
+
+The isolated relay does run in every HTTP(S) frame. The background script uses the
 browser-supplied frame URL to select the site's mode and unexpired fallback.
 It sends only changed settings through the frame's port. The relay updates
-`uflinux.codecfilter.allow` in that origin's storage for the next navigation
-and dispatches a live update for the current document. This works even when
-storage writes fail. A first visit can use bundled defaults until the reply
-arrives. Players that already selected a stream may need to ask again.
+`uflinux.codecfilter.allow` in that origin's storage for the next navigation -
+which is what makes the first top-level visit to an origin previously only seen
+inside an iframe start filtered rather than on bundled defaults - and dispatches
+a live update for the current document. This works even when storage writes fail.
+A first visit can use bundled defaults until the reply arrives. Players that
+already selected a stream may need to ask again.
 
 The full site map stays in extension storage. The bootstrap removes old
 multi-site payloads when an origin is revisited. A site can inspect its own
@@ -302,11 +315,13 @@ to name `//usr/lib/…` for a while.)
 make xpi                     # -> ./codec-filter@uflinux.xpi
 make xpi OUT=$pkgdir/…/codec-filter@uflinux.xpi SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH
 make check-xpi               # build + verify zip, MV2 manifest, id, member list,
-                             # native messaging permission vs world:MAIN, the shipped
-                             # default allow-list vs codecs.json, every content
-                             # script the manifest names being in the archive and in
-                             # both worlds, and the native host name against what
-                             # Firefox accepts and what the template and the package say
+                             # native messaging permission vs world:MAIN, the shared
+                             # contract in constants.js (loaded first everywhere, its
+                             # allow-list equal to what codecs.json decides, named by
+                             # nowhere but that file), every content script the
+                             # manifest names being in the archive and in both worlds,
+                             # and the native host name against what Firefox accepts
+                             # and what the template and the package say
 make check-startup           # background.js in a stubbed browser: one probe per
                              # start, one catalogue read, and what a page is told
                              # before the probe answers (needs node)
@@ -429,6 +444,26 @@ Three artefacts have to agree on it: `HOST` in `background.js`, the template's
 template rather than repeating it, refuses to build if it is not in the accepted
 form, and `make check-xpi` compares the shipped `background.js` against the
 template — so the name can only drift by changing one of them and never building.
+
+### One copy of each shared value
+
+The storage key, the message channel, the default allow-list and the relaxation
+lifetime are each needed by more than one realm, and the three realms here cannot
+import each other: the content scripts are classic scripts in the page's own realm,
+where an ES module is a global the page can see and rewrite and `import()` resolves
+too late for a document that is filtered at `document_start`, and the worker shares
+nothing with either world except messages. So the shared values are one script,
+`constants.js`, which the manifest lists before every script that reads it, and which
+freezes its object because page code runs in the same realm as the copy the `MAIN`
+world reads.
+
+That is only as good as the build's willingness to check it, so `make check-xpi`
+asserts the three ways this can rot: the file loading after a consumer rather than
+before it, its `defaultAllowList` not being the list `codecs.json` decides, and a
+consumer spelling one of the values out a second time anyway. The last of those is
+the failure the mechanism exists to prevent — a fallback written under one key and
+read under another is a fallback nobody sees, and a list kept twice is a document
+filtered on a list nobody chose.
 
 ## Manual smoke test
 

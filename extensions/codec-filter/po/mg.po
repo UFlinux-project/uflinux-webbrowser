@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Malagasy\n"
@@ -139,9 +140,17 @@ msgstr ""
 msgid "Check the installed codec filter package and graphics driver."
 msgstr "Jereo ny fonosana sivana codec napetraka sy ny mpamily grafika."
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "Tsy namaly ny famakiana ny hardware, ka ny lisitra codec eo ambany dia ny sanda mahazatra voafaritra ao anaty."
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "Tsy misy"
+
+msgid "No site has a rule of its own yet."
+msgstr "Mbola tsy misy tranokala manana fitsipika manokatra."
 
 msgid "All"
 msgstr "Rehetra"
@@ -151,9 +160,9 @@ msgstr "UFLinux Sivana Codec"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 "Mampiseho ho an'ny pejy web ny codec video ihany azon'ity milina ity "
 "dikan'ny kaody amin'ny fitaovana (VAAPI / V4L2 mem2m), ka miverina amin'ny "

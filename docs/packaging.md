@@ -5,7 +5,7 @@ generic "Web Browser": no vendor branding anywhere the user can see it.
 
 ## Why ESR
 
-The base is the Extended Support Release, currently 153.8.0, and not the newest
+The base is the Extended Support Release, currently 153.9.0, and not the newest
 release. This was decided by being wrong first: 161.0 was built and shipped, and
 the desktop it produced looked broken in four unrelated ways, three of which were
 the *version*, not the packaging.
@@ -22,16 +22,17 @@ of those files from a race into a statement that stays true.
 
 Two costs, both accepted:
 
-* **The version goes down.** 153.8.0 sorts below the 161.0 released from this
+* **The version goes down.** 153.9.0 sorts below the 161.0 released from this
   repository, so an installed 161.0 sees the ESR as a downgrade and `apk add`
   wants `--allow-downgrades` (or a remove and re-add). A monotonic version and an
   ESR base cannot both be kept without inventing a version scheme the index would
   not sort sanely, and the browser being correct matters more than the version
   going up.
-* **Security fixes arrive as point releases.** 153.8.0 → 153.9.0 rather than the
-  newest major. `refresh-sources.yml` watches `FIREFOX_ESR` (not
-  `LATEST_FIREFOX_VERSION`) and opens the bump; the same ESR base means the patch
-  series and the prefs almost always still apply, which is the point.
+* **Security fixes arrive as point releases.** A new point release of the same
+  ESR line, rather than the newest major. `refresh-sources.yml` watches
+  `FIREFOX_ESR` (not `LATEST_FIREFOX_VERSION`) and opens the bump; the same ESR
+  base means the patch series and the prefs almost always still apply, which is
+  the point.
 
 The theme is pinned to an upstream *commit* chosen to match the ESR major, not to
 a tag: see the `$comment` on that entry in `config/sources.lock.json`.
@@ -91,7 +92,7 @@ the workflow and local entry points.
 
 ## Dynamic linking
 
-`mozconfig.in` turns on every `--with-system-*` Firefox 153.8.0 ESR actually defines:
+`mozconfig.in` turns on every `--with-system-*` Firefox 153.9.0 ESR actually defines:
 `av1 gbm jpeg libdrm libevent libvpx pipewire pixman png webp ffi icu nspr nss
 zlib`. Anything else on such a list is a lie -- there is no
 `--with-system-{opus,bz2,zstd,harfbuzz,freetype,graphite,dav1d,sqlite,vorbis,ogg}`

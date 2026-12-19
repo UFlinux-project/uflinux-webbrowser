@@ -45,7 +45,7 @@ runs:
         free -m
     - name: Restore builder image
       id: image-cache
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .image-cache/image.tar
         key: builder-${{ inputs.arch }}-${{ inputs.phase == 'bolt-tools' && 'bolt' || 'build' }}-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
@@ -64,7 +64,7 @@ runs:
         ci/ci-image.sh "$ARCH"
     - name: Cache builder image
       if: steps.image-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .image-cache/image.tar
         key: builder-${{ inputs.arch }}-${{ inputs.phase == 'bolt-tools' && 'bolt' || 'build' }}-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
@@ -73,7 +73,7 @@ runs:
       run: rm -f .image-cache/image.tar
     - name: Restore pinned source cache
       if: inputs.phase == 'compile' || inputs.phase == 'bolt-tools'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: distfiles
         key: distfiles-${{ hashFiles('config/sources.lock.json') }}

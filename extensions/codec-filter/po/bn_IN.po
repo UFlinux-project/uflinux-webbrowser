@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Bengali (India)\n"
@@ -137,8 +138,16 @@ msgstr ""
 msgid "Check the installed codec filter package and graphics driver."
 msgstr ""
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "হার্ডওয়্যার স্ক্যান সাড়া দেয়নি, তাই নিচের কোডেক তালিকাটি অন্তর্ভুক্ত ডিফল্ট তালিকা।"
+
 msgid "None"
 msgstr ""
+
+msgid "No site has a rule of its own yet."
+msgstr "এখনও কোনো সাইটের নিজস্ব নিয়ম নেই।"
 
 msgid "All"
 msgstr ""
@@ -148,9 +157,9 @@ msgstr ""
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
 
 msgid "Language"

@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: uflinux-codec-filter\n"
+"Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: UFLinux contributors\n"
 "Language-Team: Khmer\n"
@@ -134,15 +135,22 @@ msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
 msgstr ""
-"ដែនកំណត់ឌ្រាយវ័រមិនបញ្ជាក់ពីការឌីកូដសកម្មទេ។ សូមពិនិត្យផ្នែកមេឌៀ "
-"និងក្រាហ្វិកនៃ about:support។"
+"ដែនកំណត់ឌ្រាយវ័រមិនបញ្ជាក់ពីការឌីកូដសកម្មទេ។ សូមពិនិត្យផ្នែកមេឌៀ និងក្រាហ្វិកនៃ about:support។"
 
 msgid "Check the installed codec filter package and graphics driver."
 msgstr "សូមពិនិត្យកញ្ចប"
 
+msgid ""
+"The hardware scan did not answer, so the codec list below is the built-in "
+"default."
+msgstr "ការស្កេនផ្នែករឹងមិនបានឆ្លើយ ដូច្នេះបញ្ជីកូដេកខាងក្រោមគឺជាតម្លៃលំនាំដើមដែលមានស្រាប់។"
+
 # Matched against installed GNOME translation catalogs.
 msgid "None"
 msgstr "គ្មាន"
+
+msgid "No site has a rule of its own yet."
+msgstr "មិនទាន់មានគេហទំព័រណាមួយមានច្បាប់របស់វាឡើយ។"
 
 # Matched against installed GNOME translation catalogs.
 msgid "All"
@@ -153,14 +161,13 @@ msgstr "តម្រង Codec UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
-"V4L2 mem2m) to web pages, so players fall back to a supported format instead"
-" of stalling on an unsupported one, and gives a codec back when a page "
-"proves it cannot play with the filtered list."
+"V4L2 mem2m) to web pages, so players fall back to a supported format instead "
+"of stalling on an unsupported one, and gives a codec back when a page proves "
+"it cannot play with the filtered list."
 msgstr ""
-"បង្ហាញតែកូដិកវីដេអូដែលម៉ាស៊ីននេះអាចឌីកូដដោយផ្នែករឹង (VAAPI / V4L2 mem2m) "
-"ទៅកាន់ទំព័រវេប ដូច្នេះកម្មវិធីចាក់នឹងប្តូរទៅប្រើទម្រង់ដែលគាំទ្រ "
-"ជំនួសឱ្យការជាប់គាំងលើទម្រង់ដែលមិនគាំទ្រ ហើយបញ្ជូនកូដិកត្រឡប់វិញ "
-"នៅពេលទំព័របង្ហាញថាវាមិនអាចចាក់ដោយប្រើបញ្ជីដែលបានត្រងនោះបាន។"
+"បង្ហាញតែកូដិកវីដេអូដែលម៉ាស៊ីននេះអាចឌីកូដដោយផ្នែករឹង (VAAPI / V4L2 mem2m) ទៅកាន់ទំព័រវេប "
+"ដូច្នេះកម្មវិធីចាក់នឹងប្តូរទៅប្រើទម្រង់ដែលគាំទ្រ ជំនួសឱ្យការជាប់គាំងលើទម្រង់ដែលមិនគាំទ្រ "
+"ហើយបញ្ជូនកូដិកត្រឡប់វិញ នៅពេលទំព័របង្ហាញថាវាមិនអាចចាក់ដោយប្រើបញ្ជីដែលបានត្រងនោះបាន។"
 
 msgid "Language"
 msgstr "ភាសា"
