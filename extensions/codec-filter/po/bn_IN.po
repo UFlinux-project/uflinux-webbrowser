@@ -13,62 +13,62 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "ভিডিও অ্যাক্সিলারেশন"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "ভিডিও ডায়াগনস্টিক্স"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "হার্ডওয়্যার শনাক্ত হয়েছে"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "সংরক্ষিত হার্ডওয়্যার ফলাফল"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "ফিল্টারিং নিষ্ক্রিয়"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "ডিফল্ট ব্যবহার হচ্ছে"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "শনাক্তকরণের জন্য অপেক্ষা করা হচ্ছে…"
 
 msgid "Strict"
-msgstr ""
+msgstr "কঠোর"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "অ্যাডাপটিভ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "বন্ধ"
 
 msgid "Use default"
-msgstr ""
+msgstr "ডিফল্ট ব্যবহার করুন"
 
 msgid "This site"
-msgstr ""
+msgstr "এই সাইট"
 
 msgid "Default filter"
-msgstr ""
+msgstr "ডিফল্ট ফিল্টার"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "অনুমোদিত কোডেক"
 
 msgid "Playback"
-msgstr ""
+msgstr "প্লেব্যাক"
 
 msgid "No playing video"
-msgstr ""
+msgstr "কোনো ভিডিও চলছে না"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "ফ্রেম ড্রপ হয়েছে"
 
 msgid "Detect again"
-msgstr ""
+msgstr "আবার শনাক্ত করুন"
 
 msgid "Copy report"
-msgstr ""
+msgstr "রিপোর্ট কপি করুন"
 
 msgid "Copied without site names"
 msgstr "সাইটের নাম ছাড়া কপি করা হয়েছে"
@@ -90,53 +90,53 @@ msgid "Unknown"
 msgstr "অজানা"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "হার্ডওয়্যার সাপোর্ট নেই"
 
 msgid "Auto"
-msgstr ""
+msgstr "অটো"
 
 msgid "Always allow"
-msgstr ""
+msgstr "সর্বদা অনুমতি দিন"
 
 msgid "Never allow"
-msgstr ""
+msgstr "কখনো অনুমতি দেবেন না"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "ওভাররাইস রিসেট করুন"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "ফলব্যাক মুছুন"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "সাইট সেটিংস এবং ফলব্যাক"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "ড্রাইভার সীমাবদ্ধতা"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
-msgstr ""
+msgstr "অ্যাডাপটিভ মোড একটি সাইটের জন্য 14 দিনের জন্য প্লেযোগ্য কোডেক পুনরুদ্ধার করতে পারে। কঠোর মোড এই পুনরায় চেষ্টাগুলো নিষ্ক্রিয় করে দেয়। বন্ধ সব নিয়ম এড়িয়ে যায়।"
 
 msgid "Test playback"
-msgstr ""
+msgstr "প্লেব্যাক পরীক্ষা"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "ব্রাউজার দক্ষ ডিকোডিং পূর্বাভাস দেয়"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "দক্ষ ডিকোডিং নিশ্চিত হয়নি"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "প্লেব্যাক ব্যর্থ হয়েছে"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
-msgstr ""
+msgstr "ড্রাইভার সীমাবদ্ধতা সক্রিয় ডিকোডিং নিশ্চিত করে না। about:support-এর মিডিয়া এবং গ্রাফিক্স বিভাগগুলো পরীক্ষা করুন।"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "ইনস্টল করা কোডেক ফিল্টার প্যাকেজ এবং গ্রাফিক্স ড্রাইভার পরীক্ষা করুন।"
 
 msgid ""
 "The hardware scan did not answer, so the codec list below is the built-in "
@@ -144,26 +144,26 @@ msgid ""
 msgstr "হার্ডওয়্যার স্ক্যান সাড়া দেয়নি, তাই নিচের কোডেক তালিকাটি অন্তর্ভুক্ত ডিফল্ট তালিকা।"
 
 msgid "None"
-msgstr ""
+msgstr "কোনোটিই নয়"
 
 msgid "No site has a rule of its own yet."
 msgstr "এখনও কোনো সাইটের নিজস্ব নিয়ম নেই।"
 
 msgid "All"
-msgstr ""
+msgstr "সব"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux কোডেক ফিল্টার"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
 "V4L2 mem2m) to web pages, so players fall back to a supported format instead "
 "of stalling on an unsupported one, and gives a codec back when a page proves "
 "it cannot play with the filtered list."
-msgstr ""
+msgstr "এই মেশিনটি যে ভিডিও কোডেকগুলি হার্ডওয়্যার (VAAPI / V4L2 mem2m) দিয়ে ডিকোড করতে পারে, শুধুমাত্র সেগুলিই ওয়েব পেজগুলির কাছে প্রকাশ করে, ফলে প্লেয়ারগুলি অসমর্থিত ফরম্যাটে আটকে না গিয়ে সমর্থিত ফরম্যাটে ফলব্যাক করে, এবং কোনো পেজ প্রমাণ করলে যে ফিল্টার করা তালিকা দিয়ে তা চালাতে পারে না, তখন একটি কোডেক ফেরত দেয়।"
 
 msgid "Language"
 msgstr "ভাষা"
 
 msgid "Browser language"
-msgstr ""
+msgstr "ব্রাউজারের ভাষা"

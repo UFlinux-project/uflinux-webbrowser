@@ -14,125 +14,125 @@ msgstr ""
 "1 : 2);\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "Aceleración de vídeo"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "Diagnóstico de vídeo"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "Hardware detectado"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "Resultado de hardware guardado"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "Filtrado desactivado"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "Usando valores predeterminados"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "Esperando detección…"
 
 msgid "Strict"
-msgstr ""
+msgstr "Estricto"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "Adaptativo"
 
 msgid "Off"
-msgstr ""
+msgstr "Desactivado"
 
 msgid "Use default"
-msgstr ""
+msgstr "Usar predeterminado"
 
 msgid "This site"
-msgstr ""
+msgstr "Este sitio"
 
 msgid "Default filter"
-msgstr ""
+msgstr "Filtro predeterminado"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "Códecs permitidos"
 
 msgid "Playback"
-msgstr ""
+msgstr "Reproducción"
 
 msgid "No playing video"
-msgstr ""
+msgstr "Sin vídeo en reproducción"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "cuadros descartados"
 
 msgid "Detect again"
-msgstr ""
+msgstr "Detectar de nuevo"
 
 msgid "Copy report"
-msgstr ""
+msgstr "Copiar informe"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "Copiado sin nombres de sitios"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Avanzado"
 
 msgid "Hardware"
-msgstr ""
+msgstr "Hardware"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 msgid "Unknown"
 msgstr "Desconocido"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "Sin soporte de hardware"
 
 msgid "Auto"
-msgstr ""
+msgstr "Automático"
 
 msgid "Always allow"
-msgstr ""
+msgstr "Permitir siempre"
 
 msgid "Never allow"
-msgstr ""
+msgstr "No permitir nunca"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "Restablecer anulaciones"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "Borrar valores predeterminados"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "Configuraciones del sitio y valores predeterminados"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "Límites del controlador"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
-msgstr ""
+msgstr "El modo adaptativo puede restaurar un códec reproducible para un sitio durante 14 días. El modo estricto deshabilita estos reintentos. Desactivado omite todas las reglas."
 
 msgid "Test playback"
-msgstr ""
+msgstr "Probar reproducción"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "El navegador predice decodificación eficiente"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "Decodificación eficiente no confirmada"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "La reproducción falló"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
-msgstr ""
+msgstr "Los límites del controlador no confirman la decodificación activa. Consulte las secciones de Medios y Gráficos de about:support."
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "Revise el paquete de filtro de códecs instalado y el controlador de gráficos."
 
 msgid ""
 "The hardware scan did not answer, so the codec list below is the built-in "
@@ -146,20 +146,20 @@ msgid "No site has a rule of its own yet."
 msgstr "Ningún sitio tiene todavía una regla propia."
 
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "Filtro de códecs de UFLinux"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
 "V4L2 mem2m) to web pages, so players fall back to a supported format instead "
 "of stalling on an unsupported one, and gives a codec back when a page proves "
 "it cannot play with the filtered list."
-msgstr ""
+msgstr "Expone solo los códecs de video que esta máquina puede decodificar en hardware (VAAPI / V4L2 mem2m) a las páginas web, para que los reproductores recurran a un formato compatible en lugar de detenerse en uno no compatible, y devuelve un códec cuando una página demuestra que no puede reproducir con la lista filtrada."
 
 msgid "Language"
 msgstr "Idioma"
 
 msgid "Browser language"
-msgstr ""
+msgstr "Idioma del navegador"

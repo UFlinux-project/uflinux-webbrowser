@@ -13,65 +13,65 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr ""
+msgstr "影片加速"
 
 msgid "Video diagnostics"
-msgstr ""
+msgstr "影片診斷"
 
 msgid "Hardware detected"
-msgstr ""
+msgstr "已偵測到硬體"
 
 msgid "Saved hardware result"
-msgstr ""
+msgstr "已儲存的硬體偵測結果"
 
 msgid "Filtering disabled"
-msgstr ""
+msgstr "已停用篩選"
 
 msgid "Using defaults"
-msgstr ""
+msgstr "使用預設設定"
 
 msgid "Waiting for detection…"
-msgstr ""
+msgstr "等待偵測…"
 
 msgid "Strict"
-msgstr ""
+msgstr "嚴格"
 
 msgid "Adaptive"
-msgstr ""
+msgstr "自動調整"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Off"
 msgstr "關閉"
 
 msgid "Use default"
-msgstr ""
+msgstr "使用預設"
 
 msgid "This site"
-msgstr ""
+msgstr "此網站"
 
 msgid "Default filter"
-msgstr ""
+msgstr "預設篩選規則"
 
 msgid "Allowed codecs"
-msgstr ""
+msgstr "允許的轉碼器"
 
 msgid "Playback"
-msgstr ""
+msgstr "播放"
 
 msgid "No playing video"
-msgstr ""
+msgstr "目前沒有影片正在播放"
 
 msgid "dropped frames"
-msgstr ""
+msgstr "遺失的畫面格數"
 
 msgid "Detect again"
-msgstr ""
+msgstr "重新偵測"
 
 msgid "Copy report"
-msgstr ""
+msgstr "複製報告"
 
 msgid "Copied without site names"
-msgstr ""
+msgstr "已複製（不含網站名稱）"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Advanced"
@@ -90,53 +90,53 @@ msgid "Unknown"
 msgstr "不明"
 
 msgid "No hardware support"
-msgstr ""
+msgstr "無硬體支援"
 
 msgid "Auto"
-msgstr ""
+msgstr "自動"
 
 msgid "Always allow"
-msgstr ""
+msgstr "一律允許"
 
 msgid "Never allow"
-msgstr ""
+msgstr "一律封鎖"
 
 msgid "Reset overrides"
-msgstr ""
+msgstr "重設例外設定"
 
 msgid "Clear fallbacks"
-msgstr ""
+msgstr "清除備援設定"
 
 msgid "Site settings and fallbacks"
-msgstr ""
+msgstr "網站設定與備援設定"
 
 msgid "Driver limits"
-msgstr ""
+msgstr "驅動程式限制"
 
 msgid ""
 "Adaptive mode can restore a playable codec for one site for 14 days. Strict "
 "mode disables these retries. Off bypasses all rules."
-msgstr ""
+msgstr "自動調整模式可為單一網站恢復可正常播放的轉碼器，為期 14 天。嚴格模式會停用這類重試。關閉時會略過所有規則。"
 
 msgid "Test playback"
-msgstr ""
+msgstr "測試播放"
 
 msgid "Browser predicts efficient decoding"
-msgstr ""
+msgstr "瀏覽器判斷可有效率地解碼"
 
 msgid "Efficient decoding unconfirmed"
-msgstr ""
+msgstr "尚未確認能否有效率地解碼"
 
 msgid "Playback failed"
-msgstr ""
+msgstr "播放失敗"
 
 msgid ""
 "Driver limits do not confirm active decoding. Check the Media and Graphics "
 "sections of about:support."
-msgstr ""
+msgstr "驅動程式的限制無法證明目前正在解碼。請查看 about:support 的「媒體」和「圖形」區段。"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr ""
+msgstr "請檢查已安裝的轉碼器篩選套件和顯示卡驅動程式。"
 
 msgid ""
 "The hardware scan did not answer, so the codec list below is the built-in "
@@ -155,17 +155,17 @@ msgid "All"
 msgstr "全部"
 
 msgid "UFLinux Codec Filter"
-msgstr ""
+msgstr "UFLinux 轉碼器篩選器"
 
 msgid ""
 "Exposes only the video codecs this machine can decode in hardware (VAAPI / "
 "V4L2 mem2m) to web pages, so players fall back to a supported format instead "
 "of stalling on an unsupported one, and gives a codec back when a page proves "
 "it cannot play with the filtered list."
-msgstr ""
+msgstr "只向網頁提供本機可透過硬體解碼的視訊轉碼器（VAAPI / V4L2 mem2m），讓播放器改用支援的格式，避免因格式不受支援而停止播放。如果網頁確認無法使用篩選後的清單播放，就會恢復提供需要的轉碼器。"
 
 msgid "Language"
 msgstr "語言"
 
 msgid "Browser language"
-msgstr ""
+msgstr "瀏覽器語言"
