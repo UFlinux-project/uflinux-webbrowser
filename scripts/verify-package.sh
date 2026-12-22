@@ -18,7 +18,7 @@
 #
 # Checks on the main package (the one whose pkgname equals its origin):
 #   * it is branded "Web Browser" and provides the generic `webbrowser` name
-#   * it pulls in the two mandatory subpackages and conflicts with firefox
+#   * it pins the two mandatory subpackages to its own version and conflicts with firefox
 #   * the launcher, the app tree, the vendor prefs, the policies, the theme and
 #     the PaX markings are all where the launcher expects them
 #   * no leftovers from the upstream /usr/lib/firefox install location
@@ -244,8 +244,9 @@ for apk in "$@"; do
 		else
 			bad "no !firefox conflict"
 		fi
-		for req in "$origin-ublock" "$origin-codec-filter"; do
-			if printf '%s\n' "$deps" | grep -q "^$req$"; then
+		pkgver=$(pkginfo "$apk" pkgver | head -1)
+		for req in "$origin-ublock=$pkgver" "$origin-codec-filter=$pkgver"; do
+			if [ -n "$pkgver" ] && printf '%s\n' "$deps" | grep -Fxq -- "$req"; then
 				ok "depends on $req"
 			else
 				bad "missing dependency on $req"

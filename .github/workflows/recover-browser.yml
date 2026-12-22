@@ -1,0 +1,231 @@
+name: Recover browser 153.9.0-r4
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  checks:
+    name: lint
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install validators
+        run: |
+          set -e
+          sudo apt-get update
+          # gettext: check-xpi builds the localized add-on, and its Makefile calls
+          # msgfmt to compile each catalog into the xpi. python3-pyflakes: what the
+          # python step below imports - installed rather than assumed, because a
+          # missing module makes `python3 -m pyflakes` exit with "No module named",
+          # which is indistinguishable from a clean run the moment the step is
+          # allowed to fail. Named by its module package, not by the `pyflakes`
+          # command package: the step runs the module, and in Debian and Ubuntu it is
+          # python3-pyflakes that ships it.
+          sudo apt-get install -y --no-install-recommends shellcheck jq nodejs zip gettext python3-pyflakes
+          curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash |
+            bash -s -- 1.7.7
+          sudo install ./actionlint /usr/local/bin/
+      - name: shellcheck
+        run: find ci scripts -type f -name '*.sh' -print0 | sort -z | xargs -0 shellcheck
+      - name: python
+        run: |
+          set -e
+          python3 -m compileall -q scripts ci
+          python3 -m pyflakes scripts/*.py ci/*.py
+      - name: json
+        run: |
+          set -e
+          for f in config/*.json aports/uflinux-webbrowser/policies.json \
+                   extensions/codec-filter/manifest.json; do
+            jq -e . "$f" >/dev/null && echo "ok $f"
+          done
+      - name: Launcher arguments and theme preservation
+        run: sh scripts/test-launcher.sh aports/uflinux-webbrowser/webbrowser
+      - name: codec-filter
+        run: |
+          set -e
+          cd extensions/codec-filter
+          find . -name '*.js' -not -path './vendor/*' -print0 |
+            xargs -0 -r node --check
+      - name: codec-filter package
+        # Builds the xpi and checks the archive and the manifest, including the
+        # things that fail silently at runtime: world:MAIN vs the version floor, the
+        # native messaging permission, the shipped default allow-list against codecs.json,
+        # and the native host registration - a name Firefox rejects means the probe is
+        # never spawned and the add-on filters on its bundled fallback forever. The
+        # build job runs the same target while packaging; running it here too means a
+        # mistake is a 30-second lint failure instead of a three-hour build that
+        # produced a useless add-on.
+        run: make -C extensions/codec-filter check-xpi
+      - name: codec-filter startup behaviour
+        # How many times a session start spawns the probe, and what a page is told
+        # before it answers. The probe is a forked process that opens every DRM node
+        # and the add-on used to start it three times per boot, so the count is a
+        # property worth pinning, and only a stubbed browser can observe it from a
+        # checkout. node comes from the validators step above.
+        run: make -C extensions/codec-filter check-startup
+      - name: codec-filter software fallback
+        # Which playback failures the monitor reacts to and which it leaves alone, and
+        # that it widens a codec list and asks for a reload at most once each. The
+        # negatives are the point: a fallback that misfires on a throttled tab or a
+        # network error shows up as a page reloading for no reason the user can see.
+        run: make -C extensions/codec-filter check-fallback
+      - name: Release matrix
+        run: |
+          set -e
+          python3 scripts/ci-matrix.py check
+          python3 scripts/ci-matrix.py matrix --public
+      - name: actionlint
+        # SC2016 fires on every jq program, since jq's own variables are $name
+        # inside single quotes. Those are meant to be literal.
+        run: actionlint -ignore SC2016
+
+  matrix:
+    runs-on: ubuntu-26.04
+    outputs:
+      rows: ${{ steps.matrix.outputs.rows }}
+      public: ${{ steps.matrix.outputs.public }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - id: matrix
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/heads/main) public=false ;;
+            refs/tags/v153.9.0-r4) public=true ;;
+            *) exit 1 ;;
+          esac
+          git diff --exit-code f4ea1cf138309c9e54ab7c6f9ef91ac3bd19f8f6 HEAD -- . ':(exclude)scripts/verify-package.sh' ':(exclude).github/workflows/recover-browser.yml'
+          echo "rows=$(python3 scripts/ci-matrix.py matrix --public)" >> "$GITHUB_OUTPUT"
+          echo "public=$public" >> "$GITHUB_OUTPUT"
+
+  collect:
+    name: Audit and package APKv3
+    needs: [matrix, checks]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # One apks.tar per arch, each in its own directory: merge-multiple would
+      # collapse them onto the same filename.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51104131927
+          pattern: apks-*
+          path: apks
+      - name: Validate and stage the expected APKs
+        env:
+          MATRIX: ${{ needs.matrix.outputs.rows }}
+        run: python3 ci/collect-apks.py "$MATRIX" apks artifacts/in
+      # Audit the abuild staging archives before packaging.
+      - name: Restore builder image
+        id: image-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
+      - name: Ensure builder image
+        env:
+          OCI: docker
+          IMAGE_CACHE: ${{ github.workspace }}/.image-cache/image.tar
+        run: ./ci/ci-image.sh x86_64
+      - name: Audit and assemble native packages
+        env:
+          OCI: docker
+        run: ./ci/collect.sh
+      - name: Save builder image
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .image-cache/image.tar
+          key: builder-x86_64-build-${{ hashFiles('ci/Containerfile', 'ci/cross-toolchain.sh') }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: compressed-assets
+          path: artifacts/out
+          compression-level: 0
+          if-no-files-found: error
+
+  sign:
+    environment: apk-signing
+    name: detached signatures
+    needs: collect
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: compressed-assets
+          path: assets
+      - name: Install verified apk-tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          install -m755 "$(PYTHONPATH=scripts python3 -c 'import apk3;print(apk3.binary())')" "$RUNNER_TEMP/bin/apk"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Sign and verify
+        env:
+          OCI: docker
+          UFLINUX_APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
+        run: |
+          set -eu
+          export KEYS_DIR="$RUNNER_TEMP/trusted"
+          ./scripts/sign-apk.sh sign assets/*.apk
+          ./scripts/sign-apk.sh detach assets/*.apk
+          ./scripts/sign-apk.sh verify-detach assets/*.apk
+          (cd assets && sha256sum ./*.apk >SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: assets
+          compression-level: 0
+          if-no-files-found: error
+
+  release:
+    name: Upload release
+    needs: [matrix, sign]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: assets
+      - name: Upload and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC: ${{ needs.matrix.outputs.public }}
+        run: |
+          set -euo pipefail
+          tag=$GITHUB_REF_NAME
+          [[ $GITHUB_REF == refs/tags/v* ]] || tag=nightly
+          if gh release view "$tag" >release.json --json isDraft,assets; then
+            if ! jq -e .isDraft release.json >/dev/null; then
+              echo "Release $tag is already public" >&2
+              exit 1
+            fi
+            jq -r '.assets[].name' release.json | while IFS= read -r asset; do
+              if [[ ! -f assets/$asset ]]; then
+                gh release delete-asset "$tag" "$asset" --yes
+              fi
+            done
+          else
+            target=()
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then target=(--verify-tag); fi
+            gh release create "$tag" --draft "${target[@]}" --title "$tag" \
+              --notes "UFLinux Web Browser APK packages and EC P-384 signatures."
+          fi
+          gh release upload "$tag" assets/* --clobber
+          if [[ $PUBLIC == true ]]; then
+            gh release edit "$tag" --draft=false
+          fi
