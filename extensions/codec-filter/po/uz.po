@@ -19,10 +19,10 @@ msgid "Video diagnostics"
 msgstr "Video diagnostikasi"
 
 msgid "Hardware detected"
-msgstr "Aппарат qurilma aniqlandi"
+msgstr "Apparat qurilma aniqlandi"
 
 msgid "Saved hardware result"
-msgstr "Aппарат qurilma natijasi saqlandi"
+msgstr "Apparat qurilma natijasi saqlandi"
 
 msgid "Filtering disabled"
 msgstr "Filtrlash o‘chirilgan"
@@ -88,7 +88,7 @@ msgid "Unknown"
 msgstr "Nomaʼlum"
 
 msgid "No hardware support"
-msgstr "Aппарат qo‘llab-quvvatlashi yo‘q"
+msgstr "Apparat qo‘llab-quvvatlashi yo‘q"
 
 msgid "Auto"
 msgstr "Avtomatik"
