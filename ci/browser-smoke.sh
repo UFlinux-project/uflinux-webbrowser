@@ -21,11 +21,11 @@ user_pref("devtools.console.stdout.content", true);
 user_pref("browser.policies.loglevel", "debug");
 user_pref("media.autoplay.default", 0);
 PREFS
-# A software VP8 baseline keeps playback testable on GPU-less builders.
+# H.264 exercises system FFmpeg and also plays on builders without a GPU.
 python3 - "$app/browser/extensions/codec-filter@uflinux.xpi" "$work" <<'PYTHON'
 import pathlib, sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as archive:
-    pathlib.Path(sys.argv[2], "check.webm").write_bytes(archive.read("options/check.webm"))
+    pathlib.Path(sys.argv[2], "check.mp4").write_bytes(archive.read("options/check.mp4"))
 PYTHON
 cat >"$work/index.html" <<'HTML'
 <!doctype html>
@@ -51,7 +51,7 @@ player.onended = () => {
     fetch("/smoke-pass?frames=" + q.totalVideoFrames + "&dropped=" + q.droppedVideoFrames);
   }, 250);
 };
-player.src = "/check.webm";
+player.src = "/check.mp4";
 player.play();
 </script>
 HTML
@@ -60,7 +60,7 @@ touch smoke-pass
 python3 -u -m http.server 18791 --bind 127.0.0.1 >http.log 2>&1 &
 server=$!
 env MOZ_HEADLESS=1 MOZ_CRASHREPORTER_DISABLE=1 \
-	"$app/firefox" --headless --no-remote --profile "$work/profile" \
+	webbrowser --no-theme --headless --no-remote --profile "$work/profile" \
 	http://127.0.0.1:18791/ >firefox.log 2>&1 &
 browser=$!
 for _ in $(seq 1 180); do

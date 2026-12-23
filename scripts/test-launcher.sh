@@ -208,5 +208,26 @@ for css in userContent.css userChrome.css; do
 	fi
 done
 
+# Upgrade both original imports without touching an opted-out sheet.
+home="$work/migration/home"
+profile="$home/default"
+mkdir -p "$profile/chrome" "$home/.config/uflinux"
+printf '1\n' >"$profile/chrome/.uflinux-theme-seed"
+printf '/* palette */\n' >"$home/.config/uflinux/browser.css"
+cat > "$profile/chrome/userChrome.css" <<EOF
+/* Seeded by the webbrowser launcher.
+ * Re-seed with --reset-theme, or delete this file to opt out.
+ */
+@import url("file://$work/theme/userChrome.css");
+EOF
+run migration "$home" --profile "$profile"
+if grep -q 'uflinux-browser.css' "$profile/chrome/userChrome.css" &&
+    cmp -s "$profile/chrome/uflinux-browser.css" "$home/.config/uflinux/browser.css" &&
+    [ ! -e "$profile/chrome/userContent.css" ]; then
+    ok "migrates only intact v1 sheets and resolves the palette"
+else
+    bad "v1 migration"
+fi
+
 printf 'test-launcher: %d failure(s)\n' "$fail"
 [ "$fail" -eq 0 ]

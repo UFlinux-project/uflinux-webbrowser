@@ -141,6 +141,14 @@ than the second. Once the browser has written its own `[Install…]` pointer the
 launcher stops pinning and follows that pointer, which is also how a profile the
 user picks later gets the theme.
 
+Version 2 of the seed imports the UFlinux palette after the packaged theme.
+The profile links `uflinux-browser.css` and `uflinux-browser-content.css` to
+`browser.css` and `browser-content.css` under `$XDG_CONFIG_HOME/uflinux`.
+The links can remain in place when the default palette has no override.
+Settings limits content rules to selected internal pages. Restart the browser
+to load new colors. Automatic upgrades only replace intact version 1 seeds.
+Edited stylesheets and individually removed seeds retain their previous behavior.
+
 `--no-theme` skips all of it and creates nothing, `--reset-theme` overwrites a
 seed the user has edited, and `MOZ_FIREFOX_PROFILE` names a profile to seed by
 path. None of this needs a browser to test: `scripts/test-launcher.sh` runs the

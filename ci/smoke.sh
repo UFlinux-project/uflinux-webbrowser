@@ -57,14 +57,21 @@ case "$arch" in
 	riscv64) readelf -h "$work/firefox" | grep -F 'double-float ABI' ;;
 esac
 
-setup='apk add --no-cache --allow-untrusted python3 font-dejavu /apks/*.apk
+# The runtime needs UFLinux's FFmpeg packages and its APKv3 reader.
+setup='cp /uflinux-key /etc/apk/keys/uflinux-2026.ec384.pub
+printf "%s\n" "v3 https://repo.uflinux.org/apk/v3.25/uflinux" >> /etc/apk/repositories
+/uflinux-apk add --no-cache --allow-untrusted python3 font-dejavu /apks/*.apk
 adduser -D smoke
 cp /smoke-test /usr/local/bin/browser-smoke
 chmod 755 /usr/local/bin/browser-smoke'
 # Use only the runtime APKs. Optional debug files are audited by collect.
 mkdir "$work/runtime"
 cp "$app" "$probe" "$blocker" "$work/runtime/"
-mounts=(-v "$work/runtime:/apks:ro" -v "$PWD/ci/browser-smoke.sh:/smoke-test:ro")
+apk_arch=$arch
+if [[ $arch == ppc64le ]]; then apk_arch=$(uname -m); fi
+apk_binary=$(PYTHONPATH="$PWD/scripts" python3 -c 'import sys; from apk3 import binary; print(binary(sys.argv[1]))' "$apk_arch")
+mounts=(-v "$work/runtime:/apks:ro" -v "$PWD/ci/browser-smoke.sh:/smoke-test:ro"
+	-v "$apk_binary:/uflinux-apk:ro" -v "$PWD/keys/uflinux-2026.ec384.pub:/uflinux-key:ro")
 if [[ $arch == ppc64le ]]; then
 	sudo apt-get update
 	sudo apt-get install -y --no-install-recommends qemu-system-ppc cpio
@@ -80,7 +87,9 @@ if [[ $arch == ppc64le ]]; then
 		apk --root "$root" --arch ppc64le --no-cache fetch -o /tmp linux-lts
 		apk --root "$root" verify /tmp/linux-lts-*.apk
 		tar --ignore-zeros -xOzf /tmp/linux-lts-*.apk boot/vmlinuz-lts >/output/kernel
-		apk --root "$root" --arch ppc64le --initdb --no-scripts add --no-cache \
+		cp /uflinux-key "$root/etc/apk/keys/uflinux-2026.ec384.pub"
+		printf "%s\n" "v3 https://repo.uflinux.org/apk/v3.25/uflinux" >> "$root/etc/apk/repositories"
+		/uflinux-apk --root "$root" --arch ppc64le --initdb --no-scripts add --no-cache \
 			--allow-untrusted alpine-baselayout busybox python3 font-dejavu /apks/*.apk
 		printf "root:x:0:0:root:/root:/bin/sh\nsmoke:x:1000:1000:smoke:/home/smoke:/bin/sh\n" >"$root/etc/passwd"
 		printf "root:x:0:\nsmoke:x:1000:\n" >"$root/etc/group"

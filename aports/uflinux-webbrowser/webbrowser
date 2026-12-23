@@ -23,7 +23,7 @@ set -eu
 MOZAPPDIR=${UFLINUX_WEBBROWSER_APPDIR:-/usr/lib/uflinux-webbrowser}
 THEME_DIR=${UFLINUX_WEBBROWSER_THEME_DIR:-/usr/share/uflinux-webbrowser/chrome}
 APPDIR_NAME=webbrowser
-SEED_VERSION=1
+SEED_VERSION=2
 # Directory name of the profile created on a first launch, before the browser has
 # picked its own random one. See resolve_profile.
 FIRST_RUN_PROFILE=default-release
@@ -234,27 +234,48 @@ seed_theme() {
 	# Only re-seed when the seed format changed or the user asked, so we never
 	# clobber a hand-edited userChrome.css on every launch.
 	stamp="$chrome_dir/.uflinux-theme-seed"
+	[ ! -L "$stamp" ] || return 0
 	if [ "$reset_theme" -eq 0 ] && [ -f "$stamp" ] &&
 		[ "$(cat "$stamp" 2>/dev/null)" = "$SEED_VERSION" ]; then
 		return 0
 	fi
 
-	# @import rather than a copy: the theme ships dozens of files under styles/,
-	# and a copy would go stale on every theme update. If the theme is removed the
-	# @import resolves to nothing and the browser starts unstyled, never broken.
+	# Only migrate exact launcher seeds. A stamp alone does not establish
+	# ownership of a user's stylesheet. Missing files in v1 are opt-outs.
+	seed_header() {
+		echo "/* Seeded by the $APPDIR_NAME launcher."
+		echo " * Re-seed with --reset-theme, or delete this file to opt out."
+		echo " */"
+		echo "@import url(\"file://$THEME_DIR/$1\");"
+	}
 	for sheet in userChrome.css userContent.css; do
 		[ -f "$THEME_DIR/$sheet" ] || continue
 		target=$chrome_dir/$sheet
 		[ ! -L "$target" ] || continue
-		if [ "$reset_theme" -eq 0 ] && [ -e "$target" ]; then
-			continue
+		if [ "$reset_theme" -eq 0 ]; then
+			if [ -f "$stamp" ]; then
+				[ -f "$target" ] && seed_header "$sheet" | cmp -s - "$target" || continue
+			elif [ -e "$target" ]; then
+				continue
+			fi
 		fi
+		case "$sheet" in
+			userChrome.css) palette=browser.css ;;
+			userContent.css) palette=browser-content.css ;;
+		esac
+		# Use a relative import so home paths never become CSS source.
+		link=$chrome_dir/uflinux-$palette
+		source=${XDG_CONFIG_HOME:-$HOME/.config}/uflinux/$palette
+		if [ ! -e "$link" ] && [ ! -L "$link" ]; then
+			ln -s "$source" "$link" || return 1
+		fi
+		tmp=$(mktemp "$chrome_dir/.seed.XXXXXX") || return 1
 		{
-			echo "/* Seeded by the $APPDIR_NAME launcher."
-			echo " * Re-seed with --reset-theme, or delete this file to opt out."
-			echo " */"
-			echo "@import url(\"file://$THEME_DIR/$sheet\");"
-		} > "$target" || return 1
+			seed_header "$sheet"
+			if [ "$(readlink "$link" 2>/dev/null)" = "$source" ]; then
+				echo "@import url(\"uflinux-$palette\");"
+			fi
+		} > "$tmp" && mv -f "$tmp" "$target" || return 1
 	done
 
 	printf '%s\n' "$SEED_VERSION" > "$stamp"

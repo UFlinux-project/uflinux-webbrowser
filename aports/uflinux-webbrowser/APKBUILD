@@ -44,7 +44,7 @@ _releasedate=2026-12-13
 #
 # r2: the add-on's catalogs were refreshed and the languages it never carried were
 # dropped, so the add-on's package changed again with Firefox where it was.
-pkgrel=4
+pkgrel=7
 pkgdesc="Web Browser"
 # The repository, because the product has no site of its own: `apk info` shows
 # this as the project URL, and the old value (https://www.mozilla.firefox) was not
@@ -53,7 +53,7 @@ pkgdesc="Web Browser"
 # worse than the repository: this is our packaging, and upstream has no idea it
 # exists.
 url="https://github.com/UFlinux-project/uflinux-webbrowser"
-arch="all !s390x !armhf !armv7 !loongarch64"
+arch="x86_64 aarch64 ppc64le riscv64"
 license="MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later"
 _llvmver=23
 _mozappdir=/usr/lib/uflinux-webbrowser
@@ -94,7 +94,8 @@ replaces="firefox"
 # directory name, so this stays $pkgver without it.
 builddir="$srcdir/firefox-$pkgver"
 
-# Runtime dependencies copied from Alpine's firefox recipe.
+# FFmpeg 9.1-r11 is the first UFLinux system build with V4L2 DMA-BUF export.
+# The remaining runtime dependencies are based on Alpine's Firefox recipe.
 #
 # abuild refuses a top-level `conflicts=` ("Explicit conflicts should be added
 # as '!pkgname' to depends"), so the clash with the distro's Firefox packages
@@ -116,7 +117,7 @@ builddir="$srcdir/firefox-$pkgver"
 # together. A version-less dependency is the one combination that ships without
 # ever having been compiled side by side.
 depends="
-	ffmpeg-libavcodec
+	ffmpeg-libavcodec>=9.1-r11
 	pciutils-libs
 	so:libEGL.so.1
 	so:libGL.so.1
@@ -312,7 +313,7 @@ e7ffc3dcf2862afea7624bbe7cd534269e146fbe2070521ebd2ab8c0852c8c60925362c717de4157
 ad35b4a38417ae4cc0e1e8d1b60dca81148a7b7135cdf5afa4856d59c0156d291560503a77c92b69c3e345768d94e0daff9159d627273b9e24fae28231d25134  policies.json
 906f5a892202a23ef6a36e04f9adb79161dbc1701f7d57b448d9451237fb99eaa09c3b282df65e2ee18264674a285bfb7393e34177ea7a328ae7797822500416  firefox.desktop.in
 0b3f1e4b9fdc868e4738b5c81fd6c6128ce8885b260affcb9a65ff9d164d7232626ce1291aaea70132b3e3124f5e13fef4d39326b8e7173e362a823722a85127  stab.h
-c405909670ab10a109fb12193f0275a094a48916369f8e701eb2eaba9e9647ea087e5777e7b5156e5df578b3942d0dafd8297d0d436d746b931df49574cca5c0  webbrowser
+9b7a7a322573236887fc59fbc6695b90f1590f53f4119ada8f63402b848732ea7faa28067fbcfb321bafe872cd17e0b250c15dfbbf4483207c08300a7a5065a4  webbrowser
 2dca53d5a11b373bfaddb41335ec42917373d8041733785d52f963b538a148c78ae17f27a79e8d1fd26277e551870b361bd863184664c113281cc43ef5472774  abseil-cpp.patch
 5cc75f955ec9b4e23bf9260eec9bae3db4aa779790306f2c53bc506267b3804c9b4fdcd9126b11adcf1b0e5ea11b29285ab5b6c7ce0d9666c9e289f9f4ccf043  cc-alpine-targets.patch
 f6f31e4447a5f778c3ed0cc3f552366b1cfed5e690488e7e895e6700ecec69354dcdec9100c5423be4ce57cdb1899c578ad2a05fff0d21ec1abb6b8bce5ca57d  fix-fortify-system-wrappers.patch
