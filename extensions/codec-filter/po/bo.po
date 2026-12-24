@@ -13,25 +13,25 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Video acceleration"
-msgstr "ཀීඩියෝ་མགྱོགས་སུ་གཏོང་བ།"
+msgstr "ཀཱིདིཡོ་མགྱོགས་སུ་གཏོང་བ།"
 
 msgid "Video diagnostics"
-msgstr "ཀීඩියෝ་བརྟག་དཔྱད།"
+msgstr "ཀཱིདིཡོ་བརྟག་དཔྱད།"
 
 msgid "Hardware detected"
-msgstr "཮෈ལ་ཆས་ཤེས་རྟོགས་བྱུང་།"
+msgstr "སྒྲིག་ཆས་ཤེས་རྟོགས་བྱུང"
 
 msgid "Saved hardware result"
-msgstr "཮෈ལ་ཆས་ཀྱི་མཇུག་འབྲས་ཉར་ཚགས་བྱས།"
+msgstr "ཉར་ཟིན་པའི་སྒྲིག་ཆས་འབྲས་བུ"
 
 msgid "Filtering disabled"
-msgstr "පෙරහන་མེད་པར་བཟོས།"
+msgstr "པེརཧན་མེད་པར་བཟོས།"
 
 msgid "Using defaults"
-msgstr "ཀිནདུག་རྣམ་པ་སྤྱོད་བཞིན།"
+msgstr "ཀིནདུག་རྣམ་པ་སྤྱོད་བཞིན།"
 
 msgid "Waiting for detection…"
-msgstr "�ཤེས་རྟོགས་བྱེད་པར་སྒུག་བཞིན…"
+msgstr "ཤེས་རྟོགས་ལ་སྒུག་བཞིན…"
 
 msgid "Strict"
 msgstr "ཏན་ཏིག"
@@ -40,19 +40,19 @@ msgid "Adaptive"
 msgstr "ࠁས་འཚམ་པ།"
 
 msgid "Off"
-msgstr "ක්‍රියා་མེད"
+msgstr "ཀ྄‍རིཡཱ་མེད"
 
 msgid "Use default"
-msgstr "ཀිནདུག་རྣམ་པ་སྤྱོད།"
+msgstr "ཀིནདུག་རྣམ་པ་སྤྱོད།"
 
 msgid "This site"
 msgstr "གློག་བརྙན་འདི།"
 
 msgid "Default filter"
-msgstr "ཀින්‍යාස་གཞིའི་ཚད་བཤེར་ཆས"
+msgstr "ཀིན྄‍ཡཱས་གཞིའི་ཚད་བཤེར་ཆས"
 
 msgid "Allowed codecs"
-msgstr "���ུཌུལ་བྱས་པའི་ཀ෭ඩෙක්"
+msgstr "ཆོག་མཆན་ཡོད་པའི་codec"
 
 msgid "Playback"
 msgstr "བརྒྱུད་འཕྲིན་འཁྲབ་སྟོན།"
@@ -67,7 +67,7 @@ msgid "Detect again"
 msgstr "ཡང་བསྐྱར་ཞིབ་དཔྱད་བྱེད།"
 
 msgid "Copy report"
-msgstr "���ོར་ཐག་ལེན།"
+msgstr "སྙན་ཐོ་འདྲ་བཤུ"
 
 msgid "Copied without site names"
 msgstr "ས་ཆའི་མིང་མེད་པར་ལེན་པ།"
@@ -89,7 +89,7 @@ msgid "No hardware support"
 msgstr "ཡོ་བྱད་རྒྱབ་སྐྱོར་མེད།"
 
 msgid "Auto"
-msgstr "���ས་འགུལ"
+msgstr "རང་འགུལ"
 
 msgid "Always allow"
 msgstr "རྒྱུན་དུ་ཆོག་པ་བྱེད།"
@@ -109,12 +109,8 @@ msgstr "Site ངོ་སྒྲིག་དང་ fallback"
 msgid "Driver limits"
 msgstr "Driver ཀྱི་ཚད་ཚད་"
 
-msgid ""
-"Adaptive mode can restore a playable codec for one site for 14 days. Strict "
-"mode disables these retries. Off bypasses all rules."
-msgstr ""
-"Adaptive mode ཀྱིས site ཞིག་ལ་ཉིན་14 ສྟེར་བའི་རྩེ་ཆོག་པའི codec མཉམ་སླར་གཏོང་ཐུབ། Strict "
-"mode ཀྱིས་retry དེ་དག་མེད་པར་བཟོ། Off ཀྱིས་སྒྲིག་ལམ་ཡོད་ཚད་ལས་འགལ།"
+msgid "Adaptive mode can restore a playable codec for one site for 14 days. Strict mode disables these retries. Off bypasses all rules."
+msgstr "Adaptive mode ཀྱིས site ཞིག་ལ་ཉིན་14 སྟེར་བའི་རྩེ་ཆོག་པའི codec མཉམ་སླར་གཏོང་ཐུབ། Strict mode ཀྱིས་retry དེ་དག་མེད་པར་བཟོ། Off ཀྱིས་སྒྲིག་ལམ་ཡོད་ཚད་ལས་འགལ།"
 
 msgid "Test playback"
 msgstr "playback དཔང་བཅོས་བྱེད།"
@@ -128,15 +124,11 @@ msgstr "ལས་ཆོད་པའི་decoding རྒྱུན་འཁྱོ
 msgid "Playback failed"
 msgstr "playback ཤོར་བ།"
 
-msgid ""
-"Driver limits do not confirm active decoding. Check the Media and Graphics "
-"sections of about:support."
-msgstr ""
-"Driver ཀྱི་ཚད་ཚད་ཀྱིས་གསལ་འགྱུར་བཞིན་པའི decoding རྒྱུན་འཁྱོངས་མི་བྱེད། about:support མིག་བསྡུས་"
-"ཀྱི Media ແລະ Graphics ���་བགྲོད་ལ་ཞིབ་བཤེར་བྱོས།"
+msgid "Driver limits do not confirm active decoding. Check the Media and Graphics sections of about:support."
+msgstr "Driver གྱི་ཚད་ཀྱིས་དངོས་སུ་འགྱུར་བཅོས་བྱེད་བཞིན་པ་ངེས་མི་ཐུབ། about:support གྱི་Media དང་Graphics ཡན་ལག་ལ་ཞིབ་བཤེར་བྱོས།"
 
 msgid "Check the installed codec filter package and graphics driver."
-msgstr "���ཌོགས་པའི codec filter package ແລະ graphics driver ཞིབ་བཤེར་བྱོས།"
+msgstr "སྒྲིག་ཟིན་པའི codec filter ཐུམ་བུ་དང་པར་རིས་driver ཞིབ་བཤེར་བྱོས།"
 
 msgid ""
 "The hardware scan did not answer, so the codec list below is the built-in "
@@ -168,7 +160,7 @@ msgstr ""
 "པའི་གསལ་ཐོ་ཡིས་ཁོ་ཏེག་དེ་འཁྲབ་མི་ཐུབ་པ་ར་སྤྲོད་སྐབས་ཁོ་ཏེག་དེ་ཕྱིར་སྤྲོད་པ་རེད།"
 
 msgid "Language"
-msgstr "���་བྱང"
+msgstr "སྐད་ཡིག"
 
 msgid "Browser language"
 msgstr "འཕྲིན་ཡོངས་ལྟ་བྱེད་ཆས་ཀྱི་སྐད།"

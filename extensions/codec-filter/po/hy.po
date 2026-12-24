@@ -104,10 +104,10 @@ msgid "Reset overrides"
 msgstr "Վերակայել գերիշխող կարգավոր"
 
 msgid "Clear fallbacks"
-msgstr "Պարզ ֆոլբੈքներ"
+msgstr "Մաքրել պահուստ տարբերակները"
 
 msgid "Site settings and fallbacks"
-msgstr "Տեղակայանքի կարգավորումներ և ֆոլբੈքներ"
+msgstr "Կայքի պարամետրերն ու պահուստ տարբերակները"
 
 msgid "Driver limits"
 msgstr "Դրայվերի սահմանափակումներ"

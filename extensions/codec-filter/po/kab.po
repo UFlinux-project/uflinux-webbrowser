@@ -49,7 +49,7 @@ msgid "This site"
 msgstr "Dan is-sit"
 
 msgid "Default filter"
-msgstr "Filtr ደረጃዊ"
+msgstr "Imsizdi amiran"
 
 msgid "Allowed codecs"
 msgstr "Kòdèkss li jistgħu jintużaw"
