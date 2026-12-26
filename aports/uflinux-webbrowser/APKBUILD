@@ -44,7 +44,7 @@ _releasedate=2026-12-13
 #
 # r2: the add-on's catalogs were refreshed and the languages it never carried were
 # dropped, so the add-on's package changed again with Firefox where it was.
-pkgrel=7
+pkgrel=8
 pkgdesc="Web Browser"
 # The repository, because the product has no site of its own: `apk info` shows
 # this as the project URL, and the old value (https://www.mozilla.firefox) was not
@@ -118,6 +118,8 @@ builddir="$srcdir/firefox-$pkgver"
 # ever having been compiled side by side.
 depends="
 	ffmpeg-libavcodec>=9.1-r11
+	libdbusmenu-glib
+	libdbusmenu-gtk3
 	pciutils-libs
 	so:libEGL.so.1
 	so:libGL.so.1
@@ -307,7 +309,7 @@ ff5bb7b923a8d30c0a4c9c9cf8372e18475a03973e2879491e1019952bf03ae1d4f2bc9cea60ed33
 3a26b7f97a43fffd306f6fe368f7c4ed4cec1128c3cf22ba96058d57b22abb12e204cb087d0602312d3e8f4993d141a1239038cd38b461b0316dbca8842f994c  uAssets-a7eae63c91c85d60d10ccb3533b50b74138734f8.tar.gz
 e90a7da300566bb90c1daf44be888b8e7ece170a636b6d4458dd8c9457948fbb7fa150ef5ccb7a6f1b9a86e47b6b7929692ec98b9cf0f179e9cddded81e836f9  uAssets-c57b0eb90ef63e102044709b7398e5691b84c6af.tar.gz
 6df0d2548ec7b6036931b78454dd4cf82a27ae089c9529455015cd2c8367340d50f0f9801c013367594abbca8b24c7c793e65a6a959868940cb035b9257e75c6  mozconfig.in
-39688e4aec319ac6c78955c0ebfebacd4ff938b112cad4ec827daab7fb2b915e91b392cbb41eeea5365f4ab891fc6bb8c6111ec74751b809b00c478e8288c0c3  vendor-prefs.js
+9950ffdd5c3b0cd493bbc689398a233bc12782f91ef41ec69f7327ee42a9288a9fd9d21ad35249c950d579d601d8148111e2f2762a7198e62588dc58e832bbe6  vendor-prefs.js
 e7ffc3dcf2862afea7624bbe7cd534269e146fbe2070521ebd2ab8c0852c8c60925362c717de41577f05b1bb51e2777d21db7d040e2507ffe0dec6bacd43fae9  uflinux-chrome.css
 3006f66481aa9414d00dde6777bb1dce5689a6dfd6dc67f0e5842f2b9658d50ec01e5b74071f69a9acd847c31480db8f2197c7b74dac7390d541bc1cb87081c3  distribution.ini
 ad35b4a38417ae4cc0e1e8d1b60dca81148a7b7135cdf5afa4856d59c0156d291560503a77c92b69c3e345768d94e0daff9159d627273b9e24fae28231d25134  policies.json

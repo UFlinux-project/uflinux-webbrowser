@@ -245,7 +245,7 @@ for apk in "$@"; do
 			bad "no !firefox conflict"
 		fi
 		pkgver=$(pkginfo "$apk" pkgver | head -1)
-		for req in "$origin-ublock=$pkgver" "$origin-codec-filter=$pkgver"; do
+		for req in libdbusmenu-glib libdbusmenu-gtk3 "$origin-ublock=$pkgver" "$origin-codec-filter=$pkgver"; do
 			if [ -n "$pkgver" ] && printf '%s\n' "$deps" | grep -Fxq -- "$req"; then
 				ok "depends on $req"
 			else
@@ -379,6 +379,8 @@ for apk in "$@"; do
 				"toolkit.legacyUserProfileCustomizations.stylesheets=true" \
 				"browser.uidensity=0" \
 				"browser.theme.dark-private-windows=false" \
+				"widget.gtk.global-menu.enabled=true" \
+				"widget.gtk.global-menu.wayland.enabled=true" \
 				"widget.gtk.rounded-bottom-corners.enabled=true" \
 				"gnomeTheme.hideSingleTab=true" \
 				"identity.fxaccounts.enabled=false" \

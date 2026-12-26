@@ -252,6 +252,9 @@ pref("media.av1.enabled", true);
 pref("extensions.autoDisableScopes", 11);
 /* Language packs are shipped from the -intl subpackage unsigned by us. */
 pref("extensions.langpacks.signatures.required", false);
+/* Export the browser menu when a desktop registers a global menu. */
+pref("widget.gtk.global-menu.enabled", true);
+pref("widget.gtk.global-menu.wayland.enabled", true);
 /* No "what's new / welcome" page on first run or after an update.
  * REPLACED: browser.startup.homepage_override.mstone was removed upstream; the
  * equivalent is the OverrideFirstRunPage / OverridePostUpdatePage policies in
