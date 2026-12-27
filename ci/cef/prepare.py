@@ -131,6 +131,18 @@ for pattern in (
         if re.search(r"\bxml(?:Malloc|Free)\b", text) and "#include <stdlib.h>" not in text:
             path.write_text(text.replace("#include ", "#include <stdlib.h>\n#include ", 1))
 
+if os.environ["ARCH"] in ("ppc64le", "riscv64"):
+    # Alpine enables cgo for Dawn's Go tools. These generators execute on
+    # the builder, even when they generate files for a target toolchain.
+    for generator in ("generate-sources-gn.py", "run.py"):
+        replace(
+            f"third_party/dawn/tools/{generator}",
+            "    os.environ['CGO_ENABLED'] = '1'",
+            """    os.environ['CGO_ENABLED'] = '1'
+    os.environ['CC'] = os.environ['BUILD_CC']
+    os.environ['CXX'] = os.environ['BUILD_CXX']""",
+        )
+
 if os.environ["ARCH"] == "ppc64le":
     # Keep the native V8 code on the same baseline as the cross compiler.
     replace("v8/BUILD.gn", '"-mcpu=pwr9"', '"-mcpu=pwr8"')
