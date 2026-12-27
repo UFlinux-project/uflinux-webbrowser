@@ -119,5 +119,22 @@ replace(
 
 replace("build/config/compiler/BUILD.gn", 'cflags += [ "-fno-module-local-hints" ]', "cflags += []")
 
+if os.environ["ARCH"] == "ppc64le":
+    # The Chromium tarball ships the generic libaom headers for portable targets.
+    replace(
+        "third_party/libaom/BUILD.gn",
+        'else if (current_cpu == "riscv64") {',
+        'else if (current_cpu == "riscv64" || current_cpu == "ppc64") {',
+    )
+    # Select BoringSSL's portable 64-bit implementation only on little-endian
+    # POWER. Keep its unsupported-target error for other ABIs.
+    replace(
+        "third_party/boringssl/src/include/openssl/target.h",
+        "#elif defined(__riscv) && __SIZEOF_POINTER__ == 8",
+        """#elif defined(__powerpc64__) && __SIZEOF_POINTER__ == 8 && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define OPENSSL_64_BIT
+#elif defined(__riscv) && __SIZEOF_POINTER__ == 8""",
+    )
+
 configure.patch_tree(src, os.environ["ARCH"] in ("ppc64le", "riscv64"))
 (work / "alpine-functions.sh").write_text(configure.adapt(recipe))
