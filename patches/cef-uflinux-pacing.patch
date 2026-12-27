@@ -1,0 +1,231 @@
+diff --git a/include/cef_render_handler.h b/include/cef_render_handler.h
+index 52a69ff..e308ac8 100644
+--- a/include/cef_render_handler.h
++++ b/include/cef_render_handler.h
+@@ -291,6 +291,27 @@ class CefRenderHandler : public virtual CefBaseRefCounted {
+   /*--cef()--*/
+   virtual void OnVirtualKeyboardRequested(CefRefPtr<CefBrowser> browser,
+                                           TextInputMode input_mode) {}
++
++#if CEF_API_ADDED(CEF_EXPERIMENTAL)
++  ///
++  /// Called on the UI thread when a visible external compositor starts or
++  /// stops needing frames. Track |source_id| separately for each active
++  /// compositor (including popups) belonging to |browser|.
++  ///
++  /*--cef(added=experimental)--*/
++  virtual void OnFrameDemand(CefRefPtr<CefBrowser> browser,
++                             uint64_t source_id,
++                             bool needed) {}
++
++  ///
++  /// Return true if |browser| cannot import shared textures. Restarts the
++  /// capture in software without destroying or navigating the browser.
++  ///
++  /*--cef(added=experimental)--*/
++  virtual bool UseSoftwarePaint(CefRefPtr<CefBrowser> browser) {
++    return false;
++  }
++#endif
+ };
+ 
+ #endif  // CEF_INCLUDE_CEF_RENDER_HANDLER_H_
+diff --git a/libcef/browser/osr/render_widget_host_view_osr.cc b/libcef/browser/osr/render_widget_host_view_osr.cc
+index 8a6da48..41fd272 100644
+--- a/libcef/browser/osr/render_widget_host_view_osr.cc
++++ b/libcef/browser/osr/render_widget_host_view_osr.cc
+@@ -256,6 +256,9 @@ CefRenderWidgetHostViewOSR::CefRenderWidgetHostViewOSR(
+       context_factory->AllocateFrameSinkId(), context_factory,
+       base::SingleThreadTaskRunner::GetCurrentDefault(),
+       false /* enable_pixel_canvas */, use_external_begin_frame);
++  if (use_external_begin_frame && CEF_API_IS_ADDED(CEF_EXPERIMENTAL)) {
++    compositor_->SetExternalBeginFrameControllerClientFactory(this);
++  }
+   compositor_->SetAcceleratedWidget(gfx::kNullAcceleratedWidget);
+ 
+   compositor_->SetDelegate(this);
+@@ -327,6 +330,7 @@ void CefRenderWidgetHostViewOSR::ReleaseCompositor() {
+ 
+   host_display_client_ = nullptr;
+ 
++  demand_receiver_.reset();
+   compositor_.reset(nullptr);
+ }
+ 
+@@ -397,6 +401,7 @@ void CefRenderWidgetHostViewOSR::ShowWithVisibility(
+   }
+ 
+   is_showing_ = true;
++  NotifyFrameDemand();
+ 
+   // If the viz::LocalSurfaceId is invalid, we may have been evicted,
+   // and no other visual properties have since been changed. Allocate a new id.
+@@ -450,6 +455,7 @@ void CefRenderWidgetHostViewOSR::Hide() {
+   }
+ 
+   is_showing_ = false;
++  NotifyFrameDemand();
+ 
+   if (browser_impl_) {
+     browser_impl_->CancelContextMenu();
+@@ -1241,6 +1247,31 @@ void CefRenderWidgetHostViewOSR::Invalidate(
+   InvalidateInternal(gfx::Rect(SizeInPixels()));
+ }
+ 
++mojo::PendingAssociatedRemote<viz::mojom::ExternalBeginFrameControllerClient>
++CefRenderWidgetHostViewOSR::CreateExternalBeginFrameControllerClient() {
++  // A GPU restart replaces the frame sink and its associated pipe.
++  demand_receiver_.reset();
++  needs_external_begin_frames_ = false;
++  NotifyFrameDemand();
++  return demand_receiver_.BindNewEndpointAndPassRemote();
++}
++
++void CefRenderWidgetHostViewOSR::SetNeedsBeginFrame(bool needed) {
++  needs_external_begin_frames_ = needed;
++  NotifyFrameDemand();
++}
++
++void CefRenderWidgetHostViewOSR::NotifyFrameDemand() {
++  if (external_begin_frame_enabled_ && browser_impl_ &&
++      CEF_API_IS_ADDED(CEF_EXPERIMENTAL)) {
++    auto handler = browser_impl_->client()->GetRenderHandler();
++    if (handler) {
++      handler->OnFrameDemand(browser_impl_, begin_frame_source_.source_id(),
++                             is_showing_ && needs_external_begin_frames_);
++    }
++  }
++}
++
+ void CefRenderWidgetHostViewOSR::SendExternalBeginFrame() {
+   DCHECK(external_begin_frame_enabled_);
+ 
+@@ -1825,6 +1856,13 @@ void CefRenderWidgetHostViewOSR::OnAcceleratedPaint(
+   if (!weak_this) {
+     return;
+   }
++  if (CEF_API_IS_ADDED(CEF_EXPERIMENTAL) &&
++      handler->UseSoftwarePaint(browser)) {
++    if (weak_this) {
++      weak_this->RequestSoftwarePaint();
++    }
++    return;
++  }
+ 
+   // Release the resize hold when we reach the desired size.
+   if (hold_resize_) {
+@@ -1837,6 +1875,27 @@ void CefRenderWidgetHostViewOSR::OnAcceleratedPaint(
+   }
+ }
+ 
++void CefRenderWidgetHostViewOSR::RequestSoftwarePaint() {
++  // Defer destruction of the current consumer until capture returns.
++  CEF_POST_TASK(
++      CEF_UIT,
++      base::BindOnce(&CefRenderWidgetHostViewOSR::SwitchToSoftwarePaint,
++                     weak_ptr_factory_.GetWeakPtr()));
++}
++
++void CefRenderWidgetHostViewOSR::SwitchToSoftwarePaint() {
++  if (!use_shared_texture_) {
++    return;
++  }
++  use_shared_texture_ = false;
++  video_consumer_.reset();
++  if (is_showing_) {
++    video_consumer_ = std::make_unique<CefVideoConsumerOSR>(this, false);
++    UpdateFrameRate();
++    InvalidateInternal(gfx::Rect(SizeInPixels()));
++  }
++}
++
+ ui::LayerSurface* CefRenderWidgetHostViewOSR::GetRootLayer() const {
+   return root_layer_.get();
+ }
+diff --git a/libcef/browser/osr/render_widget_host_view_osr.h b/libcef/browser/osr/render_widget_host_view_osr.h
+index 8f9114e..a681185 100644
+--- a/libcef/browser/osr/render_widget_host_view_osr.h
++++ b/libcef/browser/osr/render_widget_host_view_osr.h
+@@ -30,6 +30,7 @@
+ #include "content/browser/renderer_host/text_input_manager.h"
+ #include "content/public/browser/render_frame_metadata_provider.h"
+ #include "content/public/common/widget_type.h"
++#include "mojo/public/cpp/bindings/associated_receiver.h"
+ #include "third_party/blink/public/mojom/widget/record_content_to_visible_time_request.mojom-forward.h"
+ #include "ui/base/cursor/cursor.h"
+ #include "ui/base/cursor/mojom/cursor_type.mojom-shared.h"
+@@ -100,6 +101,8 @@ class CefRenderWidgetHostViewOSR
+     : public content::RenderWidgetHostViewBase,
+       public content::RenderFrameMetadataProvider::Observer,
+       public ui::CompositorDelegate,
++      public ui::ExternalBeginFrameControllerClientFactory,
++      public viz::mojom::ExternalBeginFrameControllerClient,
+       public content::TextInputManager::Observer,
+       public ui::GestureProviderClient {
+  public:
+@@ -273,6 +276,7 @@ class CefRenderWidgetHostViewOSR
+   void UpdateFrameRate();
+ 
+   gfx::Size SizeInPixels();
++  void RequestSoftwarePaint();
+   void OnPaint(const gfx::Rect& damage_rect,
+                const gfx::Size& pixel_size,
+                const void* pixels);
+@@ -431,6 +435,18 @@ class CefRenderWidgetHostViewOSR
+ 
+   int frame_rate_threshold_us_ = 0;
+ 
++  mojo::PendingAssociatedRemote<viz::mojom::ExternalBeginFrameControllerClient>
++  CreateExternalBeginFrameControllerClient() override;
++  void SetNeedsBeginFrame(bool needed) override;
++  void NeedsBeginFrameWithId(int64_t display_id, bool needed) override {
++    SetNeedsBeginFrame(needed);
++  }
++  void SetPreferredInterval(base::TimeDelta interval) override {}
++  void NotifyFrameDemand();
++  void SwitchToSoftwarePaint();
++
++  mojo::AssociatedReceiver<viz::mojom::ExternalBeginFrameControllerClient>
++      demand_receiver_{this};
+   std::unique_ptr<ui::Compositor> compositor_;
+   std::unique_ptr<content::DelegatedFrameHost> delegated_frame_host_;
+   std::unique_ptr<content::DelegatedFrameHostClient>
+diff --git a/libcef/browser/osr/video_consumer_osr.cc b/libcef/browser/osr/video_consumer_osr.cc
+index d9618c5..28ee42c 100644
+--- a/libcef/browser/osr/video_consumer_osr.cc
++++ b/libcef/browser/osr/video_consumer_osr.cc
+@@ -178,9 +178,12 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+       return;
+     }
+ 
+-    CHECK(data->is_gpu_memory_buffer_handle() &&
+-          (info->pixel_format == media::PIXEL_FORMAT_ARGB ||
+-           info->pixel_format == media::PIXEL_FORMAT_ABGR));
++    if (!data->is_gpu_memory_buffer_handle() ||
++        (info->pixel_format != media::PIXEL_FORMAT_ARGB &&
++         info->pixel_format != media::PIXEL_FORMAT_ABGR)) {
++      view_->RequestSoftwarePaint();
++      return;
++    }
+ 
+     // The info->pixel_format will tell if the texture is RGBA or BGRA
+     // On Linux, X11 lacks support for RGBA_8888 so it might be BGRA.
+@@ -240,8 +243,16 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+     paint_info.format = pixel_format;
+ #elif BUILDFLAG(IS_LINUX)
+     auto& gmb_handle = data->get_gpu_memory_buffer_handle();
+-    auto& native_pixmap = gmb_handle.native_pixmap_handle();
+-    CHECK(native_pixmap.planes.size() <= kAcceleratedPaintMaxPlanes);
++    if (gmb_handle.type != gfx::NATIVE_PIXMAP) {
++      view_->RequestSoftwarePaint();
++      return;
++    }
++    const auto& native_pixmap = gmb_handle.native_pixmap_handle();
++    if (native_pixmap.planes.empty() ||
++        native_pixmap.planes.size() > kAcceleratedPaintMaxPlanes) {
++      view_->RequestSoftwarePaint();
++      return;
++    }
+ 
+     cef_accelerated_paint_info_t paint_info = {
+         sizeof(cef_accelerated_paint_info_t)};

@@ -1,0 +1,319 @@
+From f065f2076856aa4bd5cf53c2e133c4f3453ab5e6 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Micha=C3=ABl=20DM?= <contact@micode.fr>
+Date: Fri, 13 Nov 2026 17:14:37 +0100
+Subject: [PATCH] osr: Let OnAcceleratedPaint clients hold shared textures
+ (fixes #4357)
+
+Add an experimental OnAcceleratedPaint variant that also receives a
+CefCallback. The frame, with its handles, stays out of the capturer's
+pool until the client executes or releases the callback, so GPU work on
+the texture can complete after the paint returns. Returning false calls
+the existing variant.
+
+Hold at most 4 frames per popup or page. The capturer redelivers
+unchanged frames without taking a buffer from its pool, so the pool does
+not bound them. Further paints are dropped until a frame is released,
+and the whole view is then repainted. Frames are released on the UI
+thread.
+
+Add OSRTest.AcceleratedPaintCallbackPixels and
+OSRTest.AcceleratedPaintCallbackLimit, and a Tests > Hold Frames item
+to cefclient.
+
+Assisted-by: Claude Code
+---
+ include/cef_render_handler.h                  | 26 ++++++
+ .../osr/render_widget_host_view_osr.cc        | 13 ++-
+ .../browser/osr/render_widget_host_view_osr.h |  4 +-
+ libcef/browser/osr/video_consumer_osr.cc      | 79 ++++++++++++++++---
+ libcef/browser/osr/video_consumer_osr.h       | 10 +++
+ 5 files changed, 115 insertions(+), 17 deletions(-)
+
+diff --git a/include/cef_render_handler.h b/include/cef_render_handler.h
+index 66aa606de..52a69ff78 100644
+--- a/include/cef_render_handler.h
++++ b/include/cef_render_handler.h
+@@ -43,6 +43,7 @@
+ #include "include/cef_accessibility_handler.h"
+ #include "include/cef_base.h"
+ #include "include/cef_browser.h"
++#include "include/cef_callback.h"
+ #include "include/cef_drag_data.h"
+ 
+ ///
+@@ -172,6 +173,31 @@ class CefRenderHandler : public virtual CefBaseRefCounted {
+                                   const RectList& dirtyRects,
+                                   const CefAcceleratedPaintInfo& info) {}
+ 
++#if CEF_API_ADDED(CEF_EXPERIMENTAL)
++  ///
++  /// Called when an element has been rendered to the shared texture handle.
++  /// Same as the variant without |callback|, except that the resource described
++  /// by |info|, including its handles, stays valid and unmodified until the
++  /// frame is released. Executing |callback| (Continue or Cancel) or releasing
++  /// its last reference releases the frame once this call returns; do either on
++  /// any thread once all GPU work that reads the resource has completed. |info|
++  /// itself is only valid during this call, so copy any values needed later. At
++  /// most 4 frames are held per popup or page, and a new popup or page, such as
++  /// after a cross-site navigation, starts a new count. Further paints are
++  /// dropped until one is released, and the popup or page is then repainted
++  /// whole. Return true to handle the paint, or false to call the variant
++  /// without |callback| instead.
++  ///
++  /*--cef(added=experimental,capi_name=on_accelerated_paint2)--*/
++  virtual bool OnAcceleratedPaint(CefRefPtr<CefBrowser> browser,
++                                  PaintElementType type,
++                                  const RectList& dirtyRects,
++                                  const CefAcceleratedPaintInfo& info,
++                                  CefRefPtr<CefCallback> callback) {
++    return false;
++  }
++#endif  // CEF_API_ADDED(CEF_EXPERIMENTAL)
++
+   ///
+   /// Called to retrieve the size of the touch handle for the specified
+   /// |orientation|.
+diff --git a/libcef/browser/osr/render_widget_host_view_osr.cc b/libcef/browser/osr/render_widget_host_view_osr.cc
+index a4298bd55..8a6da4861 100644
+--- a/libcef/browser/osr/render_widget_host_view_osr.cc
++++ b/libcef/browser/osr/render_widget_host_view_osr.cc
+@@ -24,6 +24,7 @@
+ #include "cef/libcef/browser/osr/touch_selection_controller_client_osr.h"
+ #include "cef/libcef/browser/osr/video_consumer_osr.h"
+ #include "cef/libcef/browser/thread_util.h"
++#include "cef/libcef/common/api_version_util.h"
+ #include "components/input/cursor_manager.h"
+ #include "components/input/render_widget_host_input_event_router.h"
+ #include "components/input/switches.h"
+@@ -1792,7 +1793,8 @@ void CefRenderWidgetHostViewOSR::OnPaint(const gfx::Rect& damage_rect,
+ void CefRenderWidgetHostViewOSR::OnAcceleratedPaint(
+     const gfx::Rect& damage_rect,
+     const gfx::Size& pixel_size,
+-    const CefAcceleratedPaintInfo& info) {
++    const CefAcceleratedPaintInfo& info,
++    CefRefPtr<CefCallback> callback) {
+   TRACE_EVENT0("cef", "CefRenderWidgetHostViewOSR::OnAcceleratedPaint");
+ 
+   // Workaround for https://github.com/chromiumembedded/cef/issues/2817
+@@ -1814,9 +1816,12 @@ void CefRenderWidgetHostViewOSR::OnAcceleratedPaint(
+   // The client may close the browser and destroy this object from within the
+   // callback.
+   auto weak_this = weak_ptr_factory_.GetWeakPtr();
+-  handler->OnAcceleratedPaint(browser_impl_.get(),
+-                              IsPopupWidget() ? PET_POPUP : PET_VIEW, rcList,
+-                              info);
++  CefRefPtr<CefBrowser> browser = browser_impl_.get();
++  const auto type = IsPopupWidget() ? PET_POPUP : PET_VIEW;
++  if (!CEF_API_IS_ADDED(CEF_EXPERIMENTAL) ||
++      !handler->OnAcceleratedPaint(browser, type, rcList, info, callback)) {
++    handler->OnAcceleratedPaint(browser, type, rcList, info);
++  }
+   if (!weak_this) {
+     return;
+   }
+diff --git a/libcef/browser/osr/render_widget_host_view_osr.h b/libcef/browser/osr/render_widget_host_view_osr.h
+index e31ae96ed..8f9114ef6 100644
+--- a/libcef/browser/osr/render_widget_host_view_osr.h
++++ b/libcef/browser/osr/render_widget_host_view_osr.h
+@@ -18,6 +18,7 @@
+ #include "cc/layers/deadline_policy.h"
+ #include "cef/include/cef_base.h"
+ #include "cef/include/cef_browser.h"
++#include "cef/include/cef_callback.h"
+ #include "cef/libcef/browser/alloy/alloy_browser_host_impl.h"
+ #include "cef/libcef/browser/osr/external_begin_frame_request_state.h"
+ #include "cef/libcef/browser/osr/host_display_client_osr.h"
+@@ -277,7 +278,8 @@ class CefRenderWidgetHostViewOSR
+                const void* pixels);
+   void OnAcceleratedPaint(const gfx::Rect& damage_rect,
+                           const gfx::Size& pixel_size,
+-                          const CefAcceleratedPaintInfo& info);
++                          const CefAcceleratedPaintInfo& info,
++                          CefRefPtr<CefCallback> callback);
+ 
+   void OnBeginFame(base::TimeTicks frame_time);
+ 
+diff --git a/libcef/browser/osr/video_consumer_osr.cc b/libcef/browser/osr/video_consumer_osr.cc
+index 46700e350..13cd7acf7 100644
+--- a/libcef/browser/osr/video_consumer_osr.cc
++++ b/libcef/browser/osr/video_consumer_osr.cc
+@@ -4,8 +4,13 @@
+ 
+ #include "cef/libcef/browser/osr/video_consumer_osr.h"
+ 
++#include <utility>
++
++#include "base/functional/callback_helpers.h"
+ #include "build/build_config.h"
++#include "cef/include/cef_callback.h"
+ #include "cef/libcef/browser/osr/render_widget_host_view_osr.h"
++#include "cef/libcef/browser/thread_util.h"
+ #include "media/base/video_frame_metadata.h"
+ #include "media/capture/mojom/video_capture_buffer.mojom.h"
+ #include "media/capture/mojom/video_capture_types.mojom.h"
+@@ -13,17 +18,51 @@
+ 
+ namespace {
+ 
+-// Helper to always call Done() at the end of OnFrameCaptured().
+-class ScopedVideoFrameDone {
++// The capturer redelivers unchanged frames without taking a buffer from its
++// pool, so the pool does not bound how many frames a client holds.
++constexpr int kMaxHeldFrames = 4;
++
++// Holds a shared texture frame and its handles until executed or destroyed.
++// Releases on the UI thread, where |on_released_| reaches the consumer, and in
++// a later task when executed so that the frame outlives the paint call. Closing
++// |callbacks_| releases the frame like Done() (see viz::InFlightFrameDelivery).
++class CefAcceleratedPaintCallbackImpl : public CefCallback {
+  public:
+-  explicit ScopedVideoFrameDone(
++  CefAcceleratedPaintCallbackImpl(
++      media::mojom::VideoBufferHandlePtr data,
+       mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
+-          callbacks)
+-      : callbacks_(std::move(callbacks)) {}
+-  ~ScopedVideoFrameDone() { callbacks_->Done(); }
++          callbacks,
++      base::OnceClosure on_released)
++      : on_released_(std::move(on_released)),
++        data_(std::move(data)),
++        callbacks_(std::move(callbacks)) {}
++
++  CefAcceleratedPaintCallbackImpl(const CefAcceleratedPaintCallbackImpl&) =
++      delete;
++  CefAcceleratedPaintCallbackImpl& operator=(
++      const CefAcceleratedPaintCallbackImpl&) = delete;
++
++  void Continue() override {
++    CEF_POST_TASK(
++        CEF_UIT,
++        base::BindOnce(&CefAcceleratedPaintCallbackImpl::ReleaseFrame, this));
++  }
++
++  void Cancel() override { Continue(); }
+ 
+  private:
+-  mojo::Remote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks> callbacks_;
++  void ReleaseFrame() {
++    data_.reset();
++    callbacks_.reset();
++    on_released_.RunAndReset();
++  }
++
++  base::ScopedClosureRunner on_released_;
++  media::mojom::VideoBufferHandlePtr data_;
++  mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
++      callbacks_;
++
++  IMPLEMENT_REFCOUNTING_DELETE_ON_UIT(CefAcceleratedPaintCallbackImpl);
+ };
+ 
+ }  // namespace
+@@ -85,6 +124,14 @@ void CefVideoConsumerOSR::RequestRefreshFrame(
+   video_capturer_->RequestRefreshFrame();
+ }
+ 
++void CefVideoConsumerOSR::OnFrameReleased() {
++  --held_frames_;
++  if (std::exchange(repaint_on_release_, false)) {
++    // Frames were dropped with their damage, so repaint the whole view.
++    RequestRefreshFrame(gfx::Rect(size_in_pixels_));
++  }
++}
++
+ // Frame size values are as follows:
+ //   info->coded_size = Width and height of the video frame. Not all pixels in
+ //   this region are valid.
+@@ -99,8 +146,7 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+     const gfx::Rect& content_rect,
+     mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
+         callbacks) {
+-  ScopedVideoFrameDone scoped_done(std::move(callbacks));
+-
++  // Destroying |callbacks| returns the frame to the capturer's pool.
+   media::VideoFrameMetadata metadata = info->metadata;
+   gfx::Rect damage_rect;
+ 
+@@ -127,6 +173,11 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+ 
+   // If it is GPU Texture OSR.
+   if (use_shared_texture_) {
++    if (held_frames_ == kMaxHeldFrames) {
++      repaint_on_release_ = true;
++      return;
++    }
++
+     CHECK(data->is_gpu_memory_buffer_handle() &&
+           (info->pixel_format == media::PIXEL_FORMAT_ARGB ||
+            info->pixel_format == media::PIXEL_FORMAT_ABGR));
+@@ -180,7 +231,6 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+     paint_info.extra = extra;
+     paint_info.shared_texture_handle = gmb_handle.dxgi_handle().buffer_handle();
+     paint_info.format = pixel_format;
+-    view_->OnAcceleratedPaint(damage_rect, info->coded_size, paint_info);
+ #elif BUILDFLAG(IS_APPLE)
+     auto& gmb_handle = data->get_gpu_memory_buffer_handle();
+     cef_accelerated_paint_info_t paint_info = {
+@@ -188,7 +238,6 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+     paint_info.extra = extra;
+     paint_info.shared_texture_io_surface = gmb_handle.io_surface().get();
+     paint_info.format = pixel_format;
+-    view_->OnAcceleratedPaint(damage_rect, info->coded_size, paint_info);
+ #elif BUILDFLAG(IS_LINUX)
+     auto& gmb_handle = data->get_gpu_memory_buffer_handle();
+     auto& native_pixmap = gmb_handle.native_pixmap_handle();
+@@ -210,8 +259,14 @@ void CefVideoConsumerOSR::OnFrameCaptured(
+       cef_plane.fd = plane.fd.get();
+       paint_info.planes[cef_plain_index++] = cef_plane;
+     }
+-    view_->OnAcceleratedPaint(damage_rect, info->coded_size, paint_info);
+ #endif
++    ++held_frames_;
++    view_->OnAcceleratedPaint(
++        damage_rect, info->coded_size, paint_info,
++        new CefAcceleratedPaintCallbackImpl(
++            std::move(data), std::move(callbacks),
++            base::BindOnce(&CefVideoConsumerOSR::OnFrameReleased,
++                           weak_ptr_factory_.GetWeakPtr())));
+     return;
+   }
+ 
+diff --git a/libcef/browser/osr/video_consumer_osr.h b/libcef/browser/osr/video_consumer_osr.h
+index c5aad5c6e..3fafd334b 100644
+--- a/libcef/browser/osr/video_consumer_osr.h
++++ b/libcef/browser/osr/video_consumer_osr.h
+@@ -5,6 +5,7 @@
+ 
+ #include "base/functional/callback.h"
+ #include "base/memory/raw_ptr.h"
++#include "base/memory/weak_ptr.h"
+ #include "components/viz/host/client_frame_sink_video_capturer.h"
+ #include "media/capture/mojom/video_capture_types.mojom.h"
+ 
+@@ -39,6 +40,8 @@ class CefVideoConsumerOSR : public viz::mojom::FrameSinkVideoConsumer {
+   void OnNewCaptureVersion(
+       const media::CaptureVersion& capture_version) override {}
+ 
++  void OnFrameReleased();
++
+   const bool use_shared_texture_;
+ 
+   const raw_ptr<CefRenderWidgetHostViewOSR> view_;
+@@ -46,6 +49,13 @@ class CefVideoConsumerOSR : public viz::mojom::FrameSinkVideoConsumer {
+ 
+   gfx::Size size_in_pixels_;
+   std::optional<gfx::Rect> bounds_in_pixels_;
++
++  // Shared texture frames delivered and not yet released by the client. Not
++  // reset by capture restarts.
++  int held_frames_ = 0;
++  bool repaint_on_release_ = false;
++
++  base::WeakPtrFactory<CefVideoConsumerOSR> weak_ptr_factory_{this};
+ };
+ 
+ #endif  // LIBCEF_BROWSER_OSR_VIDEO_CONSUMER_OSR_H_
+-- 
+2.56.1
+

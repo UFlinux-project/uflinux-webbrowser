@@ -2,12 +2,8 @@
  * uflinux-codec-probe - report which video codecs this machine can decode in
  * hardware, as a single JSON object.
  *
- * Part of the UFLinux Firefox packaging (extensions/codec-filter). It is the
- * native-messaging host for the "codec-filter@uflinux" extension and is also
- * runnable by hand:
- *
- *   uflinux-codec-probe              native-messaging mode (framed stdio)
- *   uflinux-codec-probe --selftest   print the JSON to stdout, always exit 0
+ * The Rust browser reads a length-prefixed JSON response over stdio.
+ * Run with --selftest for plain JSON or --vulkan-video for Vulkan capabilities.
  *
  * Two independent probes are combined:
  *
@@ -168,16 +164,7 @@ static void devlist_init(DevList *l)
 	l->cap = 0;
 }
 
-/*
- * Firefox drops a native-messaging message over 1 MB rather than delivering the
- * first megabyte of it, so an answer that grows without bound is not a big answer,
- * it is no answer at all: the browser sees a host that produced nothing and denies
- * every family that needs hardware. One device entry is a few hundred bytes, so the
- * cap below is orders of magnitude above the number of render and mem2m nodes a
- * machine has, and the number left out goes into the document instead of being
- * silently dropped, so "there are few devices" and "the list was cut short" stay
- * two different answers.
- */
+/* Bound the framed response and report any omitted devices. */
 #define MAX_DEVICES 32
 static int devices_dropped;
 
@@ -244,9 +231,9 @@ static void note_open_failure(const char *node)
 /* --------------------------------------------------------------- codec table */
 
 /*
- * Codec families, spelled exactly as in codecs.json and in the JSON this program
+ * Codec families, spelled as in the JSON this program
  * emits. Theora is deliberately absent: no VAAPI or V4L2 decoder reports it, and
- * the extension always allows it as a software baseline, so there is nothing to
+ * the browser always allows it as a software baseline, so there is nothing to
  * probe.
  */
 enum family {
@@ -450,8 +437,7 @@ struct profile_probe {
 
 /*
  * Only profiles that mean "this machine can decode this stream". HEVC and AV1
- * are reported when present so the options page can show them, but codecs.json
- * keeps them denied by default unless the probe actually found them.
+ * are reported when the driver advertises their decode profiles.
  */
 /*
  * VAProfileH264Baseline is deprecated in libva (superseded by
@@ -1177,7 +1163,7 @@ static char *probe_all(const char *request)
 	 * Nothing opened at all is not the same answer as "opened, and no decode":
 	 * /dev/dri/renderD128 exists but is not readable by the browser's user (the
 	 * usual case on a machine without the `video` group), or there is no GPU, and
-	 * in both cases the probe learned nothing. Reported as an error, the extension
+	 * in both cases the probe learned nothing. Reported as an error, the browser
 	 * falls back to the bundled defaults; reported as a silent empty codec set it
 	 * would be taken for a real observation and every hardware family denied, which
 	 * leaves a working Ivy Bridge machine with VP8 only - the opposite of the point.
@@ -1296,6 +1282,7 @@ static int native_run(void)
 
 /* --------------------------------------------------------------- entry point */
 
+#include "vulkan-video.h"
 int main(int argc, char **argv)
 {
 	int selftest = 0;
@@ -1303,6 +1290,14 @@ int main(int argc, char **argv)
 	int i;
 
 	for (i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--vulkan-video") == 0) {
+            Buf out;
+            buf_init(&out);
+            vk_probe(&out);
+            printf("{\"devices\":[%s]}\n", out.len && !out.oom ? out.data : "");
+            free(out.data);
+            return 0;
+        }
 		if (strcmp(argv[i], "--selftest") == 0)
 			selftest = 1;
 	}

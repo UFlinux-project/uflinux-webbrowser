@@ -1,0 +1,19 @@
+[package]
+name = "browser-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+browser-core = { path = "../browser-core" }
+browser-engine = { path = "../browser-engine" }
+browser-media = { path = "../browser-media" }
+browser-webapps = { path = "../browser-webapps" }
+browser-webview = { path = "../browser-webview" }
+gtk.workspace = true
+adw.workspace = true
+glib.workspace = true
+gio.workspace = true
+gdk4-wayland.workspace = true
+serde_json.workspace = true
+browser-adblock = { path = "../browser-adblock" }

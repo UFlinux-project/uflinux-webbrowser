@@ -28,22 +28,8 @@ jobs:
             echo "gettext $version cannot extract Rust strings or check rust-format placeholders"
             exit 1
           fi
-      - name: Extract and validate translations
-        working-directory: extensions/codec-filter/po
+      - name: Check native browser translations and desktop entry
         run: |
-          set -eu
-          make pot
-          make check
-          make install DESTDIR="$RUNNER_TEMP/stage"
-          # What ships is the compiled catalog, not the source: msgfmt --check is happy
-          # with a catalog whose every message is untranslated, and a catalog like that
-          # installs as a .mo that answers with the English fallback, which looks like a
-          # language that works and is one that does not.
-          while read -r locale; do
-            case "$locale" in \#*|"") continue;; esac
-            test -s "$RUNNER_TEMP/stage/usr/share/locale/$locale/LC_MESSAGES/uflinux-codec-filter.mo"
-          done < GNOME-LINGUAS
-          # Both, not just the template: a step that rewrites a catalog (an added
-          # `make update`, a re-wrapped msgstr) is a change to a shipped file, and the
-          # template alone would go quiet about it.
-          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- '*.pot' '*.po'
+          make -C po pot check
+          make -C po install DESTDIR="$RUNNER_TEMP/browser"
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- po/

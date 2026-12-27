@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Real LLD JSON, including an archive member. No target libc or emulator needed.
+set -euo pipefail
+export PATH="/usr/lib/llvm23/bin:$PATH" JOBS=2 ENGINE_KEY=smoke
+DEADLINE=$(($(date +%s) + 600))
+export DEADLINE
+export CXX=clang++-23
+mkdir -p /build/test /control/diagnostics
+cd /build/test
+cat >module.cc <<'CPP'
+struct Example { virtual int value(); };
+int Example::value() { return 7; }
+int read_value() { Example e; return e.value(); }
+CPP
+echo 'int read_value(); int entry() { return read_value(); }' >entry.cc
+for cpu in x86_64 aarch64 powerpc64le riscv64; do
+    export CTARGET="$cpu-alpine-linux-musl"
+    case "$cpu" in
+        x86_64|aarch64) export UF_PHASE=use ;;
+        *) export UF_PHASE=plain ;;
+    esac
+    "$CXX" --target="$CTARGET" -flto=thin -fPIC -fsplit-lto-unit -fwhole-program-vtables \
+        -O2 -c module.cc entry.cc
+    llvm-ar rcs modules.a module.o
+    link=(/repo/ci/cef/link.sh --target="$CTARGET" -nostdlib -fuse-ld=lld -flto=thin
+          "-Wl,--lto-O2" -shared -fthinlto-distributor=/repo/ci/cef/dtlto.py
+          "-Wl,--thinlto-jobs=all,-mllvm,-import-instr-limit=30" entry.o modules.a -o libcef.so)
+    rm -f /control/{backend-state,compiled,diagnostics/dtlto.json} libcef.so
+    if STEP=compile "${link[@]}"; then exit 1; fi
+    test -f /control/compiled
+    if STEP=backend "${link[@]}" >backend.log 2>&1; then exit 1; fi
+    grep -qx complete /control/backend-state || { cat backend.log; exit 1; }
+    STEP="link" "${link[@]}"
+    grep -q '"restored": 2' /control/diagnostics/dtlto.json
+    llvm-readelf -h libcef.so
+done

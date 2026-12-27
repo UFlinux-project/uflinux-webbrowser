@@ -1,0 +1,852 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-webbrowser\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Last-Translator: UFLinux contributors\n"
+"Language-Team: Azerbaijani\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "No entries"
+msgstr ""
+
+msgid "Bookmarks"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Remove Bookmark"
+msgstr "Əlfəcini yığışdır"
+
+msgid "Open a website first"
+msgstr ""
+
+msgid "Install as Web App?"
+msgstr ""
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Cancel"
+msgstr "İmtina"
+
+msgid "Install"
+msgstr "Quraşdır"
+
+msgid "Web app installed"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Open Link"
+msgstr ""
+
+msgid "Open Link in New Tab"
+msgstr ""
+
+msgid "Open Link in New Window"
+msgstr ""
+
+msgid "Open Link in Private Window"
+msgstr ""
+
+msgid "Download Linked File"
+msgstr ""
+
+msgid "Copy Link"
+msgstr ""
+
+msgid "Open Image in New Tab"
+msgstr ""
+
+msgid "Save Image"
+msgstr ""
+
+msgid "Copy Image"
+msgstr ""
+
+msgid "Copy Image Address"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Redo"
+msgstr ""
+
+msgid "Cut"
+msgstr ""
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Paste"
+msgstr ""
+
+msgid "Select All"
+msgstr ""
+
+msgid "Search the Web"
+msgstr ""
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Forward"
+msgstr "İrəli"
+
+msgid "Reload"
+msgstr "Yenidən yüklə"
+
+msgid "Toggle Bookmark"
+msgstr ""
+
+msgid "Download complete"
+msgstr ""
+
+msgid "Download cancelled"
+msgstr ""
+
+msgid "Download failed"
+msgstr ""
+
+msgid "Could not save this file"
+msgstr ""
+
+msgid "Open File"
+msgstr ""
+
+msgid "Show in Folder"
+msgstr ""
+
+msgid "Could not open file"
+msgstr ""
+
+msgid "Download Folder"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Open Downloads Folder"
+msgstr ""
+
+msgid "Show All Downloads"
+msgstr ""
+
+msgid "Interrupted"
+msgstr ""
+
+msgid "Access denied"
+msgstr ""
+
+msgid "Not enough disk space"
+msgstr ""
+
+msgid "Filename too long"
+msgstr ""
+
+msgid "File too large"
+msgstr ""
+
+msgid "Blocked for safety"
+msgstr ""
+
+msgid "Network error"
+msgstr ""
+
+msgid "Server error"
+msgstr ""
+
+msgid "remaining"
+msgstr ""
+
+msgid "File no longer available"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Copy Download Address"
+msgstr ""
+
+msgid "Remove from History"
+msgstr ""
+
+msgid "Download again from the original page"
+msgstr ""
+
+msgid "No downloads"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Downloading"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Search downloads"
+msgstr ""
+
+msgid "Could not start the web engine"
+msgstr ""
+
+msgid "Could not open folder"
+msgstr ""
+
+msgid "Pause All"
+msgstr ""
+
+msgid "Resume All"
+msgstr ""
+
+msgid "Clear Completed Downloads"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""
+
+msgid "Renderer"
+msgstr ""
+
+msgid "Active GPU"
+msgstr ""
+
+msgid "Graphics API"
+msgstr ""
+
+msgid "Driver"
+msgstr ""
+
+msgid "Compositing"
+msgstr ""
+
+msgid "Rasterization"
+msgstr ""
+
+msgid "Video Decoding"
+msgstr ""
+
+msgid "WebGPU Interoperability"
+msgstr ""
+
+msgid "WebGPU Adapter"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "No supported codecs reported"
+msgstr ""
+
+msgid "Platform decoder"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "No active video reported"
+msgstr ""
+
+msgid "Reload to use software frame transfer."
+msgstr ""
+
+msgid "Waiting for the first frame…"
+msgstr ""
+
+msgid "Current Display"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Frame Transport"
+msgstr ""
+
+msgid "The browser selects DMA-BUF or BGRA automatically."
+msgstr ""
+
+msgid "Chromium Graphics"
+msgstr ""
+
+msgid "Current Video Playback"
+msgstr ""
+
+msgid "Decoder Capabilities"
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "HDR · Linear sRGB (FP16)"
+msgstr ""
+
+msgid "SDR · This CEF build lacks HDR output"
+msgstr ""
+
+msgid "SDR · HDR disabled"
+msgstr ""
+
+msgid "SDR · Floating-point DMA-BUF unavailable"
+msgstr ""
+
+msgid "SDR · Display mode unavailable"
+msgstr ""
+
+msgid "SDR · Desktop HDR is off"
+msgstr ""
+
+msgid "SDR · Waiting for HDR frames"
+msgstr ""
+
+msgid "Browser Output"
+msgstr ""
+
+msgid "Window Presentation"
+msgstr ""
+
+msgid "Dropped Video Frames"
+msgstr ""
+
+msgid "discarded"
+msgstr ""
+
+msgid "Open a website to see the active mode."
+msgstr ""
+
+msgid "Reading graphics information…"
+msgstr ""
+
+msgid "Open a website to see Chromium graphics information."
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Preferred Backend"
+msgstr ""
+
+msgid "Preferences"
+msgstr "Tərcihlər"
+
+msgid "General"
+msgstr ""
+
+msgid "Search engine and downloads"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Tabs and toolbar"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid "History and profiles"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "Memory and frame rate"
+msgstr ""
+
+msgid "Hardware Acceleration"
+msgstr ""
+
+msgid "Video Playback"
+msgstr ""
+
+msgid "Video codecs and websites"
+msgstr ""
+
+msgid "Web Apps"
+msgstr ""
+
+msgid "Installed launchers"
+msgstr ""
+
+msgid "Search settings"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Search Engine"
+msgstr ""
+
+msgid "Ask Where to Save"
+msgstr ""
+
+msgid "Otherwise files are saved in Downloads."
+msgstr ""
+
+msgid "Vertical Tabs"
+msgstr ""
+
+msgid "Show tabs in a sidebar."
+msgstr ""
+
+msgid "Show Tab Sidebar"
+msgstr ""
+
+msgid "Press F9 to toggle the vertical tab sidebar."
+msgstr ""
+
+msgid "Tab Previews"
+msgstr ""
+
+msgid "Show a preview when hovering over a tab."
+msgstr ""
+
+msgid "Clear Browsing History…"
+msgstr ""
+
+msgid "Clear Browsing History?"
+msgstr ""
+
+msgid "Bookmarks and website data will be kept."
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Remove Old Firefox Profile…"
+msgstr ""
+
+msgid ""
+"Firefox may also use this profile. Its bookmarks, passwords and other data "
+"will be lost."
+msgstr ""
+
+msgid "Permanently delete this profile?"
+msgstr ""
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Changes take effect when the browser restarts."
+msgstr ""
+
+msgid "Inactive Tabs"
+msgstr ""
+
+msgid "Suspend Inactive Tabs"
+msgstr ""
+
+msgid ""
+"Unload background tabs and reload them when selected. Keep tabs with media, "
+"calls, downloads or unsaved input open."
+msgstr ""
+
+msgid "5 minutes"
+msgstr ""
+
+msgid "10 minutes"
+msgstr ""
+
+msgid "15 minutes"
+msgstr ""
+
+msgid "30 minutes"
+msgstr ""
+
+msgid "1 hour"
+msgstr ""
+
+msgid "Suspend After"
+msgstr ""
+
+msgid "Never Suspend These Domains (comma-separated)"
+msgstr ""
+
+msgid "Reduce Memory Use"
+msgstr ""
+
+msgid ""
+"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
+"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
+"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr ""
+
+msgid "High Dynamic Range"
+msgstr ""
+
+msgid ""
+"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
+"Restart the browser to apply changes."
+msgstr ""
+
+msgid "These preferences apply to new tabs."
+msgstr ""
+
+msgid "Prefer hardware decoding"
+msgstr ""
+
+msgid "Only preferred codecs"
+msgstr ""
+
+msgid "Allow all codecs"
+msgstr ""
+
+msgid "Video Codecs"
+msgstr ""
+
+msgid "Use Default"
+msgstr ""
+
+msgid "Removing a launcher keeps its website data."
+msgstr ""
+
+msgid "No web apps installed"
+msgstr ""
+
+msgid "Remove Launcher"
+msgstr ""
+
+msgid "Web Browser"
+msgstr "Veb brauzer"
+
+msgid "Tabs"
+msgstr ""
+
+msgid "New Tab"
+msgstr "Yeni vərəq"
+
+msgid "Toggle Tab Sidebar"
+msgstr ""
+
+msgid "Search or enter an address"
+msgstr ""
+
+msgid "New Window"
+msgstr "Yeni pəncərə"
+
+msgid "New Private Window"
+msgstr "Yeni anonim pəncərə"
+
+msgid "Install as Web App…"
+msgstr ""
+
+msgid "Open in Browser"
+msgstr ""
+
+msgid "Stop Loading"
+msgstr ""
+
+msgid "Find in Page"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Fullscreen"
+msgstr ""
+
+msgid "Unload Background Tabs…"
+msgstr ""
+
+msgid "Main Menu"
+msgstr "Əsas menyu"
+
+msgid "Tab Overview"
+msgstr ""
+
+msgid "Invalid address"
+msgstr ""
+
+msgid "Unload background tabs?"
+msgstr ""
+
+msgid ""
+"Tabs will reload when you select them. Unsaved changes and media playback "
+"will be lost."
+msgstr ""
+
+msgid "Unload Tabs"
+msgstr ""
+
+msgid "Private Browsing"
+msgstr ""
+
+msgid "Could not open this page"
+msgstr ""
+
+msgid "Cancel active downloads?"
+msgstr ""
+
+msgid "Closing now will stop unfinished downloads."
+msgstr ""
+
+msgid "Keep Downloading"
+msgstr ""
+
+msgid "Cancel Downloads"
+msgstr ""
+
+msgid "Could not copy image"
+msgstr ""
+
+msgid "Could not display this page"
+msgstr ""
+
+msgid "Site Information"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Issuer"
+msgstr ""
+
+msgid "Valid From"
+msgstr ""
+
+msgid "Valid Until"
+msgstr ""
+
+msgid "Serial Number"
+msgstr ""
+
+msgid "SHA-256 Fingerprint"
+msgstr ""
+
+msgid "Issuer Certificate"
+msgstr ""
+
+msgid "Local File"
+msgstr ""
+
+msgid "Certificate Error"
+msgstr ""
+
+msgid "Mixed Content"
+msgstr ""
+
+msgid "Connection Secure"
+msgstr ""
+
+msgid "Connection Not Verified"
+msgstr ""
+
+msgid "Connection Not Secure"
+msgstr ""
+
+msgid "View Certificate"
+msgstr ""
+
+msgid "Suspended"
+msgstr ""
+
+msgid "History and cookies are kept only in this window."
+msgstr ""
+
+msgid "Close Tab"
+msgstr ""
+
+msgid "Browse the World Wide Web"
+msgstr "Vebdə gəzin"
+
+msgid "Last updated"
+msgstr ""
+
+msgid "Included with the browser"
+msgstr ""
+
+msgid "Not downloaded"
+msgstr ""
+
+msgid "Update failed"
+msgstr ""
+
+msgid "Remove Subscription"
+msgstr ""
+
+msgid "Remove Exception"
+msgstr ""
+
+msgid "Protection"
+msgstr ""
+
+msgid "Block Ads and Trackers"
+msgstr ""
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr ""
+
+msgid "Hide Empty Ad Spaces"
+msgstr ""
+
+msgid "Excepted in regular settings"
+msgstr ""
+
+msgid "Allow ads in this private window"
+msgstr ""
+
+msgid "Allow ads on this website"
+msgstr ""
+
+msgid "Reload Page"
+msgstr ""
+
+msgid "Requests blocked on this page"
+msgstr ""
+
+msgid "Reload open pages after changing filters."
+msgstr ""
+
+msgid "Website Exceptions"
+msgstr ""
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr ""
+
+msgid "Add Website"
+msgstr ""
+
+msgid "Filter Lists"
+msgstr ""
+
+msgid "Update Automatically"
+msgstr ""
+
+msgid "Check enabled lists every four days."
+msgstr ""
+
+msgid "Update Now"
+msgstr ""
+
+msgid "Updating filters…"
+msgstr ""
+
+msgid "Regional Lists"
+msgstr ""
+
+msgid "Custom Subscriptions"
+msgstr ""
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr ""
+
+msgid "HTTPS List URL"
+msgstr ""
+
+msgid "Custom Rules"
+msgstr ""
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr ""
+
+msgid "Save Rules"
+msgstr ""
+
+msgid "Invalid rule on line"
+msgstr ""
+
+msgid "Rules saved"
+msgstr ""
+
+msgid "Native Codec Filtering"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Unavailable in this Chromium build"
+msgstr ""
+
+msgid "Ad Blocking"
+msgstr ""
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr ""
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr ""
+
+msgid "Save File"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "More Options"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "No Matching Downloads"
+msgstr ""
+
+msgid "Try another search or filter."
+msgstr ""
+
+msgid "Files you download will appear here."
+msgstr ""
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr ""
+
+msgid "Bookmark Page"
+msgstr ""
+
+msgid "Previous Match"
+msgstr ""
+
+msgid "Next Match"
+msgstr ""
+
+msgid "Close Search"
+msgstr ""
+
+msgid "Show Reload in Toolbar"
+msgstr ""

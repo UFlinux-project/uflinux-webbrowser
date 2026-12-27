@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#111}video{width:100vw;height:100vh;object-fit:contain}</style>
+<video autoplay muted playsinline></video>
+<script>
+const v = document.querySelector("video");
+const hdr = location.search === "?hdr";
+const uhd = hdr || location.search === "?sdr4k";
+const range = matchMedia("(dynamic-range: high)");
+v.onerror = () => document.title = "DECODE ERROR " + v.error.code;
+v.onended = () => {
+    const {totalVideoFrames:total,droppedVideoFrames:dropped} = v.getVideoPlaybackQuality();
+    const high = range.matches;
+    document.title = JSON.stringify({source:v.videoWidth,high,total,dropped});
+    if (v.videoWidth === (uhd ? 3840 : 1920) && v.videoHeight === (uhd ? 2160 : 1080) &&
+        (!hdr || high) &&
+        total >= 590 && dropped / total <= 0.01)
+        setTimeout(() => document.title = "PASS", 200);
+};
+v.src = hdr ? 'hdr.webm' : uhd ? 'sdr4k.webm' : 'sdr.webm';
+</script>

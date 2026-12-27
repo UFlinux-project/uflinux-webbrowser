@@ -1,0 +1,31 @@
+"""Audit generated Ninja commands before paying for the Chromium build."""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+phase = os.environ["UF_PHASE"]
+required = ["media/gpu/vaapi/", "media/gpu/v4l2/"]
+if phase == "generate":
+    required += ["-fprofile-generate"]
+else:
+    required += [
+        "-flto=thin",
+        "-fsplit-lto-unit",
+        "-fwhole-program-vtables",
+        "-import-instr-limit=30",
+        "-fthinlto-distributor=/repo/ci/cef/dtlto.py",
+        "--lto-O2",
+    ]
+if phase == "use":
+    required += ["-fprofile-use=", "cef.profdata", "--emit-relocs"]
+found = {}
+for line in sys.stdin:
+    for marker in required:
+        if marker not in found and marker in line:
+            start = max(line.index(marker) - 100, 0)
+            found[marker] = line[start : start + 250]
+Path("/control/diagnostics/commands.json").write_text(json.dumps(found, indent=2))
+if missing := set(required) - found.keys():
+    raise SystemExit(f"Missing target options or decoders: {missing}")

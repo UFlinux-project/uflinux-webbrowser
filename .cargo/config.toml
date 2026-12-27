@@ -1,0 +1,4 @@
+[env]
+CC = "clang-23"
+CXX = "clang++-23"
+AR = "llvm-ar"

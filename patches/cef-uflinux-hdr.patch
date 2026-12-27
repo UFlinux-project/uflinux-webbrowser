@@ -1,0 +1,187 @@
+--- a/include/internal/cef_types_color.h
++++ b/include/internal/cef_types_color.h
+@@ -31,6 +31,8 @@
+ #define CEF_INCLUDE_INTERNAL_CEF_TYPES_COLOR_H_
+ #pragma once
+ 
++#include "include/cef_api_hash.h"
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+@@ -49,6 +51,13 @@
+   ///
+   CEF_COLOR_TYPE_BGRA_8888,
+ 
++#if CEF_API_ADDED(CEF_EXPERIMENTAL)
++  ///
++  /// Premultiplied RGBA half floats in extended linear sRGB.
++  ///
++  CEF_COLOR_TYPE_RGBA_F16,
++#endif
++
+   CEF_COLOR_TYPE_NUM_VALUES,
+ } cef_color_type_t;
+ 
+--- a/libcef/browser/osr/render_widget_host_view_osr.h
++++ b/libcef/browser/osr/render_widget_host_view_osr.h
+@@ -277,6 +277,7 @@
+ 
+   gfx::Size SizeInPixels();
+   void RequestSoftwarePaint();
++  bool UseLinearCapture() const { return linear_capture_; }
+   void OnPaint(const gfx::Rect& damage_rect,
+                const gfx::Size& pixel_size,
+                const void* pixels);
+@@ -466,6 +467,7 @@
+   CefExternalBeginFrameRequestState begin_frame_request_state_;
+ 
+   bool use_shared_texture_ = false;
++  bool linear_capture_ = false;
+   bool sync_frame_rate_ = false;
+   bool external_begin_frame_enabled_ = false;
+   bool needs_external_begin_frames_ = false;
+--- a/libcef/browser/osr/render_widget_host_view_osr.cc
++++ b/libcef/browser/osr/render_widget_host_view_osr.cc
+@@ -832,6 +832,23 @@
+     }
+ 
+     display_screen_info = ScreenInfoFrom(screen_info);
++#if BUILDFLAG(IS_LINUX)
++    // 64/16 requests the extended-linear OSR target, not the physical
++    // panel bit depth. Chromium composites into an FP16 working space.
++    if (use_shared_texture_ && screen_info.depth == 64 &&
++        screen_info.depth_per_component == 16) {
++      auto& spaces = display_screen_info.display_color_spaces;
++      spaces = gfx::DisplayColorSpaces(gfx::ColorSpace::CreateSRGBLinear(),
++                                       viz::SinglePlaneFormat::kRGBA_F16);
++      // Leave headroom up to nominal HDR10 peak. The Wayland compositor
++      // maps the result to the output, including its selected SDR white.
++      spaces.SetSDRMaxLuminanceNits(203.f);
++      spaces.SetHDRMaxLuminanceRelative(10000.f / 203.f);
++    } else if (!use_shared_texture_) {
++      display_screen_info.depth = 24;
++      display_screen_info.depth_per_component = 8;
++    }
++#endif
+   }
+ 
+   return display::ScreenInfos(display_screen_info);
+@@ -1889,6 +1906,9 @@
+   }
+   use_shared_texture_ = false;
+   video_consumer_.reset();
++  if (linear_capture_) {
++    OnScreenInfoChanged();
++  }
+   if (is_showing_) {
+     video_consumer_ = std::make_unique<CefVideoConsumerOSR>(this, false);
+     UpdateFrameRate();
+@@ -1946,6 +1966,26 @@
+ 
+   // This will result in a call to GetNewScreenInfosForUpdate().
+   UpdateScreenInfo();
++#if BUILDFLAG(IS_LINUX)
++  const auto& spaces = screen_infos_.current().display_color_spaces;
++  const bool linear = use_shared_texture_ && spaces.SupportsHDR();
++  if (linear != linear_capture_) {
++    linear_capture_ = linear;
++    if (compositor_) {
++      compositor_->SetDisplayColorSpaces(spaces);
++    }
++    // A capturer's pool and pixel format must agree. Release callbacks
++    // from the old pool are weak and cannot mutate the replacement.
++    if (video_consumer_) {
++      video_consumer_.reset();
++      if (is_showing_) {
++        video_consumer_ =
++            std::make_unique<CefVideoConsumerOSR>(this, use_shared_texture_);
++        UpdateFrameRate();
++      }
++    }
++  }
++#endif
+   if (screen_infos_.current() == current_info) {
+     // Nothing changed.
+     return false;
+--- a/libcef/browser/osr/video_consumer_osr.h
++++ b/libcef/browser/osr/video_consumer_osr.h
+@@ -6,6 +6,7 @@
+ #include "base/functional/callback.h"
+ #include "base/memory/raw_ptr.h"
+ #include "base/memory/weak_ptr.h"
++#include "base/timer/timer.h"
+ #include "components/viz/host/client_frame_sink_video_capturer.h"
+ #include "media/capture/mojom/video_capture_types.mojom.h"
+ 
+@@ -42,6 +43,7 @@
+ 
+   void OnFrameReleased();
+ 
++  base::OneShotTimer first_linear_frame_;
+   const bool use_shared_texture_;
+ 
+   const raw_ptr<CefRenderWidgetHostViewOSR> view_;
+--- a/libcef/browser/osr/video_consumer_osr.cc
++++ b/libcef/browser/osr/video_consumer_osr.cc
+@@ -72,7 +72,9 @@
+     : use_shared_texture_(use_shared_texture),
+       view_(view),
+       video_capturer_(view->CreateVideoCapturer()) {
+-  video_capturer_->SetFormat(media::PIXEL_FORMAT_ARGB);
++  video_capturer_->SetFormat(use_shared_texture_ && view_->UseLinearCapture()
++                                 ? media::PIXEL_FORMAT_RGBAF16
++                                 : media::PIXEL_FORMAT_ARGB);
+   video_capturer_->SetAnimationFpsLockIn(false, 0.0);
+ 
+   // Always use the highest resolution within constraints that doesn't exceed
+@@ -87,7 +89,16 @@
+ CefVideoConsumerOSR::~CefVideoConsumerOSR() = default;
+ 
+ void CefVideoConsumerOSR::SetActive(bool active) {
++  first_linear_frame_.Stop();
+   if (active) {
++    // Desktop import support does not guarantee that the producer GPU
++    // can allocate a scanout-capable FP16 shared image.
++    if (use_shared_texture_ && view_->UseLinearCapture()) {
++      first_linear_frame_.Start(
++          FROM_HERE, base::Seconds(4),
++          base::BindOnce(&CefRenderWidgetHostViewOSR::RequestSoftwarePaint,
++                         base::Unretained(view_.get())));
++    }
+     video_capturer_->Start(this,
+                            use_shared_texture_
+ #if BUILDFLAG(IS_LINUX)
+@@ -178,9 +189,12 @@
+       return;
+     }
+ 
++    const bool linear = info->pixel_format == media::PIXEL_FORMAT_RGBAF16;
+     if (!data->is_gpu_memory_buffer_handle() ||
++        linear != view_->UseLinearCapture() ||
++        (linear && info->color_space != gfx::ColorSpace::CreateSRGBLinear()) ||
+         (info->pixel_format != media::PIXEL_FORMAT_ARGB &&
+-         info->pixel_format != media::PIXEL_FORMAT_ABGR)) {
++         info->pixel_format != media::PIXEL_FORMAT_ABGR && !linear)) {
+       view_->RequestSoftwarePaint();
+       return;
+     }
+@@ -191,6 +205,10 @@
+     auto pixel_format = info->pixel_format == media::PIXEL_FORMAT_ABGR
+                             ? CEF_COLOR_TYPE_RGBA_8888
+                             : CEF_COLOR_TYPE_BGRA_8888;
++
++    if (linear) {
++      pixel_format = CEF_COLOR_TYPE_RGBA_F16;
++    }
+ 
+     // Build extra common info.
+     cef_accelerated_paint_info_common_t extra = {
+@@ -271,6 +289,7 @@
+       paint_info.planes[cef_plain_index++] = cef_plane;
+     }
+ #endif
++    first_linear_frame_.Stop();
+     ++held_frames_;
+     view_->OnAcceleratedPaint(
+         damage_rect, info->coded_size, paint_info,

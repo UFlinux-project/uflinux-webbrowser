@@ -1,0 +1,13 @@
+[package]
+name = "browser-adblock"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+adblock = { version = "=0.14.0", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling", "css-validation"] }
+flate2 = "1"
+sha2 = "0.10"
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true

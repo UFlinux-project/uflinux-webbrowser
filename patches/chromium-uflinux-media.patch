@@ -1,0 +1,274 @@
+diff --git a/third_party/blink/renderer/core/html/media/uflinux_media.h b/third_party/blink/renderer/core/html/media/uflinux_media.h
+new file mode 100644
+--- /dev/null
++++ b/third_party/blink/renderer/core/html/media/uflinux_media.h
+@@ -0,0 +1,54 @@
++// UFLinux renderer integration. The browser exports a single versioned C ABI.
++// A missing host, frame or context leaves the upstream decision unchanged.
++#ifndef THIRD_PARTY_BLINK_RENDERER_CORE_HTML_MEDIA_UFLINUX_MEDIA_H_
++#define THIRD_PARTY_BLINK_RENDERER_CORE_HTML_MEDIA_UFLINUX_MEDIA_H_
++
++#include <dlfcn.h>
++#include <cstdint>
++#include <string>
++
++#include "third_party/blink/renderer/core/frame/local_dom_window.h"
++#include "third_party/blink/renderer/core/frame/local_frame.h"
++#include "third_party/blink/renderer/platform/weborigin/security_origin.h"
++#include "third_party/blink/renderer/platform/wtf/text/strcat.h"
++
++namespace blink::uflinux {
++
++enum class Operation : uint32_t { kQuery, kFailure, kProgress, kSdp };
++
++inline size_t Dispatch(ExecutionContext* context,
++                       Operation op,
++                       std::string& data,
++                       uint32_t width = 0,
++                       uint32_t height = 0,
++                       uint64_t element = 0,
++                       double position = 0) {
++  auto* window = DynamicTo<LocalDOMWindow>(context);
++  if (!window || !window->GetFrame() || context->IsContextDestroyed()) {
++    return 0;
++  }
++  using Decide = size_t (*)(const char*, const char*, uint32_t, uint8_t*,
++                            size_t, uint32_t, uint32_t, uint64_t, double);
++  static const auto decide =
++      reinterpret_cast<Decide>(dlsym(RTLD_DEFAULT, "uflinux_media_v1"));
++  if (!decide) {
++    return 0;
++  }
++  const auto token = window->GetFrame()->GetLocalFrameToken().ToString();
++  const auto origin = context->GetSecurityOrigin()->ToString().Utf8();
++  return decide(token.c_str(), origin.c_str(), static_cast<uint32_t>(op),
++                reinterpret_cast<uint8_t*>(data.data()), data.size(), width,
++                height, element, position);
++}
++
++inline bool Reject(ExecutionContext* context,
++                   const String& mime,
++                   uint32_t width = 0,
++                   uint32_t height = 0) {
++  auto data = mime.Utf8();
++  return Dispatch(context, Operation::kQuery, data, width, height) != 0;
++}
++
++}  // namespace blink::uflinux
++
++#endif  // THIRD_PARTY_BLINK_RENDERER_CORE_HTML_MEDIA_UFLINUX_MEDIA_H_
+diff --git a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_party/blink/renderer/core/html/media/html_media_element.cc
+--- a/third_party/blink/renderer/core/html/media/html_media_element.cc
++++ b/third_party/blink/renderer/core/html/media/html_media_element.cc
+@@ -149,6 +149,8 @@
+ #define LOG_OFFICIAL_TIME_STATUS 0
+ #endif
+ 
++#include "third_party/blink/renderer/core/html/media/uflinux_media.h"
++
+ namespace blink {
+ 
+ using WeakMediaElementSet = GCedHeapHashSet<WeakMember<HTMLMediaElement>>;
+@@ -1117,6 +1119,10 @@
+     const String& mime_type) const {
+   MIMETypeRegistry::SupportsType support =
+       GetSupportsType(ContentType(mime_type));
++  if (support != MIMETypeRegistry::kNotSupported &&
++      uflinux::Reject(GetExecutionContext(), mime_type)) {
++    support = MIMETypeRegistry::kNotSupported;
++  }
+ 
+   V8CanPlayTypeResult can_play =
+       V8CanPlayTypeResult(V8CanPlayTypeResult::Enum::k);
+@@ -3666,6 +3672,14 @@
+ }
+ 
+ void HTMLMediaElement::PlaybackProgressTimerFired() {
++  if (IsHTMLVideoElement() && !IsEncrypted() && !paused_ && !seeking_ &&
++      !ended() && playbackRate() > 0 && !GetDocument().hidden() &&
++      ready_state_ >= kHaveFutureData && !error_) {
++    std::string empty;
++    uflinux::Dispatch(GetExecutionContext(), uflinux::Operation::kProgress,
++                      empty, 0, 0, reinterpret_cast<uintptr_t>(this),
++                      currentTime());
++  }
+   if (!std::isnan(fragment_end_time_) && currentTime() >= fragment_end_time_ &&
+       GetDirectionOfPlayback() == kForward) {
+     fragment_end_time_ = std::numeric_limits<double>::quiet_NaN();
+@@ -5638,6 +5652,13 @@
+ }
+ 
+ void HTMLMediaElement::SetError(MediaError* error) {
++  if (error && (error->code() == MediaError::kMediaErrDecode ||
++                error->code() == MediaError::kMediaErrSrcNotSupported) &&
++      IsHTMLVideoElement() && !IsEncrypted() && !GetDocument().hidden()) {
++    std::string empty;
++    uflinux::Dispatch(GetExecutionContext(), uflinux::Operation::kFailure,
++                      empty);
++  }
+   error_ = error;
+ 
+   if (error) {
+diff --git a/third_party/blink/renderer/modules/mediasource/media_source.cc b/third_party/blink/renderer/modules/mediasource/media_source.cc
+--- a/third_party/blink/renderer/modules/mediasource/media_source.cc
++++ b/third_party/blink/renderer/modules/mediasource/media_source.cc
+@@ -58,6 +58,8 @@
+ using blink::WebMediaSource;
+ using blink::WebSourceBuffer;
+ 
++#include "third_party/blink/renderer/core/html/media/uflinux_media.h"
++
+ namespace blink {
+ 
+ namespace {
+@@ -523,7 +525,7 @@
+   bool result = IsTypeSupportedInternal(
+       context, type, true /* Require fully specified mime and codecs */);
+   DVLOG(2) << __func__ << "(" << type << ") -> " << base::ToString(result);
+-  return result;
++  return result && !uflinux::Reject(context, type);
+ }
+ 
+ // static
+diff --git a/third_party/blink/renderer/modules/media_capabilities/media_capabilities.cc b/third_party/blink/renderer/modules/media_capabilities/media_capabilities.cc
+--- a/third_party/blink/renderer/modules/media_capabilities/media_capabilities.cc
++++ b/third_party/blink/renderer/modules/media_capabilities/media_capabilities.cc
+@@ -81,6 +81,8 @@
+ #include "ui/gfx/geometry/rect.h"
+ #include "ui/gfx/geometry/size.h"
+ 
++#include "third_party/blink/renderer/core/html/media/uflinux_media.h"
++
+ namespace blink {
+ 
+ namespace {
+@@ -878,6 +880,13 @@
+   // Validation errors should return above.
+   DCHECK(message.empty());
+ 
++  if (config->hasVideo() && !config->hasKeySystemConfiguration() &&
++      uflinux::Reject(ExecutionContext::From(script_state),
++                      config->video()->contentType(), config->video()->width(),
++                      config->video()->height())) {
++    return CreateResolvedPromiseToDecodingInfoWith(false, script_state, config);
++  }
++
+   if (is_webrtc) {
+     UseCounter::Count(ExecutionContext::From(script_state),
+                       WebFeature::kMediaCapabilitiesDecodingInfoWebrtc);
+diff --git a/third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender.cc b/third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender.cc
+--- a/third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender.cc
++++ b/third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender.cc
+@@ -104,6 +104,8 @@
+ #include "third_party/webrtc/api/rtp_parameters.h"
+ #include "third_party/webrtc/api/video/resolution.h"
+ 
++#include "third_party/blink/renderer/core/html/media/uflinux_media.h"
++
+ namespace blink {
+ 
+ namespace {
+@@ -1163,6 +1165,25 @@
+     }
+     codecs.push_back(codec);
+   }
++  if (kind == "video") {
++    HeapVector<Member<RTCRtpCodecCapability>> allowed;
++    bool primary = false;
++    for (const auto& candidate : codecs) {
++      auto mime = candidate->mimeType();
++      if (candidate->hasSdpFmtpLine()) {
++        mime = StrCat({mime, ";", candidate->sdpFmtpLine()});
++      }
++      if (!uflinux::Reject(ExecutionContext::From(state), mime)) {
++        allowed.push_back(candidate);
++        auto type = candidate->mimeType().ToAsciiLower();
++        primary |= type != "video/rtx" && type != "video/red" &&
++                   type != "video/ulpfec" && type != "video/flexfec-03";
++      }
++    }
++    if (primary) {
++      codecs.swap(allowed);
++    }
++  }
+   capabilities->setCodecs(codecs);
+ 
+   HeapVector<Member<RTCRtpHeaderExtensionCapability>> header_extensions;
+diff --git a/third_party/blink/renderer/modules/peerconnection/rtc_rtp_receiver.cc b/third_party/blink/renderer/modules/peerconnection/rtc_rtp_receiver.cc
+--- a/third_party/blink/renderer/modules/peerconnection/rtc_rtp_receiver.cc
++++ b/third_party/blink/renderer/modules/peerconnection/rtc_rtp_receiver.cc
+@@ -73,6 +73,8 @@
+ #include "third_party/blink/renderer/platform/wtf/wtf_size_t.h"
+ #include "third_party/webrtc/api/rtp_parameters.h"
+ 
++#include "third_party/blink/renderer/core/html/media/uflinux_media.h"
++
+ namespace blink {
+ 
+ RTCRtpReceiver::RTCRtpReceiver(RTCPeerConnection* pc,
+@@ -339,6 +341,25 @@
+     }
+     codecs.push_back(codec);
+   }
++  if (kind == "video") {
++    HeapVector<Member<RTCRtpCodecCapability>> allowed;
++    bool primary = false;
++    for (const auto& candidate : codecs) {
++      auto mime = candidate->mimeType();
++      if (candidate->hasSdpFmtpLine()) {
++        mime = StrCat({mime, ";", candidate->sdpFmtpLine()});
++      }
++      if (!uflinux::Reject(ExecutionContext::From(state), mime)) {
++        allowed.push_back(candidate);
++        auto type = candidate->mimeType().ToAsciiLower();
++        primary |= type != "video/rtx" && type != "video/red" &&
++                   type != "video/ulpfec" && type != "video/flexfec-03";
++      }
++    }
++    if (primary) {
++      codecs.swap(allowed);
++    }
++  }
+   capabilities->setCodecs(codecs);
+ 
+   HeapVector<Member<RTCRtpHeaderExtensionCapability>> header_extensions;
+diff --git a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.h b/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.h
+--- a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.h
++++ b/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.h
+@@ -279,7 +279,7 @@
+ 
+   // Called in response to CreateOffer / CreateAnswer to update `last_offer_` or
+   // `last_answer_`.
+-  void NoteSdpCreated(const RTCSessionDescriptionInit&);
++  void NoteSdpCreated(RTCSessionDescriptionInit&);
+   void NoteCreateOfferFailed();
+   void NoteCreateAnswerFailed();
+ 
+diff --git a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc b/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc
+--- a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc
++++ b/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc
+@@ -195,6 +195,8 @@
+ #include "v8/include/v8-local-handle.h"
+ #include "v8/include/v8-value.h"
+ 
++#include "third_party/blink/renderer/core/html/media/uflinux_media.h"
++
+ namespace blink {
+ 
+ namespace {
+@@ -2602,7 +2604,14 @@
+   tracks_.insert(track->Component(), track);
+ }
+ 
+-void RTCPeerConnection::NoteSdpCreated(const RTCSessionDescriptionInit& desc) {
++void RTCPeerConnection::NoteSdpCreated(RTCSessionDescriptionInit& desc) {
++  auto data = desc.sdp().Utf8();
++  size_t size = uflinux::Dispatch(GetExecutionContext(),
++                                  uflinux::Operation::kSdp, data);
++  if (size && size < data.size()) {
++    data.resize(size);
++    desc.setSdp(String::FromUtf8(data));
++  }
+   if (desc.type() == V8RTCSdpType::Enum::kOffer) {
+     last_offer_ = desc.sdp();
+     DCHECK_GT(pending_create_offer_count_, 0);

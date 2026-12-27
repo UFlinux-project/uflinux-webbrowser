@@ -1,0 +1,14 @@
+[package]
+name = "browser-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cef-sys = { path = "../cef-sys" }
+browser-renderer = { path = "../browser-renderer" }
+browser-media = { path = "../browser-media" }
+gtk.workspace = true
+glib = { workspace = true, features = ["v2_90"] }
+serde_json.workspace = true
+browser-adblock = { path = "../browser-adblock" }

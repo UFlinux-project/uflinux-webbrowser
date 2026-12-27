@@ -1,11 +1,9 @@
 # Browser release signatures
 
-The build uses disposable abuild keys. The collection job audits the local
-packages and assembles native APKv3 assets compressed with Zstandard level 9.
-The protected `apk-signing` job checks that its P-384 private key matches
-`keys/uflinux-2026.ec384.pub`. It signs the APKs and then signs their exact
-published bytes separately with SHA-384. The apps project verifies both
-signatures before adding the browser to the shared feed.
+The build workflow produces test APKs with disposable keys. These cannot be
+published to the UFLinux feed. Release packages need native APKv3 signatures
+and detached SHA-384 signatures over the published files. The apps importer
+verifies both against `keys/uflinux-2026.ec384.pub`.
 
 Use a verified copy of the Zstandard-enabled UFLinux apk-tools and check the
 public key fingerprint independently. From the project root, with the downloaded

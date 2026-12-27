@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Run in a fresh build directory. Download only inputs pinned by digest or commit.
+set -eo pipefail
+: "${repo:?}"
+version=160.0.8195.19
+cef=2ac1e63c992fa2987abb5eb247cd9a2c794cd526
+source "$repo/ci/cef/deps.sh"
+source "$repo/ci/cef/env.sh"
+(
+    cd apk
+    for name in $source; do
+        case "$name" in
+            *.patch) curl -fsSL --retry 4 "$base/$name" -o "$name" ;;
+            test_fonts-*|copium-*) curl -fsSL --retry 4 "${name#*::}" -o "${name%%::*}" ;;
+            *) continue ;;
+        esac
+        echo "$sha512sums" | awk -v file="${name%%::*}" '$2==file' | sha512sum -c -
+    done
+    tar -xf "test_fonts-$_testfonts.tar.gz" -C ..
+    tar -xf "copium-$_copium_tag.tar.gz"
+)
+download "https://codeload.github.com/google/crubit/tar.gz/$_crubit" crubit.tar.gz bc17be0a1e4206539ac2e12d4b0ccb724031abcb704e8a722fbbef47ca526efe
+tar -xf crubit.tar.gz
+download "https://github.com/chromium-linux-tarballs/chromium-tarballs/releases/download/$version/chromium-$version-linux.tar.xz" chromium.tar.xz 22c5fdc2b8b84d8dde1b745e717993caa79b9758371841d48f18b6ffc60db8fa
+mkdir src
+tar -xf chromium.tar.xz --strip-components=1 -C src
+rm chromium.tar.xz
+git -C src init -q
+git init -q -b 8195 src/cef
+git -C src/cef fetch --depth 1 https://github.com/chromiumembedded/cef.git "$cef"
+git -C src/cef checkout -q -B 8195 FETCH_HEAD
+test "$(git -C src/cef rev-parse HEAD)" = "$cef"
+git -C src/cef apply "$repo/patches/cef-4358-deferred-paint.patch"
+git -C src/cef apply "$repo/patches/cef-uflinux-pacing.patch"
+git -C src/cef apply "$repo/patches/cef-uflinux-hdr.patch"
+grep -q CEF_COLOR_TYPE_RGBA_F16 src/cef/include/internal/cef_types_color.h
+mkdir -p src/third_party/llvm-build/Release+Asserts
+ln -s /usr/lib/llvm23/bin src/third_party/llvm-build/Release+Asserts/bin
+(
+    cd src/cef
+    python3 tools/patcher.py
+    python3 tools/version_manager.py -u --fast-check
+    for callback in on_accelerated_paint2 on_frame_demand use_software_paint; do
+        grep -q "$callback" include/capi/cef_render_handler_capi.h
+    done
+)
+git -C src apply "$repo/patches/chromium-uflinux-media.patch"
+grep -q uflinux_media_v1 src/third_party/blink/renderer/core/html/media/uflinux_media.h
+python3 "$repo/ci/cef/prepare.py"

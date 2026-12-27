@@ -1,0 +1,9 @@
+[package]
+name = "browser-renderer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+gtk.workspace = true
+glib-unix = "0.22"

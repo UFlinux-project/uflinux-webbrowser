@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.uflinux.WebBrowser
+Exec=/usr/bin/webbrowser --gapplication-service

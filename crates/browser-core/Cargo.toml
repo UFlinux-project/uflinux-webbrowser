@@ -1,0 +1,10 @@
+[package]
+name = "browser-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+url.workspace = true
+gettext-rs.workspace = true
+rusqlite.workspace = true

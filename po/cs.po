@@ -1,0 +1,879 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: uflinux-webbrowser\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-14 12:00+0100\n"
+"Last-Translator: UFlinux contributors\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "No entries"
+msgstr "Žádné položky"
+
+msgid "Bookmarks"
+msgstr "Záložky"
+
+msgid "History"
+msgstr "Historie"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Remove Bookmark"
+msgstr "Odstranit záložku"
+
+msgid "Open a website first"
+msgstr "Nejdříve otevřete webovou stránku"
+
+msgid "Install as Web App?"
+msgstr "Nainstalovat jako webovou aplikaci?"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Install"
+msgstr "Nainstalovat"
+
+msgid "Web app installed"
+msgstr "Webová aplikace byla nainstalována"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open Link"
+msgstr "Otevřít odkaz"
+
+msgid "Open Link in New Tab"
+msgstr "Otevřít odkaz na nové kartě"
+
+msgid "Open Link in New Window"
+msgstr "Otevřít odkaz v novém okně"
+
+msgid "Open Link in Private Window"
+msgstr "Otevřít odkaz v soukromém okně"
+
+msgid "Download Linked File"
+msgstr "Stáhnout odkazovaný soubor"
+
+msgid "Copy Link"
+msgstr "Kopírovat odkaz"
+
+msgid "Open Image in New Tab"
+msgstr "Otevřít obrázek na nové kartě"
+
+msgid "Save Image"
+msgstr "Uložit obrázek"
+
+msgid "Copy Image"
+msgstr "Kopírovat obrázek"
+
+msgid "Copy Image Address"
+msgstr "Kopírovat adresu obrázku"
+
+msgid "Undo"
+msgstr "Zpět"
+
+msgid "Redo"
+msgstr "Znovu"
+
+msgid "Cut"
+msgstr "Vyjmout"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Select All"
+msgstr "Vybrat vše"
+
+msgid "Search the Web"
+msgstr "Hledat na webu"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Forward"
+msgstr "Vpřed"
+
+msgid "Reload"
+msgstr "Načíst znovu"
+
+msgid "Toggle Bookmark"
+msgstr "Přidat nebo odebrat záložku"
+
+msgid "Download complete"
+msgstr "Stahování dokončeno"
+
+msgid "Download cancelled"
+msgstr "Stahování zrušeno"
+
+msgid "Download failed"
+msgstr "Stahování selhalo"
+
+msgid "Could not save this file"
+msgstr "Tento soubor se nepodařilo uložit"
+
+msgid "Open File"
+msgstr "Otevřít soubor"
+
+msgid "Show in Folder"
+msgstr "Zobrazit ve složce"
+
+msgid "Could not open file"
+msgstr "Soubor se nepodařilo otevřít"
+
+msgid "Download Folder"
+msgstr "Složka pro stahování"
+
+msgid "Downloads"
+msgstr "Stažené soubory"
+
+msgid "Open Downloads Folder"
+msgstr "Otevřít složku pro stahování"
+
+msgid "Show All Downloads"
+msgstr "Zobrazit všechna stahování"
+
+msgid "Interrupted"
+msgstr "Přerušeno"
+
+msgid "Access denied"
+msgstr "Přístup odepřen"
+
+msgid "Not enough disk space"
+msgstr "Nedostatek místa na disku"
+
+msgid "Filename too long"
+msgstr "Název souboru je příliš dlouhý"
+
+msgid "File too large"
+msgstr "Soubor je příliš velký"
+
+msgid "Blocked for safety"
+msgstr "Zablokováno z bezpečnostních důvodů"
+
+msgid "Network error"
+msgstr "Chyba sítě"
+
+msgid "Server error"
+msgstr "Chyba serveru"
+
+msgid "remaining"
+msgstr "zbývá"
+
+msgid "File no longer available"
+msgstr "Soubor už není dostupný"
+
+msgid "Paused"
+msgstr "Pozastaveno"
+
+msgid "Resume"
+msgstr "Pokračovat"
+
+msgid "Pause"
+msgstr "Pozastavit"
+
+msgid "Retry"
+msgstr "Zkusit znovu"
+
+msgid "Copy Download Address"
+msgstr "Kopírovat adresu stahování"
+
+msgid "Remove from History"
+msgstr "Odstranit z historie"
+
+msgid "Download again from the original page"
+msgstr "Stáhněte soubor znovu z původní stránky"
+
+msgid "No downloads"
+msgstr "Žádná stahování"
+
+msgid "All"
+msgstr "Vše"
+
+msgid "Downloading"
+msgstr "Probíhající"
+
+msgid "Completed"
+msgstr "Dokončená"
+
+msgid "Failed"
+msgstr "Neúspěšná"
+
+msgid "Search downloads"
+msgstr "Hledat ve stahováních"
+
+msgid "Could not start the web engine"
+msgstr "Webové jádro se nepodařilo spustit"
+
+msgid "Could not open folder"
+msgstr "Složku se nepodařilo otevřít"
+
+msgid "Pause All"
+msgstr "Pozastavit vše"
+
+msgid "Resume All"
+msgstr "Pokračovat ve všech"
+
+msgid "Clear Completed Downloads"
+msgstr "Vymazat dokončená stahování"
+
+msgid "Enabled"
+msgstr "Povoleno"
+
+msgid "Software"
+msgstr "Softwarově"
+
+msgid "Disabled"
+msgstr "Zakázáno"
+
+msgid "Unavailable"
+msgstr "Nedostupné"
+
+msgid "Renderer"
+msgstr "Vykreslovací jádro"
+
+msgid "Active GPU"
+msgstr "Aktivní GPU"
+
+msgid "Graphics API"
+msgstr "Grafické rozhraní"
+
+msgid "Driver"
+msgstr "Ovladač"
+
+msgid "Compositing"
+msgstr "Kompozice"
+
+msgid "Rasterization"
+msgstr "Rasterizace"
+
+msgid "Video Decoding"
+msgstr "Dekódování videa"
+
+msgid "WebGPU Interoperability"
+msgstr "Interoperabilita WebGPU"
+
+msgid "WebGPU Adapter"
+msgstr "Adaptér WebGPU"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "No supported codecs reported"
+msgstr "Nebyly zjištěny žádné podporované kodeky"
+
+msgid "Platform decoder"
+msgstr "Systémový dekodér"
+
+msgid "Unknown"
+msgstr "Neznámé"
+
+msgid "No active video reported"
+msgstr "Nebylo zjištěno žádné přehrávané video"
+
+msgid "Reload to use software frame transfer."
+msgstr "Chcete-li použít softwarový přenos snímků, načtěte stránku znovu."
+
+msgid "Waiting for the first frame…"
+msgstr "Čeká se na první snímek…"
+
+msgid "Current Display"
+msgstr "Aktuální displej"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Frame Transport"
+msgstr "Přenos snímků"
+
+msgid "The browser selects DMA-BUF or BGRA automatically."
+msgstr "Prohlížeč automaticky vybírá mezi DMA-BUF a BGRA."
+
+msgid "Chromium Graphics"
+msgstr "Grafika prohlížeče Chromium"
+
+msgid "Current Video Playback"
+msgstr "Právě přehrávané video"
+
+msgid "Decoder Capabilities"
+msgstr "Možnosti dekodérů"
+
+msgid "Display"
+msgstr "Displej"
+
+msgid "HDR · Linear sRGB (FP16)"
+msgstr "HDR · Lineární sRGB (FP16)"
+
+msgid "SDR · This CEF build lacks HDR output"
+msgstr "SDR · Tato verze CEF nepodporuje výstup HDR"
+
+msgid "SDR · HDR disabled"
+msgstr "SDR · HDR je vypnuto"
+
+msgid "SDR · Floating-point DMA-BUF unavailable"
+msgstr "SDR · DMA-BUF s plovoucí řádovou čárkou není k dispozici"
+
+msgid "SDR · Display mode unavailable"
+msgstr "SDR · Režim displeje není k dispozici"
+
+msgid "SDR · Desktop HDR is off"
+msgstr "SDR · HDR je v nastavení systému vypnuto"
+
+msgid "SDR · Waiting for HDR frames"
+msgstr "SDR · Čeká se na snímky HDR"
+
+msgid "Browser Output"
+msgstr "Výstup prohlížeče"
+
+msgid "Window Presentation"
+msgstr "Zobrazování snímků okna"
+
+msgid "Dropped Video Frames"
+msgstr "Vynechané snímky videa"
+
+msgid "discarded"
+msgstr "zahozeno"
+
+msgid "Open a website to see the active mode."
+msgstr "Aktivní režim se zobrazí po otevření webové stránky."
+
+msgid "Reading graphics information…"
+msgstr "Načítají se informace o grafice…"
+
+msgid "Open a website to see Chromium graphics information."
+msgstr ""
+"Pro zobrazení informací o grafice prohlížeče Chromium otevřete webovou "
+"stránku."
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "Preferred Backend"
+msgstr "Upřednostňované rozhraní"
+
+msgid "Preferences"
+msgstr "Předvolby"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Search engine and downloads"
+msgstr "Vyhledávač a stahování"
+
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgid "Tabs and toolbar"
+msgstr "Karty a nástrojová lišta"
+
+msgid "Privacy"
+msgstr "Soukromí"
+
+msgid "History and profiles"
+msgstr "Historie a profily"
+
+msgid "Performance"
+msgstr "Výkon"
+
+msgid "Memory and frame rate"
+msgstr "Paměť a snímková frekvence"
+
+msgid "Hardware Acceleration"
+msgstr "Hardwarová akcelerace"
+
+msgid "Video Playback"
+msgstr "Přehrávání videa"
+
+msgid "Video codecs and websites"
+msgstr "Videokodeky a webové stránky"
+
+msgid "Web Apps"
+msgstr "Webové aplikace"
+
+msgid "Installed launchers"
+msgstr "Nainstalované spouštěče"
+
+msgid "Search settings"
+msgstr "Hledat v nastavení"
+
+msgid "No results"
+msgstr "Žádné výsledky"
+
+msgid "Search Engine"
+msgstr "Vyhledávač"
+
+msgid "Ask Where to Save"
+msgstr "Ptát se, kam soubory ukládat"
+
+msgid "Otherwise files are saved in Downloads."
+msgstr "Jinak se soubory ukládají do složky Stažené."
+
+msgid "Vertical Tabs"
+msgstr "Svislé karty"
+
+msgid "Show tabs in a sidebar."
+msgstr "Zobrazovat karty v postranním panelu."
+
+msgid "Show Tab Sidebar"
+msgstr "Zobrazit panel karet"
+
+msgid "Press F9 to toggle the vertical tab sidebar."
+msgstr "Stisknutím klávesy F9 zobrazíte nebo skryjete postranní panel karet."
+
+msgid "Tab Previews"
+msgstr "Náhledy karet"
+
+msgid "Show a preview when hovering over a tab."
+msgstr "Při najetí ukazatelem na kartu zobrazit její náhled."
+
+msgid "Clear Browsing History…"
+msgstr "Vymazat historii prohlížení…"
+
+msgid "Clear Browsing History?"
+msgstr "Vymazat historii prohlížení?"
+
+msgid "Bookmarks and website data will be kept."
+msgstr "Záložky a data webových stránek budou zachovány."
+
+msgid "Clear"
+msgstr "Vymazat"
+
+msgid "Remove Old Firefox Profile…"
+msgstr "Odstranit starý profil Firefoxu…"
+
+msgid ""
+"Firefox may also use this profile. Its bookmarks, passwords and other data "
+"will be lost."
+msgstr ""
+"Tento profil může používat i Firefox. Přijdete o jeho záložky, hesla a další "
+"data."
+
+msgid "Permanently delete this profile?"
+msgstr "Trvale odstranit tento profil?"
+
+msgid "Delete"
+msgstr "Odstranit"
+
+msgid "Changes take effect when the browser restarts."
+msgstr "Změny se projeví po restartu prohlížeče."
+
+msgid "Inactive Tabs"
+msgstr "Neaktivní karty"
+
+msgid "Suspend Inactive Tabs"
+msgstr "Uspávat neaktivní karty"
+
+msgid ""
+"Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, "
+"calls, downloads or unsaved input open."
+msgstr ""
+"Uvolnit karty na pozadí z paměti a při výběru je znovu načíst. Při kritickém nedostatku paměti se karty mohou uvolnit dříve. Karty s "
+"přehráváním, hovory, stahováním nebo neuloženými údaji zůstanou otevřené."
+
+msgid "5 minutes"
+msgstr "5 minut"
+
+msgid "10 minutes"
+msgstr "10 minut"
+
+msgid "15 minutes"
+msgstr "15 minut"
+
+msgid "30 minutes"
+msgstr "30 minut"
+
+msgid "1 hour"
+msgstr "1 hodina"
+
+msgid "Suspend After"
+msgstr "Uspat po"
+
+msgid "Never Suspend These Domains (comma-separated)"
+msgstr "Domény, které se nikdy neuspí (oddělené čárkami)"
+
+msgid "Reduce Memory Use"
+msgstr "Snížit využití paměti"
+
+msgid ""
+"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
+"pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh "
+"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr ""
+"Vyžádá nejvýše tři vykreslovací procesy a diskovou mezipaměť o velikosti 64 "
+"MiB. Omezí nečinné stránky na 30 snímků za sekundu. Posouvání začne na obnovovací frekvenci displeje a při vysoké zátěži se zpomalí. "
+"Video se řídí obnovovací frekvencí displeje. Používá menší náhledy. Ve "
+"výchozím nastavení je zapnuto při 2 GiB paměti RAM nebo méně."
+
+msgid "High Dynamic Range"
+msgstr "Vysoký dynamický rozsah"
+
+msgid ""
+"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
+"Restart the browser to apply changes."
+msgstr ""
+"Používat HDR na kompatibilních displejích v prostředí Wayland, pokud je "
+"zapnuto v nastavení systému. Změny se projeví po restartu prohlížeče."
+
+msgid "These preferences apply to new tabs."
+msgstr "Tato nastavení platí pro nové karty."
+
+msgid "Prefer hardware decoding"
+msgstr "Upřednostnit hardwarové dekódování"
+
+msgid "Only preferred codecs"
+msgstr "Pouze upřednostňované kodeky"
+
+msgid "Allow all codecs"
+msgstr "Povolit všechny kodeky"
+
+msgid "Video Codecs"
+msgstr "Videokodeky"
+
+msgid "Use Default"
+msgstr "Použít výchozí nastavení"
+
+msgid "Removing a launcher keeps its website data."
+msgstr "Po odstranění spouštěče zůstanou data webu zachována."
+
+msgid "No web apps installed"
+msgstr "Nejsou nainstalovány žádné webové aplikace"
+
+msgid "Remove Launcher"
+msgstr "Odstranit spouštěč"
+
+msgid "Web Browser"
+msgstr "Webový prohlížeč"
+
+msgid "Tabs"
+msgstr "Karty"
+
+msgid "New Tab"
+msgstr "Nová karta"
+
+msgid "Toggle Tab Sidebar"
+msgstr "Zobrazit nebo skrýt panel karet"
+
+msgid "Search or enter an address"
+msgstr "Hledejte nebo zadejte adresu"
+
+msgid "New Window"
+msgstr "Nové okno"
+
+msgid "New Private Window"
+msgstr "Nové soukromé okno"
+
+msgid "Install as Web App…"
+msgstr "Nainstalovat jako webovou aplikaci…"
+
+msgid "Open in Browser"
+msgstr "Otevřít v prohlížeči"
+
+msgid "Stop Loading"
+msgstr "Zastavit načítání"
+
+msgid "Find in Page"
+msgstr "Hledat na stránce"
+
+msgid "Zoom In"
+msgstr "Přiblížit"
+
+msgid "Zoom Out"
+msgstr "Oddálit"
+
+msgid "Reset Zoom"
+msgstr "Obnovit přiblížení"
+
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "Unload Background Tabs…"
+msgstr "Uvolnit karty na pozadí…"
+
+msgid "Main Menu"
+msgstr "Hlavní nabídka"
+
+msgid "Tab Overview"
+msgstr "Přehled karet"
+
+msgid "Invalid address"
+msgstr "Neplatná adresa"
+
+msgid "Unload background tabs?"
+msgstr "Uvolnit karty na pozadí?"
+
+msgid ""
+"Tabs will reload when you select them. Unsaved changes and media playback "
+"will be lost."
+msgstr ""
+"Karty se po výběru znovu načtou. Neuložené změny se ztratí a přehrávání se "
+"zastaví."
+
+msgid "Unload Tabs"
+msgstr "Uvolnit karty"
+
+msgid "Private Browsing"
+msgstr "Soukromé prohlížení"
+
+msgid "Could not open this page"
+msgstr "Tuto stránku se nepodařilo otevřít"
+
+msgid "Cancel active downloads?"
+msgstr "Zrušit probíhající stahování?"
+
+msgid "Closing now will stop unfinished downloads."
+msgstr "Zavřením okna se nedokončená stahování zastaví."
+
+msgid "Keep Downloading"
+msgstr "Pokračovat ve stahování"
+
+msgid "Cancel Downloads"
+msgstr "Zrušit stahování"
+
+msgid "Could not copy image"
+msgstr "Obrázek se nepodařilo zkopírovat"
+
+msgid "Could not display this page"
+msgstr "Stránku se nepodařilo zobrazit"
+
+msgid "Site Information"
+msgstr "Informace o webu"
+
+msgid "Certificate"
+msgstr "Certifikát"
+
+msgid "Subject"
+msgstr "Subjekt"
+
+msgid "Issuer"
+msgstr "Vydavatel"
+
+msgid "Valid From"
+msgstr "Platnost od"
+
+msgid "Valid Until"
+msgstr "Platnost do"
+
+msgid "Serial Number"
+msgstr "Sériové číslo"
+
+msgid "SHA-256 Fingerprint"
+msgstr "Otisk SHA-256"
+
+msgid "Issuer Certificate"
+msgstr "Certifikát vydavatele"
+
+msgid "Local File"
+msgstr "Místní soubor"
+
+msgid "Certificate Error"
+msgstr "Chyba certifikátu"
+
+msgid "Mixed Content"
+msgstr "Smíšený obsah"
+
+msgid "Connection Secure"
+msgstr "Připojení je zabezpečené"
+
+msgid "Connection Not Verified"
+msgstr "Připojení se nepodařilo ověřit"
+
+msgid "Connection Not Secure"
+msgstr "Připojení není zabezpečené"
+
+msgid "View Certificate"
+msgstr "Zobrazit certifikát"
+
+msgid "Suspended"
+msgstr "Uspáno"
+
+msgid "History and cookies are kept only in this window."
+msgstr "Historie a cookies se uchovávají pouze v tomto okně."
+
+msgid "Close Tab"
+msgstr "Zavřít kartu"
+
+msgid "Browse the World Wide Web"
+msgstr "Procházení webu"
+
+msgid "Last updated"
+msgstr "Poslední aktualizace"
+
+msgid "Included with the browser"
+msgstr "Součást prohlížeče"
+
+msgid "Not downloaded"
+msgstr "Nestaženo"
+
+msgid "Update failed"
+msgstr "Aktualizace se nezdařila"
+
+msgid "Remove Subscription"
+msgstr "Odebrat odběr"
+
+msgid "Remove Exception"
+msgstr "Odebrat výjimku"
+
+msgid "Protection"
+msgstr "Ochrana"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokovat reklamy a sledovací prvky"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Platí pro běžná i anonymní okna a nainstalované webové aplikace."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Skrýt prázdná místa po reklamách"
+
+msgid "Excepted in regular settings"
+msgstr "Výjimka z běžného nastavení"
+
+msgid "Allow ads in this private window"
+msgstr "Povolit reklamy v tomto anonymním okně"
+
+msgid "Allow ads on this website"
+msgstr "Povolit reklamy na tomto webu"
+
+msgid "Reload Page"
+msgstr "Načíst stránku znovu"
+
+msgid "Requests blocked on this page"
+msgstr "Požadavky zablokované na této stránce"
+
+msgid "Reload open pages after changing filters."
+msgstr "Po změně filtrů načtěte otevřené stránky znovu."
+
+msgid "Website Exceptions"
+msgstr "Výjimky pro weby"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Po zavření tohoto anonymního okna se nové výjimky zapomenou."
+
+msgid "Add Website"
+msgstr "Přidat web"
+
+msgid "Filter Lists"
+msgstr "Seznamy filtrů"
+
+msgid "Update Automatically"
+msgstr "Aktualizovat automaticky"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontrolovat zapnuté seznamy každé čtyři dny."
+
+msgid "Update Now"
+msgstr "Aktualizovat nyní"
+
+msgid "Updating filters…"
+msgstr "Aktualizují se filtry…"
+
+msgid "Regional Lists"
+msgstr "Regionální seznamy"
+
+msgid "Custom Subscriptions"
+msgstr "Vlastní odběry"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Přidávejte pouze seznamy přes HTTPS od důvěryhodných vydavatelů."
+
+msgid "HTTPS List URL"
+msgstr "Adresa HTTPS seznamu"
+
+msgid "Custom Rules"
+msgstr "Vlastní pravidla"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Na každý řádek napište jedno pravidlo pro síť nebo skrytí pomocí CSS. Skriptlety nejsou podporovány."
+
+msgid "Save Rules"
+msgstr "Uložit pravidla"
+
+msgid "Invalid rule on line"
+msgstr "Neplatné pravidlo na řádku"
+
+msgid "Rules saved"
+msgstr "Pravidla uložena"
+
+msgid "Native Codec Filtering"
+msgstr "Nativní filtrování kodeků"
+
+msgid "Available"
+msgstr "K dispozici"
+
+msgid "Unavailable in this Chromium build"
+msgstr "V tomto sestavení Chromia není k dispozici"
+
+msgid "Ad Blocking"
+msgstr "Blokování reklam"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklamy, sledovací prvky, seznamy filtrů a výjimky"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Nativní filtrování kodeků vyžaduje sestavení Chromia pro UFLinux. Toto sestavení používá výchozí volbu kodeků v Chromiu."
+
+msgid "Save File"
+msgstr "Uložit soubor"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "More Options"
+msgstr "Další možnosti"
+
+msgid "Today"
+msgstr "Dnes"
+
+msgid "Yesterday"
+msgstr "Včera"
+
+msgid "No Matching Downloads"
+msgstr "Žádná odpovídající stahování"
+
+msgid "Try another search or filter."
+msgstr "Zkuste jiný hledaný výraz nebo filtr."
+
+msgid "Files you download will appear here."
+msgstr "Zde se zobrazí stažené soubory."
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Přesunout tlačítko pro opětovné načtení z adresního řádku mezi navigační tlačítka."
+
+msgid "Bookmark Page"
+msgstr "Přidat stránku do záložek"
+
+msgid "Previous Match"
+msgstr "Předchozí výskyt"
+
+msgid "Next Match"
+msgstr "Další výskyt"
+
+msgid "Close Search"
+msgstr "Zavřít hledání"
+
+msgid "Show Reload in Toolbar"
+msgstr "Zobrazit tlačítko pro opětovné načtení na nástrojové liště"
+
+#~ msgid ""
+#~ "Requests up to three renderer processes and a 64 MiB disk cache. Limits "
+#~ "pages to 30 FPS, or 60 FPS during interaction and for 750 ms afterwards. "
+#~ "Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+#~ msgstr ""
+#~ "Vyžádá nejvýše tři vykreslovací procesy a 64 MiB diskové mezipaměti. "
+#~ "Omezí stránky na 30 snímků za sekundu. Během interakce a 750 ms po ní "
+#~ "zvýší limit na 60 snímků za sekundu. Použije menší náhledy. Ve výchozím "
+#~ "nastavení je tato volba zapnutá při 2 GiB RAM nebo méně."
+
+#~ msgid "Preferred codecs for new tabs"
+#~ msgstr "Upřednostňované kodeky pro nové karty"

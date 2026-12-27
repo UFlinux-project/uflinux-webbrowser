@@ -1,0 +1,10 @@
+[package]
+name = "webbrowser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+browser-ui = { path = "../browser-ui" }
+browser-engine = { path = "../browser-engine" }
+browser-core = { path = "../browser-core" }

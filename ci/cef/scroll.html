@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scroll benchmark</title>
+<style>
+  body { margin: 0 }
+  div {
+    height: 92px;
+    background: linear-gradient(135deg, #aff, #fff);
+    border-bottom: 1px solid #222;
+    font: 600 25px sans-serif;
+  }
+</style>
+<body>
+<script>
+  // Drive a repeatable workload. Read actual presentation timings from GDK.
+  for (let i = 0; i < 1200; ++i) {
+    const row = document.createElement('div');
+    row.textContent = i + ' Web Browser test page';
+    document.body.appendChild(row);
+  }
+  let start, animation;
+  function paint(time) {
+    start ??= time;
+    const elapsed = time - start;
+    scrollTo(0, Math.round(elapsed * 1.6));
+    if (elapsed < 4500) animation = requestAnimationFrame(paint);
+  }
+  function manual() {
+    cancelAnimationFrame(animation);
+    start = undefined;
+    // Let the browser process real wheel/trackpad events. Only update
+    // the readout after motion ends to avoid provoking extra paints.
+    const result = document.createElement('output');
+    result.style.cssText = 'position:fixed;top:8px;right:8px;background:#fff;color:#111;padding:8px;font:16px sans-serif;pointer-events:none';
+
+    let timer, last;
+    const intervals = [];
+    function report() {
+      if (intervals.length) {
+        const duration = last - start;
+        intervals.sort((a, b) => a - b);
+        const p95 = intervals[Math.floor(intervals.length * 0.95)];
+        const rate = 1000 * intervals.length / duration;
+        if (!result.isConnected) document.body.appendChild(result);
+        result.textContent = `${rate.toFixed(1)} page scroll updates/s · p95 ${p95.toFixed(1)} ms`;
+      }
+      intervals.length = 0;
+      start = last = undefined;
+    }
+    document.addEventListener('scroll', () => {
+      const now = performance.now();
+      if (last !== undefined) intervals.push(now - last);
+      start ??= now;
+      last = now;
+      clearTimeout(timer);
+      timer = setTimeout(report, 350);
+    }, { passive: true });
+  }
+  window.addEventListener('wheel', manual, { passive: true, once: true });
+  animation = requestAnimationFrame(paint);
+</script>

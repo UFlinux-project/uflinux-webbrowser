@@ -1,7 +1,0 @@
-{
-  "name": "uflinux_codec_filter_host",
-  "description": "Reports which video codecs this machine can decode in hardware.",
-  "path": "${PROBE_PATH}",
-  "type": "stdio",
-  "allowed_extensions": ["codec-filter@uflinux"]
-}

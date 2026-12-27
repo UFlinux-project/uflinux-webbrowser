@@ -1,0 +1,19 @@
+[Desktop Entry]
+Name=Web Browser
+Comment=Browse the World Wide Web
+Type=Application
+Icon=org.uflinux.WebBrowser
+Exec=webbrowser %U
+Terminal=false
+StartupNotify=true
+Categories=Network;WebBrowser;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;private;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=webbrowser --new-window
+
+[Desktop Action private]
+Name=New Private Window
+Exec=webbrowser --private-window

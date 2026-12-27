@@ -1,7 +1,7 @@
 # abuild / local build artefacts
 apk/
 packages/
-src/
+/aports/*/src/
 pkg/
 # abuild points CARGO_HOME at $startdir/tmp, so a build leaves a cargo cache here
 tmp/
@@ -12,13 +12,6 @@ tmp/
 *.rsa
 *.tar.gz
 
-# BOLT artefacts that are not committed profiles
-*.fdata
-*.profdata
-*.profraw
-*.bolt
-llvm-bolt/
-
 # CI / scratch
 .scratch/
 .verify*/
@@ -28,20 +21,9 @@ llvm-bolt/
 __pycache__/
 *.pyc
 
-# pinned upstream tarballs
-/distfiles/
-
-# extension packaging output: make -C extensions/codec-filter xpi|check-xpi
-*.xpi
-extensions/codec-filter/build/
+# Hardware probe
 extensions/codec-filter/host/uflinux-codec-probe
 extensions/codec-filter/host/uflinux-codec-probe.o
-# `make manifest` renders this from native-manifest.json.in; named after the host,
-# so ignored by pattern rather than by name, which the template now decides.
-extensions/codec-filter/host/*.json
 
-# container mount point for build output
 /artifacts/
-
-/.image-cache/
-/inputs/
+/target/

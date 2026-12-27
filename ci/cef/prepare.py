@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Adapt the pinned Alpine Chromium build to the CEF 8195 source tree."""
+
+import hashlib
+import os
+import re
+import subprocess as sp
+import sys
+from pathlib import Path
+
+import configure
+
+work = Path.cwd()
+apk = work / "apk"
+src = work / "src"
+recipe = (apk / "APKBUILD").read_bytes()
+if (
+    hashlib.sha256(recipe).hexdigest()
+    != "1223f349fdf494ae19675751cae137eaaf80f19d839d4440be72fb4e3c7ab937"
+):
+    sys.exit("Unexpected Alpine Chromium revision")
+recipe = recipe.decode()
+
+
+def replace(file, old, new):
+    path = src / file
+    text = path.read_text()
+    if text.count(old) != 1:
+        raise ValueError(f"{file}: expected one occurrence of {old!r}")
+    path.write_text(text.replace(old, new))
+
+
+def apply(patch, content):
+    print("Applying", patch, flush=True)
+    sp.run(["patch", "--batch", "-p1"], input=content, text=True, cwd=src, check=True)
+
+
+# CEF's external pump subclasses MessagePumpGlib. Outside Chromium's Run(),
+# its GLib source has no delegate, so HandleCheck always returns false.
+# A zero timeout here would spin the host GTK loop indefinitely.
+replace(
+    "base/message_loop/message_pump_glib.cc",
+    """int MessagePumpGlib::HandlePrepare() {
+  // |state_| may be null during tests.
+  if (!state_) {
+    return 0;
+  }""",
+    """int MessagePumpGlib::HandlePrepare() {
+  if (!state_) {
+    return -1;
+  }""",
+)
+
+# Use the Alpine patch set with explicit, version-specific changes. Fail closed
+# on unhandled conflicts instead of silently dropping optimization or musl fixes.
+for name in re.findall(r"^\s*([\w.-]+\.patch)$", recipe, re.MULTILINE):
+    patch = apk / name
+    if not patch.exists():
+        patch = apk / "copium" / name
+    text = patch.read_text()
+    if name == "compiler.patch":
+        text = text[: text.index("@@")] + text[text.index("@@ -614") :]
+        replace(
+            "build/config/compiler/BUILD.gn",
+            'cflags += [ "-fdiagnostics-show-inlining-chain" ]',
+            "cflags += []",
+        )
+    elif name == "no-mallinfo.patch":
+        text = text[text.index("--- a/base/process/") :]
+        replace(
+            "base/trace_event/malloc_dump_provider_mallinfo.cc",
+            "#if PA_BUILDFLAG(USE_PARTITION_ALLOC_AS_MALLOC) && !BUILDFLAG(IS_ANDROID)",
+            "#if !defined(__GLIBC__)",
+        )
+    elif name == "cr155-no-python-vendoring.patch":
+        replace(
+            ".gn",
+            'script_executable = [\n  "//third_party/cpython3/host/bin/python3",\n  "-ES",\n]',
+            'script_executable = "python3"',
+        )
+        continue
+    elif name == "cr157-crubit-fix-rs_bindings_from_cc-breakages.patch":
+        # Use the Chromium 160 Crubit script below.
+        continue
+    elif name == "cr159-gtk-icon-theme-conflicting.patch":
+        # The GTK3 symbols conflict with the system GTK4 header. They are
+        # only referenced by the GTK3-specific test helper in this revision.
+        for file in ("ui/gtk/gtk.sigs", "ui/gtk/gtk_util.cc"):
+            path = src / file
+            original = path.read_text()
+            if file.endswith("sigs"):
+                pattern = r"^void gtk_icon_theme_(get|set)_search_path\(.*\n"
+                updated, count = re.subn(pattern, "", original, flags=re.MULTILINE)
+                assert count == 2
+            else:
+                start = original.index(
+                    "  if (GtkCheckVersion(4))",
+                    original.index("PrependIconThemeSearchPathForTesting("),
+                )
+                updated = (
+                    original[:start] + "  return {};" + original[original.index("\n}", start) :]
+                )
+            path.write_text(updated)
+        continue
+    elif name.startswith("cr159-unbundle-zstd-"):
+        # Caspian and net_unittests are outside the libcef target.
+        continue
+    apply(name, text)
+
+replace(
+    "cef/include/base/cef_build.h",
+    "#elif defined(__pnacl__)",
+    """#elif defined(__riscv) && __riscv_xlen == 64
+#define ARCH_CPU_RISCV64 1
+#define ARCH_CPU_64_BITS 1
+#define ARCH_CPU_LITTLE_ENDIAN 1
+#elif defined(__pnacl__)""",
+)
+
+replace("build/config/compiler/BUILD.gn", 'cflags += [ "-fno-module-local-hints" ]', "cflags += []")
+
+configure.patch_tree(src, os.environ["ARCH"] in ("ppc64le", "riscv64"))
+(work / "alpine-functions.sh").write_text(configure.adapt(recipe))

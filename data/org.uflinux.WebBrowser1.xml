@@ -1,0 +1,7 @@
+<node>
+  <interface name="org.uflinux.WebBrowser1">
+    <method name="OpenWebView">
+      <arg type="s" direction="in" name="uri"/>
+    </method>
+  </interface>
+</node>

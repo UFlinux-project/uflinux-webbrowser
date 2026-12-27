@@ -1,0 +1,10 @@
+[package]
+name = "browser-webview"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+gio.workspace = true
+glib.workspace = true
+browser-core = { path = "../browser-core" }

@@ -1,0 +1,9 @@
+[package]
+name = "browser-webapps"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glib.workspace = true
+browser-core = { path = "../browser-core" }
