@@ -20,8 +20,13 @@ else:
     ]
 if phase == "use":
     required += ["-fprofile-use=", "cef.profdata", "--emit-relocs"]
+riscv = os.environ["ARCH"] == "riscv64"
+if riscv:
+    required += ["third_party/dawn/src/dawn/native/vulkan/", "third_party/angle/src/libANGLE/renderer/vulkan/"]
 found = {}
 for line in sys.stdin:
+    if riscv and "swiftshader/src/Reactor/LLVMJIT.cpp" in line:
+        raise SystemExit("RISC-V SwiftShader requires an unavailable LLVM JITLink backend")
     for marker in required:
         if marker not in found and marker in line:
             start = max(line.index(marker) - 100, 0)

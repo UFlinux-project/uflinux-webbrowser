@@ -25,6 +25,12 @@ if [[ $ARCH != "$host" ]]; then
     UF_GN_ARGS+=' target_sysroot="/opt/sysroot" v8_snapshot_toolchain="//build/toolchain/linux/unbundle:snapshot"'
     UF_GN_ARGS+=" pkg_config=\"$PKG_CONFIG\" host_pkg_config=\"pkg-config\""
 fi
+if [[ $ARCH == riscv64 ]]; then
+    # SwiftShader's bundled LLVM 10 lacks the ELF JITLink backend needed
+    # by its RISC-V Reactor. Keep hardware Vulkan, ANGLE and Dawn enabled.
+    UF_GN_ARGS+=' enable_swiftshader=false enable_swiftshader_vulkan=false'
+    UF_GN_ARGS+=' angle_enable_swiftshader=false dawn_use_swiftshader=false'
+fi
 out="$builddir/out/bld"
 mkdir -p "$out"
 case "$UF_PHASE" in

@@ -17,6 +17,8 @@ To sign a successful four-target build, dispatch on main with its run ID in `sig
 5. Compile the Rust browser with the final CEF headers. Native jobs repeat the generation, training, profile-use build and BOLT stages for the application. Neither component uses another architecture's profile. All Rust release builds use fat LTO, one codegen unit and optimization level 3.
 6. Strip the staged binaries and package them without rebuilding. Verify the signed APKv3 identity, install into a fresh root with target scripts disabled, compare the installed binaries to the staged files, and check ELF architecture, ABI, interpreter and transitive shared libraries. Native builds also run workspace, installed browser and frame pacing tests. POWER and RISC-V need runtime checks on real machines.
 
+RISC-V retains hardware Vulkan through ANGLE and Dawn. Its build omits SwiftShader because the bundled LLVM 10 lacks a RISC-V ELF JITLink backend. The command audit checks both Vulkan backends and rejects the unsupported SwiftShader compiler on this target.
+
 ## Time, storage and recovery
 
 Each stage reclaims disk, allocates swap and limits the worker pool to three. The job timeout is 345 minutes. Ninja frontend work and ThinLTO backend work can repeat across jobs. A 260-minute budget from runner setup leaves time for checkpoint uploads. The linker wrapper defers libcef after its inputs are built. LLD then emits LLVM's distributed ThinLTO job list to [a local worker pool](dtlto.py). Subsequent jobs regenerate the index and match native objects by toolchain, flags, index and bitcode content. The final link requires every object to match.
