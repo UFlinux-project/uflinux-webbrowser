@@ -19,6 +19,8 @@ To sign a successful four-target build, dispatch on main with its run ID in `sig
 
 RISC-V retains hardware Vulkan through ANGLE and Dawn. Its build omits SwiftShader because the bundled LLVM 10 lacks a RISC-V ELF JITLink backend. The command audit checks both Vulkan backends and rejects the unsupported SwiftShader compiler on this target.
 
+The POWER build adapts the [Debian Chromium POWER port](https://snapshot.debian.org/package/chromium/156.0.8078.159-1/) for musl. The RISC-V build uses [Chromium sandbox change 4935120, revision 17](https://chromium-review.googlesource.com/c/chromium/src/+/4935120/17). Both downloads are pinned by SHA-256. CI checks the generated seccomp BPF flag on every architecture. Verify sandbox startup and policy enforcement on POWER and RISC-V hardware before deployment.
+
 ## Time, storage and recovery
 
 Each stage reclaims disk, allocates swap and limits the worker pool to three. The job timeout is 345 minutes. Ninja frontend work and ThinLTO backend work can repeat across jobs. A 260-minute budget from runner setup leaves time for checkpoint uploads. The linker wrapper defers libcef after its inputs are built. LLD then emits LLVM's distributed ThinLTO job list to [a local worker pool](dtlto.py). Subsequent jobs regenerate the index and match native objects by toolchain, flags, index and bitcode content. The final link requires every object to match.

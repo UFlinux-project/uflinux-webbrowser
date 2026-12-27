@@ -91,6 +91,7 @@ fi
 for flag in USE_VAAPI USE_V4L2_CODEC; do
     grep -Eq "BUILDFLAG_INTERNAL_${flag}\\(\\) +\\(1\\)" "$out/gen/media/gpu/buildflags.h"
 done
+grep -Eq 'BUILDFLAG_INTERNAL_USE_SECCOMP_BPF\(\) +\(1\)' "$out/gen/sandbox/sandbox_buildflags.h"
 sdk=/build/sdk
 mkdir -p "$sdk/Release/locales"
 cp -R cef/include "$sdk/"

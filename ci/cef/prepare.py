@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import configure
+import power
 
 work = Path.cwd()
 apk = work / "apk"
@@ -167,7 +168,53 @@ if os.environ["ARCH"] in ("ppc64le", "riscv64"):
     os.environ['CXX'] = os.environ['BUILD_CXX']""",
         )
 
+if os.environ["ARCH"] == "riscv64":
+    apply("riscv.patch", (work / "riscv.patch").read_text())
+    # The rv64gc baseline does not provide RVV. Leave vectorization to Clang
+    # for the TFLite MoE kernel (tensorflow/tensorflow@cc7b11be2d8c).
+    replace(
+        "third_party/tflite/src/tensorflow/lite/delegates/xnnpack/moe_block_scale.h",
+        "#if __has_feature(address_sanitizer) || __has_feature(hwaddress_sanitizer)",
+        "#if (defined(__riscv) && !defined(__riscv_vector)) || "
+        "__has_feature(address_sanitizer) || __has_feature(hwaddress_sanitizer)",
+    )
+
 if os.environ["ARCH"] == "ppc64le":
+    power.patch_sandbox(work / "debian/patches/ppc64le", apply, replace)
+    # Debian's POWER port supplies the Linux register layouts and syscall
+    # definitions missing from the upstream Crashpad and Breakpad sources.
+    for name in (
+        "third_party/0002-third_party-lss-kernel-structs.patch",
+        "third_party/0004-third_party-crashpad-port-curl-transport-ppc64.patch",
+        "breakpad/0001-Implement-support-for-ppc64-on-Linux.patch",
+        "crashpad/0001-Implement-support-for-PPC64-on-Linux.patch",
+        "core/add-ppc64-architecture-string.patch",
+        "core/add-ppc64-architecture-to-extensions.diff",
+    ):
+        text = (work / "debian/patches/ppc64le" / name).read_text()
+        # The sanitizer-only test changed in Chromium 160 and isn't built by CEF.
+        if name.startswith("crashpad/"):
+            text = "".join(
+                block for block in re.split(r"(?=^Index: )", text, flags=re.MULTILINE)
+                if "capture_context_test.cc" not in block
+            )
+        apply(name, text)
+
+    # musl exposes the register struct via the kernel header and reserves
+    # additional space for VSX. Keep Crashpad's layout assertions intact.
+    crashpad = src / "third_party/crashpad/crashpad"
+    thread = crashpad / "util/linux/thread_info.h"
+    signal = crashpad / "snapshot/linux/signal_context.h"
+    replace(thread, "#include <sys/ucontext.h>", "#include <asm/ptrace.h>\n#include <sys/ucontext.h>")
+    replace(signal, "int64_t vmx_reserve[69];", "decltype(mcontext_t::vmx_reserve) vmx_reserve;")
+    replace(signal, "sizeof(_libc_vrstate)", "sizeof(vrregset_t)")
+    for path, kind, indent in ((thread, "uint32_t", "      "), (signal, "int32_t", "    ")):
+        replace(
+            path,
+            f"{kind} __pad[3];\n{indent}{kind} vscr_word;",
+            f"{kind} vscr_word;\n{indent}{kind} __pad[3];",
+        )
+
     # SwiftShader's LLVM PowerPC target references XCOFF classes even on ELF.
     # UBSan builds already include MCXCOFFObjectTargetWriter in the parent.
     replace(

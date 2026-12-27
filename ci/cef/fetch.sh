@@ -6,6 +6,19 @@ version=160.0.8195.19
 cef=2ac1e63c992fa2987abb5eb247cd9a2c794cd526
 source "$repo/ci/cef/deps.sh"
 source "$repo/ci/cef/env.sh"
+if [[ $ARCH == ppc64le ]]; then
+    # Debian chromium_156.0.8078.159-1.debian.tar.xz, archived by content.
+    download https://snapshot.debian.org/file/55b5931bf484d9cdb054630175285d5e666fa7c2 power.tar.xz \
+        5efbfdaf56ec5f6d420bfc6d8573983b22d7e3ed79ee16ec49e5ea8426bf9886
+    tar -xf power.tar.xz debian/patches/ppc64le
+elif [[ $ARCH == riscv64 ]]; then
+    # Chromium review 4935120, patch set 17 (RISC-V Linux sandbox).
+    curl -fsSL --retry 5 --retry-all-errors \
+        'https://chromium-review.googlesource.com/changes/4935120/revisions/17/patch?download' \
+        -o riscv.patch.base64
+    base64 -d riscv.patch.base64 >riscv.patch
+    echo 'ba47a27a7c3c06c7f6b036f02e64552ca466b9303ed4485464e882e4fcc9604d  riscv.patch' | sha256sum -c -
+fi
 (
     cd apk
     # Fetch the pinned patch set in one request. The recipe also verifies
