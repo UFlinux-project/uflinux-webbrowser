@@ -212,6 +212,7 @@ class Handoff(unittest.TestCase):
             if cmd[-1] == "restore":
                 restored.append((control / "layer.tar.zst").read_text())
             elif "run" in cmd:
+                self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
                 stage = cmd[-1]
                 if stage.endswith(("-backend", "-compile")) and stage not in stages:
                     (control / "repeat").touch()

@@ -1,3 +1,3 @@
-# The browser builds exclusively on standard GitHub-hosted runners.
+# actionlint 1.7.12 does not yet recognize these standard hosted images.
 self-hosted-runner:
-  labels: []
+  labels: [ubuntu-26.04, ubuntu-26.04-arm]

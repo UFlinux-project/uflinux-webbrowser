@@ -1,12 +1,12 @@
 # Building the optimized browser
 
-Use **Actions → UFLinux browser → Run workflow** and select one target or `all`. Start with a single target when checking a change to the build. The workflow produces disposable test packages. It has read access to repository contents and Actions artifacts and has no publishing step.
+Use **Actions → Complete build → Run workflow** and select one target or `all`. Start with a single target when checking a change to the build. The workflow produces disposable test packages. It has read access to repository contents and Actions artifacts and has no publishing step.
 
 ## Job sequence
 
 [build.yml](../../.github/workflows/build.yml) schedules one independent chain per target. The two native builds use standard GitHub-hosted Ubuntu x64 and ARM64 runners. The POWER and RISC-V builds use Ubuntu x64 and a separate Alpine target root, target-specific Clang and pkg-config wrappers, host generators and an x64 V8 snapshot toolchain. All stages run inside Alpine 3.25 containers with identical absolute paths.
 
-[The scheduler](pipeline.py) selects the next job from the completed checkpoint. Each job runs only one operation. GitHub requires a static dependency graph, so [arch.yml](../../.github/workflows/arch.yml) reserves seven groups of [six jobs](../../.github/workflows/series.yml). After the package passes, the unused jobs are skipped.
+[The scheduler](pipeline.py) selects the next operation from the completed checkpoint. Each architecture has up to 42 jobs. Once the package passes, the remaining jobs are skipped. The shared steps are defined once in `build.yml`. To change the job chains, edit [the generator](../../scripts/build_workflow.py) and run `python3 -m scripts.build_workflow` from the repository root. The fast checks verify the generated section.
 
 1. Prepare the Chromium and CEF sources. Verify pinned downloads, apply the musl and browser patches and build host Crubit tools. On native builds a separate job builds LLVM BOLT and its instrumentation runtime.
 2. On native targets, compile and link a CEF PGO training library using Chromium's phase 1 settings. Build a browser harness against its headers and train under a disposable X display, session bus and home directory. The workload covers repeated starts, tab actions, page loads, local video, JavaScript and scrolling. It requires a first web paint and nonempty counters in CEF code.
@@ -17,7 +17,7 @@ Use **Actions → UFLinux browser → Run workflow** and select one target or `a
 
 ## Time, storage and recovery
 
-[Each stage](../../.github/workflows/stage.yml) reclaims disk, allocates swap and limits the worker pool to three. The job timeout is 345 minutes. Ninja frontend work and ThinLTO backend work can repeat across jobs. A 260-minute budget from runner setup leaves time for checkpoint uploads. The linker wrapper defers libcef after its inputs are built. LLD then emits LLVM's distributed ThinLTO job list to [a local worker pool](dtlto.py). Subsequent jobs regenerate the index and match native objects by toolchain, flags, index and bitcode content. The final link requires every object to match.
+Each stage reclaims disk, allocates swap and limits the worker pool to three. The job timeout is 345 minutes. Ninja frontend work and ThinLTO backend work can repeat across jobs. A 260-minute budget from runner setup leaves time for checkpoint uploads. The linker wrapper defers libcef after its inputs are built. LLD then emits LLVM's distributed ThinLTO job list to [a local worker pool](dtlto.py). Subsequent jobs regenerate the index and match native objects by toolchain, flags, index and bitcode content. The final link requires every object to match.
 
 Large source and object transfers consume Actions storage and build time. Source is saved once per architecture, followed by compressed changes to Ninja outputs and the backend object cache. Each layer has a SHA-256 digest. The state file is uploaded only after the referenced layer succeeds. The workflow requests 14 days of retention for intermediate layers and state, and seven days for diagnostics. A full checkout, object tree and one link or BOLT rewrite still have to fit a runner. Splitting compilation cannot guarantee that these operations will fit.
 

@@ -1,4 +1,4 @@
-name: UFLinux browser
+name: Complete build
 on:
   pull_request:
   push:
@@ -26,24 +26,14 @@ permissions:
 jobs:
   rust:
     runs-on: ubuntu-latest
-    outputs:
-      targets: ${{ steps.plan.outputs.targets }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Test build policy and choose targets
-        id: plan
-        env:
-          ARCH: ${{ inputs.arch }}
+      - name: Check the build graph and scheduler
         run: |
+          python3 -m scripts.build_workflow --check
           python3 -m unittest discover -s ci/cef
-          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
-          import json, os
-          from ci.cef.pipeline import ARCHES
-          arch = os.environ["ARCH"]
-          print("targets=" + json.dumps([arch] if arch in ARCHES else ARCHES))
-          PYTHON
       - name: Test ThinLTO, browser state, launchers and media selection
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo alpine:3.25.0 sh -ec '
@@ -54,13 +44,1780 @@ jobs:
             make -C extensions/codec-filter/host CC="$CC" LDFLAGS=-fuse-ld=lld
             extensions/codec-filter/host/uflinux-codec-probe --selftest
           '
-  chromium:
-    if: github.event_name == 'workflow_dispatch'
+
+  # Define the stage once. Each architecture advances on its own checkpoints.
+  x86_64_1:
+    name: x86_64 / 1 / initial setup
     needs: rust
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: ${{ fromJSON(needs.rust.outputs.targets) }}
-    uses: ./.github/workflows/arch.yml
-    with:
-      arch: ${{ matrix.arch }}
+    if: github.event_name == 'workflow_dispatch' && (inputs.arch == 'all' || inputs.arch == 'x86_64')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '1'}
+    outputs: &stage_outputs
+      checkpoint: ${{ steps.build.outputs.checkpoint }}
+      next: ${{ steps.build.outputs.next }}
+    steps: &stage_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare disposable hosted runner
+        run: |
+          echo "DEADLINE=$(($(date +%s) + 260 * 60))" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP"/{build,control/diagnostics}
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+            /usr/local/share/powershell /opt/hostedtoolcache/CodeQL /usr/local/.ghcup \
+            /usr/local/share/boost /usr/share/swift /opt/az /opt/google/chrome
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libarchive-tools procps
+          available=$(df -BG --output=avail "$RUNNER_TEMP" | tail -1 | tr -dc 0-9)
+          swap=$((available > 65 ? 16 : 8))
+          sudo fallocate -l "${swap}G" "$RUNNER_TEMP/swap"
+          sudo chmod 600 "$RUNNER_TEMP/swap"
+          sudo mkswap "$RUNNER_TEMP/swap"
+          sudo swapon "$RUNNER_TEMP/swap"
+          df -h "$RUNNER_TEMP"
+          free -h
+          docker run -d --name builder --shm-size=2g -w /build \
+            -v "$PWD:/repo" -v "$RUNNER_TEMP/control:/control" -v "$RUNNER_TEMP/build:/build" \
+            -e ARCH -e repo=/repo -e JOBS=3 alpine:3.25.0 sleep infinity
+          docker exec builder sh -ec '
+            apk add --no-cache alpine-sdk bash curl tar xz patch python3 git
+            bash /repo/ci/cef/build.sh setup
+          '
+      - name: Restore, run one phase and prepare the next checkpoint
+        id: build
+        timeout-minutes: 300
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REBUILD: ${{ github.event.inputs.rebuild_sdk }}
+          RESUME_RUN: ${{ github.event.inputs.resume_run }}
+        run: |
+          # Keep a time series even if the build exhausts the runner.
+          vmstat -w -t 60 > "$RUNNER_TEMP/control/diagnostics/usage" &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          python3 ci/cef/pipeline.py
+      - name: Save verified inputs
+        if: steps.build.outputs.layer != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.build.outputs.layer }}
+          overwrite: true
+          path: |
+            ${{ runner.temp }}/control/layer.tar.zst
+            ${{ runner.temp }}/control/sha256
+          retention-days: ${{ steps.build.outputs.retention }}
+          compression-level: 0
+          if-no-files-found: error
+      - name: Commit checkpoint after the input upload succeeds
+        if: steps.build.outputs.checkpoint != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.build.outputs.checkpoint }}
+          path: ${{ runner.temp }}/control/state.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Save tested candidate
+        if: steps.build.outputs.next == 'done'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: uflinux-webbrowser-cef-${{ env.ARCH }}
+          overwrite: true
+          path: ${{ runner.temp }}/control/packages/*.apk
+          if-no-files-found: error
+          compression-level: 0
+      - name: Require completion within this run or an explicit resume
+        if: env.SLOT == '42' && steps.build.outputs.next != 'done'
+        run: |
+          echo "::error::Checkpoint saved. Dispatch this commit with resume_run=$GITHUB_RUN_ID and arch=$ARCH."
+          exit 1
+      - name: Record resource use
+        if: always()
+        run: |
+          {
+            df -h "$RUNNER_TEMP"
+            free -h
+            docker stats --no-stream
+            docker exec builder cat /sys/fs/cgroup/memory.{peak,events} || true
+          } | tee "$RUNNER_TEMP/control/diagnostics/resources"
+          docker rm -f builder || true
+      - name: Preserve build logs and optimization evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagnostics-${{ env.ARCH }}-${{ github.run_attempt }}-${{ env.SLOT }}
+          path: ${{ runner.temp }}/control/diagnostics
+          retention-days: 7
+
+  # Generated by python3 -m scripts.build_workflow
+
+  x86_64_2:
+    name: x86_64 / 2 / ${{ needs.x86_64_1.outputs.next }}
+    needs: x86_64_1
+    if: needs.x86_64_1.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '2', PREVIOUS: '${{ needs.x86_64_1.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_3:
+    name: x86_64 / 3 / ${{ needs.x86_64_2.outputs.next }}
+    needs: x86_64_2
+    if: needs.x86_64_2.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '3', PREVIOUS: '${{ needs.x86_64_2.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_4:
+    name: x86_64 / 4 / ${{ needs.x86_64_3.outputs.next }}
+    needs: x86_64_3
+    if: needs.x86_64_3.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '4', PREVIOUS: '${{ needs.x86_64_3.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_5:
+    name: x86_64 / 5 / ${{ needs.x86_64_4.outputs.next }}
+    needs: x86_64_4
+    if: needs.x86_64_4.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '5', PREVIOUS: '${{ needs.x86_64_4.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_6:
+    name: x86_64 / 6 / ${{ needs.x86_64_5.outputs.next }}
+    needs: x86_64_5
+    if: needs.x86_64_5.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '6', PREVIOUS: '${{ needs.x86_64_5.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_7:
+    name: x86_64 / 7 / ${{ needs.x86_64_6.outputs.next }}
+    needs: x86_64_6
+    if: needs.x86_64_6.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '7', PREVIOUS: '${{ needs.x86_64_6.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_8:
+    name: x86_64 / 8 / ${{ needs.x86_64_7.outputs.next }}
+    needs: x86_64_7
+    if: needs.x86_64_7.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '8', PREVIOUS: '${{ needs.x86_64_7.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_9:
+    name: x86_64 / 9 / ${{ needs.x86_64_8.outputs.next }}
+    needs: x86_64_8
+    if: needs.x86_64_8.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '9', PREVIOUS: '${{ needs.x86_64_8.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_10:
+    name: x86_64 / 10 / ${{ needs.x86_64_9.outputs.next }}
+    needs: x86_64_9
+    if: needs.x86_64_9.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '10', PREVIOUS: '${{ needs.x86_64_9.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_11:
+    name: x86_64 / 11 / ${{ needs.x86_64_10.outputs.next }}
+    needs: x86_64_10
+    if: needs.x86_64_10.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '11', PREVIOUS: '${{ needs.x86_64_10.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_12:
+    name: x86_64 / 12 / ${{ needs.x86_64_11.outputs.next }}
+    needs: x86_64_11
+    if: needs.x86_64_11.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '12', PREVIOUS: '${{ needs.x86_64_11.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_13:
+    name: x86_64 / 13 / ${{ needs.x86_64_12.outputs.next }}
+    needs: x86_64_12
+    if: needs.x86_64_12.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '13', PREVIOUS: '${{ needs.x86_64_12.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_14:
+    name: x86_64 / 14 / ${{ needs.x86_64_13.outputs.next }}
+    needs: x86_64_13
+    if: needs.x86_64_13.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '14', PREVIOUS: '${{ needs.x86_64_13.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_15:
+    name: x86_64 / 15 / ${{ needs.x86_64_14.outputs.next }}
+    needs: x86_64_14
+    if: needs.x86_64_14.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '15', PREVIOUS: '${{ needs.x86_64_14.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_16:
+    name: x86_64 / 16 / ${{ needs.x86_64_15.outputs.next }}
+    needs: x86_64_15
+    if: needs.x86_64_15.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '16', PREVIOUS: '${{ needs.x86_64_15.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_17:
+    name: x86_64 / 17 / ${{ needs.x86_64_16.outputs.next }}
+    needs: x86_64_16
+    if: needs.x86_64_16.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '17', PREVIOUS: '${{ needs.x86_64_16.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_18:
+    name: x86_64 / 18 / ${{ needs.x86_64_17.outputs.next }}
+    needs: x86_64_17
+    if: needs.x86_64_17.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '18', PREVIOUS: '${{ needs.x86_64_17.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_19:
+    name: x86_64 / 19 / ${{ needs.x86_64_18.outputs.next }}
+    needs: x86_64_18
+    if: needs.x86_64_18.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '19', PREVIOUS: '${{ needs.x86_64_18.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_20:
+    name: x86_64 / 20 / ${{ needs.x86_64_19.outputs.next }}
+    needs: x86_64_19
+    if: needs.x86_64_19.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '20', PREVIOUS: '${{ needs.x86_64_19.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_21:
+    name: x86_64 / 21 / ${{ needs.x86_64_20.outputs.next }}
+    needs: x86_64_20
+    if: needs.x86_64_20.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '21', PREVIOUS: '${{ needs.x86_64_20.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_22:
+    name: x86_64 / 22 / ${{ needs.x86_64_21.outputs.next }}
+    needs: x86_64_21
+    if: needs.x86_64_21.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '22', PREVIOUS: '${{ needs.x86_64_21.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_23:
+    name: x86_64 / 23 / ${{ needs.x86_64_22.outputs.next }}
+    needs: x86_64_22
+    if: needs.x86_64_22.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '23', PREVIOUS: '${{ needs.x86_64_22.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_24:
+    name: x86_64 / 24 / ${{ needs.x86_64_23.outputs.next }}
+    needs: x86_64_23
+    if: needs.x86_64_23.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '24', PREVIOUS: '${{ needs.x86_64_23.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_25:
+    name: x86_64 / 25 / ${{ needs.x86_64_24.outputs.next }}
+    needs: x86_64_24
+    if: needs.x86_64_24.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '25', PREVIOUS: '${{ needs.x86_64_24.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_26:
+    name: x86_64 / 26 / ${{ needs.x86_64_25.outputs.next }}
+    needs: x86_64_25
+    if: needs.x86_64_25.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '26', PREVIOUS: '${{ needs.x86_64_25.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_27:
+    name: x86_64 / 27 / ${{ needs.x86_64_26.outputs.next }}
+    needs: x86_64_26
+    if: needs.x86_64_26.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '27', PREVIOUS: '${{ needs.x86_64_26.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_28:
+    name: x86_64 / 28 / ${{ needs.x86_64_27.outputs.next }}
+    needs: x86_64_27
+    if: needs.x86_64_27.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '28', PREVIOUS: '${{ needs.x86_64_27.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_29:
+    name: x86_64 / 29 / ${{ needs.x86_64_28.outputs.next }}
+    needs: x86_64_28
+    if: needs.x86_64_28.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '29', PREVIOUS: '${{ needs.x86_64_28.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_30:
+    name: x86_64 / 30 / ${{ needs.x86_64_29.outputs.next }}
+    needs: x86_64_29
+    if: needs.x86_64_29.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '30', PREVIOUS: '${{ needs.x86_64_29.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_31:
+    name: x86_64 / 31 / ${{ needs.x86_64_30.outputs.next }}
+    needs: x86_64_30
+    if: needs.x86_64_30.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '31', PREVIOUS: '${{ needs.x86_64_30.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_32:
+    name: x86_64 / 32 / ${{ needs.x86_64_31.outputs.next }}
+    needs: x86_64_31
+    if: needs.x86_64_31.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '32', PREVIOUS: '${{ needs.x86_64_31.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_33:
+    name: x86_64 / 33 / ${{ needs.x86_64_32.outputs.next }}
+    needs: x86_64_32
+    if: needs.x86_64_32.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '33', PREVIOUS: '${{ needs.x86_64_32.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_34:
+    name: x86_64 / 34 / ${{ needs.x86_64_33.outputs.next }}
+    needs: x86_64_33
+    if: needs.x86_64_33.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '34', PREVIOUS: '${{ needs.x86_64_33.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_35:
+    name: x86_64 / 35 / ${{ needs.x86_64_34.outputs.next }}
+    needs: x86_64_34
+    if: needs.x86_64_34.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '35', PREVIOUS: '${{ needs.x86_64_34.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_36:
+    name: x86_64 / 36 / ${{ needs.x86_64_35.outputs.next }}
+    needs: x86_64_35
+    if: needs.x86_64_35.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '36', PREVIOUS: '${{ needs.x86_64_35.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_37:
+    name: x86_64 / 37 / ${{ needs.x86_64_36.outputs.next }}
+    needs: x86_64_36
+    if: needs.x86_64_36.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '37', PREVIOUS: '${{ needs.x86_64_36.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_38:
+    name: x86_64 / 38 / ${{ needs.x86_64_37.outputs.next }}
+    needs: x86_64_37
+    if: needs.x86_64_37.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '38', PREVIOUS: '${{ needs.x86_64_37.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_39:
+    name: x86_64 / 39 / ${{ needs.x86_64_38.outputs.next }}
+    needs: x86_64_38
+    if: needs.x86_64_38.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '39', PREVIOUS: '${{ needs.x86_64_38.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_40:
+    name: x86_64 / 40 / ${{ needs.x86_64_39.outputs.next }}
+    needs: x86_64_39
+    if: needs.x86_64_39.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '40', PREVIOUS: '${{ needs.x86_64_39.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_41:
+    name: x86_64 / 41 / ${{ needs.x86_64_40.outputs.next }}
+    needs: x86_64_40
+    if: needs.x86_64_40.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '41', PREVIOUS: '${{ needs.x86_64_40.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_42:
+    name: x86_64 / 42 / ${{ needs.x86_64_41.outputs.next }}
+    needs: x86_64_41
+    if: needs.x86_64_41.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '42', PREVIOUS: '${{ needs.x86_64_41.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_1:
+    name: aarch64 / 1 / initial setup
+    needs: rust
+    if: github.event_name == 'workflow_dispatch' && (inputs.arch == 'all' || inputs.arch == 'aarch64')
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '1'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_2:
+    name: aarch64 / 2 / ${{ needs.aarch64_1.outputs.next }}
+    needs: aarch64_1
+    if: needs.aarch64_1.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '2', PREVIOUS: '${{ needs.aarch64_1.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_3:
+    name: aarch64 / 3 / ${{ needs.aarch64_2.outputs.next }}
+    needs: aarch64_2
+    if: needs.aarch64_2.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '3', PREVIOUS: '${{ needs.aarch64_2.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_4:
+    name: aarch64 / 4 / ${{ needs.aarch64_3.outputs.next }}
+    needs: aarch64_3
+    if: needs.aarch64_3.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '4', PREVIOUS: '${{ needs.aarch64_3.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_5:
+    name: aarch64 / 5 / ${{ needs.aarch64_4.outputs.next }}
+    needs: aarch64_4
+    if: needs.aarch64_4.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '5', PREVIOUS: '${{ needs.aarch64_4.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_6:
+    name: aarch64 / 6 / ${{ needs.aarch64_5.outputs.next }}
+    needs: aarch64_5
+    if: needs.aarch64_5.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '6', PREVIOUS: '${{ needs.aarch64_5.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_7:
+    name: aarch64 / 7 / ${{ needs.aarch64_6.outputs.next }}
+    needs: aarch64_6
+    if: needs.aarch64_6.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '7', PREVIOUS: '${{ needs.aarch64_6.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_8:
+    name: aarch64 / 8 / ${{ needs.aarch64_7.outputs.next }}
+    needs: aarch64_7
+    if: needs.aarch64_7.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '8', PREVIOUS: '${{ needs.aarch64_7.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_9:
+    name: aarch64 / 9 / ${{ needs.aarch64_8.outputs.next }}
+    needs: aarch64_8
+    if: needs.aarch64_8.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '9', PREVIOUS: '${{ needs.aarch64_8.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_10:
+    name: aarch64 / 10 / ${{ needs.aarch64_9.outputs.next }}
+    needs: aarch64_9
+    if: needs.aarch64_9.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '10', PREVIOUS: '${{ needs.aarch64_9.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_11:
+    name: aarch64 / 11 / ${{ needs.aarch64_10.outputs.next }}
+    needs: aarch64_10
+    if: needs.aarch64_10.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '11', PREVIOUS: '${{ needs.aarch64_10.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_12:
+    name: aarch64 / 12 / ${{ needs.aarch64_11.outputs.next }}
+    needs: aarch64_11
+    if: needs.aarch64_11.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '12', PREVIOUS: '${{ needs.aarch64_11.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_13:
+    name: aarch64 / 13 / ${{ needs.aarch64_12.outputs.next }}
+    needs: aarch64_12
+    if: needs.aarch64_12.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '13', PREVIOUS: '${{ needs.aarch64_12.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_14:
+    name: aarch64 / 14 / ${{ needs.aarch64_13.outputs.next }}
+    needs: aarch64_13
+    if: needs.aarch64_13.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '14', PREVIOUS: '${{ needs.aarch64_13.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_15:
+    name: aarch64 / 15 / ${{ needs.aarch64_14.outputs.next }}
+    needs: aarch64_14
+    if: needs.aarch64_14.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '15', PREVIOUS: '${{ needs.aarch64_14.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_16:
+    name: aarch64 / 16 / ${{ needs.aarch64_15.outputs.next }}
+    needs: aarch64_15
+    if: needs.aarch64_15.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '16', PREVIOUS: '${{ needs.aarch64_15.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_17:
+    name: aarch64 / 17 / ${{ needs.aarch64_16.outputs.next }}
+    needs: aarch64_16
+    if: needs.aarch64_16.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '17', PREVIOUS: '${{ needs.aarch64_16.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_18:
+    name: aarch64 / 18 / ${{ needs.aarch64_17.outputs.next }}
+    needs: aarch64_17
+    if: needs.aarch64_17.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '18', PREVIOUS: '${{ needs.aarch64_17.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_19:
+    name: aarch64 / 19 / ${{ needs.aarch64_18.outputs.next }}
+    needs: aarch64_18
+    if: needs.aarch64_18.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '19', PREVIOUS: '${{ needs.aarch64_18.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_20:
+    name: aarch64 / 20 / ${{ needs.aarch64_19.outputs.next }}
+    needs: aarch64_19
+    if: needs.aarch64_19.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '20', PREVIOUS: '${{ needs.aarch64_19.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_21:
+    name: aarch64 / 21 / ${{ needs.aarch64_20.outputs.next }}
+    needs: aarch64_20
+    if: needs.aarch64_20.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '21', PREVIOUS: '${{ needs.aarch64_20.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_22:
+    name: aarch64 / 22 / ${{ needs.aarch64_21.outputs.next }}
+    needs: aarch64_21
+    if: needs.aarch64_21.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '22', PREVIOUS: '${{ needs.aarch64_21.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_23:
+    name: aarch64 / 23 / ${{ needs.aarch64_22.outputs.next }}
+    needs: aarch64_22
+    if: needs.aarch64_22.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '23', PREVIOUS: '${{ needs.aarch64_22.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_24:
+    name: aarch64 / 24 / ${{ needs.aarch64_23.outputs.next }}
+    needs: aarch64_23
+    if: needs.aarch64_23.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '24', PREVIOUS: '${{ needs.aarch64_23.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_25:
+    name: aarch64 / 25 / ${{ needs.aarch64_24.outputs.next }}
+    needs: aarch64_24
+    if: needs.aarch64_24.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '25', PREVIOUS: '${{ needs.aarch64_24.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_26:
+    name: aarch64 / 26 / ${{ needs.aarch64_25.outputs.next }}
+    needs: aarch64_25
+    if: needs.aarch64_25.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '26', PREVIOUS: '${{ needs.aarch64_25.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_27:
+    name: aarch64 / 27 / ${{ needs.aarch64_26.outputs.next }}
+    needs: aarch64_26
+    if: needs.aarch64_26.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '27', PREVIOUS: '${{ needs.aarch64_26.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_28:
+    name: aarch64 / 28 / ${{ needs.aarch64_27.outputs.next }}
+    needs: aarch64_27
+    if: needs.aarch64_27.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '28', PREVIOUS: '${{ needs.aarch64_27.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_29:
+    name: aarch64 / 29 / ${{ needs.aarch64_28.outputs.next }}
+    needs: aarch64_28
+    if: needs.aarch64_28.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '29', PREVIOUS: '${{ needs.aarch64_28.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_30:
+    name: aarch64 / 30 / ${{ needs.aarch64_29.outputs.next }}
+    needs: aarch64_29
+    if: needs.aarch64_29.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '30', PREVIOUS: '${{ needs.aarch64_29.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_31:
+    name: aarch64 / 31 / ${{ needs.aarch64_30.outputs.next }}
+    needs: aarch64_30
+    if: needs.aarch64_30.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '31', PREVIOUS: '${{ needs.aarch64_30.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_32:
+    name: aarch64 / 32 / ${{ needs.aarch64_31.outputs.next }}
+    needs: aarch64_31
+    if: needs.aarch64_31.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '32', PREVIOUS: '${{ needs.aarch64_31.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_33:
+    name: aarch64 / 33 / ${{ needs.aarch64_32.outputs.next }}
+    needs: aarch64_32
+    if: needs.aarch64_32.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '33', PREVIOUS: '${{ needs.aarch64_32.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_34:
+    name: aarch64 / 34 / ${{ needs.aarch64_33.outputs.next }}
+    needs: aarch64_33
+    if: needs.aarch64_33.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '34', PREVIOUS: '${{ needs.aarch64_33.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_35:
+    name: aarch64 / 35 / ${{ needs.aarch64_34.outputs.next }}
+    needs: aarch64_34
+    if: needs.aarch64_34.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '35', PREVIOUS: '${{ needs.aarch64_34.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_36:
+    name: aarch64 / 36 / ${{ needs.aarch64_35.outputs.next }}
+    needs: aarch64_35
+    if: needs.aarch64_35.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '36', PREVIOUS: '${{ needs.aarch64_35.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_37:
+    name: aarch64 / 37 / ${{ needs.aarch64_36.outputs.next }}
+    needs: aarch64_36
+    if: needs.aarch64_36.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '37', PREVIOUS: '${{ needs.aarch64_36.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_38:
+    name: aarch64 / 38 / ${{ needs.aarch64_37.outputs.next }}
+    needs: aarch64_37
+    if: needs.aarch64_37.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '38', PREVIOUS: '${{ needs.aarch64_37.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_39:
+    name: aarch64 / 39 / ${{ needs.aarch64_38.outputs.next }}
+    needs: aarch64_38
+    if: needs.aarch64_38.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '39', PREVIOUS: '${{ needs.aarch64_38.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_40:
+    name: aarch64 / 40 / ${{ needs.aarch64_39.outputs.next }}
+    needs: aarch64_39
+    if: needs.aarch64_39.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '40', PREVIOUS: '${{ needs.aarch64_39.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_41:
+    name: aarch64 / 41 / ${{ needs.aarch64_40.outputs.next }}
+    needs: aarch64_40
+    if: needs.aarch64_40.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '41', PREVIOUS: '${{ needs.aarch64_40.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_42:
+    name: aarch64 / 42 / ${{ needs.aarch64_41.outputs.next }}
+    needs: aarch64_41
+    if: needs.aarch64_41.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '42', PREVIOUS: '${{ needs.aarch64_41.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_1:
+    name: ppc64le / 1 / initial setup
+    needs: rust
+    if: github.event_name == 'workflow_dispatch' && (inputs.arch == 'all' || inputs.arch == 'ppc64le')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '1'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_2:
+    name: ppc64le / 2 / ${{ needs.ppc64le_1.outputs.next }}
+    needs: ppc64le_1
+    if: needs.ppc64le_1.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '2', PREVIOUS: '${{ needs.ppc64le_1.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_3:
+    name: ppc64le / 3 / ${{ needs.ppc64le_2.outputs.next }}
+    needs: ppc64le_2
+    if: needs.ppc64le_2.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '3', PREVIOUS: '${{ needs.ppc64le_2.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_4:
+    name: ppc64le / 4 / ${{ needs.ppc64le_3.outputs.next }}
+    needs: ppc64le_3
+    if: needs.ppc64le_3.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '4', PREVIOUS: '${{ needs.ppc64le_3.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_5:
+    name: ppc64le / 5 / ${{ needs.ppc64le_4.outputs.next }}
+    needs: ppc64le_4
+    if: needs.ppc64le_4.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '5', PREVIOUS: '${{ needs.ppc64le_4.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_6:
+    name: ppc64le / 6 / ${{ needs.ppc64le_5.outputs.next }}
+    needs: ppc64le_5
+    if: needs.ppc64le_5.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '6', PREVIOUS: '${{ needs.ppc64le_5.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_7:
+    name: ppc64le / 7 / ${{ needs.ppc64le_6.outputs.next }}
+    needs: ppc64le_6
+    if: needs.ppc64le_6.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '7', PREVIOUS: '${{ needs.ppc64le_6.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_8:
+    name: ppc64le / 8 / ${{ needs.ppc64le_7.outputs.next }}
+    needs: ppc64le_7
+    if: needs.ppc64le_7.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '8', PREVIOUS: '${{ needs.ppc64le_7.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_9:
+    name: ppc64le / 9 / ${{ needs.ppc64le_8.outputs.next }}
+    needs: ppc64le_8
+    if: needs.ppc64le_8.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '9', PREVIOUS: '${{ needs.ppc64le_8.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_10:
+    name: ppc64le / 10 / ${{ needs.ppc64le_9.outputs.next }}
+    needs: ppc64le_9
+    if: needs.ppc64le_9.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '10', PREVIOUS: '${{ needs.ppc64le_9.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_11:
+    name: ppc64le / 11 / ${{ needs.ppc64le_10.outputs.next }}
+    needs: ppc64le_10
+    if: needs.ppc64le_10.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '11', PREVIOUS: '${{ needs.ppc64le_10.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_12:
+    name: ppc64le / 12 / ${{ needs.ppc64le_11.outputs.next }}
+    needs: ppc64le_11
+    if: needs.ppc64le_11.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '12', PREVIOUS: '${{ needs.ppc64le_11.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_13:
+    name: ppc64le / 13 / ${{ needs.ppc64le_12.outputs.next }}
+    needs: ppc64le_12
+    if: needs.ppc64le_12.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '13', PREVIOUS: '${{ needs.ppc64le_12.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_14:
+    name: ppc64le / 14 / ${{ needs.ppc64le_13.outputs.next }}
+    needs: ppc64le_13
+    if: needs.ppc64le_13.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '14', PREVIOUS: '${{ needs.ppc64le_13.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_15:
+    name: ppc64le / 15 / ${{ needs.ppc64le_14.outputs.next }}
+    needs: ppc64le_14
+    if: needs.ppc64le_14.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '15', PREVIOUS: '${{ needs.ppc64le_14.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_16:
+    name: ppc64le / 16 / ${{ needs.ppc64le_15.outputs.next }}
+    needs: ppc64le_15
+    if: needs.ppc64le_15.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '16', PREVIOUS: '${{ needs.ppc64le_15.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_17:
+    name: ppc64le / 17 / ${{ needs.ppc64le_16.outputs.next }}
+    needs: ppc64le_16
+    if: needs.ppc64le_16.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '17', PREVIOUS: '${{ needs.ppc64le_16.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_18:
+    name: ppc64le / 18 / ${{ needs.ppc64le_17.outputs.next }}
+    needs: ppc64le_17
+    if: needs.ppc64le_17.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '18', PREVIOUS: '${{ needs.ppc64le_17.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_19:
+    name: ppc64le / 19 / ${{ needs.ppc64le_18.outputs.next }}
+    needs: ppc64le_18
+    if: needs.ppc64le_18.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '19', PREVIOUS: '${{ needs.ppc64le_18.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_20:
+    name: ppc64le / 20 / ${{ needs.ppc64le_19.outputs.next }}
+    needs: ppc64le_19
+    if: needs.ppc64le_19.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '20', PREVIOUS: '${{ needs.ppc64le_19.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_21:
+    name: ppc64le / 21 / ${{ needs.ppc64le_20.outputs.next }}
+    needs: ppc64le_20
+    if: needs.ppc64le_20.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '21', PREVIOUS: '${{ needs.ppc64le_20.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_22:
+    name: ppc64le / 22 / ${{ needs.ppc64le_21.outputs.next }}
+    needs: ppc64le_21
+    if: needs.ppc64le_21.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '22', PREVIOUS: '${{ needs.ppc64le_21.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_23:
+    name: ppc64le / 23 / ${{ needs.ppc64le_22.outputs.next }}
+    needs: ppc64le_22
+    if: needs.ppc64le_22.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '23', PREVIOUS: '${{ needs.ppc64le_22.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_24:
+    name: ppc64le / 24 / ${{ needs.ppc64le_23.outputs.next }}
+    needs: ppc64le_23
+    if: needs.ppc64le_23.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '24', PREVIOUS: '${{ needs.ppc64le_23.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_25:
+    name: ppc64le / 25 / ${{ needs.ppc64le_24.outputs.next }}
+    needs: ppc64le_24
+    if: needs.ppc64le_24.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '25', PREVIOUS: '${{ needs.ppc64le_24.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_26:
+    name: ppc64le / 26 / ${{ needs.ppc64le_25.outputs.next }}
+    needs: ppc64le_25
+    if: needs.ppc64le_25.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '26', PREVIOUS: '${{ needs.ppc64le_25.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_27:
+    name: ppc64le / 27 / ${{ needs.ppc64le_26.outputs.next }}
+    needs: ppc64le_26
+    if: needs.ppc64le_26.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '27', PREVIOUS: '${{ needs.ppc64le_26.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_28:
+    name: ppc64le / 28 / ${{ needs.ppc64le_27.outputs.next }}
+    needs: ppc64le_27
+    if: needs.ppc64le_27.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '28', PREVIOUS: '${{ needs.ppc64le_27.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_29:
+    name: ppc64le / 29 / ${{ needs.ppc64le_28.outputs.next }}
+    needs: ppc64le_28
+    if: needs.ppc64le_28.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '29', PREVIOUS: '${{ needs.ppc64le_28.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_30:
+    name: ppc64le / 30 / ${{ needs.ppc64le_29.outputs.next }}
+    needs: ppc64le_29
+    if: needs.ppc64le_29.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '30', PREVIOUS: '${{ needs.ppc64le_29.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_31:
+    name: ppc64le / 31 / ${{ needs.ppc64le_30.outputs.next }}
+    needs: ppc64le_30
+    if: needs.ppc64le_30.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '31', PREVIOUS: '${{ needs.ppc64le_30.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_32:
+    name: ppc64le / 32 / ${{ needs.ppc64le_31.outputs.next }}
+    needs: ppc64le_31
+    if: needs.ppc64le_31.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '32', PREVIOUS: '${{ needs.ppc64le_31.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_33:
+    name: ppc64le / 33 / ${{ needs.ppc64le_32.outputs.next }}
+    needs: ppc64le_32
+    if: needs.ppc64le_32.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '33', PREVIOUS: '${{ needs.ppc64le_32.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_34:
+    name: ppc64le / 34 / ${{ needs.ppc64le_33.outputs.next }}
+    needs: ppc64le_33
+    if: needs.ppc64le_33.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '34', PREVIOUS: '${{ needs.ppc64le_33.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_35:
+    name: ppc64le / 35 / ${{ needs.ppc64le_34.outputs.next }}
+    needs: ppc64le_34
+    if: needs.ppc64le_34.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '35', PREVIOUS: '${{ needs.ppc64le_34.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_36:
+    name: ppc64le / 36 / ${{ needs.ppc64le_35.outputs.next }}
+    needs: ppc64le_35
+    if: needs.ppc64le_35.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '36', PREVIOUS: '${{ needs.ppc64le_35.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_37:
+    name: ppc64le / 37 / ${{ needs.ppc64le_36.outputs.next }}
+    needs: ppc64le_36
+    if: needs.ppc64le_36.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '37', PREVIOUS: '${{ needs.ppc64le_36.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_38:
+    name: ppc64le / 38 / ${{ needs.ppc64le_37.outputs.next }}
+    needs: ppc64le_37
+    if: needs.ppc64le_37.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '38', PREVIOUS: '${{ needs.ppc64le_37.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_39:
+    name: ppc64le / 39 / ${{ needs.ppc64le_38.outputs.next }}
+    needs: ppc64le_38
+    if: needs.ppc64le_38.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '39', PREVIOUS: '${{ needs.ppc64le_38.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_40:
+    name: ppc64le / 40 / ${{ needs.ppc64le_39.outputs.next }}
+    needs: ppc64le_39
+    if: needs.ppc64le_39.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '40', PREVIOUS: '${{ needs.ppc64le_39.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_41:
+    name: ppc64le / 41 / ${{ needs.ppc64le_40.outputs.next }}
+    needs: ppc64le_40
+    if: needs.ppc64le_40.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '41', PREVIOUS: '${{ needs.ppc64le_40.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_42:
+    name: ppc64le / 42 / ${{ needs.ppc64le_41.outputs.next }}
+    needs: ppc64le_41
+    if: needs.ppc64le_41.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '42', PREVIOUS: '${{ needs.ppc64le_41.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_1:
+    name: riscv64 / 1 / initial setup
+    needs: rust
+    if: github.event_name == 'workflow_dispatch' && (inputs.arch == 'all' || inputs.arch == 'riscv64')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '1'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_2:
+    name: riscv64 / 2 / ${{ needs.riscv64_1.outputs.next }}
+    needs: riscv64_1
+    if: needs.riscv64_1.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '2', PREVIOUS: '${{ needs.riscv64_1.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_3:
+    name: riscv64 / 3 / ${{ needs.riscv64_2.outputs.next }}
+    needs: riscv64_2
+    if: needs.riscv64_2.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '3', PREVIOUS: '${{ needs.riscv64_2.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_4:
+    name: riscv64 / 4 / ${{ needs.riscv64_3.outputs.next }}
+    needs: riscv64_3
+    if: needs.riscv64_3.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '4', PREVIOUS: '${{ needs.riscv64_3.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_5:
+    name: riscv64 / 5 / ${{ needs.riscv64_4.outputs.next }}
+    needs: riscv64_4
+    if: needs.riscv64_4.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '5', PREVIOUS: '${{ needs.riscv64_4.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_6:
+    name: riscv64 / 6 / ${{ needs.riscv64_5.outputs.next }}
+    needs: riscv64_5
+    if: needs.riscv64_5.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '6', PREVIOUS: '${{ needs.riscv64_5.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_7:
+    name: riscv64 / 7 / ${{ needs.riscv64_6.outputs.next }}
+    needs: riscv64_6
+    if: needs.riscv64_6.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '7', PREVIOUS: '${{ needs.riscv64_6.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_8:
+    name: riscv64 / 8 / ${{ needs.riscv64_7.outputs.next }}
+    needs: riscv64_7
+    if: needs.riscv64_7.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '8', PREVIOUS: '${{ needs.riscv64_7.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_9:
+    name: riscv64 / 9 / ${{ needs.riscv64_8.outputs.next }}
+    needs: riscv64_8
+    if: needs.riscv64_8.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '9', PREVIOUS: '${{ needs.riscv64_8.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_10:
+    name: riscv64 / 10 / ${{ needs.riscv64_9.outputs.next }}
+    needs: riscv64_9
+    if: needs.riscv64_9.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '10', PREVIOUS: '${{ needs.riscv64_9.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_11:
+    name: riscv64 / 11 / ${{ needs.riscv64_10.outputs.next }}
+    needs: riscv64_10
+    if: needs.riscv64_10.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '11', PREVIOUS: '${{ needs.riscv64_10.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_12:
+    name: riscv64 / 12 / ${{ needs.riscv64_11.outputs.next }}
+    needs: riscv64_11
+    if: needs.riscv64_11.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '12', PREVIOUS: '${{ needs.riscv64_11.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_13:
+    name: riscv64 / 13 / ${{ needs.riscv64_12.outputs.next }}
+    needs: riscv64_12
+    if: needs.riscv64_12.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '13', PREVIOUS: '${{ needs.riscv64_12.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_14:
+    name: riscv64 / 14 / ${{ needs.riscv64_13.outputs.next }}
+    needs: riscv64_13
+    if: needs.riscv64_13.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '14', PREVIOUS: '${{ needs.riscv64_13.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_15:
+    name: riscv64 / 15 / ${{ needs.riscv64_14.outputs.next }}
+    needs: riscv64_14
+    if: needs.riscv64_14.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '15', PREVIOUS: '${{ needs.riscv64_14.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_16:
+    name: riscv64 / 16 / ${{ needs.riscv64_15.outputs.next }}
+    needs: riscv64_15
+    if: needs.riscv64_15.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '16', PREVIOUS: '${{ needs.riscv64_15.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_17:
+    name: riscv64 / 17 / ${{ needs.riscv64_16.outputs.next }}
+    needs: riscv64_16
+    if: needs.riscv64_16.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '17', PREVIOUS: '${{ needs.riscv64_16.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_18:
+    name: riscv64 / 18 / ${{ needs.riscv64_17.outputs.next }}
+    needs: riscv64_17
+    if: needs.riscv64_17.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '18', PREVIOUS: '${{ needs.riscv64_17.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_19:
+    name: riscv64 / 19 / ${{ needs.riscv64_18.outputs.next }}
+    needs: riscv64_18
+    if: needs.riscv64_18.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '19', PREVIOUS: '${{ needs.riscv64_18.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_20:
+    name: riscv64 / 20 / ${{ needs.riscv64_19.outputs.next }}
+    needs: riscv64_19
+    if: needs.riscv64_19.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '20', PREVIOUS: '${{ needs.riscv64_19.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_21:
+    name: riscv64 / 21 / ${{ needs.riscv64_20.outputs.next }}
+    needs: riscv64_20
+    if: needs.riscv64_20.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '21', PREVIOUS: '${{ needs.riscv64_20.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_22:
+    name: riscv64 / 22 / ${{ needs.riscv64_21.outputs.next }}
+    needs: riscv64_21
+    if: needs.riscv64_21.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '22', PREVIOUS: '${{ needs.riscv64_21.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_23:
+    name: riscv64 / 23 / ${{ needs.riscv64_22.outputs.next }}
+    needs: riscv64_22
+    if: needs.riscv64_22.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '23', PREVIOUS: '${{ needs.riscv64_22.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_24:
+    name: riscv64 / 24 / ${{ needs.riscv64_23.outputs.next }}
+    needs: riscv64_23
+    if: needs.riscv64_23.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '24', PREVIOUS: '${{ needs.riscv64_23.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_25:
+    name: riscv64 / 25 / ${{ needs.riscv64_24.outputs.next }}
+    needs: riscv64_24
+    if: needs.riscv64_24.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '25', PREVIOUS: '${{ needs.riscv64_24.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_26:
+    name: riscv64 / 26 / ${{ needs.riscv64_25.outputs.next }}
+    needs: riscv64_25
+    if: needs.riscv64_25.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '26', PREVIOUS: '${{ needs.riscv64_25.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_27:
+    name: riscv64 / 27 / ${{ needs.riscv64_26.outputs.next }}
+    needs: riscv64_26
+    if: needs.riscv64_26.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '27', PREVIOUS: '${{ needs.riscv64_26.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_28:
+    name: riscv64 / 28 / ${{ needs.riscv64_27.outputs.next }}
+    needs: riscv64_27
+    if: needs.riscv64_27.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '28', PREVIOUS: '${{ needs.riscv64_27.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_29:
+    name: riscv64 / 29 / ${{ needs.riscv64_28.outputs.next }}
+    needs: riscv64_28
+    if: needs.riscv64_28.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '29', PREVIOUS: '${{ needs.riscv64_28.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_30:
+    name: riscv64 / 30 / ${{ needs.riscv64_29.outputs.next }}
+    needs: riscv64_29
+    if: needs.riscv64_29.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '30', PREVIOUS: '${{ needs.riscv64_29.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_31:
+    name: riscv64 / 31 / ${{ needs.riscv64_30.outputs.next }}
+    needs: riscv64_30
+    if: needs.riscv64_30.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '31', PREVIOUS: '${{ needs.riscv64_30.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_32:
+    name: riscv64 / 32 / ${{ needs.riscv64_31.outputs.next }}
+    needs: riscv64_31
+    if: needs.riscv64_31.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '32', PREVIOUS: '${{ needs.riscv64_31.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_33:
+    name: riscv64 / 33 / ${{ needs.riscv64_32.outputs.next }}
+    needs: riscv64_32
+    if: needs.riscv64_32.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '33', PREVIOUS: '${{ needs.riscv64_32.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_34:
+    name: riscv64 / 34 / ${{ needs.riscv64_33.outputs.next }}
+    needs: riscv64_33
+    if: needs.riscv64_33.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '34', PREVIOUS: '${{ needs.riscv64_33.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_35:
+    name: riscv64 / 35 / ${{ needs.riscv64_34.outputs.next }}
+    needs: riscv64_34
+    if: needs.riscv64_34.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '35', PREVIOUS: '${{ needs.riscv64_34.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_36:
+    name: riscv64 / 36 / ${{ needs.riscv64_35.outputs.next }}
+    needs: riscv64_35
+    if: needs.riscv64_35.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '36', PREVIOUS: '${{ needs.riscv64_35.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_37:
+    name: riscv64 / 37 / ${{ needs.riscv64_36.outputs.next }}
+    needs: riscv64_36
+    if: needs.riscv64_36.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '37', PREVIOUS: '${{ needs.riscv64_36.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_38:
+    name: riscv64 / 38 / ${{ needs.riscv64_37.outputs.next }}
+    needs: riscv64_37
+    if: needs.riscv64_37.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '38', PREVIOUS: '${{ needs.riscv64_37.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_39:
+    name: riscv64 / 39 / ${{ needs.riscv64_38.outputs.next }}
+    needs: riscv64_38
+    if: needs.riscv64_38.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '39', PREVIOUS: '${{ needs.riscv64_38.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_40:
+    name: riscv64 / 40 / ${{ needs.riscv64_39.outputs.next }}
+    needs: riscv64_39
+    if: needs.riscv64_39.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '40', PREVIOUS: '${{ needs.riscv64_39.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_41:
+    name: riscv64 / 41 / ${{ needs.riscv64_40.outputs.next }}
+    needs: riscv64_40
+    if: needs.riscv64_40.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '41', PREVIOUS: '${{ needs.riscv64_40.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_42:
+    name: riscv64 / 42 / ${{ needs.riscv64_41.outputs.next }}
+    needs: riscv64_41
+    if: needs.riscv64_41.outputs.checkpoint != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '42', PREVIOUS: '${{ needs.riscv64_41.outputs.checkpoint }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps

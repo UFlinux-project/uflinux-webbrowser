@@ -277,7 +277,7 @@ def main():
         sp.run(["docker", "network", "disconnect", "bridge", "builder"], check=True)
     sp.run(
         docker
-        + ["-e", f"ENGINE_KEY={key}", "-e", f"DEADLINE={deadline}"]
+        + ["env", f"ENGINE_KEY={key}", f"DEADLINE={deadline}"]
         + script
         + ["run", stage],
         check=True,
