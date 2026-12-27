@@ -144,6 +144,28 @@ if os.environ["ARCH"] in ("ppc64le", "riscv64"):
         )
 
 if os.environ["ARCH"] == "ppc64le":
+    # Clang defines both PPC macros on POWER64. Let Dawn reach its 64-bit branch.
+    replace(
+        "third_party/dawn/src/utils/platform.h",
+        "#elif defined(__PPC__)",
+        "#elif defined(__PPC__) && !defined(__PPC64__)",
+    )
+    # crubit.sh copies these bindings into Chromium after building the host tools.
+    # Match the target's bundled libc++ layout and check it on the C++ side.
+    support = work / f"crubit-{os.environ['_crubit']}" / "support/cc_std_impl"
+    replace(
+        support / "string.rs",
+        'target_arch = "riscv64") => [u8; 24]',
+        'target_arch = "riscv64", all(target_arch = "powerpc64", target_endian = "little")) => [u8; 24]',
+    )
+    replace(
+        support / "conversion_function_helpers.h",
+        "#include <string>",
+        """#include <string>
+#if defined(__PPC64__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+static_assert(sizeof(std::string) == 24 && alignof(std::string) == 8);
+#endif""",
+    )
     # Keep the native V8 code on the same baseline as the cross compiler.
     replace("v8/BUILD.gn", '"-mcpu=pwr9"', '"-mcpu=pwr8"')
     # The Chromium tarball ships the generic libaom headers for portable targets.
