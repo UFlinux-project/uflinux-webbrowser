@@ -144,6 +144,13 @@ if os.environ["ARCH"] in ("ppc64le", "riscv64"):
         )
 
 if os.environ["ARCH"] == "ppc64le":
+    # musl POWER has 8-byte scalar and new alignment. PartitionAlloc needs
+    # room for both 64-bit freelist words in even its smallest bucket.
+    replace(
+        "base/allocator/partition_allocator/src/partition_alloc/partition_alloc_forward.h",
+        "IntegralMax(alignof(max_align_t),",
+        "IntegralMax(IntegralMax(alignof(max_align_t), 2 * sizeof(void*)),",
+    )
     # Clang defines both PPC macros on POWER64. Let Dawn reach its 64-bit branch.
     replace(
         "third_party/dawn/src/utils/platform.h",
