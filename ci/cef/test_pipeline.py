@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 import dtlto
 import pipeline
+import shards
 from verify import check_header
 
 
@@ -23,12 +24,15 @@ class Policy(unittest.TestCase):
             self.assertEqual(
                 list(plan),
                 [
-                    "tools",
                     "prepare",
+                    "generate-shared",
+                    "generate-shard",
                     "generate-compile",
                     "generate-link",
                     "rust-harness",
                     "cef-pgo",
+                    "use-shared",
+                    "use-shard",
                     "use-compile",
                     "use-backend",
                     "use-link",
@@ -52,7 +56,7 @@ class Policy(unittest.TestCase):
                 self.assertEqual(
                     pipeline.advance(plan, sample, instrument=True), component + "-instrument"
                 )
-            self.assertEqual(list(pipeline.stages(arch, cached=True, tools=True)), list(plan)[13:])
+            self.assertEqual(list(pipeline.stages(arch, cached=True)), list(plan)[16:])
 
     def test_cross(self):
         for arch in ("riscv64", "ppc64le"):
@@ -60,6 +64,8 @@ class Policy(unittest.TestCase):
                 list(pipeline.stages(arch)),
                 [
                     "prepare",
+                    "plain-shared",
+                    "plain-shard",
                     "plain-compile",
                     "plain-backend",
                     "plain-link",
@@ -112,15 +118,26 @@ class Policy(unittest.TestCase):
     def test_resume_uses_latest_complete_architecture_checkpoint(self):
         gh = pipeline.Artifacts("owner/repo")
         items = {
-            "state-x86_64-1-42": 1,
-            "state-x86_64-2-9": 2,
-            "state-x86_64-2-10": 3,
-            "part-x86_64-2-11": 4,
-            "state-aarch64-2-11": 5,
+            "state-x86_64-1-42-0of1": 1,
+            "state-x86_64-2-9-0of1": 2,
+            "state-x86_64-2-10-0of1": 3,
+            "state-x86_64-2-11-0of4": 4,  # incomplete matrix
+            "state-aarch64-2-11-0of1": 5,
         }
 
         def download(artifact, member, path):
-            path.write_text(json.dumps({"id": artifact}))
+            path.write_text(
+                json.dumps(
+                    {
+                        "id": artifact,
+                        "worker": 0,
+                        "width": 1,
+                        "key": "k",
+                        "arch": "x86_64",
+                        "commit": "c",
+                    }
+                )
+            )
 
         with (
             tempfile.TemporaryDirectory() as tmp,
@@ -128,7 +145,7 @@ class Policy(unittest.TestCase):
             patch.object(gh, "download", download),
             contextlib.redirect_stdout(io.StringIO()),
         ):
-            self.assertEqual(gh.checkpoint(11, "x86_64", "", Path(tmp)), {"id": 3})
+            self.assertEqual(gh.checkpoint(11, "x86_64", "", Path(tmp))["id"], 3)
             with self.assertRaises(ValueError):
                 gh.checkpoint(11, "ppc64le", "", Path(tmp))
 
@@ -192,6 +209,10 @@ class Handoff(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.simulate(Path(tmp), "x86_64", cached=True)
 
+    def test_reuse_sdk_and_tools_for_browser_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.simulate(Path(tmp), "aarch64", cached=True, cached_tools=True)
+
     def test_corrupt_layer_stops_before_build(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
@@ -199,7 +220,25 @@ class Handoff(unittest.TestCase):
         ):
             self.simulate(Path(tmp), "x86_64", cached=True, corrupt=True)
 
-    def simulate(self, root, arch, cached=False, corrupt=False):
+    def test_sample_and_resume(self):
+        for arch in ("ppc64le", "aarch64"):
+            with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
+                self.simulate(Path(tmp), arch, instrument=False, resume=True)
+
+    def test_cached_cross_sdk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.simulate(Path(tmp), "riscv64", cached=True)
+
+    def simulate(
+        self,
+        root,
+        arch,
+        cached=False,
+        cached_tools=False,
+        corrupt=False,
+        instrument=True,
+        resume=False,
+    ):
         control = root / "control"
         (control / "diagnostics").mkdir(parents=True)
         (control / "diagnostics/toolchain").write_text("sdk")
@@ -207,6 +246,8 @@ class Handoff(unittest.TestCase):
         artifacts = {}
         stages = []
         restored = []
+        retries = set()
+        attempts = {}
 
         def docker(cmd, check):
             if cmd[-1] == "restore":
@@ -214,41 +255,73 @@ class Handoff(unittest.TestCase):
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
                 stage = cmd[-1]
-                if stage.endswith(("-backend", "-compile")) and stage not in stages:
+                worker = int(os.environ["SHARD"])
+                attempts[stage, worker] = attempts.get((stage, worker), 0) + 1
+                parallel = stage.endswith(pipeline.PARALLEL)
+                if parallel:
+                    attempt = attempts[stage, worker]
+                    self.assertEqual(int(os.environ["WIDTH"]), (4, 2, 1)[attempt - 1])
+                    if attempt < (1, 2, 3, 1)[worker]:
+                        (control / "repeat").touch()
+                    # A retry needs only its own previous object files.
+                    self.assertTrue(
+                        all(
+                            not r.startswith(stage + ":") or r == f"{stage}:{worker}"
+                            for r in restored
+                        )
+                    )
+                if stage.endswith(("-shared", "-compile")) and stage not in retries:
                     (control / "repeat").touch()
-                if stage.endswith("-sample"):
+                    retries.add(stage)
+                if stage.endswith("-sample") and instrument:
                     (control / "instrument").touch()
+                if stage.endswith("-compile"):
+                    shard = stage.replace("-compile", "-shard")
+                    self.assertEqual(sum(r.startswith(shard + ":") for r in restored), 7)
                 if stage in ("plain-link", "use-link"):
                     self.assertEqual(restored.count(stage.replace("link", "compile")), 2)
-                    self.assertEqual(restored.count(stage.replace("link", "backend")), 2)
+                    backend = stage.replace("-link", "-backend")
+                    self.assertEqual(sum(r.startswith(backend + ":") for r in restored), 7)
                     self.assertNotIn("generate-compile", restored)
                 if stage == "package":
                     if arch in pipeline.NATIVE:
-                        self.assertEqual(restored, ["cef-rewrite", "rust-rewrite"])
+                        self.assertIn("cef-rewrite", restored)
+                        self.assertEqual(stages[-1], "rust-rewrite")
                     else:
-                        self.assertEqual(restored, ["plain-link", "rust-plain"])
+                        self.assertIn("plain-link", restored)
+                        self.assertEqual(stages[-1], "rust-plain")
                 stages.append(stage)
             elif "save" in cmd:
-                (control / "layer.tar.zst").write_text(stages[-1])
+                name = stages[-1]
+                if name.endswith(pipeline.PARALLEL):
+                    name += ":" + os.environ["SHARD"]
+                (control / "layer.tar.zst").write_text(name)
 
-        class GitHub:
-            def __init__(self, _):
-                pass
+        class GitHub(pipeline.Artifacts):
+            def get(self, path):
+                return {
+                    "head_sha": "abcdef",
+                    "event": "workflow_dispatch",
+                    "head_branch": "main",
+                    "head_repository": {"full_name": self.repo},
+                    "path": ".github/workflows/build.yml",
+                }
 
-            def cached(self, *args):
-                if not cached:
+            def cached(self, branch, arch, key, required):
+                if cached_tools and "tools" in required:
+                    artifacts[9, "tools"] = b"tools"
+                    return {"tools": [{"run": 9, "name": "tools", "id": "9/tools"}]}
+                if not cached or "sdk" not in required:
                     return {}
-                artifacts["sdk"] = b"cef-rewrite"
-                return {"sdk": [{"run": 9, "name": "sdk", "id": "sdk"}]}
+                artifacts[9, "sdk"] = b"cef-rewrite" if arch in pipeline.NATIVE else b"plain-link"
+                return {"sdk": [{"run": 9, "name": "sdk", "id": "9/sdk"}]}
 
             def items(self, run):
-                return {k: k for k in artifacts}
-
-            def checkpoint(self, run, arch, name, control):
-                return artifacts[name]
+                return {k: f"{r}/{k}" for r, k in artifacts if r == run}
 
             def download(self, artifact, member, path):
-                data = artifacts[artifact]
+                run, name = artifact.split("/", 1)
+                data = artifacts[int(run), name]
                 (control / "sha256").write_text(hashlib.sha256(data).hexdigest())
                 path.write_bytes(b"damaged" if corrupt else data)
 
@@ -259,6 +332,7 @@ class Handoff(unittest.TestCase):
             "GITHUB_RUN_ATTEMPT": "1",
             "GITHUB_REPOSITORY": "test/repo",
             "GITHUB_SHA": "abcdef",
+            "GITHUB_REF_NAME": "main",
             "DEFAULT_BRANCH": "main",
             "REBUILD": "false",
             "DEADLINE": "9999999999",
@@ -272,27 +346,128 @@ class Handoff(unittest.TestCase):
             patch.object(pipeline.sp, "run", docker),
             contextlib.redirect_stdout(io.StringIO()),
         ):
-            for slot in range(1, 43):
-                os.environ["SLOT"] = str(slot)
-                restored.clear()
-                for path in control.glob("*"):
-                    if path.is_file():
-                        path.unlink()
-                output.write_text("")
-                pipeline.main()
-                result = dict(line.split("=", 1) for line in output.read_text().splitlines())
-                if result["next"] == "done":
-                    break
-                if "layer" in result:
-                    data = (control / "layer.tar.zst").read_bytes()
-                    self.assertEqual(
-                        hashlib.sha256(data).hexdigest(), (control / "sha256").read_text()
+            workers = [0, 1] if arch in pipeline.NATIVE else [0]
+            slot = 0
+            rounds = 32 if arch in pipeline.NATIVE else 18
+            for _ in range(rounds):
+                slot += 1
+                combined = {}
+                for worker in reversed(workers):
+                    os.environ.update(
+                        SLOT=str(slot),
+                        INDEX=str(workers.index(worker)),
+                        WIDTH=str(len(workers)),
+                        SHARD=str(worker),
                     )
-                    artifacts[result["layer"]] = data
-                checkpoint = result["checkpoint"]
-                artifacts[checkpoint] = json.loads((control / "state.json").read_text())
-                os.environ["PREVIOUS"] = checkpoint
+                    restored.clear()
+                    for path in control.glob("*"):
+                        if path.is_file():
+                            path.unlink()
+                    output.write_text("")
+                    pipeline.main()
+                    result = dict(line.split("=", 1) for line in output.read_text().splitlines())
+                    if "layer" in result:
+                        data = (control / "layer.tar.zst").read_bytes()
+                        self.assertEqual(
+                            hashlib.sha256(data).hexdigest(), (control / "sha256").read_text()
+                        )
+                        artifacts[int(os.environ["GITHUB_RUN_ID"]), result["layer"]] = data
+                    if "checkpoint" in result:
+                        artifacts[int(os.environ["GITHUB_RUN_ID"]), result["checkpoint"]] = (
+                            control / "state.json"
+                        ).read_bytes()
+                    for k, v in result.items():
+                        if k.startswith(("state", "work")) or k in (
+                            "next",
+                            "width",
+                            "parallel_stage",
+                        ):
+                            self.assertEqual(combined.setdefault(k, v), v)
+                if combined["next"] == "done":
+                    break
+                # Mirror the workflow's matrix and its exclusion of empty positions.
+                workers = [0]
+                if "parallel_stage" in combined:
+                    workers = [int(combined.get(f"work{i}", -1)) for i in range(4)]
+                    workers = [i for i in workers if i != -1]
+                os.environ["PREVIOUS"] = json.dumps(combined)
+                if resume and workers == [2] and any(s.endswith("-shard") for s in stages):
+                    resume = False
+                    slot = 0
+                    workers = [0]
+                    os.environ.update(PREVIOUS="", RESUME_RUN="11", GITHUB_RUN_ID="12")
             self.assertEqual(stages[-1], "package")
+            expected = list(pipeline.stages(arch, cached=cached))
+            if not instrument:
+                expected = [s for s in expected if not s.endswith(("-instrument", "-train"))]
+            self.assertEqual(list(dict.fromkeys(s for s in stages if s != "tools")), expected)
             self.assertEqual(
-                list(dict.fromkeys(stages)), list(pipeline.stages(arch, cached=cached))
+                stages.count("tools"), int(arch in pipeline.NATIVE and not cached_tools)
             )
+            for stage in expected:
+                if stage.endswith(pipeline.PARALLEL):
+                    self.assertEqual([attempts[stage, i] for i in range(4)], [1, 2, 3, 1])
+
+
+class Sharding(unittest.TestCase):
+    def test_graph_keeps_prerequisites_shared(self):
+        graph = [
+            '"0" [label="gen.h"]',
+            '"1" [label="input.cc"]',
+            '"2" [label="generator.o"]',
+            '"3" [label="cxx", shape=ellipse]',
+            '"1" -> "3"',
+            '"3" -> "2"',
+            '"2" -> "0" [label="run"]',
+        ]
+        for i in range(8):
+            graph.extend(
+                [
+                    f'"o{i}" [label="obj/{i}.o"]',
+                    f'"c{i}" [label="cc", shape=ellipse]',
+                    f'"1" -> "c{i}"',
+                    f'"0" -> "c{i}" [arrowhead=none style=dotted]',
+                    f'"c{i}" -> "o{i}"',
+                ]
+            )
+        shared, groups = shards.partition(graph, 4)
+        self.assertEqual(shared, ["gen.h"])
+        self.assertEqual(groups, [[f"obj/{i}.o", f"obj/{i + 4}.o"] for i in range(4)])
+
+    def test_merge_rejects_mixed_revisions_or_missing_worker(self):
+        group = [
+            {
+                "worker": i,
+                "width": 4,
+                "active": [0, 1, 2, 3],
+                "stage": "plain-shard",
+                "next": "plain-compile",
+                "key": "key",
+                "arch": "ppc64le",
+                "commit": "main",
+                "layers": {},
+            }
+            for i in range(4)
+        ]
+        with self.assertRaises(ValueError):
+            pipeline.merge(group[:-1])
+        group[-1]["key"] = "stale"
+        with self.assertRaises(ValueError):
+            pipeline.merge(group)
+
+    def test_collect_omits_interrupted_and_unowned_objects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "uf-0.json").write_text('["ok.o","partial.o"]')
+            (out / "ok.o").write_bytes(b"complete")
+            (out / "partial.o").write_bytes(b"incomplete")
+            (out / ".ninja_log").write_text(
+                "# ninja log v5\n0\t0\t1\tok.o\t1\n0\t0\t1\tother.o\t2\n"
+            )
+            args = out, 0, 0, out / "fragment", out / "listing"
+            with self.assertRaises(FileNotFoundError):
+                shards.collect(*args)
+            (out / "ok.o.d").write_text("ok.o: ok.cc")
+            shards.collect(*args)
+            self.assertNotIn("other", (out / "fragment").read_text())
+            self.assertNotIn("partial", (out / "listing").read_text())

@@ -20,6 +20,10 @@ case "$1" in
         ;;
     restore)
         tar --zstd -xf /control/layer.tar.zst
+        if [[ -f uf-fragment ]]; then
+            cat uf-fragment >>src/out/bld/.ninja_log
+            rm uf-fragment
+        fi
         ;;
     save)
         # Preserve nanosecond mtimes for Ninja. Each repeated compile/backend
@@ -30,6 +34,10 @@ case "$1" in
                 tar "${args[@]}" --exclude=./apk --exclude=./crubit.tar.gz \
                     --exclude='./crubit-*/target' --exclude=./src/tools/crates/gnrt/target \
                     --exclude=./src/out .
+                ;;
+            shard)
+                python3 "$repo/ci/cef/shards.py" collect "$SHARD"
+                tar "${args[@]}" --no-recursion --null -T /tmp/changed
                 ;;
             objects|backend)
                 if [[ $2 == objects ]]; then dir=src/out; else dir=backend; fi
@@ -45,10 +53,13 @@ case "$1" in
         stage=$2
         component=${stage%%-*}
         step=${stage#*-}
+        if [[ $step =~ ^(backend|link|instrument|rewrite)$ && $JOBS -gt 3 ]]; then
+            export JOBS=3
+        fi
         case "$stage" in
             tools) bash "$repo/ci/cef/bolt-tools.sh" ;;
             prepare) STEP=prepare bash "$repo/ci/cef/engine.sh" ;;
-            *-compile|*-backend|*-link)
+            *-shared|*-shard|*-compile|*-backend|*-link)
                 UF_PHASE="$component" STEP="$step" bash "$repo/ci/cef/engine.sh" ;;
             rust-generate|rust-use|rust-harness|rust-plain)
                 bash "$repo/ci/cef/rust.sh" "$step" ;;

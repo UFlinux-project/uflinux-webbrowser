@@ -54,8 +54,12 @@ cp "$out/args.gn" /control/diagnostics/
 grep -Eq '^use_vaapi = true$' "$out/args.gn"
 grep -Eq '^use_v4l2_codec = true$' "$out/args.gn"
 # Validate actual target commands, including the profile path and VA-API sources.
-if [[ $STEP == compile && ! -e $out/validated ]]; then
+if [[ $STEP == shared && ! -e $out/validated ]]; then
     ninja -C "$out" -t commands libcef | python3 "$repo/ci/cef/check-commands.py"
+    ninja -C "$out" -t graph chrome_sandbox libcef | (
+        cd /build
+        python3 "$repo/ci/cef/shards.py" plan "$WORKERS"
+    )
     touch "$out/validated"
 fi
 # The linker wrapper and DTLTO distributor stop at explicit stage boundaries.
@@ -64,10 +68,20 @@ seconds=$((DEADLINE - $(date +%s)))
 (( seconds > 60 )) || { echo "Insufficient time after artifact restore" >&2; exit 1; }
 log=/control/diagnostics/ninja.log
 status=0
-timeout -k 90 "$seconds" ninja -C "$out" -j "$JOBS" chrome_sandbox libcef >"$log" 2>&1 || status=$?
-if [[ $status == 124 && $STEP == compile ]]; then
+targets=(-f uf-main.ninja chrome_sandbox libcef)
+case "$STEP" in
+    shared) targets=(-f uf-shared.ninja uf-work) ;;
+    shard) targets=(-f "uf-$SHARD.ninja" uf-work) ;;
+esac
+timeout -k 90 "$seconds" ninja -C "$out" -j "$JOBS" "${targets[@]}" >"$log" 2>&1 || status=$?
+if [[ $status == 124 && $STEP =~ ^(shared|shard|compile)$ ]]; then
     echo "Time budget reached. Saving the completed Ninja outputs."
     touch /control/repeat
+    exit 0
+fi
+if [[ $STEP == shared || $STEP == shard ]]; then
+    (( status == 0 )) || { tail -c 3000 "$log"; exit "$status"; }
+    tail -c 500 "$log"
     exit 0
 fi
 if [[ $STEP == compile ]]; then
