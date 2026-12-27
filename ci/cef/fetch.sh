@@ -8,9 +8,14 @@ source "$repo/ci/cef/deps.sh"
 source "$repo/ci/cef/env.sh"
 (
     cd apk
+    # Fetch the pinned patch set in one request. The recipe also verifies
+    # every selected patch individually before prepare.py applies it.
+    download "https://codeload.github.com/alpinelinux/aports/tar.gz/$alpine" aports.tar.gz \
+        4ebff103c95590000533368c308931609174e1cca947884bff420e1afe8b3cca
+    tar -xzf aports.tar.gz --strip-components=3 --wildcards "aports-$alpine/community/chromium/*.patch"
     for name in $source; do
         case "$name" in
-            *.patch) curl -fsSL --retry 4 "$base/$name" -o "$name" ;;
+            *.patch) test -s "$name" ;;
             test_fonts-*|copium-*) curl -fsSL --retry 4 "${name#*::}" -o "${name%%::*}" ;;
             *) continue ;;
         esac
