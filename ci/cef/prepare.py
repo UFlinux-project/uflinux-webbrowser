@@ -119,6 +119,10 @@ replace(
 
 replace("build/config/compiler/BUILD.gn", 'cflags += [ "-fno-module-local-hints" ]', "cflags += []")
 
+# musl exposes the POSIX timeval types without glibc's private aliases.
+replace("media/gpu/v4l2/v4l2_utils.cc", "checked_cast<__time_t>", "checked_cast<time_t>")
+replace("media/gpu/v4l2/v4l2_utils.cc", "checked_cast<__suseconds_t>", "checked_cast<suseconds_t>")
+
 # Alpine FFmpeg 9.1 lacks Chromium's AV2 enum. Both GN toolchains share
 # these sources, so only use the mappings if both sets of headers support it.
 headers = [Path("/usr/include/libavcodec/codec_id.h")]
