@@ -40,6 +40,7 @@ def adapt(recipe):
         enable_linux_installer=false
         use_qt5=false
         use_qt6=false
+        use_allocator_shim=false
         use_partition_alloc_as_malloc=false
         enable_backup_ref_ptr_support=false
         use_lld=true

@@ -25,6 +25,8 @@ if riscv:
     required += ["third_party/dawn/src/dawn/native/vulkan/", "third_party/angle/src/libANGLE/renderer/vulkan/"]
 found = {}
 for line in sys.stdin:
+    if "allocator_shim_default_dispatch_to_glibc.cc" in line:
+        raise SystemExit("The glibc allocator shim cannot link against musl")
     if riscv and "swiftshader/src/Reactor/LLVMJIT.cpp" in line:
         raise SystemExit("RISC-V SwiftShader requires an unavailable LLVM JITLink backend")
     for marker in required:
