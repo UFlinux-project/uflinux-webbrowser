@@ -119,6 +119,26 @@ replace(
 
 replace("build/config/compiler/BUILD.gn", 'cflags += [ "-fno-module-local-hints" ]', "cflags += []")
 
+# Alpine FFmpeg 9.1 lacks Chromium's AV2 enum. Both GN toolchains share
+# these sources, so only use the mappings if both sets of headers support it.
+headers = [Path("/usr/include/libavcodec/codec_id.h")]
+if os.environ["ARCH"] in ("ppc64le", "riscv64"):
+    headers.append(Path("/opt/sysroot/usr/include/libavcodec/codec_id.h"))
+if not all(re.search(r"\bAV_CODEC_ID_AV2\b", h.read_text()) for h in headers):
+    common = "media/ffmpeg/ffmpeg_common.cc"
+    replace(common, "    case AV_CODEC_ID_AV2:\n      return VideoCodec::kAV2;\n", "")
+    replace(common, "    case VideoCodec::kAV2:\n      return AV_CODEC_ID_AV2;\n", "")
+    replace(
+        common,
+        "AV_CODEC_ID_AV1 &&\n        codec_context->codec_id != AV_CODEC_ID_AV2",
+        "AV_CODEC_ID_AV1",
+    )
+    replace(
+        "media/filters/ffmpeg_demuxer.cc",
+        "AV_CODEC_ID_MPEG4 &&\n      stream->codecpar->codec_id != AV_CODEC_ID_AV2",
+        "AV_CODEC_ID_MPEG4",
+    )
+
 # Alpine substitutes malloc/free for libxml allocation calls in these
 # sources. Include the declarations explicitly before running _prepare.
 for pattern in (
