@@ -119,6 +119,18 @@ replace(
 
 replace("build/config/compiler/BUILD.gn", 'cflags += [ "-fno-module-local-hints" ]', "cflags += []")
 
+# Alpine substitutes malloc/free for libxml allocation calls in these
+# sources. Include the declarations explicitly before running _prepare.
+for pattern in (
+    "third_party/libxml/chromium/*.cc",
+    "third_party/blink/renderer/core/xml/*.cc",
+    "third_party/blink/renderer/core/xml/parser/xml_document_parser.cc",
+):
+    for path in src.glob(pattern):
+        text = path.read_text()
+        if re.search(r"\bxml(?:Malloc|Free)\b", text) and "#include <stdlib.h>" not in text:
+            path.write_text(text.replace("#include ", "#include <stdlib.h>\n#include ", 1))
+
 if os.environ["ARCH"] == "ppc64le":
     # The Chromium tarball ships the generic libaom headers for portable targets.
     replace(
