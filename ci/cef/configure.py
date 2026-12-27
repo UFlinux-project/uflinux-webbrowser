@@ -74,7 +74,7 @@ def patch_tree(src, cross):
         # Upstream has no x64 -> POWER entry in its automatic selection.
         text += '\ngcc_toolchain("snapshot") {' + host.replace(
             "current_cpu = host_cpu",
-            'current_cpu = host_cpu\n    v8_current_cpu = target_cpu\n    pkg_config = "pkg-config"',
+            'current_cpu = host_cpu\n    v8_current_cpu = target_cpu\n    v8_target_is_simulator = true\n    pkg_config = "pkg-config"',
         )
     path.write_text(text)
 

@@ -132,6 +132,8 @@ for pattern in (
             path.write_text(text.replace("#include ", "#include <stdlib.h>\n#include ", 1))
 
 if os.environ["ARCH"] == "ppc64le":
+    # Keep the native V8 code on the same baseline as the cross compiler.
+    replace("v8/BUILD.gn", '"-mcpu=pwr9"', '"-mcpu=pwr8"')
     # The Chromium tarball ships the generic libaom headers for portable targets.
     replace(
         "third_party/libaom/BUILD.gn",
