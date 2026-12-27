@@ -144,6 +144,17 @@ if os.environ["ARCH"] in ("ppc64le", "riscv64"):
         )
 
 if os.environ["ARCH"] == "ppc64le":
+    # SwiftShader's LLVM PowerPC target references XCOFF classes even on ELF.
+    # UBSan builds already include MCXCOFFObjectTargetWriter in the parent.
+    replace(
+        "third_party/swiftshader/third_party/llvm-10.0/BUILD.gn",
+        'deps += [ ":swiftshader_llvm_ppc" ]',
+        """deps += [ ":swiftshader_llvm_ppc" ]
+    if (!is_ubsan_vptr) {
+      sources = [ "llvm/lib/MC/MCXCOFFObjectTargetWriter.cpp" ]
+    }
+    sources += [ "llvm/lib/MC/MCAsmInfoXCOFF.cpp" ]""",
+    )
     # musl POWER has 8-byte scalar and new alignment. PartitionAlloc needs
     # room for both 64-bit freelist words in even its smallest bucket.
     replace(
