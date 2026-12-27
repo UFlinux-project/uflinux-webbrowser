@@ -2,6 +2,8 @@
 
 Use **Actions → Complete build → Run workflow** and select one target or `all`. Start with a single target when checking a change to the build. The workflow produces disposable test packages. It has read access to repository contents and Actions artifacts and has no publishing step.
 
+To sign a successful four-target build, dispatch on main with its run ID in `sign_run`. This uses the protected `apk-signing` environment and produces `release-assets` containing all four APKs, detached signatures and SHA256SUMS. Signing validates the source revision, package identities and distribution key. Publication is separate.
+
 ## Job sequence
 
 [build.yml](../../.github/workflows/build.yml) schedules one independent chain per target. The two native builds use standard GitHub-hosted Ubuntu x64 and ARM64 runners. The POWER and RISC-V builds use Ubuntu x64 and a separate Alpine target root, target-specific Clang and pkg-config wrappers, host generators and an x64 V8 snapshot toolchain. All stages run inside Alpine 3.25 containers with identical absolute paths.
