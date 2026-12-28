@@ -46,7 +46,7 @@ case "$UF_PHASE" in
         ;;
     *) exit 2 ;;
 esac
-if [[ ! -e $out/build.ninja ]]; then
+if [[ $STEP == shared && ! -e $out/build.ninja ]]; then
     _configure
 fi
 cd "$builddir"
@@ -73,7 +73,11 @@ case "$STEP" in
     shared) targets=(-f uf-shared.ninja uf-work) ;;
     shard) targets=(-f "uf-$SHARD.ninja" uf-work) ;;
 esac
-timeout -k 90 "$seconds" ninja -C "$out" -j "$JOBS" "${targets[@]}" >"$log" 2>&1 || status=$?
+if [[ $STEP == backend || $STEP == link ]]; then
+    (cd "$out" && timeout -k 90 "$seconds" "$repo/ci/cef/link.sh" --resume) >"$log" 2>&1 || status=$?
+else
+    timeout -k 90 "$seconds" ninja -C "$out" -j "$JOBS" "${targets[@]}" >"$log" 2>&1 || status=$?
+fi
 if [[ $status == 124 && $STEP =~ ^(shared|shard|compile)$ ]]; then
     echo "Time budget reached. Saving the completed Ninja outputs."
     touch /control/repeat

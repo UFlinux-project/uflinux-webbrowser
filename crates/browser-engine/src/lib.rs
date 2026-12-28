@@ -615,6 +615,46 @@ impl View {
             f(b)
         }
     }
+    /// Read rendered main-frame text. Never evaluate script supplied by a caller.
+    pub async fn page_text(&self) -> Option<String> {
+        use futures_channel::oneshot;
+        thread_local! {
+            static READS: RefCell<HashMap<u64,oneshot::Sender<String>>>=RefCell::default();
+            static NEXT: Cell<u64>=const {Cell::new(0)};
+        }
+        unsafe extern "C" fn visit(visitor: *mut cef_string_visitor_t, s: *const cef_string_t) {
+            let Some(send) = READS.with(|reads| reads.borrow_mut().remove(&id(visitor))) else {
+                return;
+            };
+            if !s.is_null() && !(*s).str_.is_null() {
+                let text = std::slice::from_raw_parts((*s).str_, (*s).length.min(12000));
+                let _ = send.send(String::from_utf16_lossy(text));
+            }
+        }
+        let browser = self.0.browser.get();
+        if browser.is_null() {
+            return None;
+        }
+        let (send, recv) = oneshot::channel();
+        let key = NEXT.with(|n| {
+            n.set(n.get() + 1);
+            n.get()
+        });
+        unsafe {
+            let frame = Ref(call!(browser, get_main_frame));
+            if frame.0.is_null() {
+                return None;
+            }
+            READS.with(|r| r.borrow_mut().insert(key, send));
+            let mut raw: cef_string_visitor_t = std::mem::zeroed();
+            raw.visit = Some(visit);
+            call!(frame.0, get_text, handler(raw, key));
+        }
+        self.0.wake();
+        let text = glib::future_with_timeout(std::time::Duration::from_secs(5), recv).await;
+        READS.with(|reads| reads.borrow_mut().remove(&key));
+        text.ok()?.ok()
+    }
     pub fn navigate(&self, url: &str) {
         if self.0.browser.get().is_null() {
             self.0.pending.set(Some(url.to_owned()));

@@ -1,5 +1,6 @@
 use super::*;
 use browser_engine::{Connection, Target};
+pub(super) mod assistant;
 mod site;
 mod suspend;
 mod tools;
@@ -9,6 +10,7 @@ use gtk::Orientation::Vertical;
 use std::collections::HashMap;
 
 struct Tab {
+    share_epoch: Cell<u64>,
     idle: suspend::Idle,
     page: adw::TabPage,
     container: gtk::Box,
@@ -580,6 +582,7 @@ impl Window {
             back: Cell::new(false),
             forward: Cell::new(false),
             progress: Cell::new(0.),
+            share_epoch: Cell::new(0),
             generation: Cell::new(0),
             pending: Cell::default(),
             snapshot: gtk::Picture::builder()
@@ -875,6 +878,7 @@ impl Window {
                 }
             }
             Event::Address(s) => {
+                t.share_epoch.set(t.share_epoch.get() + 1);
                 if active {
                     self.dismiss_panel()
                 }
@@ -893,6 +897,9 @@ impl Window {
                 return;
             }
             Event::Loading(state, back, next) => {
+                if state {
+                    t.share_epoch.set(t.share_epoch.get() + 1);
+                }
                 t.awaiting_title.set(false);
                 t.page.set_loading(state);
                 t.back.set(back);

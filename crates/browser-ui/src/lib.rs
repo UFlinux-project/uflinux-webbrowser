@@ -265,6 +265,7 @@ pub fn run() -> glib::ExitCode {
         let s = session.clone();
         let weak = app.downgrade();
         if let Some(bus) = app.dbus_connection() {
+            window::assistant::register(&bus,&session);
             browser_webview::register(&bus, move |uri| {
                 if let Some(app) = weak.upgrade() {
                     s.open(&app, Mode::WebView, vec![uri], true)

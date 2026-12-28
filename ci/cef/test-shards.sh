@@ -19,11 +19,25 @@ rule cxx
 NINJA
 cat >"$out/build.ninja" <<'NINJA'
 include toolchain.ninja
+# Simulate a stale GN stamp reached through a dependency, even with -f.
+rule gn
+  command = exit 1
+build build.ninja.stamp: gn
+  generator = 1
+  depfile = build.ninja.d
+
+build build.ninja: phony build.ninja.stamp
+  generator = 1
+
 rule gen
   command = echo '#define GENERATED 42' > $out
-build generated.h: gen
+build generated.h: gen | build.ninja
 rule link
   command = clang++-23 -fuse-ld=lld -nostdlib -shared $in -o $out
+rule cef_link
+  command = /repo/ci/cef/link.sh -fuse-ld=lld -nostdlib -shared @$out.rsp -o $out
+  rspfile = $out.rsp
+  rspfile_content = $in
 NINJA
 echo '#define VALUE 1' >"$out/header.h"
 objects=()
@@ -33,6 +47,7 @@ for i in {0..7}; do
     objects+=("$i.o")
 done
 echo "build libtest.so: link ${objects[*]}" >>"$out/build.ninja"
+echo "build libcef.so: cef_link ${objects[*]}" >>"$out/build.ninja"
 
 ninja -C "$out" -t graph libtest.so | python3 /repo/ci/cef/shards.py plan 4
 ninja -C "$out" -f uf-shared.ninja uf-work
@@ -57,3 +72,17 @@ if grep -q ' -c ' join.log; then exit 1; fi
 touch "$out/header.h"
 ninja -C "$out" -f uf-main.ninja -n libtest.so >changed.log
 test "$(grep -c ' -c ' changed.log)" = 8
+
+# Simulate the training library handoff. Its fresh linker runner has the
+# objects and checkpoint, but neither a live Ninja graph nor the original rsp.
+export UF_PHASE=generate CXX=clang++-23
+mkdir -p /control/diagnostics
+touch /tmp/before
+if STEP=compile ninja -C "$out" -f uf-main.ninja libcef.so >defer.log 2>&1; then exit 1; fi
+test -f /control/compiled || { cat defer.log; exit 1; }
+bash /repo/ci/cef/build.sh save objects
+rm "$out"/uf-link.{args,rsp}
+bash /repo/ci/cef/build.sh restore
+rm -f "$out/libcef.so.rsp" "$out/build.ninja" "$out/uf-main.ninja"
+(cd "$out" && STEP="link" /repo/ci/cef/link.sh --resume)
+test -s "$out/libcef.so"

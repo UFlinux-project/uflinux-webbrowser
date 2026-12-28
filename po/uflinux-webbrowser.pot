@@ -781,6 +781,12 @@ msgstr ""
 msgid "Site Information"
 msgstr ""
 
+msgid "Share a tab with UFlinux AI?"
+msgstr ""
+
+msgid "Share tab"
+msgstr ""
+
 msgid "Certificate"
 msgstr ""
 

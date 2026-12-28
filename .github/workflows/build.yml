@@ -42,7 +42,7 @@ jobs:
       - name: Test ThinLTO, browser state, launchers and media selection
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo alpine:3.25.0 sh -ec '
-            apk add --no-cache bash python3 llvm23 samurai tar zstd cargo clang23 lld23 musl-dev pkgconf sqlite-dev glib-dev gettext-dev libva-dev libdrm-dev vulkan-headers linux-headers make
+            apk add --no-cache bash python3 llvm23 samurai tar zstd findutils cargo clang23 lld23 musl-dev pkgconf sqlite-dev glib-dev gettext-dev libva-dev libdrm-dev vulkan-headers linux-headers make
             export CC=clang-23 CXX=clang++-23 RUSTFLAGS="-Clinker=clang-23 -Clink-arg=-fuse-ld=lld"
             bash ci/cef/test-shards.sh
             bash ci/cef/test-thinlto.sh

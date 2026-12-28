@@ -70,7 +70,7 @@ def manifest(out, name, targets):
         return path.replace("$", "$$").replace(" ", "$ ").replace(":", "$:")
 
     (out / f"uf-{name}.ninja").write_text(
-        "include build.ninja\nbuild uf-work: phony " + " ".join(map(escape, targets)) + "\n"
+        "include uf-main.ninja\nbuild uf-work: phony " + " ".join(map(escape, targets)) + "\n"
     )
 
 
@@ -85,13 +85,24 @@ def keep_depfiles(path, prefix):
     path.write_text(text)
 
 
+def freeze_graph(out):
+    # Chromium actions can depend on build.ninja even under -f. If GN runs
+    # again it overwrites the edited toolchains and Samurai consumes the .o.d
+    # files. Treat the two generated files as ordinary inputs for this phase.
+    text = (out / "build.ninja").read_text()
+    for edge in ("build.ninja.stamp: gn", "build.ninja: phony build.ninja.stamp"):
+        text, count = re.subn(rf"(?m)^build {re.escape(edge)}\n(?:  [^\n]*\n)*", "", text)
+        if count != 1:
+            raise ValueError(f"Unexpected GN regeneration edge: {edge}")
+    (out / "uf-main.ninja").write_text(text)
+
+
 def plan(out, graph, workers):
     prerequisites, shards = partition(graph, workers)
     keep_depfiles(out / "toolchain.ninja", "")
     if (out / "snapshot/toolchain.ninja").exists():
         keep_depfiles(out / "snapshot/toolchain.ninja", "snapshot_")
-    # Use one frozen GN graph for the whole phase, including the final join.
-    (out / "uf-main.ninja").write_text("include build.ninja\n")
+    freeze_graph(out)
     manifest(out, "shared", prerequisites)
     for number, targets in enumerate(shards):
         manifest(out, number, targets)

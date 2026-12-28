@@ -877,3 +877,9 @@ msgstr "Zobrazit tlačítko pro opětovné načtení na nástrojové liště"
 
 #~ msgid "Preferred codecs for new tabs"
 #~ msgstr "Upřednostňované kodeky pro nové karty"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Sdílet kartu s UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Sdílet kartu"

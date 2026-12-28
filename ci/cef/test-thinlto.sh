@@ -25,12 +25,15 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
     "$CXX" --target="$CTARGET" -flto=thin -fPIC -fsplit-lto-unit -fwhole-program-vtables \
         -O2 -c module.cc entry.cc helper*.cc
     llvm-ar rcs modules.a module.o
+    echo 'entry.o helper0.o modules.a' >libcef.so.rsp
     link=(/repo/ci/cef/link.sh --target="$CTARGET" -nostdlib -fuse-ld=lld -flto=thin
           "-Wl,--lto-O2" -shared -fthinlto-distributor=/repo/ci/cef/dtlto.py
-          "-Wl,--thinlto-jobs=all,-mllvm,-import-instr-limit=30" entry.o helper*.o modules.a -o libcef.so)
+          "-Wl,--thinlto-jobs=all,-mllvm,-import-instr-limit=30" @./libcef.so.rsp helper{1..15}.o -o ./libcef.so)
     rm -f /control/{backend-state,compiled,diagnostics/dtlto.json} libcef.so
     if STEP=compile "${link[@]}"; then exit 1; fi
     test -f /control/compiled
+    rm libcef.so.rsp
+    link=(/repo/ci/cef/link.sh --resume)
     for i in {0..3}; do
         rm -f /control/backend-state
         if STEP=backend SHARD=$i WORKERS=4 "${link[@]}" >backend.log 2>&1; then exit 1; fi
