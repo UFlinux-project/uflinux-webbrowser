@@ -133,7 +133,7 @@ msgid "Install as Web App?"
 msgstr "Веб-кушымта итеп урнаштырылсынмы?"
 
 msgid "Name"
-msgstr "İsem"
+msgstr "Исем"
 
 msgid "Cancel"
 msgstr "Баш тарту"

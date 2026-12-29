@@ -343,7 +343,7 @@ msgid "Pause All"
 msgstr "Waqqaf kollo"
 
 msgid "Resume All"
-msgstr "Kemmel kullec"
+msgstr "Kemmel meṛṛa"
 
 msgid "Clear Completed Downloads"
 msgstr "Seyyiḍ isudran yemmden"

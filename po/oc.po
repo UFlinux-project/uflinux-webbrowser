@@ -292,7 +292,7 @@ msgid "Open File"
 msgstr "Dobrir lo fichier"
 
 msgid "File no longer available"
-msgstr "Lo fichier es pas più disponible"
+msgstr "Lo fichier es pas mai disponible"
 
 msgid "Copy Download Address"
 msgstr "Copiar l'adreça de telecargament"
