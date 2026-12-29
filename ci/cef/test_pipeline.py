@@ -11,11 +11,64 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import browser_sandbox
 import dtlto
 import pipeline
 import sdk
 import shards
 from verify import check_header
+
+
+class BrowserSandbox(unittest.TestCase):
+    def test_only_chromium_namespace_calls_are_added(self):
+        baseline = {
+            "defaultAction": "SCMP_ACT_ERRNO",
+            "syscalls": [{"names": ["read"], "action": "SCMP_ACT_ALLOW"}],
+        }
+        raw = json.dumps(baseline).encode()
+        with patch.object(browser_sandbox, "SHA256", hashlib.sha256(raw).hexdigest()):
+            with self.assertRaisesRegex(ValueError, "Unexpected Moby"):
+                browser_sandbox.browser_profile(raw + b" ")
+            actual = browser_sandbox.browser_profile(raw)
+        # Exact argument matches on Linux x86_64 and aarch64, including SIGCHLD.
+        for name, value in (
+            ("clone", 0x10000011),
+            ("unshare", 0x10000000),
+            ("clone", 0x70000011),
+            ("clone", 0x20000011),
+        ):
+            actual["syscalls"].remove(
+                {
+                    "names": [name],
+                    "action": "SCMP_ACT_ALLOW",
+                    "args": [{"index": 0, "op": "SCMP_CMP_EQ", "value": value}],
+                }
+            )
+        self.assertEqual(actual, baseline)
+
+    def test_native_training_and_package_jobs_only(self):
+        browser_jobs = {
+            "cef-pgo",
+            "cef-sample",
+            "cef-train",
+            "rust-pgo",
+            "rust-sample",
+            "rust-train",
+            "rust-rewrite",
+            "package",
+        }
+        for arch in pipeline.ARCHES:
+            env = {"ARCH": arch}
+            self.assertFalse(browser_sandbox.runs_browser(env))
+            env["RESUME_RUN"] = "1234"
+            self.assertEqual(browser_sandbox.runs_browser(env), arch in pipeline.NATIVE)
+            for stage in pipeline.stages(arch):
+                with self.subTest(arch=arch, stage=stage):
+                    env["PREVIOUS"] = json.dumps({"next": stage})
+                    self.assertEqual(
+                        browser_sandbox.runs_browser(env),
+                        arch in pipeline.NATIVE and stage in browser_jobs,
+                    )
 
 
 class Policy(unittest.TestCase):

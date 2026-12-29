@@ -17,6 +17,12 @@ The APK keeps glibc, its loader, GTK, graphics and audio libraries under `/usr/l
 
 Alpine packages and installs each APK under a disposable signature. CI checks the private ELF dependencies and runs the same desktop tests used for the native source builds, with stock media expectations. Hardware graphics and audio still need device tests.
 
+## Chromium sandbox in CI
+
+Docker's default seccomp rules block Chromium's namespace sandbox. The native preview and source runners [verify a pinned Moby profile](browser_sandbox.py) and allow four exact combinations of `clone` and `unshare` flags for Chromium's user, PID and network namespaces. This keeps the browser sandbox enabled. The profile applies to desktop tests, training and the first native resume job, where the runner discovers the stage from a checkpoint.
+
+Before a native build starts, and again before source jobs that launch Chromium, a non-root Alpine process checks that it can create nested user namespaces. If this fails, inspect the runner's namespace policy before rebuilding. The APK contains no CI sandbox overrides.
+
 ## Signing and release
 
 Dispatch again on main with the same selection (`preview`, `native` or `all`) and the successful build ID in `sign_run`. The protected `apk-signing` job verifies the source revision, exact package set, versions and architectures. It produces `release-assets` with the signed APKs, detached signatures and SHA256SUMS. A single-architecture build cannot be signed.

@@ -3,6 +3,7 @@
 set -euo pipefail
 DEADLINE=$(($(date +%s) + 285 * 60))
 export DEADLINE
+sandbox=$(python3 ci/cef/browser_sandbox.py source)
 control=$RUNNER_TEMP/control
 mkdir -p "$RUNNER_TEMP/build" "$control/diagnostics"
 vmstat -w -t 60 >"$control/diagnostics/usage" &
@@ -40,7 +41,7 @@ memory=$(awk '/^MemTotal:/ {print int($2 / (3584 * 1024))}' /proc/meminfo)
 jobs=$((cores < memory ? cores : memory))
 (( jobs >= 1 )) || jobs=1
 (( jobs <= 4 )) || jobs=4
-docker run -d --name builder --shm-size=2g -w /build \
+docker run -d ${sandbox:+"$sandbox"} --name builder --shm-size=2g -w /build \
     -v "$PWD:/repo" -v "$control:/control" -v "$RUNNER_TEMP/build:/build" \
     -e ARCH -e repo=/repo -e JOBS="$jobs" alpine:3.25.0 sleep infinity
 docker exec builder sh -ec '
