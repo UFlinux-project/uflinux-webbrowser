@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "Web sahypalaryna serediň"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} saýlanan sahypanyň tekstini bäş minut ýa-da ol geçýänçä alyp biler. Üýtgetmeler entek siziň tassyklaňyzy talap edýär."
+msgstr "{provider} saýlanan sahypanyň tekstini bäş minut ýa-da ol geçýänçä alyp biler. Üýtgetmeler entek siziň tassyklaýyňyzy talap edýär."
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "Bellik UFlinux AI bilen paýlaşylsynmy?"
+msgstr "Goýmany UFlinux AI bilen paýlaşmalymy?"
 
 msgid "Share tab"
-msgstr "Bellik paýlaş"
+msgstr "Goýmany paýlaş"

@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "Դիտել Վեբ"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "«{provider}»-ը կարող է ընտրված էջի տեքստը ստանալ հինգ րոպե կամ մինչև մինչև էջի տեղանտվումը։ Փոփոխությունները դեռևս պահանջում են Ար համատեմընը:"
+msgstr "«{provider}»-ը կարող է ընտրյալ էջի տեքստը ստանալ հինգ րոպե կամ մինչև էջի տեղափոխումը։ Փոփոխությունները դեռ պահանջում են ձեր հաստատումը։"
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "Համատենել տաբը UFlinux AI-ի հետ?"
+msgstr "Համատե՞լ տաբը UFlinux AI-ի հետ։"
 
 msgid "Share tab"
 msgstr "Համատեմել տաբը"

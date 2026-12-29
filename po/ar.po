@@ -842,7 +842,7 @@ msgid "Browse the World Wide Web"
 msgstr "تصفّح الويب"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "يمكن لِـ{provider} أن يستلم نص الصفحة المحددة لمدة خمس دقائق أو حتى تتنقل. تزال التغييرات تحتاج إلى موافقتك."
+msgstr "يمكن لـ{provider} أن يستلم نص الصفحة المحددة لمدة خمس دقائق أو حتى التنقل. ما زالت التغييرات تحتاج إلى موافقتك."
 
 msgid "Share a tab with UFlinux AI?"
 msgstr "مشاركة تبويب مع UFlinux AI؟"

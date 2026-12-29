@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "Inig deg Web"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} izmer aṭṭef aḍris n usebter yettwaḥḍaren semmus n tedqin neɣ arma d-yunig. Isenfaluten mazal ṭaxinen asenked-inum."
+msgstr "{provider} izmer ad yeṭṭef aḍris n usebter yettwaḥḍaren semmus n tedqin neɣ arma d-yunig. Isenfaluten mazal ḥwajen asenked-inum."
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "Beṭu tab akked UFlinux AI?"
+msgstr "Beṭṭu tab akked UFlinux AI?"
 
 msgid "Share tab"
-msgstr "Beṭu tab"
+msgstr "Beṭṭu tab"

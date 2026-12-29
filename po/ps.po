@@ -841,7 +841,7 @@ msgid "Browse the World Wide Web"
 msgstr "ویب وګرځئ"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} کټول شوی پاڼه پنځو دقیقو پورې یا تر څو چې هغه ګرځي، متن ترلاسه کولی شي. بدلونونه لاهم ستاسو تایید غواړي."
+msgstr "{provider} کولی شي د ټاکل شوې پاڼې متن پنځو دقیقو پورې یا تر څو چې هغه ګرځي ترلاسه کړي. بدلونونه لاهم ستاسو تایید غواړي."
 
 msgid "Share a tab with UFlinux AI?"
 msgstr "ټاب د UFlinux AI سره شریک کړئ؟"

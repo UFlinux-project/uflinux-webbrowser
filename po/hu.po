@@ -841,7 +841,7 @@ msgid "Browse the World Wide Web"
 msgstr "Böngésszen a weben"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "A(z) {provider} öt percig vagy a nextbb lapbetöltésig fogadhatja a kijelölt oldal szövegét. A módosítások továbbra is az engedélyedet kérik."
+msgstr "A(z) {provider} öt percig vagy a következő oldalbetöltésig fogadhatja a kijelölt oldal szövegét. A módosítások továbbra is az engedélyedet kérik."
 
 msgid "Share a tab with UFlinux AI?"
 msgstr "Megosztod a lapot az UFlinux AI-val?"

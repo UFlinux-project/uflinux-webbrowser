@@ -841,7 +841,7 @@ msgid "Browse the World Wide Web"
 msgstr "ವೆಬ್‌ನಲ್ಲಿ ಬ್ರೌಸ್ ಮಾಡಿ"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} ಆಯ್ಕೆ ಮಾಡಿದ ಪುಟದ ಪಠ್ಯವನ್ನು ಐದು ನಿಮಿಷಗಳ ಕಾಲ ಅಥವಾ ಅದು ಓಡುವವರೆಗೆ ಸ್ವೀಕರಿಸಬಹುದು. ಬದಲಾವಣೆಗಳಿಗೆ ಇನ್ನೂ ನಿಮ್ಮ ಒಪ್ಪಿಗೆ ಬೇಕು."
+msgstr "{provider} ಆಯ್ಕೆ ಮಾಡಿದ ಪುಟದ ಪಠ್ಯವನ್ನು ಐದು ನಿಮಿಷಗಳ ಕಾಲ ಅಥವಾ ಅದು ನ್ಯಾವಿಗೇಟ್ ಆಗುವವರೆಗೆ ಸ್ವೀಕರಿಸಬಹುದು. ಬದಲಾವಣೆಗಳಿಗೆ ಇನ್ನೂ ನಿಮ್ಮ ಒಪ್ಪಿಗೆ ಬೇಕು."
 
 msgid "Share a tab with UFlinux AI?"
 msgstr "UFlinux AI ಜೊತೆ ಟ್ಯಾಬ್ ಹಂಚಿಕೊಳ್ಳಿ?"

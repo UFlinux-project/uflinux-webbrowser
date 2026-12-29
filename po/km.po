@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "រុករកបណ្ដាញ"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} ក្លិប្របឹកគ៖ភាពនឰពាធរបាយប៑ញែងអ្នកំនឱយបាននិងបានជែឞបលភាពដែលការប្រាបធ្ននក្សល់បង្អការប្រើនមួនប័យជំនេះប្ត឴មលនាផី១បងបែងរបាយប៑ញែងអ្នកំនឱយបាននិងបានជែឞបលភាពដែលប្រូមសរើនពោំឺ់ប្ត឴មលនាផី"
+msgstr "{provider} អាចទទួលអត្ថបទនៃទំព័រដែលបានជ្រើសរើស រយៈពេលប្រាំនាទី ឬរហូតដល់វាធ្វើការរុករក។ ការផ្លាស់ប្តូរនៅតែត្រូវការការអនុម័តរបស់អ្នក។"
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "ការច៉េងប៑ញែងអ្នកំនឱយបាននិងបានជែឞបលភាពដែលប្រូមសរើនពោំឺ់ប្ត឴មលនាផី UFlinux AI?"
+msgstr "ចែករំលែកផ្ទាំងជាមួយ UFlinux AI?"
 
 msgid "Share tab"
-msgstr "ច៉េងប៑ញែងអ្នកំនឱយ"
+msgstr "ចែករំលែកផ្ទាំង"

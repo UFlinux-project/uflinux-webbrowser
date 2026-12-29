@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "ທ່ອງເວັບ"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} ສາກາດະຮັບຂໍຂ້ຂາຍີ່ເລື້ກັນຂໍາຕາເຫິຍກີ້ວິນະນາທີ ຫ຾ງມັນກິຍງຈະປ່ຍງັນຂໍາຕາເຫິຍ. ການປຸຍເປາງຍັງຕ້ອງການອັນຍະກາກຸນວິນະທ່ຍນ."
+msgstr "{provider} ສາມາດຮັບເອົາຂໍ້ຄວາມຂອງໜ້າທີ່ເລືອກໄວ້ໄດ້ເປັນເວລາຫ້ານາທີ ຫຼື ຈົນກວ່າຈະມີການໄປໜ້າໃໝ່. ການປ່ຽນແປງຍັງຕ້ອງການການອະນຸມັດຈາກທ່ານ."
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "ແບງທ້ດແດັບກັບ UFlinux AI ດໍ່?"
+msgstr "ແບ່ງແທັບກັບ UFlinux AI ບໍ່?"
 
 msgid "Share tab"
-msgstr "ແບງທ້ດແດັບ"
+msgstr "ແບ່ງແທັບ"

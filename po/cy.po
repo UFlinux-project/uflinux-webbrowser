@@ -842,7 +842,7 @@ msgid "Browse the World Wide Web"
 msgstr "Pori'r gwe"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "Gall {provider} dderbyn testud y dudalen a ddewiswyd am bum munud neu hyd nes ei bodlan. Mae newidiadau yn dal angen eich cymeradwyaeth."
+msgstr "Gall {provider} dderbyn testud y dudalen a ddewiswyd am bum munud neu hyd nes iddo lywio. Mae newidiadau yn dal angen eich cymeradwyaeth."
 
 msgid "Share a tab with UFlinux AI?"
 msgstr "Rhannu tab gyda UFlinux AI?"

@@ -841,7 +841,7 @@ msgid "Browse the World Wide Web"
 msgstr "Sirvi veebi"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "{provider} võib viis minutit või kuni leht liigub, vastu võtta valitud lehe teksti. Muudatused ikkagi nõuavad sinu heakskiitu."
+msgstr "{provider} võib vastu võtta valitud lehe teksti viis minutit või kuni leht liigub. Muudatused nõuavad endiselt sinu heakskiitu."
 
 msgid "Share a tab with UFlinux AI?"
 msgstr "Jagada UFlinux AI-ga vahekaarti?"

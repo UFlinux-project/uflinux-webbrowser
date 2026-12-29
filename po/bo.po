@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "དྲ་བ་ལྟ་བཤེར་བྱོས"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "ཻ{provider} ལབ་ མ།ཞི་བན་འི་ན།ལམ།རྒྱ།མ།འཡི།གིམ་ཤས་རྗོས་ལན་མ།ག་ཞི་འིན། མ་ལམ།ང་ འཡི།མ་རྗོཅུ་ ཤས་ཁ་ རུང་། བ་མ།ཅུ་ཞི་སྐ་མ།རྗོ། འི་ན།ཁ།རྗོ། ད་ལན་ང་།"
+msgstr "{provider} ལ་དམིགས་བཀའ་གནང་བའི་དེབ་ངོས་ཀྱི་ཡི་གེ་སྐར་ཆ་ལྔའི་རིང་ལ་ཐོབ་ཐུབ། ཡང་ན་དེབ་ངོས་བསྐྱར་བསྐྱོད་ཀྱི་བར་དུ་ཡིན། བཅོས་བསྒྱུར་ཚང་མར་ཁྱེད་ཀྱི་ཆོག་མཆན་དགོས།"
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "སརིའི་ན།ལན་ཤ་ རི་ UFlinux AI ལན་ མ།རྗོ། མ།རྗོ་ མ་ལམ།ང་ །"
+msgstr "སྟེགས་ངོས་ཤིག UFlinux AI ལ་མཉམ་སྤྱོད་གནང་།"
 
 msgid "Share tab"
-msgstr "སརིའི་ན།ལན་ཤ་ མ།རྗོ།"
+msgstr "སྟེགས་ངོས་མཉམ་སྤྱོད"

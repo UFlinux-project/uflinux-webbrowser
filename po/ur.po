@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "ویب براؤز کریں"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "پر {provider} منتخب صفحے کا متن پانچ منٹ تک یا جب تک وہ نیویگیٹ کرتا ہے حاصل کر سکتا ہے۔ ترمیمات کے لیے اب بھی آپ کی اجازت درکار ہے۔"
+msgstr "{provider} منتخب صفحے کا متن پانچ منٹ تک یا جب تک وہ نیویگیٹ کرتا ہے حاصل کر سکتا ہے۔ ترمیمات کے لیے اب بھی آپ کی اجازت درکار ہے۔"
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "UFlinux AI کے ساتھ ٹیب شائع کریں؟"
+msgstr "UFlinux AI کے ساتھ ٹیب شیئر کریں؟"
 
 msgid "Share tab"
-msgstr "ٹیب شائع کریں"
+msgstr "ٹیب شیئر کریں"

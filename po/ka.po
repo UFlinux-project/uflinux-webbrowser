@@ -841,10 +841,10 @@ msgid "Browse the World Wide Web"
 msgstr "დაათვალიერე ვები"
 
 msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
-msgstr "შეგიძლია {provider} მიიღოს შერხევლის გვერდის ტექსტი ხუთი წუთის განმავლობაში ან გვერდის გადსვლამდე. ცვლილებს კვლავ სსმევალია თქვენის დადასტურება."
+msgstr "{provider}-ს შეუძლია მიიღოს შერჩეული გვერდის ტექსტი ხუთი წუთის განმავლობაში ან გვერდის გადასვლამდე. ცვლილებებს კვლავ სჭირდება თქვენი დადასტურება."
 
 msgid "Share a tab with UFlinux AI?"
-msgstr "გაუზიაროთ ტაბი UFlinux AI-ს?"
+msgstr "გაუზიაროთ ჩანართი UFlinux AI-ს?"
 
 msgid "Share tab"
-msgstr "ტაბის გაზიარება"
+msgstr "ჩანართის გაზიარება"
