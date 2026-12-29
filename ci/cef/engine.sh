@@ -25,6 +25,12 @@ if [[ $ARCH != "$host" ]]; then
     UF_GN_ARGS+=' target_sysroot="/opt/sysroot" v8_snapshot_toolchain="//build/toolchain/linux/unbundle:snapshot"'
     UF_GN_ARGS+=" pkg_config=\"$PKG_CONFIG\" host_pkg_config=\"pkg-config\""
 fi
+if [[ $ARCH == riscv64 ]]; then
+    # SwiftShader's bundled LLVM 10 lacks the ELF JITLink backend needed
+    # by its RISC-V Reactor. Keep hardware Vulkan, ANGLE and Dawn enabled.
+    UF_GN_ARGS+=' enable_swiftshader=false enable_swiftshader_vulkan=false'
+    UF_GN_ARGS+=' angle_enable_swiftshader=false dawn_use_swiftshader=false'
+fi
 out="$builddir/out/bld"
 mkdir -p "$out"
 case "$UF_PHASE" in
@@ -40,17 +46,28 @@ case "$UF_PHASE" in
         ;;
     *) exit 2 ;;
 esac
-if [[ ! -e $out/build.ninja ]]; then
+if [[ $STEP == shared && ! -e $out/build.ninja ]]; then
     _configure
 fi
 cd "$builddir"
 cp "$out/args.gn" /control/diagnostics/
+grep -Eq '^blink_heap_inside_shared_library = true$' "$out/args.gn" || {
+    echo "libcef requires blink_heap_inside_shared_library=true" >&2
+    exit 1
+}
 grep -Eq '^use_vaapi = true$' "$out/args.gn"
 grep -Eq '^use_v4l2_codec = true$' "$out/args.gn"
 # Validate actual target commands, including the profile path and VA-API sources.
-if [[ $STEP == compile && ! -e $out/validated ]]; then
+if [[ $STEP == shared && ! -e $out/validated ]]; then
     ninja -C "$out" -t commands libcef | python3 "$repo/ci/cef/check-commands.py"
+    ninja -C "$out" -t graph chrome_sandbox libcef | (
+        cd /build
+        python3 "$repo/ci/cef/shards.py" plan "$WORKERS"
+    )
+    bash "$repo/ci/cef/check-buildflags.sh" "$out"
     touch "$out/validated"
+elif [[ $STEP == link ]]; then
+    bash "$repo/ci/cef/check-buildflags.sh" "$out"
 fi
 # The linker wrapper and DTLTO distributor stop at explicit stage boundaries.
 # A normal Ninja failure never produces a completion marker.
@@ -58,10 +75,24 @@ seconds=$((DEADLINE - $(date +%s)))
 (( seconds > 60 )) || { echo "Insufficient time after artifact restore" >&2; exit 1; }
 log=/control/diagnostics/ninja.log
 status=0
-timeout -k 90 "$seconds" ninja -C "$out" -j "$JOBS" chrome_sandbox libcef >"$log" 2>&1 || status=$?
-if [[ $status == 124 && $STEP == compile ]]; then
+targets=(-f uf-main.ninja chrome_sandbox libcef)
+case "$STEP" in
+    shared) targets=(-f uf-shared.ninja uf-work) ;;
+    shard) targets=(-f "uf-$SHARD.ninja" uf-work) ;;
+esac
+if [[ $STEP == backend || $STEP == link ]]; then
+    (cd "$out" && timeout -k 90 "$seconds" "$repo/ci/cef/link.sh" --resume) >"$log" 2>&1 || status=$?
+else
+    timeout -k 90 "$seconds" ninja -C "$out" -j "$JOBS" "${targets[@]}" >"$log" 2>&1 || status=$?
+fi
+if [[ $status == 124 && $STEP =~ ^(shared|shard|compile)$ ]]; then
     echo "Time budget reached. Saving the completed Ninja outputs."
     touch /control/repeat
+    exit 0
+fi
+if [[ $STEP == shared || $STEP == shard ]]; then
+    (( status == 0 )) || { tail -c 3000 "$log"; exit "$status"; }
+    tail -c 500 "$log"
     exit 0
 fi
 if [[ $STEP == compile ]]; then
@@ -82,9 +113,6 @@ tail -c 3000 "$log"
 if [[ $UF_PHASE != generate ]]; then
     jq -e '.restored > 0 and .compiled == 0 and .pending == 0' /control/diagnostics/dtlto.json
 fi
-for flag in USE_VAAPI USE_V4L2_CODEC; do
-    grep -Eq "BUILDFLAG_INTERNAL_${flag}\\(\\) +\\(1\\)" "$out/gen/media/gpu/buildflags.h"
-done
 sdk=/build/sdk
 mkdir -p "$sdk/Release/locales"
 cp -R cef/include "$sdk/"

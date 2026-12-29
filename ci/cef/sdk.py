@@ -9,6 +9,19 @@ from pipeline import NATIVE, sha256
 from verify import verify_elf
 
 
+def validate_gn(args, arch):
+    required = {
+        "blink_heap_inside_shared_library": "true",
+        "use_vaapi": "true",
+        "use_v4l2_codec": "true",
+        "use_thin_lto": "true",
+        "chrome_pgo_phase": "2" if arch in NATIVE else "0",
+    }
+    for name, value in required.items():
+        if not re.search(rf"^\s*{name}\s*=\s*{value}\s*$", args, re.MULTILINE):
+            raise ValueError(f"Missing GN option {name}={value}")
+
+
 def validate(root, arch, key):
     dll = root / "Release/libcef.so"
     if not any(lib.startswith("libavcodec.so") for lib in verify_elf(dll, arch)):
@@ -22,16 +35,7 @@ def validate(root, arch, key):
     ):
         if not (root / name).stat().st_size:
             raise ValueError(name)
-    args = (root / "args.gn").read_text()
-    required = {
-        "use_vaapi": "true",
-        "use_v4l2_codec": "true",
-        "use_thin_lto": "true",
-        "chrome_pgo_phase": "2" if arch in NATIVE else "0",
-    }
-    for name, value in required.items():
-        if not re.search(rf"^\s*{name}\s*=\s*{value}\s*$", args, re.MULTILINE):
-            raise ValueError(f"Missing GN option {name}={value}")
+    validate_gn((root / "args.gn").read_text(), arch)
     stats = json.loads((root / "dtlto.json").read_text())
     if stats["restored"] <= 0 or stats["pending"] or stats["compiled"]:
         raise ValueError("Incomplete distributed ThinLTO")

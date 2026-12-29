@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+futures-channel = "0.3"
 cef-sys = { path = "../cef-sys" }
 browser-renderer = { path = "../browser-renderer" }
 browser-media = { path = "../browser-media" }

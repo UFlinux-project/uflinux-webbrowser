@@ -864,3 +864,9 @@ msgstr "Zavřít hledání"
 
 msgid "Show Reload in Toolbar"
 msgstr "Zobrazit tlačítko pro opětovné načtení na nástrojové liště"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Sdílet kartu s UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Sdílet kartu"

@@ -10,6 +10,11 @@ impl Window {
     ) {
         let weak = Rc::downgrade(self);
         button.set_create_popup_func(move |button| {
+            // GTK calls this on every open. Keep the bookmark state and zoom
+            // button attached to the same lazily created popover.
+            if button.popover().is_some() {
+                return;
+            }
             let Some(w) = weak.upgrade() else { return };
             let popup = gtk::PopoverMenu::from_model(Some(&menu));
             let group = gtk::Box::builder()

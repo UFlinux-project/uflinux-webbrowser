@@ -46,11 +46,21 @@ def key(common, job, context):
     return hashlib.sha256(json.dumps(record).encode()).hexdigest()
 
 
-def distribute(data, root, step, context, workers, deadline):
+def distribute(data, root, step, context, workers, deadline, shard=0, width=1):
     common = data["common"]
     jobs = data["jobs"]
     if not jobs or "-O2" not in common["args"]:
         raise ValueError("Missing optimized ThinLTO jobs")
+    if not 0 <= shard < width or (step == "link" and width != 1):
+        raise ValueError("Invalid ThinLTO shard")
+    if width > 1:
+        # Select by the stable input name, never LLD's temporary output PID.
+        # The full content key is still mandatory on both backend and link.
+        def owner(job):
+            name = MEMBER.sub(rb"\1PID\2", os.fsencode(job["args"][0]))
+            return int.from_bytes(hashlib.sha256(name).digest(), "big") % width
+
+        jobs = [job for job in jobs if owner(job) == shard]
     cache = root / "backend"
     cache.mkdir(exist_ok=True)
     stats = {"compiled": 0, "restored": 0, "pending": 0}
@@ -109,6 +119,8 @@ def main():
         os.environ["ENGINE_KEY"],
         int(os.environ["JOBS"]),
         int(os.environ["DEADLINE"]) - 300,
+        int(os.environ.get("SHARD", "0")) if step == "backend" else 0,
+        int(os.environ.get("WORKERS", "1")) if step == "backend" else 1,
     )
     print("DTLTO", stats, flush=True)
     Path("/control/diagnostics/dtlto.json").write_text(

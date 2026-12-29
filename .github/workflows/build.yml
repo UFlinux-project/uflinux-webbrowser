@@ -1,4 +1,4 @@
-name: UFLinux browser
+name: Complete build
 on:
   pull_request:
   push:
@@ -14,6 +14,10 @@ on:
         description: Rebuild CEF even if a matching successful SDK is available
         type: boolean
         default: false
+      sign_run:
+        description: Sign all four packages from this successful main run instead of compiling
+        type: string
+        required: false
       resume_run:
         description: Resume the latest checkpoint of this run ID on the same commit
         type: string
@@ -25,42 +29,1254 @@ permissions:
 
 jobs:
   rust:
+    if: inputs.sign_run == ''
     runs-on: ubuntu-latest
-    outputs:
-      targets: ${{ steps.plan.outputs.targets }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Test build policy and choose targets
-        id: plan
-        env:
-          ARCH: ${{ inputs.arch }}
+      - name: Check the build graph and scheduler
         run: |
+          python3 -m scripts.build_workflow --check
           python3 -m unittest discover -s ci/cef
-          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
-          import json, os
-          from ci.cef.pipeline import ARCHES
-          arch = os.environ["ARCH"]
-          print("targets=" + json.dumps([arch] if arch in ARCHES else ARCHES))
-          PYTHON
       - name: Test ThinLTO, browser state, launchers and media selection
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo alpine:3.25.0 sh -ec '
-            apk add --no-cache bash python3 llvm23 cargo clang23 lld23 musl-dev pkgconf sqlite-dev glib-dev gettext-dev libva-dev libdrm-dev vulkan-headers linux-headers make
+            apk add --no-cache bash python3 llvm23 samurai tar zstd findutils cargo clang23 lld23 musl-dev pkgconf sqlite-dev glib-dev gettext-dev libva-dev libdrm-dev vulkan-headers linux-headers make
             export CC=clang-23 CXX=clang++-23 RUSTFLAGS="-Clinker=clang-23 -Clink-arg=-fuse-ld=lld"
+            bash ci/cef/test-shards.sh
             bash ci/cef/test-thinlto.sh
             cargo test --locked -p browser-core -p browser-media -p browser-adblock -p browser-webapps -p browser-webview
             make -C extensions/codec-filter/host CC="$CC" LDFLAGS=-fuse-ld=lld
             extensions/codec-filter/host/uflinux-codec-probe --selftest
           '
-  chromium:
-    if: github.event_name == 'workflow_dispatch'
-    needs: rust
+
+  sign:
+    name: Sign four verified packages
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.sign_run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: apk-signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a successful main build with matching sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.sign_run }}
+        run: |
+          [[ $RUN =~ ^[0-9]+$ ]]
+          info=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          jq -e --arg repo "$GITHUB_REPOSITORY" '
+            .head_repository.full_name == $repo and .head_branch == "main" and
+            .path == ".github/workflows/build.yml" and .event == "workflow_dispatch" and
+            .conclusion == "success"' <<<"$info"
+          sha=$(jq -r .head_sha <<<"$info")
+          git merge-base --is-ancestor "$sha" HEAD
+          git diff --exit-code "$sha" HEAD -- . ':!.github/workflows/build.yml' ':!README.md' ':!ci/cef/README.md' ':!scripts/check-release.py'
+          echo "Signing build $RUN at $sha" >> "$GITHUB_STEP_SUMMARY"
+          mkdir assets
+          for arch in x86_64 aarch64 ppc64le riscv64; do
+            gh run download "$RUN" -n "uflinux-webbrowser-cef-$arch" -D "candidate/$arch"
+          done
+      - name: Validate APKv3 identity and install verified apk-tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          PYTHONPATH=scripts python3 scripts/check-release.py
+          install -m755 "$(PYTHONPATH=scripts python3 -c 'import apk3;print(apk3.binary())')" "$RUNNER_TEMP/bin/apk"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Replace disposable signatures and verify against the distribution key
+        env:
+          UFLINUX_APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_PRIVATE_KEY }}
+        run: |
+          export KEYS_DIR="$RUNNER_TEMP/trusted"
+          ./scripts/sign-apk.sh sign assets/*.apk
+          ./scripts/sign-apk.sh detach assets/*.apk
+          ./scripts/sign-apk.sh verify-detach assets/*.apk
+          (cd assets && sha256sum ./*.apk >SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: release-assets
+          path: assets
+          compression-level: 0
+          if-no-files-found: error
+
+  # Native workers prepare Chromium and LLVM BOLT concurrently.
+  # Each subsequent matrix depends only on the previous round for this target.
+  x86_64_1:
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'x86_64')
+    name: x86_64 / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON(needs.rust.outputs.targets) }}
-    uses: ./.github/workflows/arch.yml
-    with:
-      arch: ${{ matrix.arch }}
+        shard: ${{ fromJSON(inputs.resume_run && '[0]' || '[0,1]') }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '1'}
+    outputs: &stage_outputs
+      next: ${{ steps.build.outputs.next }}
+      parallel_stage: ${{ steps.build.outputs.parallel_stage }}
+      work0: ${{ steps.build.outputs.work0 }}
+      work1: ${{ steps.build.outputs.work1 }}
+      work2: ${{ steps.build.outputs.work2 }}
+      work3: ${{ steps.build.outputs.work3 }}
+      width: ${{ steps.build.outputs.width }}
+      state0: ${{ steps.build.outputs.state0 }}
+      state1: ${{ steps.build.outputs.state1 }}
+      state2: ${{ steps.build.outputs.state2 }}
+      state3: ${{ steps.build.outputs.state3 }}
+    steps: &stage_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and verify on disposable Alpine runner
+        id: build
+        timeout-minutes: 320
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+          INDEX: ${{ strategy.job-index }}
+          WIDTH: ${{ strategy.job-total }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REBUILD: ${{ github.event.inputs.rebuild_sdk }}
+          RESUME_RUN: ${{ github.event.inputs.resume_run }}
+        run: bash ci/cef/runner.sh
+      - name: Save verified layer or tested APK
+        if: steps.build.outputs.layer != '' || steps.build.outputs.next == 'done'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.build.outputs.layer || format('uflinux-webbrowser-cef-{0}', env.ARCH) }}
+          overwrite: true
+          path: ${{ runner.temp }}/control/packages/
+          retention-days: ${{ steps.build.outputs.retention || 30 }}
+          compression-level: 0
+          if-no-files-found: error
+      - name: Commit checkpoint after successful upload
+        if: steps.build.outputs.checkpoint != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.build.outputs.checkpoint }}
+          path: ${{ runner.temp }}/control/state.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Require completion within this run or an explicit resume
+        if: env.LAST == 'true' && steps.build.outputs.next != 'done'
+        run: |
+          echo "::error::Checkpoint saved. Dispatch this commit with resume_run=$GITHUB_RUN_ID and arch=$ARCH."
+          exit 1
+      - name: Preserve build logs and optimization evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: diagnostics-${{ env.ARCH }}-${{ github.run_attempt }}-${{ env.SLOT }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/control/diagnostics
+          retention-days: 7
+
+  # Generated by python3 -m scripts.build_workflow
+
+  x86_64_2:
+    needs: x86_64_1
+    if: needs.x86_64_1.outputs.state0 != ''
+    name: x86_64 / 2 / ${{ needs.x86_64_1.outputs.parallel_stage || needs.x86_64_1.outputs.next }} / ${{ matrix.shard }}
+    strategy: &round_strategy
+      fail-fast: false
+      matrix:
+        shard: >-
+          ${{ fromJSON(join(needs.*.outputs.parallel_stage) &&
+            format('[{0},{1},{2},{3}]',
+              join(needs.*.outputs.work0) || '-1',
+              join(needs.*.outputs.work1) || '-1',
+              join(needs.*.outputs.work2) || '-1',
+              join(needs.*.outputs.work3) || '-1') || '[0]') }}
+        exclude: [{shard: -1}]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '2', PREVIOUS: '${{ toJSON(needs.x86_64_1.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_3:
+    needs: x86_64_2
+    if: needs.x86_64_2.outputs.state0 != ''
+    name: x86_64 / 3 / ${{ needs.x86_64_2.outputs.parallel_stage || needs.x86_64_2.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '3', PREVIOUS: '${{ toJSON(needs.x86_64_2.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_4:
+    needs: x86_64_3
+    if: needs.x86_64_3.outputs.state0 != ''
+    name: x86_64 / 4 / ${{ needs.x86_64_3.outputs.parallel_stage || needs.x86_64_3.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '4', PREVIOUS: '${{ toJSON(needs.x86_64_3.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_5:
+    needs: x86_64_4
+    if: needs.x86_64_4.outputs.state0 != ''
+    name: x86_64 / 5 / ${{ needs.x86_64_4.outputs.parallel_stage || needs.x86_64_4.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '5', PREVIOUS: '${{ toJSON(needs.x86_64_4.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_6:
+    needs: x86_64_5
+    if: needs.x86_64_5.outputs.state0 != ''
+    name: x86_64 / 6 / ${{ needs.x86_64_5.outputs.parallel_stage || needs.x86_64_5.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '6', PREVIOUS: '${{ toJSON(needs.x86_64_5.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_7:
+    needs: x86_64_6
+    if: needs.x86_64_6.outputs.state0 != ''
+    name: x86_64 / 7 / ${{ needs.x86_64_6.outputs.parallel_stage || needs.x86_64_6.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '7', PREVIOUS: '${{ toJSON(needs.x86_64_6.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_8:
+    needs: x86_64_7
+    if: needs.x86_64_7.outputs.state0 != ''
+    name: x86_64 / 8 / ${{ needs.x86_64_7.outputs.parallel_stage || needs.x86_64_7.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '8', PREVIOUS: '${{ toJSON(needs.x86_64_7.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_9:
+    needs: x86_64_8
+    if: needs.x86_64_8.outputs.state0 != ''
+    name: x86_64 / 9 / ${{ needs.x86_64_8.outputs.parallel_stage || needs.x86_64_8.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '9', PREVIOUS: '${{ toJSON(needs.x86_64_8.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_10:
+    needs: x86_64_9
+    if: needs.x86_64_9.outputs.state0 != ''
+    name: x86_64 / 10 / ${{ needs.x86_64_9.outputs.parallel_stage || needs.x86_64_9.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '10', PREVIOUS: '${{ toJSON(needs.x86_64_9.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_11:
+    needs: x86_64_10
+    if: needs.x86_64_10.outputs.state0 != ''
+    name: x86_64 / 11 / ${{ needs.x86_64_10.outputs.parallel_stage || needs.x86_64_10.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '11', PREVIOUS: '${{ toJSON(needs.x86_64_10.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_12:
+    needs: x86_64_11
+    if: needs.x86_64_11.outputs.state0 != ''
+    name: x86_64 / 12 / ${{ needs.x86_64_11.outputs.parallel_stage || needs.x86_64_11.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '12', PREVIOUS: '${{ toJSON(needs.x86_64_11.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_13:
+    needs: x86_64_12
+    if: needs.x86_64_12.outputs.state0 != ''
+    name: x86_64 / 13 / ${{ needs.x86_64_12.outputs.parallel_stage || needs.x86_64_12.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '13', PREVIOUS: '${{ toJSON(needs.x86_64_12.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_14:
+    needs: x86_64_13
+    if: needs.x86_64_13.outputs.state0 != ''
+    name: x86_64 / 14 / ${{ needs.x86_64_13.outputs.parallel_stage || needs.x86_64_13.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '14', PREVIOUS: '${{ toJSON(needs.x86_64_13.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_15:
+    needs: x86_64_14
+    if: needs.x86_64_14.outputs.state0 != ''
+    name: x86_64 / 15 / ${{ needs.x86_64_14.outputs.parallel_stage || needs.x86_64_14.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '15', PREVIOUS: '${{ toJSON(needs.x86_64_14.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_16:
+    needs: x86_64_15
+    if: needs.x86_64_15.outputs.state0 != ''
+    name: x86_64 / 16 / ${{ needs.x86_64_15.outputs.parallel_stage || needs.x86_64_15.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '16', PREVIOUS: '${{ toJSON(needs.x86_64_15.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_17:
+    needs: x86_64_16
+    if: needs.x86_64_16.outputs.state0 != ''
+    name: x86_64 / 17 / ${{ needs.x86_64_16.outputs.parallel_stage || needs.x86_64_16.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '17', PREVIOUS: '${{ toJSON(needs.x86_64_16.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_18:
+    needs: x86_64_17
+    if: needs.x86_64_17.outputs.state0 != ''
+    name: x86_64 / 18 / ${{ needs.x86_64_17.outputs.parallel_stage || needs.x86_64_17.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '18', PREVIOUS: '${{ toJSON(needs.x86_64_17.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_19:
+    needs: x86_64_18
+    if: needs.x86_64_18.outputs.state0 != ''
+    name: x86_64 / 19 / ${{ needs.x86_64_18.outputs.parallel_stage || needs.x86_64_18.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '19', PREVIOUS: '${{ toJSON(needs.x86_64_18.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_20:
+    needs: x86_64_19
+    if: needs.x86_64_19.outputs.state0 != ''
+    name: x86_64 / 20 / ${{ needs.x86_64_19.outputs.parallel_stage || needs.x86_64_19.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '20', PREVIOUS: '${{ toJSON(needs.x86_64_19.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_21:
+    needs: x86_64_20
+    if: needs.x86_64_20.outputs.state0 != ''
+    name: x86_64 / 21 / ${{ needs.x86_64_20.outputs.parallel_stage || needs.x86_64_20.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '21', PREVIOUS: '${{ toJSON(needs.x86_64_20.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_22:
+    needs: x86_64_21
+    if: needs.x86_64_21.outputs.state0 != ''
+    name: x86_64 / 22 / ${{ needs.x86_64_21.outputs.parallel_stage || needs.x86_64_21.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '22', PREVIOUS: '${{ toJSON(needs.x86_64_21.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_23:
+    needs: x86_64_22
+    if: needs.x86_64_22.outputs.state0 != ''
+    name: x86_64 / 23 / ${{ needs.x86_64_22.outputs.parallel_stage || needs.x86_64_22.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '23', PREVIOUS: '${{ toJSON(needs.x86_64_22.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_24:
+    needs: x86_64_23
+    if: needs.x86_64_23.outputs.state0 != ''
+    name: x86_64 / 24 / ${{ needs.x86_64_23.outputs.parallel_stage || needs.x86_64_23.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '24', PREVIOUS: '${{ toJSON(needs.x86_64_23.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_25:
+    needs: x86_64_24
+    if: needs.x86_64_24.outputs.state0 != ''
+    name: x86_64 / 25 / ${{ needs.x86_64_24.outputs.parallel_stage || needs.x86_64_24.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '25', PREVIOUS: '${{ toJSON(needs.x86_64_24.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_26:
+    needs: x86_64_25
+    if: needs.x86_64_25.outputs.state0 != ''
+    name: x86_64 / 26 / ${{ needs.x86_64_25.outputs.parallel_stage || needs.x86_64_25.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '26', PREVIOUS: '${{ toJSON(needs.x86_64_25.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_27:
+    needs: x86_64_26
+    if: needs.x86_64_26.outputs.state0 != ''
+    name: x86_64 / 27 / ${{ needs.x86_64_26.outputs.parallel_stage || needs.x86_64_26.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '27', PREVIOUS: '${{ toJSON(needs.x86_64_26.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_28:
+    needs: x86_64_27
+    if: needs.x86_64_27.outputs.state0 != ''
+    name: x86_64 / 28 / ${{ needs.x86_64_27.outputs.parallel_stage || needs.x86_64_27.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '28', PREVIOUS: '${{ toJSON(needs.x86_64_27.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_29:
+    needs: x86_64_28
+    if: needs.x86_64_28.outputs.state0 != ''
+    name: x86_64 / 29 / ${{ needs.x86_64_28.outputs.parallel_stage || needs.x86_64_28.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '29', PREVIOUS: '${{ toJSON(needs.x86_64_28.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_30:
+    needs: x86_64_29
+    if: needs.x86_64_29.outputs.state0 != ''
+    name: x86_64 / 30 / ${{ needs.x86_64_29.outputs.parallel_stage || needs.x86_64_29.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '30', PREVIOUS: '${{ toJSON(needs.x86_64_29.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_31:
+    needs: x86_64_30
+    if: needs.x86_64_30.outputs.state0 != ''
+    name: x86_64 / 31 / ${{ needs.x86_64_30.outputs.parallel_stage || needs.x86_64_30.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '31', PREVIOUS: '${{ toJSON(needs.x86_64_30.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  x86_64_32:
+    needs: x86_64_31
+    if: needs.x86_64_31.outputs.state0 != ''
+    name: x86_64 / 32 / ${{ needs.x86_64_31.outputs.parallel_stage || needs.x86_64_31.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: x86_64, SLOT: '32', PREVIOUS: '${{ toJSON(needs.x86_64_31.outputs) }}', LAST: 'true'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_1:
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'aarch64')
+    name: aarch64 / 1 / setup / ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.resume_run && '[0]' || '[0,1]') }}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '1'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_2:
+    needs: aarch64_1
+    if: needs.aarch64_1.outputs.state0 != ''
+    name: aarch64 / 2 / ${{ needs.aarch64_1.outputs.parallel_stage || needs.aarch64_1.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '2', PREVIOUS: '${{ toJSON(needs.aarch64_1.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_3:
+    needs: aarch64_2
+    if: needs.aarch64_2.outputs.state0 != ''
+    name: aarch64 / 3 / ${{ needs.aarch64_2.outputs.parallel_stage || needs.aarch64_2.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '3', PREVIOUS: '${{ toJSON(needs.aarch64_2.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_4:
+    needs: aarch64_3
+    if: needs.aarch64_3.outputs.state0 != ''
+    name: aarch64 / 4 / ${{ needs.aarch64_3.outputs.parallel_stage || needs.aarch64_3.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '4', PREVIOUS: '${{ toJSON(needs.aarch64_3.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_5:
+    needs: aarch64_4
+    if: needs.aarch64_4.outputs.state0 != ''
+    name: aarch64 / 5 / ${{ needs.aarch64_4.outputs.parallel_stage || needs.aarch64_4.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '5', PREVIOUS: '${{ toJSON(needs.aarch64_4.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_6:
+    needs: aarch64_5
+    if: needs.aarch64_5.outputs.state0 != ''
+    name: aarch64 / 6 / ${{ needs.aarch64_5.outputs.parallel_stage || needs.aarch64_5.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '6', PREVIOUS: '${{ toJSON(needs.aarch64_5.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_7:
+    needs: aarch64_6
+    if: needs.aarch64_6.outputs.state0 != ''
+    name: aarch64 / 7 / ${{ needs.aarch64_6.outputs.parallel_stage || needs.aarch64_6.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '7', PREVIOUS: '${{ toJSON(needs.aarch64_6.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_8:
+    needs: aarch64_7
+    if: needs.aarch64_7.outputs.state0 != ''
+    name: aarch64 / 8 / ${{ needs.aarch64_7.outputs.parallel_stage || needs.aarch64_7.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '8', PREVIOUS: '${{ toJSON(needs.aarch64_7.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_9:
+    needs: aarch64_8
+    if: needs.aarch64_8.outputs.state0 != ''
+    name: aarch64 / 9 / ${{ needs.aarch64_8.outputs.parallel_stage || needs.aarch64_8.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '9', PREVIOUS: '${{ toJSON(needs.aarch64_8.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_10:
+    needs: aarch64_9
+    if: needs.aarch64_9.outputs.state0 != ''
+    name: aarch64 / 10 / ${{ needs.aarch64_9.outputs.parallel_stage || needs.aarch64_9.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '10', PREVIOUS: '${{ toJSON(needs.aarch64_9.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_11:
+    needs: aarch64_10
+    if: needs.aarch64_10.outputs.state0 != ''
+    name: aarch64 / 11 / ${{ needs.aarch64_10.outputs.parallel_stage || needs.aarch64_10.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '11', PREVIOUS: '${{ toJSON(needs.aarch64_10.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_12:
+    needs: aarch64_11
+    if: needs.aarch64_11.outputs.state0 != ''
+    name: aarch64 / 12 / ${{ needs.aarch64_11.outputs.parallel_stage || needs.aarch64_11.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '12', PREVIOUS: '${{ toJSON(needs.aarch64_11.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_13:
+    needs: aarch64_12
+    if: needs.aarch64_12.outputs.state0 != ''
+    name: aarch64 / 13 / ${{ needs.aarch64_12.outputs.parallel_stage || needs.aarch64_12.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '13', PREVIOUS: '${{ toJSON(needs.aarch64_12.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_14:
+    needs: aarch64_13
+    if: needs.aarch64_13.outputs.state0 != ''
+    name: aarch64 / 14 / ${{ needs.aarch64_13.outputs.parallel_stage || needs.aarch64_13.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '14', PREVIOUS: '${{ toJSON(needs.aarch64_13.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_15:
+    needs: aarch64_14
+    if: needs.aarch64_14.outputs.state0 != ''
+    name: aarch64 / 15 / ${{ needs.aarch64_14.outputs.parallel_stage || needs.aarch64_14.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '15', PREVIOUS: '${{ toJSON(needs.aarch64_14.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_16:
+    needs: aarch64_15
+    if: needs.aarch64_15.outputs.state0 != ''
+    name: aarch64 / 16 / ${{ needs.aarch64_15.outputs.parallel_stage || needs.aarch64_15.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '16', PREVIOUS: '${{ toJSON(needs.aarch64_15.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_17:
+    needs: aarch64_16
+    if: needs.aarch64_16.outputs.state0 != ''
+    name: aarch64 / 17 / ${{ needs.aarch64_16.outputs.parallel_stage || needs.aarch64_16.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '17', PREVIOUS: '${{ toJSON(needs.aarch64_16.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_18:
+    needs: aarch64_17
+    if: needs.aarch64_17.outputs.state0 != ''
+    name: aarch64 / 18 / ${{ needs.aarch64_17.outputs.parallel_stage || needs.aarch64_17.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '18', PREVIOUS: '${{ toJSON(needs.aarch64_17.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_19:
+    needs: aarch64_18
+    if: needs.aarch64_18.outputs.state0 != ''
+    name: aarch64 / 19 / ${{ needs.aarch64_18.outputs.parallel_stage || needs.aarch64_18.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '19', PREVIOUS: '${{ toJSON(needs.aarch64_18.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_20:
+    needs: aarch64_19
+    if: needs.aarch64_19.outputs.state0 != ''
+    name: aarch64 / 20 / ${{ needs.aarch64_19.outputs.parallel_stage || needs.aarch64_19.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '20', PREVIOUS: '${{ toJSON(needs.aarch64_19.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_21:
+    needs: aarch64_20
+    if: needs.aarch64_20.outputs.state0 != ''
+    name: aarch64 / 21 / ${{ needs.aarch64_20.outputs.parallel_stage || needs.aarch64_20.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '21', PREVIOUS: '${{ toJSON(needs.aarch64_20.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_22:
+    needs: aarch64_21
+    if: needs.aarch64_21.outputs.state0 != ''
+    name: aarch64 / 22 / ${{ needs.aarch64_21.outputs.parallel_stage || needs.aarch64_21.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '22', PREVIOUS: '${{ toJSON(needs.aarch64_21.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_23:
+    needs: aarch64_22
+    if: needs.aarch64_22.outputs.state0 != ''
+    name: aarch64 / 23 / ${{ needs.aarch64_22.outputs.parallel_stage || needs.aarch64_22.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '23', PREVIOUS: '${{ toJSON(needs.aarch64_22.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_24:
+    needs: aarch64_23
+    if: needs.aarch64_23.outputs.state0 != ''
+    name: aarch64 / 24 / ${{ needs.aarch64_23.outputs.parallel_stage || needs.aarch64_23.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '24', PREVIOUS: '${{ toJSON(needs.aarch64_23.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_25:
+    needs: aarch64_24
+    if: needs.aarch64_24.outputs.state0 != ''
+    name: aarch64 / 25 / ${{ needs.aarch64_24.outputs.parallel_stage || needs.aarch64_24.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '25', PREVIOUS: '${{ toJSON(needs.aarch64_24.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_26:
+    needs: aarch64_25
+    if: needs.aarch64_25.outputs.state0 != ''
+    name: aarch64 / 26 / ${{ needs.aarch64_25.outputs.parallel_stage || needs.aarch64_25.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '26', PREVIOUS: '${{ toJSON(needs.aarch64_25.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_27:
+    needs: aarch64_26
+    if: needs.aarch64_26.outputs.state0 != ''
+    name: aarch64 / 27 / ${{ needs.aarch64_26.outputs.parallel_stage || needs.aarch64_26.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '27', PREVIOUS: '${{ toJSON(needs.aarch64_26.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_28:
+    needs: aarch64_27
+    if: needs.aarch64_27.outputs.state0 != ''
+    name: aarch64 / 28 / ${{ needs.aarch64_27.outputs.parallel_stage || needs.aarch64_27.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '28', PREVIOUS: '${{ toJSON(needs.aarch64_27.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_29:
+    needs: aarch64_28
+    if: needs.aarch64_28.outputs.state0 != ''
+    name: aarch64 / 29 / ${{ needs.aarch64_28.outputs.parallel_stage || needs.aarch64_28.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '29', PREVIOUS: '${{ toJSON(needs.aarch64_28.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_30:
+    needs: aarch64_29
+    if: needs.aarch64_29.outputs.state0 != ''
+    name: aarch64 / 30 / ${{ needs.aarch64_29.outputs.parallel_stage || needs.aarch64_29.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '30', PREVIOUS: '${{ toJSON(needs.aarch64_29.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_31:
+    needs: aarch64_30
+    if: needs.aarch64_30.outputs.state0 != ''
+    name: aarch64 / 31 / ${{ needs.aarch64_30.outputs.parallel_stage || needs.aarch64_30.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '31', PREVIOUS: '${{ toJSON(needs.aarch64_30.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  aarch64_32:
+    needs: aarch64_31
+    if: needs.aarch64_31.outputs.state0 != ''
+    name: aarch64 / 32 / ${{ needs.aarch64_31.outputs.parallel_stage || needs.aarch64_31.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 345
+    env: {ARCH: aarch64, SLOT: '32', PREVIOUS: '${{ toJSON(needs.aarch64_31.outputs) }}', LAST: 'true'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_1:
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'ppc64le')
+    name: ppc64le / 1 / setup / ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '1'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_2:
+    needs: ppc64le_1
+    if: needs.ppc64le_1.outputs.state0 != ''
+    name: ppc64le / 2 / ${{ needs.ppc64le_1.outputs.parallel_stage || needs.ppc64le_1.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '2', PREVIOUS: '${{ toJSON(needs.ppc64le_1.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_3:
+    needs: ppc64le_2
+    if: needs.ppc64le_2.outputs.state0 != ''
+    name: ppc64le / 3 / ${{ needs.ppc64le_2.outputs.parallel_stage || needs.ppc64le_2.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '3', PREVIOUS: '${{ toJSON(needs.ppc64le_2.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_4:
+    needs: ppc64le_3
+    if: needs.ppc64le_3.outputs.state0 != ''
+    name: ppc64le / 4 / ${{ needs.ppc64le_3.outputs.parallel_stage || needs.ppc64le_3.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '4', PREVIOUS: '${{ toJSON(needs.ppc64le_3.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_5:
+    needs: ppc64le_4
+    if: needs.ppc64le_4.outputs.state0 != ''
+    name: ppc64le / 5 / ${{ needs.ppc64le_4.outputs.parallel_stage || needs.ppc64le_4.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '5', PREVIOUS: '${{ toJSON(needs.ppc64le_4.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_6:
+    needs: ppc64le_5
+    if: needs.ppc64le_5.outputs.state0 != ''
+    name: ppc64le / 6 / ${{ needs.ppc64le_5.outputs.parallel_stage || needs.ppc64le_5.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '6', PREVIOUS: '${{ toJSON(needs.ppc64le_5.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_7:
+    needs: ppc64le_6
+    if: needs.ppc64le_6.outputs.state0 != ''
+    name: ppc64le / 7 / ${{ needs.ppc64le_6.outputs.parallel_stage || needs.ppc64le_6.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '7', PREVIOUS: '${{ toJSON(needs.ppc64le_6.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_8:
+    needs: ppc64le_7
+    if: needs.ppc64le_7.outputs.state0 != ''
+    name: ppc64le / 8 / ${{ needs.ppc64le_7.outputs.parallel_stage || needs.ppc64le_7.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '8', PREVIOUS: '${{ toJSON(needs.ppc64le_7.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_9:
+    needs: ppc64le_8
+    if: needs.ppc64le_8.outputs.state0 != ''
+    name: ppc64le / 9 / ${{ needs.ppc64le_8.outputs.parallel_stage || needs.ppc64le_8.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '9', PREVIOUS: '${{ toJSON(needs.ppc64le_8.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_10:
+    needs: ppc64le_9
+    if: needs.ppc64le_9.outputs.state0 != ''
+    name: ppc64le / 10 / ${{ needs.ppc64le_9.outputs.parallel_stage || needs.ppc64le_9.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '10', PREVIOUS: '${{ toJSON(needs.ppc64le_9.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_11:
+    needs: ppc64le_10
+    if: needs.ppc64le_10.outputs.state0 != ''
+    name: ppc64le / 11 / ${{ needs.ppc64le_10.outputs.parallel_stage || needs.ppc64le_10.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '11', PREVIOUS: '${{ toJSON(needs.ppc64le_10.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_12:
+    needs: ppc64le_11
+    if: needs.ppc64le_11.outputs.state0 != ''
+    name: ppc64le / 12 / ${{ needs.ppc64le_11.outputs.parallel_stage || needs.ppc64le_11.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '12', PREVIOUS: '${{ toJSON(needs.ppc64le_11.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_13:
+    needs: ppc64le_12
+    if: needs.ppc64le_12.outputs.state0 != ''
+    name: ppc64le / 13 / ${{ needs.ppc64le_12.outputs.parallel_stage || needs.ppc64le_12.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '13', PREVIOUS: '${{ toJSON(needs.ppc64le_12.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_14:
+    needs: ppc64le_13
+    if: needs.ppc64le_13.outputs.state0 != ''
+    name: ppc64le / 14 / ${{ needs.ppc64le_13.outputs.parallel_stage || needs.ppc64le_13.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '14', PREVIOUS: '${{ toJSON(needs.ppc64le_13.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_15:
+    needs: ppc64le_14
+    if: needs.ppc64le_14.outputs.state0 != ''
+    name: ppc64le / 15 / ${{ needs.ppc64le_14.outputs.parallel_stage || needs.ppc64le_14.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '15', PREVIOUS: '${{ toJSON(needs.ppc64le_14.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_16:
+    needs: ppc64le_15
+    if: needs.ppc64le_15.outputs.state0 != ''
+    name: ppc64le / 16 / ${{ needs.ppc64le_15.outputs.parallel_stage || needs.ppc64le_15.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '16', PREVIOUS: '${{ toJSON(needs.ppc64le_15.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_17:
+    needs: ppc64le_16
+    if: needs.ppc64le_16.outputs.state0 != ''
+    name: ppc64le / 17 / ${{ needs.ppc64le_16.outputs.parallel_stage || needs.ppc64le_16.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '17', PREVIOUS: '${{ toJSON(needs.ppc64le_16.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  ppc64le_18:
+    needs: ppc64le_17
+    if: needs.ppc64le_17.outputs.state0 != ''
+    name: ppc64le / 18 / ${{ needs.ppc64le_17.outputs.parallel_stage || needs.ppc64le_17.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: ppc64le, SLOT: '18', PREVIOUS: '${{ toJSON(needs.ppc64le_17.outputs) }}', LAST: 'true'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_1:
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'riscv64')
+    name: riscv64 / 1 / setup / ${{ matrix.shard }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '1'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_2:
+    needs: riscv64_1
+    if: needs.riscv64_1.outputs.state0 != ''
+    name: riscv64 / 2 / ${{ needs.riscv64_1.outputs.parallel_stage || needs.riscv64_1.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '2', PREVIOUS: '${{ toJSON(needs.riscv64_1.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_3:
+    needs: riscv64_2
+    if: needs.riscv64_2.outputs.state0 != ''
+    name: riscv64 / 3 / ${{ needs.riscv64_2.outputs.parallel_stage || needs.riscv64_2.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '3', PREVIOUS: '${{ toJSON(needs.riscv64_2.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_4:
+    needs: riscv64_3
+    if: needs.riscv64_3.outputs.state0 != ''
+    name: riscv64 / 4 / ${{ needs.riscv64_3.outputs.parallel_stage || needs.riscv64_3.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '4', PREVIOUS: '${{ toJSON(needs.riscv64_3.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_5:
+    needs: riscv64_4
+    if: needs.riscv64_4.outputs.state0 != ''
+    name: riscv64 / 5 / ${{ needs.riscv64_4.outputs.parallel_stage || needs.riscv64_4.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '5', PREVIOUS: '${{ toJSON(needs.riscv64_4.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_6:
+    needs: riscv64_5
+    if: needs.riscv64_5.outputs.state0 != ''
+    name: riscv64 / 6 / ${{ needs.riscv64_5.outputs.parallel_stage || needs.riscv64_5.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '6', PREVIOUS: '${{ toJSON(needs.riscv64_5.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_7:
+    needs: riscv64_6
+    if: needs.riscv64_6.outputs.state0 != ''
+    name: riscv64 / 7 / ${{ needs.riscv64_6.outputs.parallel_stage || needs.riscv64_6.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '7', PREVIOUS: '${{ toJSON(needs.riscv64_6.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_8:
+    needs: riscv64_7
+    if: needs.riscv64_7.outputs.state0 != ''
+    name: riscv64 / 8 / ${{ needs.riscv64_7.outputs.parallel_stage || needs.riscv64_7.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '8', PREVIOUS: '${{ toJSON(needs.riscv64_7.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_9:
+    needs: riscv64_8
+    if: needs.riscv64_8.outputs.state0 != ''
+    name: riscv64 / 9 / ${{ needs.riscv64_8.outputs.parallel_stage || needs.riscv64_8.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '9', PREVIOUS: '${{ toJSON(needs.riscv64_8.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_10:
+    needs: riscv64_9
+    if: needs.riscv64_9.outputs.state0 != ''
+    name: riscv64 / 10 / ${{ needs.riscv64_9.outputs.parallel_stage || needs.riscv64_9.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '10', PREVIOUS: '${{ toJSON(needs.riscv64_9.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_11:
+    needs: riscv64_10
+    if: needs.riscv64_10.outputs.state0 != ''
+    name: riscv64 / 11 / ${{ needs.riscv64_10.outputs.parallel_stage || needs.riscv64_10.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '11', PREVIOUS: '${{ toJSON(needs.riscv64_10.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_12:
+    needs: riscv64_11
+    if: needs.riscv64_11.outputs.state0 != ''
+    name: riscv64 / 12 / ${{ needs.riscv64_11.outputs.parallel_stage || needs.riscv64_11.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '12', PREVIOUS: '${{ toJSON(needs.riscv64_11.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_13:
+    needs: riscv64_12
+    if: needs.riscv64_12.outputs.state0 != ''
+    name: riscv64 / 13 / ${{ needs.riscv64_12.outputs.parallel_stage || needs.riscv64_12.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '13', PREVIOUS: '${{ toJSON(needs.riscv64_12.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_14:
+    needs: riscv64_13
+    if: needs.riscv64_13.outputs.state0 != ''
+    name: riscv64 / 14 / ${{ needs.riscv64_13.outputs.parallel_stage || needs.riscv64_13.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '14', PREVIOUS: '${{ toJSON(needs.riscv64_13.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_15:
+    needs: riscv64_14
+    if: needs.riscv64_14.outputs.state0 != ''
+    name: riscv64 / 15 / ${{ needs.riscv64_14.outputs.parallel_stage || needs.riscv64_14.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '15', PREVIOUS: '${{ toJSON(needs.riscv64_14.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_16:
+    needs: riscv64_15
+    if: needs.riscv64_15.outputs.state0 != ''
+    name: riscv64 / 16 / ${{ needs.riscv64_15.outputs.parallel_stage || needs.riscv64_15.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '16', PREVIOUS: '${{ toJSON(needs.riscv64_15.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_17:
+    needs: riscv64_16
+    if: needs.riscv64_16.outputs.state0 != ''
+    name: riscv64 / 17 / ${{ needs.riscv64_16.outputs.parallel_stage || needs.riscv64_16.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '17', PREVIOUS: '${{ toJSON(needs.riscv64_16.outputs) }}'}
+    outputs: *stage_outputs
+    steps: *stage_steps
+
+  riscv64_18:
+    needs: riscv64_17
+    if: needs.riscv64_17.outputs.state0 != ''
+    name: riscv64 / 18 / ${{ needs.riscv64_17.outputs.parallel_stage || needs.riscv64_17.outputs.next }} / ${{ matrix.shard }}
+    strategy: *round_strategy
+    runs-on: ubuntu-26.04
+    timeout-minutes: 345
+    env: {ARCH: riscv64, SLOT: '18', PREVIOUS: '${{ toJSON(needs.riscv64_17.outputs) }}', LAST: 'true'}
+    outputs: *stage_outputs
+    steps: *stage_steps

@@ -157,6 +157,7 @@ dependencies = [
  "browser-media",
  "browser-renderer",
  "cef-sys",
+ "futures-channel",
  "glib",
  "gtk4",
  "serde_json",

@@ -69,7 +69,7 @@ target/release/webbrowser
 
 ## Source builds and release checks
 
-Run **UFLinux browser** from GitHub Actions for one architecture or all four. Push and pull request builds only run the fast tests. The [build guide](ci/cef/README.md) explains the job sequence, cache keys, diagnostics and how to resume a run.
+Run **Complete build** from GitHub Actions for one architecture or all four. Push and pull request builds only run the fast tests. The [build guide](ci/cef/README.md) explains the job sequence, cache keys, diagnostics and how to resume a run.
 
 | Target | Standard hosted runner | Optimizations and checks |
 | --- | --- | --- |

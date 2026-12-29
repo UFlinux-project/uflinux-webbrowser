@@ -1,4 +1,4 @@
-"""Run one stage on a fresh runner. GitHub credentials stay on the host."""
+"""Run one build job or one worker in a parallel stage. GitHub credentials stay on the host."""
 
 import hashlib
 import json
@@ -10,6 +10,8 @@ from pathlib import Path
 
 NATIVE = ("x86_64", "aarch64")
 ARCHES = (*NATIVE, "ppc64le", "riscv64")
+WORKERS = 4
+PARALLEL = ("-shard", "-backend")
 LAYER_PATHS = {
     "tools": ["tools"],
     "source": [],  # special archive, see build.sh
@@ -23,7 +25,7 @@ LAYER_PATHS = {
 }
 
 
-def stages(arch, cached=False, tools=False):
+def stages(arch, cached=False):
     """Ordered mapping from stage name to required layers and result layer."""
     if arch not in ARCHES:
         raise ValueError(arch)
@@ -33,7 +35,9 @@ def stages(arch, cached=False, tools=False):
         plan[name] = (inputs.split(), output)
 
     def engine(mode):
-        add(mode + "-compile", "source" + (" cef-pgo" if mode == "use" else ""), "objects")
+        add(mode + "-shared", "source" + (" cef-pgo" if mode == "use" else ""), "objects")
+        add(mode + "-shard", "source objects", "objects")
+        add(mode + "-compile", "source objects", "objects")
         inputs = "source objects"
         if mode != "generate":
             add(mode + "-backend", inputs, "backend")
@@ -44,10 +48,12 @@ def stages(arch, cached=False, tools=False):
         add(component + "-sample", "sdk program tools", component + "-bolt")
         add(component + "-instrument", image + " tools", "instrumented")
         add(component + "-train", "sdk program tools instrumented", component + "-bolt")
-        add(component + "-rewrite", image + " tools " + component + "-bolt", image)
+        add(
+            component + "-rewrite",
+            ("sdk program" if component == "rust" else image) + " tools " + component + "-bolt",
+            image,
+        )
 
-    if arch in NATIVE and not tools:
-        add("tools", "", "tools")
     if not cached:
         add("prepare", "", "source")
         if arch in NATIVE:
@@ -71,7 +77,7 @@ def stages(arch, cached=False, tools=False):
 
 def advance(plan, stage, repeat=False, instrument=False):
     if repeat:
-        if not stage.endswith(("-compile", "-backend")):
+        if not stage.endswith(("-shared", "-compile", *PARALLEL)):
             raise ValueError("Invalid repeat")
         return stage
     if stage.endswith("-sample") and not instrument:
@@ -107,11 +113,14 @@ class Artifacts:
     def __init__(self, repo):
         self.api = f"repos/{repo}/actions"
         self.repo = repo
+        self.listings = {}
 
     def get(self, path):
         return json.loads(sp.check_output(["gh", "api", f"{self.api}/{path}"]))
 
     def items(self, run):
+        if run in self.listings:
+            return self.listings[run]
         pages = json.loads(
             sp.check_output(
                 [
@@ -123,7 +132,10 @@ class Artifacts:
                 ]
             )
         )
-        return {a["name"]: a["id"] for page in pages for a in page["artifacts"] if not a["expired"]}
+        self.listings[run] = {
+            a["name"]: a["id"] for page in pages for a in page["artifacts"] if not a["expired"]
+        }
+        return self.listings[run]
 
     def trusted(self, run, branch):
         return (
@@ -172,22 +184,80 @@ class Artifacts:
             if stream.wait():
                 raise RuntimeError(f"Download failed for {artifact_id}")
 
-    def checkpoint(self, run, arch, name, control):
+    def checkpoint(self, run, arch, previous, control):
         items = self.items(run)
-        if not name:
-            pattern = rf"state-{arch}-(\d+)-(\d+)"
-            candidates = [
-                (tuple(map(int, match.groups())), n)
-                for n in items
-                if (match := re.fullmatch(pattern, n))
-            ]
-            if not candidates:
-                raise ValueError(f"No live checkpoint for {arch} in run {run}")
-            name = max(candidates)[1]
-        print(f"Restoring {name} from {run}", flush=True)
-        path = control / "previous.json"
-        self.download(items[name], "state.json", path)
-        return json.loads(path.read_text())
+        if previous:
+            # Explicit names survive "re-run failed jobs", where successful
+            # siblings can belong to different attempts of the same matrix.
+            names = [previous[f"state{i}"] for i in range(int(previous["width"]))]
+        else:
+            groups = {}
+            pattern = rf"state-{arch}-(\d+)-(\d+)-(\d+)of(\d+)"
+            for name in items:
+                if match := re.fullmatch(pattern, name):
+                    attempt, slot, worker, width = map(int, match.groups())
+                    groups.setdefault((attempt, slot, width), {})[worker] = name
+            complete = [k for k, group in groups.items() if set(group) == set(range(k[2]))]
+            if not complete:
+                raise ValueError(f"No complete checkpoint for {arch} in run {run}")
+            group = groups[max(complete)]
+            names = [group[i] for i in range(len(group))]
+        states = []
+        for name in names:
+            print(f"Restoring {name} from {run}", flush=True)
+            path = control / "previous.json"
+            self.download(items[name], "state.json", path)
+            states.append(json.loads(path.read_text()))
+        return merge(states)
+
+
+def merge(states):
+    """Only combine complete, identically sourced sets of immutable outputs."""
+    first = states[0]
+    width = len(states)
+    stage = first.get("stage", "")
+    parallel = stage.endswith(PARALLEL)
+    active = first.get("active", list(range(width)))
+    if (
+        len(active) != width
+        or active != sorted(set(active))
+        or not set(active) <= set(range(WORKERS))
+    ):
+        raise ValueError("Incomplete worker set")
+    for worker, state in zip(active, states):
+        if (state["worker"], state["width"]) != (worker, width) or any(
+            state[k] != first[k] for k in ("key", "arch", "commit")
+        ):
+            raise ValueError("Mismatched build workers")
+    if not parallel:
+        if width == 2 and states[1]["stage"] == "tools":
+            first["layers"]["tools"] = states[1]["layers"]["tools"]
+        elif width != 1:
+            raise ValueError("Unexpected parallel stage")
+        return first
+    plan = stages(first["arch"])
+    result = plan[stage][1]
+    normal = advance(plan, stage)
+    parts, pending = [], []
+    for worker, state in zip(active, states):
+        if (
+            state["stage"] != stage
+            or state["active"] != active
+            or state["layers"] != first["layers"]
+        ):
+            raise ValueError("Workers used different build inputs")
+        if state["next"] == stage:
+            pending.append(worker)
+        elif state["next"] != normal:
+            raise ValueError("Invalid worker transition")
+        part = state["part"]
+        if part["stage"] != stage or part["worker"] != worker:
+            raise ValueError("Invalid worker artifact")
+        parts.append(part)
+    first["layers"].setdefault(result, []).extend(parts)
+    first["next"] = stage if pending else normal
+    first["pending"] = pending
+    return first
 
 
 def sha256(path):
@@ -208,15 +278,21 @@ def main():
         raise ValueError(arch)
     control = Path(env["RUNNER_TEMP"]) / "control"
     run = int(env["GITHUB_RUN_ID"])
-    suffix = f"{arch}-{int(env['GITHUB_RUN_ATTEMPT'])}-{int(env['SLOT'])}"
+    worker = int(env["SHARD"])
+    index = int(env["INDEX"])
+    width = int(env["WIDTH"])
+    slot = int(env["SLOT"])
+    suffix = f"{arch}-{int(env['GITHUB_RUN_ATTEMPT'])}-{slot}-{index}of{width}"
     gh = Artifacts(env["GITHUB_REPOSITORY"])
     key = fingerprint(Path.cwd(), (control / "diagnostics/toolchain").read_bytes())
     identity = {"key": key, "arch": arch, "commit": env["GITHUB_SHA"]}
     docker = ["docker", "exec", "builder"]
     script = ["bash", "/repo/ci/cef/build.sh"]
     layer = control / "layer.tar.zst"
-    previous = env.get("PREVIOUS")
+    previous = json.loads(env.get("PREVIOUS") or "{}")
     resume = env.get("RESUME_RUN")
+    pending = []
+    plan = stages(arch)
     if previous or resume:
         origin = run if previous else int(resume)
         if origin != run:
@@ -230,36 +306,68 @@ def main():
         if any(state[k] != v for k, v in identity.items()):
             raise ValueError("Source, target or toolchain changed since checkpoint")
         stage, layers = state["next"], state["layers"]
+        pending = state.get("pending", [])
+    elif arch in NATIVE and worker == 1:
+        stage = "tools"
+        layers = gh.cached(env["DEFAULT_BRANCH"], arch, key, ["tools"])
     else:
-        required = ["tools"] if arch in NATIVE else []
-        if env["REBUILD"] != "true":
-            required.append("sdk")
+        required = [] if env["REBUILD"] == "true" else ["sdk"]
         layers = gh.cached(env["DEFAULT_BRANCH"], arch, key, required)
-        stage = next(iter(stages(arch, "sdk" in layers, "tools" in layers)))
-    # A reusable SDK can outlive its corresponding BOLT tool artifact.
-    # After rebuilding only tools, jump directly to the Rust stages.
-    plan = stages(arch, cached=stage == "tools" and "sdk" in layers)
-    inputs, result = plan[stage]
-    print(f"::notice::{arch} {stage} (SDK key {key})", flush=True)
-    (control / "diagnostics/stage.json").write_text(
-        json.dumps({**identity, "stage": stage, "inputs": layers})
+        stage = next(iter(stages(arch, cached="sdk" in layers)))
+
+    parallel = stage.endswith(PARALLEL)
+    record = dict(**identity, stage=stage, worker=worker, width=width, layers=layers)
+    print(
+        f"::notice::{arch} {stage} shard {worker}, job {index + 1}/{width} (SDK key {key})",
+        flush=True,
     )
-    if result in ("objects", "backend") and result in layers:
-        inputs.append(result)
-    listings = {}
+    (control / "diagnostics/stage.json").write_text(json.dumps(record))
+
+    def commit(next_stage):
+        # Matrix positions are contiguous even when only shard 2 needs a retry.
+        if index == 0:
+            output(next=next_stage, width=width)
+        if next_stage == "done":
+            return
+        if next_stage.endswith(PARALLEL):
+            requested = [worker] if "active" in record else pending or range(WORKERS)
+            output(parallel_stage=next_stage, **{f"work{i}": i for i in requested})
+        record["next"] = next_stage
+        (control / "state.json").write_text(json.dumps(record))
+        output(checkpoint=f"state-{suffix}", **{f"state{index}": f"state-{suffix}"})
+
+    if parallel and width == 1 and resume and not previous:
+        # A manual resume always starts with a single job to discover the stage.
+        record["stage"] = "resume"
+        record["pending"] = pending
+        return commit(stage)
+    if parallel:
+        active = pending or list(range(WORKERS))
+        if width != len(active) or worker != active[index]:
+            raise ValueError("Unexpected worker assignment")
+        record["active"] = active
+    elif width != (2 if arch in NATIVE and not previous and not resume else 1):
+        raise ValueError("Unexpected worker count for stage")
+    if stage == "tools":
+        if "tools" in layers:
+            return commit("ready")
+        inputs, result = [], "tools"
+    else:
+        inputs, result = plan[stage]
+        if result in ("objects", "backend") and result in layers and result not in inputs:
+            inputs = [*inputs, result]
+
     for kind in inputs:
         for ref in layers[kind]:
+            if parallel and ref.get("stage") == stage and ref["worker"] != worker:
+                continue
             origin, name = ref["run"], ref["name"]
-            if origin not in listings:
-                listings[origin] = gh.items(origin)
-            artifact = listings[origin][name]
+            artifact = gh.items(origin)[name]
             if ref.get("id", artifact) != artifact:
                 raise ValueError("Artifact replaced")
             print(f"Restoring {kind} from run {origin}, artifact {artifact}", flush=True)
             gh.download(artifact, "layer.tar.zst", layer)
             if "sha256" not in ref:
-                # The only artifacts entering without a local checkpoint are
-                # cache hits. Digest and layer share one immutable Actions zip.
                 ref["sha256"] = (control / "sha256").read_text().strip()
             if sha256(layer) != ref["sha256"]:
                 raise ValueError(f"Invalid digest for {name}")
@@ -269,48 +377,70 @@ def main():
         sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "verify", key, arch], check=True)
 
     deadline = int(env["DEADLINE"])
-    if deadline < time.time() + 60:
-        raise RuntimeError("Restore exhausted the build budget")
+
+    def execute(name):
+        if deadline < time.time() + 60:
+            raise RuntimeError("Restore exhausted the build budget")
+        sp.run(
+            docker
+            + [
+                "env",
+                f"ENGINE_KEY={key}",
+                f"DEADLINE={deadline}",
+                f"SHARD={worker}",
+                f"WORKERS={WORKERS}",
+            ]
+            + script
+            + ["run", name],
+            check=True,
+        )
+
     if stage.endswith(("-pgo", "-sample", "-train")):
-        # Keep the browser workload reproducible. The fixture server uses
-        # loopback and artifact transfers run on the host.
         sp.run(["docker", "network", "disconnect", "bridge", "builder"], check=True)
-    sp.run(
-        docker
-        + ["-e", f"ENGINE_KEY={key}", "-e", f"DEADLINE={deadline}"]
-        + script
-        + ["run", stage],
-        check=True,
+    execute(stage)
+    if stage.endswith("-sample") and (control / "instrument").exists():
+        # No PMU on the runner. Instrument the already restored binary, then
+        # train it in a fresh job, separate from both instrumentation and rewrite.
+        stage = advance(plan, stage, instrument=True)
+        result = plan[stage][1]
+        execute(stage)
+    if stage in ("rust-plain", "rust-rewrite"):
+        # Package the just-built program before discarding the runner.
+        execute("package")
+        return commit("done")
+
+    next_stage = (
+        "ready" if stage == "tools" else advance(plan, stage, (control / "repeat").exists())
     )
-    instrument = (control / "instrument").exists()
-    next_stage = advance(plan, stage, (control / "repeat").exists(), instrument)
-    output(next=next_stage)
-    if next_stage == "done":
-        return
     if stage.endswith("-link"):
         layers.pop("objects")
         layers.pop("backend", None)
-    if not instrument:
-        final_sdk = stage in ("plain-link", "cef-rewrite")
-        if final_sdk:
-            sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "record", key, arch], check=True)
-        reusable = final_sdk or result == "tools"
-        name = f"{result}-{arch}-{key}" if reusable else f"part-{suffix}"
+    final_sdk = stage in ("plain-link", "cef-rewrite")
+    if final_sdk:
+        sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "record", key, arch], check=True)
+    reusable = final_sdk or result == "tools"
+    name = f"{result}-{arch}-{key}" if reusable else f"part-{suffix}"
+    if stage.endswith("-shard"):
+        sp.run(docker + ["env", f"SHARD={worker}"] + script + ["save", "shard"], check=True)
+    else:
         sp.run(docker + script + ["save", result, *LAYER_PATHS[result]], check=True)
-        digest = sha256(layer)
-        (control / "sha256").write_text(digest)
-        output(layer=name, retention=30 if reusable else 14)
+    digest = sha256(layer)
+    (control / "sha256").write_text(digest)
+    output(layer=name, retention=30 if reusable else 14)
+    part = {"name": name, "run": run, "sha256": digest}
+    if parallel:
+        record["part"] = dict(part, stage=stage, worker=worker)
+    elif stage == "tools":
+        layers["tools"] = [part]
+    else:
         if result not in ("objects", "backend"):
             layers[result] = []
-        layers.setdefault(result, []).append({"name": name, "run": run, "sha256": digest})
-    # Drop references that later stages won't need, including spent profiles.
-    future = list(plan)[list(plan).index(next_stage) :]
-    needed = {kind for s in future for kind in plan[s][0]}
-    state = dict(
-        **identity, next=next_stage, layers={k: v for k, v in layers.items() if k in needed}
-    )
-    (control / "state.json").write_text(json.dumps(state, indent=2))
-    output(checkpoint=f"state-{suffix}")
+        layers.setdefault(result, []).append(part)
+        # Keep only layers consumed after this job.
+        future = list(plan)[list(plan).index(next_stage) :]
+        needed = {kind for s in future for kind in plan[s][0]}
+        record["layers"] = {k: v for k, v in layers.items() if k in needed}
+    commit(next_stage)
 
 
 if __name__ == "__main__":
