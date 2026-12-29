@@ -840,3 +840,9 @@ msgstr "Isara ang Paghahanap"
 
 msgid "Browse the World Wide Web"
 msgstr "Mag-browse sa web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Magbahagi ng tab sa UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Ibahagi ang tab"

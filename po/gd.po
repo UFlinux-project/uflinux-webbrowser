@@ -840,3 +840,9 @@ msgstr "Dùin an lorg"
 
 msgid "Browse the World Wide Web"
 msgstr "Rùraich an lìon"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "A bheil thu airson taba a cho-roinneadh le UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Co-roinn taba"

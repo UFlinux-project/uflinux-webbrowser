@@ -839,3 +839,9 @@ msgstr "Mdel anadi"
 
 msgid "Browse the World Wide Web"
 msgstr "Inig deg Web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Bḍu yiwen n yiccer akked UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Bḍu iccer"

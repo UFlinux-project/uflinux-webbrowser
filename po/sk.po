@@ -839,3 +839,9 @@ msgstr "Zavrieť hľadanie"
 
 msgid "Browse the World Wide Web"
 msgstr "Prehliadať web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Zdieľať kartu s UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Zdieľať kartu"

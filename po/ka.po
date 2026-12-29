@@ -839,3 +839,9 @@ msgstr "ძიების დახურვა"
 
 msgid "Browse the World Wide Web"
 msgstr "დაათვალიერე ვები"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "გაუზიაროთ ჩანართი UFlinux AI-ს?"
+
+msgid "Share tab"
+msgstr "ჩანართის გაზიარება"

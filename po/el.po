@@ -839,3 +839,9 @@ msgstr "Κλείσιμο αναζήτησης"
 
 msgid "Browse the World Wide Web"
 msgstr "Περιηγηθείτε στο Διαδίκτυο"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Κοινή χρήση καρτέλας με το UFlinux AI;"
+
+msgid "Share tab"
+msgstr "Κοινή χρήση καρτέλας"

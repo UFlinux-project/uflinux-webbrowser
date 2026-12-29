@@ -839,3 +839,9 @@ msgstr "ئىزدەشنى تاقاش"
 
 msgid "Browse the World Wide Web"
 msgstr "توردا كۆرۈڭ"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI بىلەن بەت بەلگىسىنى ھەمبەھىرلەمسىز؟"
+
+msgid "Share tab"
+msgstr "بەت بەلگىسىنى ھەمبەھىرلەش"

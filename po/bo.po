@@ -839,3 +839,9 @@ msgstr "འཚོལ་བཤེར་བསྡམས།"
 
 msgid "Browse the World Wide Web"
 msgstr "དྲ་བ་ལྟ་བཤེར་བྱོས"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "སྟེགས་ངོས་ཤིག་ UFlinux AI དང་མཉམ་སྤྱོད་བྱེད་དམ།"
+
+msgid "Share tab"
+msgstr "སྟེགས་ངོས་མཉམ་སྤྱོད་བྱེད།"

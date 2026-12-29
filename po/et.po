@@ -839,3 +839,9 @@ msgstr "Sulge otsing"
 
 msgid "Browse the World Wide Web"
 msgstr "Sirvi veebi"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Kas jagada kaarti UFlinux AI-ga?"
+
+msgid "Share tab"
+msgstr "Jaga kaarti"

@@ -839,3 +839,9 @@ msgstr "Suche schließen"
 
 msgid "Browse the World Wide Web"
 msgstr "Im Internet surfen"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Einen Reiter mit UFlinux AI teilen?"
+
+msgid "Share tab"
+msgstr "Reiter teilen"

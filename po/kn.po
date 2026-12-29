@@ -839,3 +839,9 @@ msgstr "ಹುಡುಕಾಟ ಮುಚ್ಚಿ"
 
 msgid "Browse the World Wide Web"
 msgstr "ವೆಬ್‌ನಲ್ಲಿ ಬ್ರೌಸ್ ಮಾಡಿ"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI ಜೊತೆಗೆ ಟ್ಯಾಬ್ ಹಂಚಿಕೊಳ್ಳಬೇಕೇ?"
+
+msgid "Share tab"
+msgstr "ಟ್ಯಾಬ್ ಹಂಚಿಕೊಳ್ಳಿ"

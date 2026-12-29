@@ -839,3 +839,9 @@ msgstr "Tutup Pencarian"
 
 msgid "Browse the World Wide Web"
 msgstr "Jelajahi web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Bagikan tab dengan UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Bagikan tab"

@@ -839,3 +839,9 @@ msgstr "Sykjen slute"
 
 msgid "Browse the World Wide Web"
 msgstr "Blêdzje op it web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "In ljepblêd mei UFlinux AI diele?"
+
+msgid "Share tab"
+msgstr "Ljepblêd diele"

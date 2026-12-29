@@ -839,3 +839,9 @@ msgstr "Mbyll kërkimin"
 
 msgid "Browse the World Wide Web"
 msgstr "Shfletoni rrjetin"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Të ndahet një skedë me UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Ndaj skedën"

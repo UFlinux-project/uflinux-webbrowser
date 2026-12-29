@@ -840,3 +840,9 @@ msgstr "Cerrar búsqueda"
 
 msgid "Browse the World Wide Web"
 msgstr "Navegar por la web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "¿Compartir una pestaña con UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Compartir pestaña"

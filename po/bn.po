@@ -839,3 +839,9 @@ msgstr "অনুসন্ধান বন্ধ করুন"
 
 msgid "Browse the World Wide Web"
 msgstr "ওয়েব ব্রাউজ করুন"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI-এর সঙ্গে একটি ট্যাব শেয়ার করবেন?"
+
+msgid "Share tab"
+msgstr "ট্যাব শেয়ার করুন"

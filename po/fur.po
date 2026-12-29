@@ -839,3 +839,9 @@ msgstr "Siere la ricercje"
 
 msgid "Browse the World Wide Web"
 msgstr "Navighe tal web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Condividi une schede cun UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Condivît schede"

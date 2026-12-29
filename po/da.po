@@ -839,3 +839,9 @@ msgstr "Luk søgning"
 
 msgid "Browse the World Wide Web"
 msgstr "Surf på nettet"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Del et faneblad med UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Del faneblad"

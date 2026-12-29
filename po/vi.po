@@ -839,3 +839,9 @@ msgstr "Đóng tìm kiếm"
 
 msgid "Browse the World Wide Web"
 msgstr "Lướt web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Chia sẻ một thẻ với UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Chia sẻ thẻ"

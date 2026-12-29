@@ -839,3 +839,9 @@ msgstr "Klozar la sercho"
 
 msgid "Browse the World Wide Web"
 msgstr "Folietar la reto"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Partigar tabulo kun UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Partigar tabulo"

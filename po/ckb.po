@@ -839,3 +839,9 @@ msgstr "گەڕان دابخە"
 
 msgid "Browse the World Wide Web"
 msgstr "گەڕان لە ئینتەرنێت"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "تابێک لەگەڵ UFlinux AI هاوبەش دەکەیت؟"
+
+msgid "Share tab"
+msgstr "هاوبەشکردنی تاب"

@@ -839,3 +839,9 @@ msgstr "ရှာဖွေမှုကို ပိတ်ရန်"
 
 msgid "Browse the World Wide Web"
 msgstr "ဝက်ဘ်ကို ရှာဖွေပါ"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI နှင့် တက်ဘ်တစ်ခု မျှဝေမလား။"
+
+msgid "Share tab"
+msgstr "တက်ဘ် မျှဝေပါ"

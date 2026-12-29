@@ -840,3 +840,9 @@ msgstr "Cau Chwilio"
 
 msgid "Browse the World Wide Web"
 msgstr "Pori'r gwe"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Rhannu tab ag UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Rhannu tab"

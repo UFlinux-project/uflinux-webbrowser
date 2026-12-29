@@ -839,3 +839,9 @@ msgstr "Sulje haku"
 
 msgid "Browse the World Wide Web"
 msgstr "Selaa verkkoa"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Jaetaanko välilehti UFlinux AI:n kanssa?"
+
+msgid "Share tab"
+msgstr "Jaa välilehti"

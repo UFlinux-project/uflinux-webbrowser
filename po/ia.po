@@ -839,3 +839,9 @@ msgstr "Clauder le cerca"
 
 msgid "Browse the World Wide Web"
 msgstr "Navigar per le web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Compartir un scheda con UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Compartir scheda"

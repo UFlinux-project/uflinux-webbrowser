@@ -839,3 +839,9 @@ msgstr "Keresés bezárása"
 
 msgid "Browse the World Wide Web"
 msgstr "Böngésszen a weben"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Megoszt egy lapot az UFlinux AI-jal?"
+
+msgid "Share tab"
+msgstr "Lap megosztása"

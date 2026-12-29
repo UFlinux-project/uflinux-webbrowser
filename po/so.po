@@ -839,3 +839,9 @@ msgstr "Xir Raadinta"
 
 msgid "Browse the World Wide Web"
 msgstr "Fiiri shabakadda"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Ma rabtaa inaad tab la wadaagto UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Wadaag tabka"

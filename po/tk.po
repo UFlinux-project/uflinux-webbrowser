@@ -839,3 +839,9 @@ msgstr "Gözlegi ýap"
 
 msgid "Browse the World Wide Web"
 msgstr "Web sahypalaryna serediň"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Goýmany UFlinux AI bilen paýlaşmalymy?"
+
+msgid "Share tab"
+msgstr "Goýmany paýlaş"

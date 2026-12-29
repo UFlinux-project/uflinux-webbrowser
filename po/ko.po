@@ -839,3 +839,9 @@ msgstr "검색 닫기"
 
 msgid "Browse the World Wide Web"
 msgstr "웹 탐색"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI와 탭을 공유하시겠습니까?"
+
+msgid "Share tab"
+msgstr "탭 공유"

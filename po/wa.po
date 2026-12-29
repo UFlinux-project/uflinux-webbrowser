@@ -839,3 +839,9 @@ msgstr "Clôre l' cwerou"
 
 msgid "Browse the World Wide Web"
 msgstr "Naviguêye so l' waibe"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Pårtaedjî ene lingalette avou UFlinux AI ?"
+
+msgid "Share tab"
+msgstr "Pårtaedjî l’ lingalette"

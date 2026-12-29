@@ -839,3 +839,9 @@ msgstr "បិទការស្វែងរក"
 
 msgid "Browse the World Wide Web"
 msgstr "រុករកបណ្ដាញ"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "ចែករំលែកផ្ទាំងជាមួយ UFlinux AI ឬ?"
+
+msgid "Share tab"
+msgstr "ចែករំលែកផ្ទាំង"

@@ -839,3 +839,9 @@ msgstr "Fermi Serĉon"
 
 msgid "Browse the World Wide Web"
 msgstr "Foliumu la reton"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Ĉu kunhavigi langeton kun UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Kunhavigi langeton"

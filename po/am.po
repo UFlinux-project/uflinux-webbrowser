@@ -839,3 +839,9 @@ msgstr "ፍለጋውን ዘጋ"
 
 msgid "Browse the World Wide Web"
 msgstr "ድረ-ገጾችን ይቃኙ"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "ሰሌዳ ለUFlinux AI ይጋራ?"
+
+msgid "Share tab"
+msgstr "ሰሌዳ አጋራ"

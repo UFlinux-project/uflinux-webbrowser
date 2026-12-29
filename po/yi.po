@@ -839,3 +839,9 @@ msgstr "פֿאַרמאַכן די זוכן"
 
 msgid "Browse the World Wide Web"
 msgstr "וועב־בלעטערן"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "טיילן אַ טאַב מיט UFlinux AI?"
+
+msgid "Share tab"
+msgstr "טיילן טאַב"

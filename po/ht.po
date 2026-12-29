@@ -839,3 +839,9 @@ msgstr "Fèmen Rechèch"
 
 msgid "Browse the World Wide Web"
 msgstr "Navige sou entènèt la"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Pataje yon onglè ak UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Pataje onglè"

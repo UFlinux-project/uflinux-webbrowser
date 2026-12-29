@@ -839,3 +839,9 @@ msgstr "Іздеуді жабу"
 
 msgid "Browse the World Wide Web"
 msgstr "Вебті шолыңыз"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Қойындыны UFlinux AI қызметімен бөлісу керек пе?"
+
+msgid "Share tab"
+msgstr "Қойындыны бөлісу"

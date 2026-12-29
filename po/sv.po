@@ -839,3 +839,9 @@ msgstr "Stäng sök"
 
 msgid "Browse the World Wide Web"
 msgstr "Surfa på webben"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Dela en flik med UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Dela flik"

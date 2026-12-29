@@ -839,3 +839,9 @@ msgstr "Lêgerînê bigire"
 
 msgid "Browse the World Wide Web"
 msgstr "Li torê bigere"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Bila hilpekînek bi UFlinux AI re were parvekirin?"
+
+msgid "Share tab"
+msgstr "Hilpekînê parve bike"

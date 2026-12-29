@@ -839,3 +839,9 @@ msgstr "Zawrzij szukani"
 
 msgid "Browse the World Wide Web"
 msgstr "Przezdrzij internet"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Udostympnić karta UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Udostympnij karta"

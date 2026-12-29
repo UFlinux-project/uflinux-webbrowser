@@ -839,3 +839,9 @@ msgstr "Ҷустуҷӯро пӯшидан"
 
 msgid "Browse the World Wide Web"
 msgstr "Дар шабака гаштан"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Варақаро бо UFlinux AI мубодила мекунед?"
+
+msgid "Share tab"
+msgstr "Мубодилаи варақа"

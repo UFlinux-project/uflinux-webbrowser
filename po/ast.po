@@ -839,3 +839,9 @@ msgstr "Zarrar el guete"
 
 msgid "Browse the World Wide Web"
 msgstr "Restola la web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "¿Compartir una pestaña con UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Compartir pestaña"

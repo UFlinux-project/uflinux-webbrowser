@@ -840,3 +840,9 @@ msgstr "Aizvērt meklēšanu"
 
 msgid "Browse the World Wide Web"
 msgstr "Pārlūko tīmekli"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Kopīgot cilni ar UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Kopīgot cilni"

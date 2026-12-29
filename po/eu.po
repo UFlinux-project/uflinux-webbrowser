@@ -839,3 +839,9 @@ msgstr "Itxi bilaketa"
 
 msgid "Browse the World Wide Web"
 msgstr "Arakatu weba"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Fitxa bat UFlinux AIrekin partekatu?"
+
+msgid "Share tab"
+msgstr "Partekatu fitxa"

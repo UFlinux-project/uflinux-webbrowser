@@ -839,3 +839,9 @@ msgstr "தேடலை மூடு"
 
 msgid "Browse the World Wide Web"
 msgstr "வலைத்தளத்தை உலாவு"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI உடன் ஒரு தாவலைப் பகிரவா?"
+
+msgid "Share tab"
+msgstr "தாவலைப் பகிர்"

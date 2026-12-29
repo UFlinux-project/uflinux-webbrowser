@@ -839,3 +839,9 @@ msgstr "Փակել որոնումը"
 
 msgid "Browse the World Wide Web"
 msgstr "Դիտել Վեբ"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Կիսվե՞լ ներդիրով UFlinux AI-ի հետ։"
+
+msgid "Share tab"
+msgstr "Կիսվել ներդիրով"

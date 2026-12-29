@@ -840,3 +840,9 @@ msgstr "Dún cuardach"
 
 msgid "Browse the World Wide Web"
 msgstr "Brabhsáil an Gréasán"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "An bhfuil fonn ort cluaisín a chomhroinnt le UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Comhroinn cluaisín"

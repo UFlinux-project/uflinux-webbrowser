@@ -839,3 +839,9 @@ msgstr "തിരയൽ അടയ്ക്കുക"
 
 msgid "Browse the World Wide Web"
 msgstr "വെബ് ബ്രൗൺ ചെയ്യുക"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI-യുമായി ഒരു ടാബ് പങ്കിടണോ?"
+
+msgid "Share tab"
+msgstr "ടാബ് പങ്കിടുക"

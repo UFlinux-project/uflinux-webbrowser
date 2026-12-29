@@ -841,3 +841,9 @@ msgstr "Užverti paiešką"
 
 msgid "Browse the World Wide Web"
 msgstr "Naršyti webą"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Bendrinti kortelę su „UFlinux AI“?"
+
+msgid "Share tab"
+msgstr "Bendrinti kortelę"

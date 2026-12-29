@@ -839,3 +839,9 @@ msgstr "Sluit soektog"
 
 msgid "Browse the World Wide Web"
 msgstr "Blaai die web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Deel ’n oortjie met UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Deel oortjie"

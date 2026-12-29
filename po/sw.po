@@ -839,3 +839,9 @@ msgstr "Funga Utafutaji"
 
 msgid "Browse the World Wide Web"
 msgstr "Vinjari wavuti"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Ungependa kushiriki kichupo na UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Shiriki kichupo"

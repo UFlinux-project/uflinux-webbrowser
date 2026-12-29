@@ -840,3 +840,9 @@ msgstr "Затвори тражење"
 
 msgid "Browse the World Wide Web"
 msgstr "Сурфај вебом"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Подијелити картицу са UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Подијели картицу"

@@ -839,3 +839,9 @@ msgstr "Zoeken sluiten"
 
 msgid "Browse the World Wide Web"
 msgstr "Bladeren door het web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Een tabblad delen met UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Tabblad delen"

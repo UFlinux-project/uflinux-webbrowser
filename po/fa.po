@@ -839,3 +839,9 @@ msgstr "بستن جست‌وجو"
 
 msgid "Browse the World Wide Web"
 msgstr "مرور وب"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "یک زبانه با UFlinux AI به اشتراک گذاشته شود؟"
+
+msgid "Share tab"
+msgstr "هم‌رسانی زبانه"

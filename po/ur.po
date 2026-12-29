@@ -839,3 +839,9 @@ msgstr "تلاش بند کریں"
 
 msgid "Browse the World Wide Web"
 msgstr "ویب براؤز کریں"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI کے ساتھ ٹیب کا اشتراک کریں؟"
+
+msgid "Share tab"
+msgstr "ٹیب کا اشتراک کریں"

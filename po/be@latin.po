@@ -840,3 +840,9 @@ msgstr "Začynicʼ pošuk"
 
 msgid "Browse the World Wide Web"
 msgstr "Pierahliadajcie sieciva"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Abahulić układku z UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Abahulić układku"

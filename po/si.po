@@ -839,3 +839,9 @@ msgstr "සෙවුම වසන්න"
 
 msgid "Browse the World Wide Web"
 msgstr "වෙබ් අඩවිය බලන්න"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI සමඟ පටිත්තක් බෙදා ගන්නද?"
+
+msgid "Share tab"
+msgstr "පටිත්ත බෙදා ගන්න"

@@ -839,3 +839,9 @@ msgstr "Closer li sercha"
 
 msgid "Browse the World Wide Web"
 msgstr "Navigar in li web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Partir un tab con UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Partir tab"

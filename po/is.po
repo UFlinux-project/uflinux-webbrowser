@@ -839,3 +839,9 @@ msgstr "Loka leit"
 
 msgid "Browse the World Wide Web"
 msgstr "Vafðu um webbið"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Deila flipa með UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Deila flipa"

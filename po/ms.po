@@ -839,3 +839,9 @@ msgstr "Tutup carian"
 
 msgid "Browse the World Wide Web"
 msgstr "Layari web"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Kongsi tab dengan UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Kongsi tab"
