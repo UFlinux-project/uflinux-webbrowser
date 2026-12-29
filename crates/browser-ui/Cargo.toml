@@ -4,6 +4,9 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 
+[features]
+preview = []
+
 [dependencies]
 browser-core = { path = "../browser-core" }
 browser-engine = { path = "../browser-engine" }

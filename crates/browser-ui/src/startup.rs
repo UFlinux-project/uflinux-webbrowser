@@ -117,7 +117,8 @@ impl Session {
         if let Err(e) = self.db.recover() {
             eprintln!("Transfer recovery: {e}");
         }
-        let clean = self.db.get("legacy-cleaned").is_none();
+        // A temporary preview must leave the Firefox profiles available for rollback.
+        let clean = !cfg!(feature = "preview") && self.db.get("legacy-cleaned").is_none();
         let weak = Rc::downgrade(self);
         glib::spawn_future_local(async move {
             let result = gio::spawn_blocking(move || {

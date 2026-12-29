@@ -1,0 +1,10 @@
+#!/bin/sh
+# Use private glibc binaries and plugins without changing the system loader.
+set -eu
+dir=/usr/lib/uflinux-webbrowser
+unset LD_LIBRARY_PATH
+export LOCPATH="$dir/runtime/locale"
+export LIBGL_DRIVERS_PATH="$dir/runtime/dri"
+export LIBVA_DRIVERS_PATH="$dir/runtime/dri"
+export __EGL_VENDOR_LIBRARY_FILENAMES="$dir/runtime/50_mesa.json"
+exec "$dir/webbrowser" "$@"

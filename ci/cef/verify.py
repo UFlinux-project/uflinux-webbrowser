@@ -22,7 +22,7 @@ def check_header(header, arch):
         raise ValueError("Expected LP64D")
 
 
-def verify_elf(path, arch):
+def verify_elf(path, arch, interpreter=None):
     with path.open("rb") as f:
         try:
             check_header(f.read(64), arch)
@@ -31,7 +31,9 @@ def verify_elf(path, arch):
     info = sp.check_output(["readelf", "-Wld", path], text=True)
     loader = re.search(r"Requesting program interpreter: (.*?)\]", info)
     musl = "powerpc64le" if arch == "ppc64le" else arch
-    if loader and loader[1] != f"/lib/ld-musl-{musl}.so.1":
+    if interpreter is not None and (not loader or loader[1] != interpreter):
+        raise ValueError(f"Expected interpreter {interpreter} in {path}")
+    if interpreter is None and loader and loader[1] != f"/lib/ld-musl-{musl}.so.1":
         raise ValueError(f"Unexpected interpreter in {path}: {loader[1]}")
     return re.findall(r"\(NEEDED\).*?\[(.*?)\]", info)
 
@@ -49,20 +51,41 @@ def resolve(root, path):
     raise ValueError(f"Symlink loop: {path}")
 
 
-def closure(root, arch):
+def closure(root, arch, preview=False):
     directory = root / LIB
-    if not (directory / "chrome-sandbox").stat().st_mode & 0o4000:
+    sandbox = (directory / "chrome-sandbox").stat()
+    if sandbox.st_uid != 0 or sandbox.st_mode & 0o4777 != 0o4755:
         raise ValueError("Missing setuid sandbox")
     binaries = ["webbrowser", "uflinux-codec-probe", "libcef.so", "chrome-sandbox"]
     todo = [directory / name for name in binaries] + list(directory.glob("*.so*"))
+    search = (directory, root / "lib", root / "usr/lib")
+    interpreter = None
+    if preview:
+        runtime = directory / "runtime"
+        search = (runtime, directory)
+        loader = {"x86_64": "ld-linux-x86-64.so.2", "aarch64": "ld-linux-aarch64.so.1"}[arch]
+        interpreter = f"/{LIB}/runtime/{loader}"
+        if not (runtime / loader).is_file():
+            raise ValueError(f"Missing private loader {loader}")
+        todo.extend(runtime.glob("*.so*"))
     visited = set()
     while todo:
         path = todo.pop()
         if path in visited:
             continue
         visited.add(path)
-        for soname in verify_elf(path, arch):
-            for base in (directory, root / "lib", root / "usr/lib"):
+        expected = (
+            interpreter
+            if path.name in ("webbrowser", "uflinux-codec-probe", "chrome-sandbox")
+            else None
+        )
+        if preview and path == runtime / "libc.so.6":
+            # glibc is also executable as a version reporter. We only load it as a DSO.
+            expected = (
+                "/lib64/ld-linux-x86-64.so.2" if arch == "x86_64" else "/lib/ld-linux-aarch64.so.1"
+            )
+        for soname in verify_elf(path, arch, expected):
+            for base in search:
                 dep = resolve(root, base / soname)
                 if dep:
                     todo.append(dep)

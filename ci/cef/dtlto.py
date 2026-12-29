@@ -110,6 +110,9 @@ def main():
     # LLVM 23 does not forward the linker's -mllvm backend flags in JSON.
     # Mirror Chromium's ThinLTO inlining and PGO block-placement settings.
     common["args"] += ["-mllvm", "-inlinehint-threshold=360"]
+    # LLD invokes the backend Clang directly, bypassing our cross wrapper.
+    if os.environ["CTARGET"] == "powerpc64le-alpine-linux-musl":
+        common["args"].append("-mcpu=power8")
     if os.environ.get("UF_PHASE") == "use":
         common["args"] += ["-mllvm", "-enable-ext-tsp-block-placement=1"]
     stats = distribute(

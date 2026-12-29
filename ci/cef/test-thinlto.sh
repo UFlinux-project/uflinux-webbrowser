@@ -13,6 +13,11 @@ thread_local int counter __attribute__((tls_model("local-dynamic"))) = 7;
 struct Example { virtual int value(); };
 int Example::value() { return counter++; }
 int read_value() { Example e; return e.value(); }
+#ifdef __powerpc64__
+// Exercise the four-float vector type in the VSX raster pipeline.
+using Pixel = float __attribute__((ext_vector_type(4)));
+extern "C" Pixel scale_pixel(Pixel color, Pixel scale) { return color * scale; }
+#endif
 CPP
 echo 'int read_value(); int entry() { return read_value(); }' >entry.cc
 # Mix native and bitcode inputs like the real link. With -nostdlib, POWER
@@ -24,15 +29,20 @@ done
 for cpu in x86_64 aarch64 powerpc64le riscv64; do
     export CTARGET="$cpu-alpine-linux-musl"
     bolt_flags=()
+    cpu_flags=()
     case "$cpu" in
         x86_64|aarch64)
             export UF_PHASE=use
             bolt_flags=("-Wl,--emit-relocs" "-Wl,--no-relax")
             ;;
+        powerpc64le)
+            export UF_PHASE=plain
+            cpu_flags=(-mcpu=power8 -mtune=power8 -faltivec-src-compat=mixed)
+            ;;
         *) export UF_PHASE=plain ;;
     esac
     "$CXX" --target="$CTARGET" -flto=thin -fPIC -fsplit-lto-unit -fwhole-program-vtables \
-        -O2 -c module.cc entry.cc helper*.cc
+        "${cpu_flags[@]}" -O2 -c module.cc entry.cc helper*.cc
     "$CXX" --target="$CTARGET" -fPIC -O2 -c native.cc
     llvm-ar rcs modules.a module.o
     echo 'native.o entry.o helper0.o modules.a' >libcef.so.rsp
@@ -61,6 +71,11 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
     mv "$cpu-3"/* /build/backend/
     STEP="link" "${link[@]}"
     grep -q '"restored": 18,' /control/diagnostics/dtlto.json
+    if [[ $cpu == powerpc64le ]]; then
+        grep -q '"-mcpu=power8"' /control/diagnostics/dtlto.json
+        llvm-objdump --mcpu=pwr8 --disassemble-symbols=scale_pixel libcef.so >pixel.asm
+        grep -w xvmulsp pixel.asm
+    fi
     mv /build/backend "$cpu-joined"
     llvm-readelf -h libcef.so
     if [[ $UF_PHASE == use ]]; then

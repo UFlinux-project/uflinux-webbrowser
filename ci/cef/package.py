@@ -1,5 +1,6 @@
 """Repack, verify and install a target candidate inside the build container."""
 
+import os
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,15 @@ def install(source, arch, directory):
         or source.stem != f"{fields['pkgname']}-{fields['pkgver']}"
     ):
         raise ValueError(f"Unexpected APK identity: {fields}")
+    preview = os.getenv("UF_PREVIEW") == "1"
+    if preview != ("_pre1-r" in fields["pkgver"]):
+        raise ValueError("Unexpected preview package version")
+    if preview and any(
+        name.startswith("so:")
+        for field in ("depends", "provides")
+        for name in fields.get(field, [])
+    ):
+        raise ValueError("The private runtime must not participate in system SONAME resolution")
     # Install into an empty root so build dependencies cannot hide missing
     # package dependencies. Never execute target scripts in a foreign root.
     root = Path("/target")
@@ -48,7 +58,7 @@ def install(source, arch, directory):
         ],
         check=True,
     )
-    closure(root, arch)
+    closure(root, arch, preview=preview)
     for name in ("webbrowser", "uflinux-codec-probe", "libcef.so"):
         stage = Path("/build/sdk/Release" if name == "libcef.so" else "/build/program")
         if sha256(stage / name) != sha256(root / LIB / name):

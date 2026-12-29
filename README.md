@@ -2,7 +2,7 @@
 
 The native browser is a Rust application for GNOME 51, GTK 4.24 and libadwaita 1.10. Chromium Embedded Framework (CEF) handles web content, JavaScript and media. The window uses AdwTabView, AdwTabBar, AdwTabOverview and a responsive header bar. The start page and new tabs are native, with a centered search field and up to ten bookmarks. Google is the default search engine. Existing preferences are preserved. Normal and private start pages leave libcef unloaded until the first web navigation.
 
-**Release status** — This repository builds only the Rust and CEF browser. The distribution still pins the previous signed release until the native packages are available for all four architectures. The build workflow creates test artifacts and does not publish to the feed.
+**Testing on Alpine** — Select **Complete build → Run workflow → preview** for x86_64 and aarch64. The browser and codec probe compile against a pinned stock CEF 160 SDK. The APK includes its own glibc runtime. The [build guide](ci/cef/README.md) covers testing and protected signing. POWER and RISC-V can stay on the signed Firefox release during this transition.
 
 ## Open a window
 
@@ -45,13 +45,13 @@ Each webview and private window uses an independent in-memory context. These win
 
 The browser stores preferences, bookmarks, downloads, history and launcher IDs in SQLite. CEF owns site data in a separate directory. No Firefox cookies, passwords or preferences are imported.
 
-On first use the browser removes seeded, unlocked profiles directly under the old browser-specific roots `~/.mozilla-webbrowser` and `$XDG_CONFIG_HOME/webbrowser`. A profile must have the old theme marker and launcher-generated stylesheet header. The old launcher also shared `~/.mozilla/firefox` with Firefox. Preferences offers separate destructive confirmation for recognized profiles there. Custom profile paths, symlinked profiles and profiles with lock files are skipped.
+The preview leaves the old Firefox profiles available for rollback. On first use the full source build removes seeded, unlocked profiles directly under the old browser-specific roots `~/.mozilla-webbrowser` and `$XDG_CONFIG_HOME/webbrowser`. A profile must have the old theme marker and launcher-generated stylesheet header. The old launcher also shared `~/.mozilla/firefox` with Firefox. Preferences offers separate destructive confirmation for recognized profiles there. Custom profile paths, symlinked profiles and profiles with lock files are skipped.
 
 ## Build the Rust application
 
 Use Rust 2024, Clang and LLVM 23, LLD, GLib 2.90, GTK 4.24, libadwaita 1.10, GDK Wayland, gettext, SQLite, libva, libdrm and Vulkan development headers. The [Alpine recipe](aports/uflinux-webbrowser/APKBUILD) installs the browser, native probe, CEF runtime, icons, gettext catalogs, desktop file and D-Bus service. The existing `webbrowser.desktop` ID keeps UFLinux's taskbar pins and MIME defaults working.
 
-For a development CEF 160 SDK compatible with your system libc, set `CEF_ROOT` to the directory containing `include/capi` and `Release/libcef.so`. At runtime `UFLINUX_CEF_RESOURCES` selects the directory containing libcef.so and its supporting files. The installed default is `/usr/lib/uflinux-webbrowser`. Keep the snapshot, PAKs, locales and any ICU data beside libcef. The application rejects a mismatched CEF API hash. Distribution builds use the source-built musl SDK.
+For a development CEF 160 SDK compatible with your system libc, set `CEF_ROOT` to the directory containing `include/capi` and `Release/libcef.so`. At runtime `UFLINUX_CEF_RESOURCES` selects the directory containing libcef.so and its supporting files. The installed default is `/usr/lib/uflinux-webbrowser`. Keep the snapshot, PAKs, locales and any ICU data beside libcef. The application rejects a mismatched CEF API hash. Full source builds use the musl SDK. Preview builds use the private runtime described above.
 
 ```sh
 export CEF_ROOT=/absolute/path/to/sdk
@@ -80,7 +80,7 @@ Run **Complete build** from GitHub Actions for one architecture or all four. Pus
 
 All four builds use LLVM 23 distributed ThinLTO for the final Chromium/CEF library and enable VA-API and V4L2. The Rust release profile uses optimization level 3, fat LTO and one codegen unit. The scripts pin Chromium 160.0.8195.19, CEF branch 8195, Crubit and the Alpine Chromium recipe. The browser builds against the headers from the same SDK that the package ships.
 
-CI verifies each APKv3 candidate using a disposable key. Before promotion, verify a supported Chromium revision and test the installed browser, hardware playback and frame synchronization on real hardware for all four architectures. VA-API requires a compatible device, driver and codec. Use the existing distribution signing process for the APKs and detached signatures. In the apps repository, `scripts/webbrowser-release.py update --release TAG` accepts the new single-package layout only when all four native packages are present. It keeps signature and identity checks.
+CI verifies each APKv3 candidate using a disposable key. Before promotion, verify a supported Chromium revision and test the installed browser, hardware playback and frame synchronization on the target hardware. VA-API requires a compatible device, driver and codec. The protected signing job produces native APK signatures and detached signatures. In the apps repository, `python3 scripts/webbrowser-release.py update --release TAG --native-pair` upgrades x86_64 and aarch64 and preserves the Firefox packages for ppc64le and riscv64. Omit `--native-pair` for a complete four-target release.
 
 ## Rendering and memory
 

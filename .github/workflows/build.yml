@@ -7,17 +7,21 @@ on:
     inputs:
       arch:
         type: choice
-        description: Target packages
+        description: Target packages (preview uses prebuilt CEF, native builds CEF for x86_64 and aarch64)
         default: all
-        options: [all, x86_64, aarch64, ppc64le, riscv64]
+        options: [all, native, preview, x86_64, aarch64, ppc64le, riscv64]
       rebuild_sdk:
         description: Rebuild CEF even if a matching successful SDK is available
         type: boolean
         default: false
       sign_run:
-        description: Sign all four packages from this successful main run instead of compiling
+        description: Sign a successful main run instead of compiling (select all, native or preview above)
         type: string
         required: false
+      publish_release:
+        description: Publish signed assets to GitHub Releases after signing (requires sign_run)
+        type: boolean
+        default: false
       resume_run:
         description: Resume the latest checkpoint of this run ID on the same commit
         type: string
@@ -51,18 +55,47 @@ jobs:
             extensions/codec-filter/host/uflinux-codec-probe --selftest
           '
 
+  preview:
+    if: github.event_name == 'workflow_dispatch' && inputs.arch == 'preview' && inputs.sign_run == ''
+    name: Prebuilt CEF / ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-26.04}
+          - {arch: aarch64, runner: ubuntu-26.04-arm}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile the browser and test the installed Alpine package
+        run: bash ci/preview/runner.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: uflinux-webbrowser-preview-${{ matrix.arch }}
+          path: ${{ runner.temp }}/control/packages/*.apk
+          if-no-files-found: error
+          compression-level: 0
+
   sign:
-    name: Sign four verified packages
+    name: Sign verified packages
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.sign_run != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: apk-signing
+    outputs:
+      revision: ${{ steps.candidates.outputs.revision }}
+    env:
+      MODE: ${{ inputs.arch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Require a successful main build with matching sources
+        id: candidates
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.sign_run }}
@@ -76,15 +109,24 @@ jobs:
           sha=$(jq -r .head_sha <<<"$info")
           git merge-base --is-ancestor "$sha" HEAD
           git diff --exit-code "$sha" HEAD -- . ':!.github/workflows/build.yml' ':!README.md' ':!ci/cef/README.md' ':!scripts/check-release.py'
+          echo "revision=$sha" >> "$GITHUB_OUTPUT"
           echo "Signing build $RUN at $sha" >> "$GITHUB_STEP_SUMMARY"
           mkdir assets
-          for arch in x86_64 aarch64 ppc64le riscv64; do
-            gh run download "$RUN" -n "uflinux-webbrowser-cef-$arch" -D "candidate/$arch"
+          kind=cef
+          arches=(x86_64 aarch64)
+          case "$MODE" in
+            all) arches+=(ppc64le riscv64) ;;
+            native) ;;
+            preview) kind=preview ;;
+            *) echo "Signing requires all, native or preview" >&2; exit 1 ;;
+          esac
+          for arch in "${arches[@]}"; do
+            gh run download "$RUN" -n "uflinux-webbrowser-$kind-$arch" -D "candidate/$arch"
           done
       - name: Validate APKv3 identity and install verified apk-tools
         run: |
           mkdir -p "$RUNNER_TEMP/bin"
-          PYTHONPATH=scripts python3 scripts/check-release.py
+          PYTHONPATH=scripts python3 scripts/check-release.py --mode "$MODE"
           install -m755 "$(PYTHONPATH=scripts python3 -c 'import apk3;print(apk3.binary())')" "$RUNNER_TEMP/bin/apk"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Replace disposable signatures and verify against the distribution key
@@ -103,10 +145,45 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
+  publish:
+    needs: sign
+    if: inputs.publish_release && needs.sign.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish the protected signing job's verified assets
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.sign.outputs.revision }}
+          MODE: ${{ inputs.arch }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n release-assets -D assets
+          cd assets
+          sha256sum --check SHA256SUMS
+          apk=(uflinux-webbrowser-*.x86_64.apk)
+          version=${apk[0]#uflinux-webbrowser-}
+          tag="v${version%.x86_64.apk}"
+          flags=()
+          case "$MODE" in
+            preview)
+              flags+=(--prerelease --latest=false)
+              notes="Testing build for x86_64 and aarch64 with prebuilt CEF and a private glibc runtime." ;;
+            native)
+              tag="$tag-native"
+              notes="Source-built CEF browser for x86_64 and aarch64." ;;
+            all) notes="Source-built CEF browser for all four architectures." ;;
+            *) exit 2 ;;
+          esac
+          gh release create "$tag" --target "$REVISION" --title "UFLinux Web Browser $tag" \
+            --notes "$notes" "${flags[@]}" ./*.apk ./*.apk.sig SHA256SUMS
+
   # Native workers prepare Chromium and LLVM BOLT concurrently.
   # Each subsequent matrix depends only on the previous round for this target.
   x86_64_1:
-    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'x86_64')
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'native' || inputs.arch == 'x86_64')
     name: x86_64 / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false
@@ -528,7 +605,7 @@ jobs:
     steps: *stage_steps
 
   aarch64_1:
-    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'aarch64')
+    if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'native' || inputs.arch == 'aarch64')
     name: aarch64 / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false

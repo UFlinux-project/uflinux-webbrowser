@@ -1,0 +1,98 @@
+diff --git a/base/posix/cef_libc_symbol.h b/base/posix/cef_libc_symbol.h
+new file mode 100644
+--- /dev/null
++++ b/base/posix/cef_libc_symbol.h
+@@ -0,0 +1,22 @@
++#ifndef BASE_POSIX_CEF_LIBC_SYMBOL_H_
++#define BASE_POSIX_CEF_LIBC_SYMBOL_H_
++
++#include <dlfcn.h>
++
++namespace base {
++
++// On musl, libc precedes a dlopen'ed libcef.so, so RTLD_NEXT misses it.
++// libcef.lst keeps these wrappers local. In a standalone executable the
++// wrapper itself can be global, in which case we must look past it.
++template <typename Func>
++inline Func* ResolveLibcSymbol(const char* name, Func* wrapper) {
++  auto* symbol = reinterpret_cast<Func*>(dlsym(RTLD_DEFAULT, name));
++  if (!symbol || symbol == wrapper) {
++    symbol = reinterpret_cast<Func*>(dlsym(RTLD_NEXT, name));
++  }
++  return symbol == wrapper ? nullptr : symbol;
++}
++
++}  // namespace base
++
++#endif  // BASE_POSIX_CEF_LIBC_SYMBOL_H_
+diff --git a/base/files/scoped_file_linux.cc b/base/files/scoped_file_linux.cc
+--- a/base/files/scoped_file_linux.cc
++++ b/base/files/scoped_file_linux.cc
+@@ -6,4 +6,5 @@
+
+ #include <dlfcn.h>
++#include <unistd.h>
+
+ #include <algorithm>
+@@ -15,4 +16,5 @@
+ #include "base/immediate_crash.h"
+ #include "base/logging.h"
++#include "base/posix/cef_libc_symbol.h"
+
+ namespace {
+@@ -94,5 +96,5 @@
+       dlsym(RTLD_DEFAULT, "__interceptor___close"));
+ #else
+-  return reinterpret_cast<LibcCloseFuncPtr>(dlsym(RTLD_NEXT, "close"));
++  return base::ResolveLibcSymbol("close", &::close);
+ #endif
+ }
+diff --git a/sandbox/linux/services/libc_interceptor.cc b/sandbox/linux/services/libc_interceptor.cc
+--- a/sandbox/linux/services/libc_interceptor.cc
++++ b/sandbox/linux/services/libc_interceptor.cc
+@@ -28,4 +28,5 @@
+ #include "base/numerics/safe_conversions.h"
+ #include "base/pickle.h"
++#include "base/posix/cef_libc_symbol.h"
+ #include "base/posix/eintr_wrapper.h"
+ #include "base/posix/global_descriptors.h"
+@@ -56,5 +57,5 @@
+ // INTERCEPTOR_DECL declares the weak symbol for the __interceptor_* version and
+ // REAL(func) should return the address of the __interceptor_* version of |func|
+-// if it exists, otherwise it returns dlsym(RTLD_NEXT, func).
++// if it exists, otherwise it resolves the libc symbol.
+ #define INTERCEPTOR_DECL(ret_type, func, ...) \
+   extern "C" ret_type __interceptor_##func(__VA_ARGS__) __attribute__((weak));
+@@ -63,10 +64,10 @@
+   (__interceptor_##func)                                        \
+       ? reinterpret_cast<decltype(&func)>(__interceptor_##func) \
+-      : reinterpret_cast<decltype(&func)>(dlsym(RTLD_NEXT, #func))
++      : base::ResolveLibcSymbol(#func, &::func)
+
+ #else  // BUILDFLAG(USING_SANITIZER)
+
+ #define INTERCEPTOR_DECL(...)
+-#define REAL(func) reinterpret_cast<decltype(&func)>(dlsym(RTLD_NEXT, #func))
++#define REAL(func) base::ResolveLibcSymbol(#func, &::func)
+
+ #endif  // BUILDFLAG(USING_SANITIZER)
+@@ -74,5 +75,5 @@
+ // When Chrome's interceptors have overridden a libc function but need to call
+ // the actual libc version, the following macros take care of calling
+-// dlsym(RTLD_NEXT, func), storing the result, handling failures, and disabling
++// ResolveLibcSymbol, storing the result, handling failures, and disabling
+ // CFI checks when calling the resulting pointer. See below for examples.
+ #define DLSYM_FUNC_DECL(ret_type, func, ...)    \
+@@ -257,10 +258,8 @@
+
+ static void InitLibcLocaltimeFunctionsImpl() {
+-  g_libc_localtime =
+-      reinterpret_cast<LocaltimeFunction>(dlsym(RTLD_NEXT, "localtime"));
++  g_libc_localtime = base::ResolveLibcSymbol("localtime", &::localtime);
+   g_libc_localtime64 =
+       reinterpret_cast<LocaltimeFunction>(dlsym(RTLD_NEXT, "localtime64"));
+-  g_libc_localtime_r =
+-      reinterpret_cast<LocaltimeRFunction>(dlsym(RTLD_NEXT, "localtime_r"));
++  g_libc_localtime_r = base::ResolveLibcSymbol("localtime_r", &::localtime_r);
+   g_libc_localtime64_r =
+       reinterpret_cast<LocaltimeRFunction>(dlsym(RTLD_NEXT, "localtime64_r"));

@@ -10,10 +10,19 @@ provides="webbrowser=$pkgver-r$pkgrel"
 depends="ca-certificates curl font-opensans icu-data-full mesa-dri-gallium so:libudev.so.1 xdg-utils"
 makedepends="gettext python3 desktop-file-utils"
 options="suid !check !strip" # CI runs cargo tests and installed-package desktop tests
+if [ "${UF_PREVIEW:-0}" = 1 ]; then
+    pkgver=${pkgver}_pre1
+    pkgdesc="UFLinux Web Browser (CEF preview)"
+    arch="x86_64 aarch64"
+    provides="webbrowser=$pkgver-r$pkgrel"
+    options="$options !tracedeps"
+    depends="ca-certificates curl font-opensans libadwaita adwaita-icon-theme xdg-utils"
+    license="$license AND LicenseRef-Fedora-Runtime"
+fi
 builddir="$startdir/../.."
 
 build() {
-    # The release binary was already trained, optimized and validated in CI.
+    # Both builds supply the final executable from their compiler stage.
     # A cargo build here would silently discard the PGO and BOLT results.
     test -s /build/program/webbrowser
     test -s /build/program/uflinux-codec-probe
@@ -27,7 +36,12 @@ package() {
     mv "$dir/chrome_sandbox" "$dir/chrome-sandbox"
     chmod 4755 "$dir/chrome-sandbox"
     install -m755 /build/program/webbrowser /build/program/uflinux-codec-probe "$dir/"
-    ln -s ../lib/uflinux-webbrowser/webbrowser "$pkgdir/usr/bin/webbrowser"
+    if [ "${UF_PREVIEW:-0}" = 1 ]; then
+        install -m755 ci/preview/webbrowser "$pkgdir/usr/bin/webbrowser"
+        cp -R "$sdk/licenses" "$dir/runtime/licenses"
+    else
+        ln -s ../lib/uflinux-webbrowser/webbrowser "$pkgdir/usr/bin/webbrowser"
+    fi
     make -C po install DESTDIR="$pkgdir"
     local apps="$pkgdir/usr/share/applications"
     mv "$apps/org.uflinux.WebBrowser.desktop" "$apps/webbrowser.desktop"

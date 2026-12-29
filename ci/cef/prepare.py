@@ -181,6 +181,7 @@ if os.environ["ARCH"] == "riscv64":
 
 if os.environ["ARCH"] == "ppc64le":
     power.patch_sandbox(work / "debian/patches/ppc64le", apply, replace)
+    power.patch_skia(work / "debian/patches/ppc64le", apply, replace)
     # Debian's POWER port supplies the Linux register layouts and syscall
     # definitions missing from the upstream Crashpad and Breakpad sources.
     for name in (

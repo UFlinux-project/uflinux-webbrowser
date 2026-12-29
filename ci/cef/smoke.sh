@@ -14,6 +14,15 @@ cleanup(){
 }
 trap cleanup EXIT
 mkdir "$stage/www" "$XDG_CONFIG_HOME"
+if [[ ${UF_PREVIEW:-0} == 1 ]]; then
+    for root in "$HOME/.mozilla-webbrowser" "$XDG_CONFIG_HOME/webbrowser"; do
+        mkdir -p "$root/profile/chrome"
+        echo 1 > "$root/profile/chrome/.uflinux-theme-seed"
+        echo '/* Seeded by the webbrowser launcher.' > "$root/profile/chrome/userChrome.css"
+        echo preserved > "$root/profile/places.sqlite"
+    done
+fi
+# shellcheck disable=SC2016 # XDG resolves the literal $HOME at runtime.
 echo 'XDG_DOWNLOAD_DIR="$HOME/Saved files"' > "$XDG_CONFIG_HOME/user-dirs.dirs"
 echo "existing file" > "$stage/original"
 mkdir "$stage/Saved files"
@@ -206,6 +215,13 @@ db="$XDG_DATA_HOME/uflinux-webbrowser/browser.db"
 test "$(sqlite3 "$db" "select count(*) from transfers")" = 1
 test "$(sqlite3 "$db" "select name from transfers where state='complete' and received>0")" = 'report (1).txt'
 echo 'PASS private download excluded from history'
+if [[ ${UF_PREVIEW:-0} == 1 ]]; then
+    for root in "$HOME/.mozilla-webbrowser" "$XDG_CONFIG_HOME/webbrowser"; do
+        grep -qx preserved "$root/profile/places.sqlite"
+    done
+    test "$(sqlite3 "$db" "select count(*) from settings where key='legacy-cleaned'")" = 0
+    echo 'PASS preview preserved Firefox profiles'
+fi
 
 a=abababababababababababababababab
 b=cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd
@@ -250,7 +266,7 @@ start "$url"probe.html
 if [[ $UF_EXPECT_NATIVE_MEDIA == 1 ]]; then wait_for av1-filtered
 else wait_for av1-available;fi
 stop
-origin=$(echo "$url" | sed 's@/$@@')
+origin=${url%/}
 sqlite3 "$db" "insert or replace into settings values('site-modes',json_object('$origin',2));"
 start "$url"probe.html
 wait_for av1-available

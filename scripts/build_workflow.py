@@ -38,9 +38,10 @@ def jobs():
             yield f"\n  {arch}_{slot}:\n"
             if slot == 1:
                 label = "setup"
+                native = "inputs.arch == 'native' || " if arch in NATIVE else ""
                 condition = (
                     "github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && "
-                    f"(inputs.arch == 'all' || inputs.arch == '{arch}')"
+                    f"(inputs.arch == 'all' || {native}inputs.arch == '{arch}')"
                 )
                 workers = (
                     "${{ fromJSON(inputs.resume_run && '[0]' || '[0,1]') }}"

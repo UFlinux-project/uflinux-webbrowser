@@ -12,6 +12,14 @@ shared_objects = {
     "third_party/blink/renderer/platform/heap/thread_state_storage.cc": ["-fPIC"],
     "v8/src/execution/isolate.cc": ["-fPIC", "-DV8_TLS_USED_IN_LIBRARY"],
 }
+if os.environ["ARCH"] == "ppc64le":
+    shared_objects["third_party/skia/src/opts/SkOpts_vsx.cpp"] = [
+        "-fPIC",
+        "-flto=thin",
+        "-mcpu=power8",
+        "-mtune=power8",
+        "-faltivec-src-compat=mixed",
+    ]
 if phase == "generate":
     required += ["-fprofile-generate"]
 else:

@@ -63,5 +63,7 @@ ln -s /usr/lib/llvm23/bin src/third_party/llvm-build/Release+Asserts/bin
     done
 )
 git -C src apply "$repo/patches/chromium-uflinux-media.patch"
+git -C src apply "$repo/patches/chromium-cef-musl.patch"
 grep -q uflinux_media_v1 src/third_party/blink/renderer/core/html/media/uflinux_media.h
 python3 "$repo/ci/cef/prepare.py"
+bash "$repo/ci/cef/test-libc.sh"

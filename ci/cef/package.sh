@@ -20,17 +20,7 @@ unset srcdir builddir
 if [[ $host != "$ARCH" ]]; then
     export CHOST="$CTARGET" CBUILDROOT=/opt/sysroot
 fi
-cd aports/uflinux-webbrowser
-abuild-keygen -a -n
-cp "$HOME"/.config/abuild/*.pub /etc/apk/keys/
-# All build dependencies are already installed. abuild traces target libraries
-# in CBUILDROOT and must never install foreign build tools on the host.
-abuild -F -d -P /packages -r
-cd "$repo"
-mapfile -t packages < <(find /packages -name 'uflinux-webbrowser-*.apk')
-test "${#packages[@]}" = 1
-mkdir /control/packages
-PYTHONPATH=scripts python3 ci/cef/package.py "${packages[0]}" "$ARCH" /control/packages
+source "$repo/ci/cef/stage.sh"
 if [[ $host == "$ARCH" ]]; then
     adduser -D smoke
     su smoke -c "dbus-run-session -- xvfb-run -a env UF_EXPECT_NATIVE_MEDIA=1 bash '$repo/ci/cef/smoke.sh' /usr/bin/webbrowser"

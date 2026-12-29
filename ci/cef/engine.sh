@@ -97,6 +97,16 @@ if [[ $STEP == shared || $STEP == shard ]]; then
 fi
 if [[ $STEP == compile ]]; then
     test -f /control/compiled || { tail -c 3000 "$log"; exit 1; }
+    if [[ $ARCH == ppc64le ]]; then
+        # A compiled but disconnected backend would silently leave Skia scalar.
+        vsx=obj/skia/skia_opts_vsx/SkOpts_vsx.o
+        dispatch=obj/skia/skia_core_and_effects/SkOpts.o
+        for obj in "$vsx" "$dispatch"; do
+            grep -Fq "$obj" "$out/uf-link.rsp" || { echo "Missing libcef input $obj" >&2; exit 1; }
+        done
+        llvm-nm -C --defined-only "$out/$vsx" | grep -F ' T SkOpts::Init_vsx()'
+        llvm-nm -C --undefined-only "$out/$dispatch" | grep -F ' U SkOpts::Init_vsx()'
+    fi
     echo "All libcef inputs built. Deferring the link to the next job."
     exit 0
 fi

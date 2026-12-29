@@ -1,10 +1,29 @@
 # Building the optimized browser
 
-Use **Actions → Complete build → Run workflow** and select one target or `all`. Start with a single target when checking a change to the build. The workflow produces disposable test packages. It has read access to repository contents and Actions artifacts and has no publishing step.
+Use **Actions → Complete build → Run workflow** on main. Choose a value for `arch`.
 
-To sign a successful four-target build, dispatch on main with its run ID in `sign_run`. This uses the protected `apk-signing` environment and produces `release-assets` containing all four APKs, detached signatures and SHA256SUMS. Signing validates the source revision, package identities and distribution key. Publication is separate.
+| Selection | What runs |
+| --- | --- |
+| `preview` | Two parallel native jobs build Rust and the codec probe with prebuilt CEF on x86_64 and aarch64. |
+| `native` | The optimized source pipeline runs on x86_64 and aarch64. |
+| `all` | The optimized source pipeline runs on all four architectures. |
+| Individual architecture | Only that architecture runs the source pipeline. |
 
-## Job sequence
+## Temporary preview
+
+The [preview runner](../preview/runner.sh) verifies SHA-256 pins for the [CEF automated builds](https://cef-builds.spotifycdn.com/index.html) for Chromium 160.0.8195.19. Alpine's Chromium executable cannot supply the CEF API. The preview compiles the existing Rust/GTK frontend with its release settings on Fedora 45. It skips Chromium compilation, PGO, BOLT and the SDK cache. Leave `resume_run` empty. The APK version contains `_pre1` so the final build at the same version supersedes it.
+
+The APK keeps glibc, its loader, GTK, graphics and audio libraries under `/usr/lib/uflinux-webbrowser/runtime`. It installs no system loader or global shared library providers. The bundled library inventory and license files are in `runtime/licenses`. Locale names select the existing gettext catalogs with neutral UTF-8 date and numeric formatting. Rebuild to pick up runtime updates. Update both SDK digests and the pinned version together for new CEF builds. Stock CEF lacks the distribution's custom media policy, deferred paint and frame demand APIs. This is a testing channel.
+
+Alpine packages and installs each APK under a disposable signature. CI checks the private ELF dependencies and runs the same desktop tests used for the native source builds, with stock media expectations. Hardware graphics and audio still need device tests.
+
+## Signing and release
+
+Dispatch again on main with the same selection (`preview`, `native` or `all`) and the successful build ID in `sign_run`. The protected `apk-signing` job verifies the source revision, exact package set, versions and architectures. It produces `release-assets` with the signed APKs, detached signatures and SHA256SUMS. A single-architecture build cannot be signed.
+
+Select `publish_release` on that signing dispatch to create a GitHub Release from those assets. Preview releases are marked as prereleases. Only this optional job can write releases. The distribution still uses its current pins until the apps repository imports the published tag with `python3 scripts/webbrowser-release.py update --release TAG --native-pair` for a pair or without `--native-pair` for all four targets.
+
+## Source build job sequence
 
 [build.yml](../../.github/workflows/build.yml) schedules one independent chain per target. The two native builds use standard GitHub-hosted Ubuntu x64 and ARM64 runners. The POWER and RISC-V builds use Ubuntu x64 and a separate Alpine target root, target-specific Clang and pkg-config wrappers, host generators and an x64 V8 snapshot toolchain. All stages run inside Alpine 3.25 containers with identical absolute paths.
 
@@ -21,7 +40,13 @@ RISC-V retains hardware Vulkan through ANGLE and Dawn. Its build omits SwiftShad
 
 The POWER build adapts the [Debian Chromium POWER port](https://snapshot.debian.org/package/chromium/156.0.8078.159-1/) for musl. The RISC-V build uses [Chromium sandbox change 4935120, revision 17](https://chromium-review.googlesource.com/c/chromium/src/+/4935120/17). Both downloads are pinned by SHA-256. CI checks the generated seccomp BPF flag on every architecture. Verify sandbox startup and policy enforcement on POWER and RISC-V hardware before deployment.
 
+On ppc64le, [the POWER build](power.py) adapts Debian's `skia-vsx-instructions.patch` to Chromium 160. Skia keeps the scalar raster pipeline available and selects VSX when runtime optimizations are enabled. Clang's POWER wrappers accelerate bitmap filtering, blitting and pixel conversion. The VSX target and distributed ThinLTO backends use the POWER8 baseline. The x86_64 snapshot tools retain their native Skia paths.
+
+CI checks the VSX compile flags, both Skia objects in the libcef link inputs and the call to `SkOpts::Init_vsx()`. The [ThinLTO smoke test](test-thinlto.sh) also checks for a POWER8 vector multiply in a linked test library. On POWER hardware, compare image scaling, transparent images and text rendering against the previous build before assessing performance.
+
 ## Parallel compilation
+
+During source preparation, [a loader test](test-libc.sh) opens a small library on the Alpine host with CEF's export list and checks that its private `close` wrapper closes a real descriptor. The browser loads CEF after musl, so `RTLD_NEXT` can miss libc. The [Chromium patch](../../patches/chromium-cef-musl.patch) resolves `close`, `getaddrinfo`, `localtime` and `localtime_r` in the global scope and skips the wrapper if a standalone executable exports it.
 
 Before each Chromium compile phase, CI [checks the target compiler commands](check-commands.py) and [links a small shared library](check-buildflags.sh) with Blink's generated headers. The browser loads `libcef.so` at runtime. Even with `is_component_build=false`, every architecture needs `blink_heap_inside_shared_library=true` to avoid executable-only thread-local storage relocations. CEF's V8 patch supplies `V8_TLS_USED_IN_LIBRARY`. CI also checks the generated VA-API, V4L2 and seccomp flags at this point.
 
