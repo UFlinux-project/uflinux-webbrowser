@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "अंतिम अद्यतन"
+
+msgid "Included with the browser"
+msgstr "ब्राउज़र के साथ शामिल है"
+
+msgid "Not downloaded"
+msgstr "डाउनलोड नहीं हुआ"
+
+msgid "Update failed"
+msgstr "अद्यतन विफल"
+
+msgid "Remove Subscription"
+msgstr "सदस्यता हटाएँ"
+
+msgid "Remove Exception"
+msgstr "अपवाद हटाएँ"
+
+msgid "Protection"
+msgstr "सुरक्षा"
+
+msgid "Block Ads and Trackers"
+msgstr "विज्ञापन और ट्रैकर रोकें"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "यह सामान्य विंडो, निजी विंडो और संस्थापित वेब ऐप्स पर लागू होता है।"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "खाली विज्ञापन स्थान छिपाएँ"
+
+msgid "Excepted in regular settings"
+msgstr "सामान्य सेटिंग्स में इसे अपवाद दिया गया है"
+
+msgid "Allow ads in this private window"
+msgstr "इस निजी विंडो में विज्ञापन की अनुमति दें"
+
+msgid "Allow ads on this website"
+msgstr "इस वेबसाइट पर विज्ञापन की अनुमति दें"
+
+msgid "Reload Page"
+msgstr "पृष्ठ पुनः लोड करें"
+
+msgid "Requests blocked on this page"
+msgstr "इस पृष्ठ पर रोके गए अनुरोध"
+
+msgid "Reload open pages after changing filters."
+msgstr "फ़िल्टर बदलने के बाद खुले पृष्ठों को पुनः लोड करें।"
+
+msgid "Website Exceptions"
+msgstr "वेबसाइट अपवाद"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "यह निजी विंडो बंद होने पर नए अपवाद हटा दिए जाएँगे।"
+
+msgid "Add Website"
+msgstr "वेबसाइट जोड़ें"
+
+msgid "Filter Lists"
+msgstr "फ़िल्टर सूचियाँ"
+
+msgid "Update Automatically"
+msgstr "स्वतः अद्यतन"
+
+msgid "Check enabled lists every four days."
+msgstr "हर चार दिन बाद सक्रिय सूचियों की जाँच करें।"
+
+msgid "Update Now"
+msgstr "अभी अद्यतन करें"
+
+msgid "Updating filters…"
+msgstr "फ़िल्टर अद्यतन हो रहे हैं…"
+
+msgid "Regional Lists"
+msgstr "क्षेत्रीय सूचियाँ"
+
+msgid "Custom Subscriptions"
+msgstr "अपनी सदस्यताएँ"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "केवल उन प्रकाशकों की HTTPS सूचियाँ जोड़ें जिन पर आपको भरोसा है।"
+
+msgid "HTTPS List URL"
+msgstr "सूची का HTTPS URL"
+
+msgid "Custom Rules"
+msgstr "अपने नियम"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "प्रति पंक्ति एक नेटवर्क या CSS छिपाने का नियम। स्क्रिप्टलेट्स समर्थित नहीं हैं।"
+
+msgid "Save Rules"
+msgstr "नियम सहेजें"
+
+msgid "Invalid rule on line"
+msgstr "अमान्य नियम, पंक्ति"
+
+msgid "Rules saved"
+msgstr "नियम सहेजे गए"
+
 msgid "No entries"
-msgstr ""
+msgstr "कोई प्रविष्टि नहीं"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "पुस्तकचिह्न"
 
 msgid "History"
-msgstr ""
+msgstr "इतिहास"
 
 msgid "Search"
-msgstr ""
+msgstr "खोजें"
 
 msgid "Remove Bookmark"
 msgstr "पुस्तकचिह्न हटाएँ"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "पहले कोई वेबसाइट खोलें"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "वेब ऐप के रूप में संस्थापित करें?"
 
 msgid "Name"
 msgstr "नाम"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "संस्थापित करें"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "वेब ऐप संस्थापित हो गया"
 
 msgid "OK"
-msgstr ""
+msgstr "ठीक है"
 
 msgid "Open Link"
-msgstr ""
+msgstr "लिंक खोलें"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "लिंक नए टैब में खोलें"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "लिंक नई विंडो में खोलें"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "लिंक निजी विंडो में खोलें"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "लिंक की गई फ़ाइल डाउनलोड करें"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "लिंक कॉपी करें"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "छवि नए टैब में खोलें"
 
 msgid "Save Image"
-msgstr ""
+msgstr "छवि सहेजें"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "छवि कॉपी करें"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "छवि का पता कॉपी करें"
 
 msgid "Undo"
-msgstr ""
+msgstr "पूर्ववत करें"
 
 msgid "Redo"
-msgstr ""
+msgstr "फिर से करें"
 
 msgid "Cut"
-msgstr ""
+msgstr "कट करें"
 
 msgid "Copy"
 msgstr "कॉपी करें"
 
 msgid "Paste"
-msgstr ""
+msgstr "पेस्ट करें"
 
 msgid "Select All"
-msgstr ""
+msgstr "सभी चुनें"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "वेब पर खोजें"
 
 msgid "Back"
 msgstr "पीछे"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "पुनः लोड करें"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "पुस्तकचिह्न चालू/बंद करें"
 
 msgid "Download complete"
-msgstr ""
+msgstr "डाउनलोड पूरा हुआ"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "डाउनलोड रद्द किया गया"
 
 msgid "Download failed"
-msgstr ""
+msgstr "डाउनलोड विफल"
+
+msgid "Save File"
+msgstr "फ़ाइल सहेजें"
+
+msgid "Save"
+msgstr "सहेजें"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "यह फ़ाइल सहेजी नहीं जा सकी"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "फ़ाइल नहीं खोली जा सकी"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "डाउनलोड फ़ोल्डर"
 
 msgid "Downloads"
-msgstr ""
+msgstr "डाउनलोड"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "डाउनलोड फ़ोल्डर खोलें"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "सभी डाउनलोड दिखाएँ"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "बाधित"
 
 msgid "Access denied"
-msgstr ""
+msgstr "पहुँच अस्वीकृत"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "पर्याप्त डिस्क स्थान नहीं"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "फ़ाइल का नाम बहुत लंबा"
 
 msgid "File too large"
-msgstr ""
+msgstr "फ़ाइल बहुत बड़ी"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "सुरक्षा के लिए रोका गया"
 
 msgid "Network error"
-msgstr ""
+msgstr "नेटवर्क त्रुटि"
 
 msgid "Server error"
-msgstr ""
+msgstr "सर्वर त्रुटि"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "शेष"
 
 msgid "Paused"
-msgstr ""
+msgstr "विरामित"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "अधिक विकल्प"
 
 msgid "Retry"
-msgstr ""
+msgstr "पुनः प्रयास करें"
+
+msgid "Resume"
+msgstr "पुनरारंभ करें"
+
+msgid "Pause"
+msgstr "विराम"
+
+msgid "Show in Folder"
+msgstr "फ़ोल्डर में दिखाएँ"
+
+msgid "Open File"
+msgstr "फ़ाइल खोलें"
+
+msgid "File no longer available"
+msgstr "फ़ाइल अब उपलब्ध नहीं"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "डाउनलोड का पता कॉपी करें"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "इतिहास से हटाएँ"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "मूल पृष्ठ से फिर डाउनलोड करें"
+
+msgid "Today"
+msgstr "आज"
+
+msgid "Yesterday"
+msgstr "कल"
 
 msgid "No downloads"
-msgstr ""
+msgstr "कोई डाउनलोड नहीं"
 
 msgid "All"
-msgstr ""
+msgstr "सभी"
 
 msgid "Downloading"
-msgstr ""
+msgstr "डाउनलोड हो रहा है"
 
 msgid "Completed"
-msgstr ""
+msgstr "पूरा हुआ"
 
 msgid "Failed"
-msgstr ""
+msgstr "विफल"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "डाउनलोड में खोजें"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "कोई मेल खाता डाउनलोड नहीं"
+
+msgid "Try another search or filter."
+msgstr "कोई दूसरी खोज या फ़िल्टर आज़माएँ।"
+
+msgid "Files you download will appear here."
+msgstr "आपकी डाउनलोड की गई फ़ाइलें यहाँ दिखेंगी।"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "फ़ोल्डर नहीं खोला जा सका"
 
 msgid "Pause All"
-msgstr ""
+msgstr "सभी रोकें"
 
 msgid "Resume All"
-msgstr ""
+msgstr "सभी जारी रखें"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "पूरे हुए डाउनलोड साफ़ करें"
 
 msgid "Enabled"
-msgstr ""
+msgstr "सक्षम"
 
 msgid "Software"
-msgstr ""
+msgstr "सॉफ़्टवेयर"
 
 msgid "Disabled"
-msgstr ""
+msgstr "अक्षम"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "अनुपलब्ध"
 
 msgid "Renderer"
-msgstr ""
+msgstr "रेंडरर"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "सक्रिय GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "ग्राफ़िक्स API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ड्राइवर"
 
 msgid "Compositing"
-msgstr ""
+msgstr "कम्पोज़िटिंग"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "रैस्टराइज़ेशन"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "वीडियो डिकोडिंग"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU इंटरऑपरेबिलिटी"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU एडाप्टर"
 
 msgid "Profile"
-msgstr ""
+msgstr "प्रोफ़ाइल"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "कोई समर्थित कोडेक नहीं बताया गया"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "प्लेटफ़ॉर्म डिकोडर"
 
 msgid "Unknown"
-msgstr ""
+msgstr "अज्ञात"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "कोई सक्रिय वीडियो नहीं बताया गया"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "सॉफ़्टवेयर फ़्रेम परिवहन के लिए पुनः लोड करें।"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "पहले फ़्रेम की प्रतीक्षा…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "वर्तमान डिस्प्ले"
 
 msgid "Refresh"
-msgstr ""
+msgstr "ताज़ा करें"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "फ़्रेम परिवहन"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "ब्राउज़र स्वतः ही DMA-BUF या BGRA चुनता है।"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium ग्राफ़िक्स"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "वर्तमान वीडियो प्लेबैक"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "डिकोडर की क्षमताएँ"
+
+msgid "Native Codec Filtering"
+msgstr "नेटिव कोडेक फ़िल्टरिंग"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Unavailable in this Chromium build"
+msgstr "इस Chromium बिल्ड में अनुपलब्ध"
 
 msgid "Display"
-msgstr ""
+msgstr "डिस्प्ले"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · लीनियर sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · इस CEF बिल्ड में HDR आउटपुट नहीं है"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR अक्षम"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · फ़्लोटिंग-पॉइंट DMA-BUF अनुपलब्ध"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · डिस्प्ले मोड अनुपलब्ध"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · डेस्कटॉप HDR बंद है"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR फ़्रेमों की प्रतीक्षा"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ब्राउज़र आउटपुट"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "विंडो प्रस्तुति"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "छूटे वीडियो फ़्रेम"
 
 msgid "discarded"
-msgstr ""
+msgstr "छोड़े गए"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "सक्रिय मोड देखने के लिए कोई वेबसाइट खोलें।"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ग्राफ़िक्स जानकारी पढ़ रहे हैं…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium ग्राफ़िक्स जानकारी देखने के लिए कोई वेबसाइट खोलें।"
 
 msgid "Automatic"
-msgstr ""
+msgstr "स्वचालित"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "पसंदीदा बैकएंड"
 
 msgid "Preferences"
 msgstr "प्राथमिकताएं"
 
 msgid "General"
-msgstr ""
+msgstr "सामान्य"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "खोज इंजन और डाउनलोड"
 
 msgid "Appearance"
-msgstr ""
+msgstr "दिखावट"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "टैब और टूलबार"
 
 msgid "Privacy"
-msgstr ""
+msgstr "निजता"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "इतिहास और प्रोफ़ाइल"
+
+msgid "Ad Blocking"
+msgstr "विज्ञापन अवरोध"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "विज्ञापन, ट्रैकर, फ़िल्टर सूचियाँ और अपवाद"
 
 msgid "Performance"
-msgstr ""
+msgstr "प्रदर्शन"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "मेमोरी और फ़्रेम दर"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "हार्डवेयर एक्सेलरेशन"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "वीडियो प्लेबैक"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "वीडियो कोडेक और वेबसाइट"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "वेब ऐप्स"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "संस्थापित लॉन्चर"
 
 msgid "Search settings"
-msgstr ""
+msgstr "सेटिंग्स खोजें"
 
 msgid "No results"
-msgstr ""
+msgstr "कोई परिणाम नहीं"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "खोज इंजन"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "पूछें कि कहाँ सहेजना है"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "न चुनने पर फ़ाइलें डाउनलोड फ़ोल्डर में सहेजी जाती हैं।"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "लंबवट टैब"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "टैब साइडबार में दिखाएँ।"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "टैब साइडबार दिखाएँ"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "लंबवट टैब साइडबार चालू/बंद करने के लिए F9 दबाएँ।"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "टैब के पूर्वावलोकन"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "टैब पर माउस ले जाने पर पूर्वावलोकन दिखाएँ।"
+
+msgid "Show Reload in Toolbar"
+msgstr "टूलबार में पुनः लोड दिखाएँ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "पुनः लोड को पता बार से नेविगेशन बटनों में ले जाएँ।"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ब्राउज़िंग इतिहास साफ़ करें…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ब्राउज़िंग इतिहास साफ़ करें?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "पुस्तकचिह्न और वेबसाइट डेटा बने रहेंगे।"
 
 msgid "Clear"
-msgstr ""
+msgstr "साफ़"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "पुरानी Firefox प्रोफ़ाइल हटाएँ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox भी यह प्रोफ़ाइल इस्तेमाल कर सकता है। इसके पुस्तकचिह्न, पासवर्ड और अन्य डेटा खो जाएँगे।"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "इस प्रोफ़ाइल को स्थायी रूप से मिटाएँ?"
 
 msgid "Delete"
 msgstr "हटाएँ"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ब्राउज़र फिर से शुरू होने पर बदलाव लागू होंगे।"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "निष्क्रिय टैब"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "निष्क्रिय टैब निलंबित करें"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "पृष्ठभूमि के टैब अनलोड करें और चुनने पर उन्हें पुनः लोड करें। बहुत अधिक मेमोरी दबाव में टैब जल्दी अनलोड भी हो सकते हैं। मीडिया, कॉल, डाउनलोड या बिना सहेजे इनपुट वाले टैब खुले रखें।"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 मिनट"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 मिनट"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 मिनट"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 मिनट"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 घंटा"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "निलंबित करने का समय"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "इन डोमेन को कभी निलंबित न करें (अल्पविराम से अलग करें)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "कम मेमोरी इस्तेमाल करें"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "अधिकतम तीन रेंडरर प्रोसेस और 64 MiB का डिस्क कैश माँगता है। निष्क्रिय पृष्ठ 30 FPS तक सीमित रहते हैं। स्क्रॉल डिस्प्ले की रिफ़्रेश दर पर शुरू होती है और भार बढ़ने पर धीमी हो जाती है। वीडियो डिस्प्ले की रिफ़्रेश दर के अनुसार चलता है। छोटे पूर्वावलोकन इस्तेमाल होते हैं। 2 GiB या कम RAM पर यह पहले से चालू रहता है।"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "हाई डायनामिक रेंज"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "डेस्कटॉप सेटिंग्स में चालू होने पर समर्थित Wayland डिस्प्ले पर HDR इस्तेमाल करें। बदलाव लागू करने के लिए ब्राउज़र फिर से शुरू करें।"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ये प्राथमिकताएँ नए टैब पर लागू होती हैं।"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "नेटिव कोडेक फ़िल्टरिंग के लिए UFLinux Chromium बिल्ड चाहिए। यह बिल्ड Chromium की तय कोडेक पसंद इस्तेमाल करता है।"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "हार्डवेयर डिकोडिंग को प्राथमिकता दें"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "केवल पसंदीदा कोडेक"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "सभी कोडेक की अनुमति दें"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "वीडियो कोडेक"
 
 msgid "Use Default"
-msgstr ""
+msgstr "तय मान इस्तेमाल करें"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "लॉन्चर हटाने पर उसका वेबसाइट डेटा बना रहता है।"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "कोई वेब ऐप संस्थापित नहीं"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "लॉन्चर हटाएँ"
+
+msgid "Could not start the web engine"
+msgstr "वेब इंजन शुरू नहीं किया जा सका"
 
 msgid "Web Browser"
 msgstr "वेब ब्राउज़र"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "टैब साइडबार चालू/बंद करें"
+
+msgid "Search or enter an address"
+msgstr "खोजें या पता लिखें"
 
 msgid "New Tab"
 msgstr "नया टैब"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "नई विंडो"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "नई निजी विंडो"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "वेब ऐप के रूप में संस्थापित करें…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ब्राउज़र में खोलें"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "लोड करना रोकें"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "पृष्ठ में खोजें"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "पूरी स्क्रीन"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "पृष्ठभूमि के टैब अनलोड करें…"
 
 msgid "Main Menu"
 msgstr "मुख्य मेनू"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "टैब अवलोकन"
+
+msgid "Tabs"
+msgstr "टैब"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "अमान्य पता"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "पृष्ठभूमि के टैब अनलोड करें?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "टैब चुनने पर वे फिर लोड होंगे। बिना सहेजे बदलाव और मीडिया प्लेबैक खो जाएगा।"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "टैब अनलोड करें"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "निजी ब्राउज़िंग"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "यह पृष्ठ नहीं खुल सका"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "चालू डाउनलोड रद्द करें?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "अभी बंद करने पर अधूरे डाउनलोड रुक जाएँगे।"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "डाउनलोड जारी रखें"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "डाउनलोड रद्द करें"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "छवि कॉपी नहीं की जा सकी"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "यह पृष्ठ नहीं दिखाया जा सका"
 
 msgid "Site Information"
-msgstr ""
+msgstr "साइट की जानकारी"
 
 msgid "Certificate"
-msgstr ""
+msgstr "सर्टिफिकेट"
 
 msgid "Subject"
-msgstr ""
+msgstr "विषय"
 
 msgid "Issuer"
-msgstr ""
+msgstr "जारीकर्ता"
 
 msgid "Valid From"
-msgstr ""
+msgstr "कब से मान्य"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "कब तक मान्य"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "क्रम संख्या"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 फ़िंगरप्रिंट"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "जारीकर्ता का सर्टिफिकेट"
 
 msgid "Local File"
-msgstr ""
+msgstr "स्थानीय फ़ाइल"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "सर्टिफिकेट त्रुटि"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "मिश्रित सामग्री"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "सुरक्षित कनेक्शन"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "कनेक्शन सत्यापित नहीं"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "कनेक्शन सुरक्षित नहीं"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "सर्टिफिकेट देखें"
 
 msgid "Suspended"
-msgstr ""
+msgstr "निलंबित"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "इतिहास और कुकीज़ केवल इस विंडो में रहती हैं।"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "टैब बंद करें"
+
+msgid "Reset Zoom"
+msgstr "ज़ूम रीसेट करें"
+
+msgid "Zoom Out"
+msgstr "ज़ूम छोटा करें"
+
+msgid "Zoom In"
+msgstr "ज़ूम बड़ा करें"
+
+msgid "Bookmark Page"
+msgstr "पृष्ठ का पुस्तकचिह्न बनाएँ"
+
+msgid "Previous Match"
+msgstr "पिछला मिलान"
+
+msgid "Next Match"
+msgstr "अगला मिलान"
+
+msgid "Close Search"
+msgstr "खोज बंद करें"
 
 msgid "Browse the World Wide Web"
 msgstr "वेब ब्राउज़ करें"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

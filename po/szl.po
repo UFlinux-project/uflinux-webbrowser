@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Last updated"
+msgstr "Ôstatnio zaktualizowano"
+
+msgid "Included with the browser"
+msgstr "Dołōnczōne do przeglōndarki"
+
+msgid "Not downloaded"
+msgstr "Niy pobrano"
+
+msgid "Update failed"
+msgstr "Aktualizacyjo niy powiodła sie"
+
+msgid "Remove Subscription"
+msgstr "Zim subskrypcyjo"
+
+msgid "Remove Exception"
+msgstr "Zim wyjątek"
+
+msgid "Protection"
+msgstr "Ôchrona"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokuj reklamy i trackery"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Dotyczy zwykłych ôkien, prywatnych ôkien i zainstalowanych aplikacji web."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Skryj puste placze po reklamach"
+
+msgid "Excepted in regular settings"
+msgstr "Wyjōntek we zwykłych ustawiyńach"
+
+msgid "Allow ads in this private window"
+msgstr "Zwolnij reklamy w tym prywatnym ôknie"
+
+msgid "Allow ads on this website"
+msgstr "Zwolnij reklamy na tyj strōnie"
+
+msgid "Reload Page"
+msgstr "Ôdświyż strōna"
+
+msgid "Requests blocked on this page"
+msgstr "Zablokowane żōndania na tyj strōnie"
+
+msgid "Reload open pages after changing filters."
+msgstr "Ôdświyż ôtwarte strōny po zmiyniy filtrōw."
+
+msgid "Website Exceptions"
+msgstr "Wyjątki strōn"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Nowe wyjątki sie zapomną, jak to prywatne ôkno sie zawrze."
+
+msgid "Add Website"
+msgstr "Dodej strōna"
+
+msgid "Filter Lists"
+msgstr "Listy filtrōw"
+
+msgid "Update Automatically"
+msgstr "Aktualizuj autōmatycznie"
+
+msgid "Check enabled lists every four days."
+msgstr "Kōntroluj aktywne listy kożde sztiry dni."
+
+msgid "Update Now"
+msgstr "Aktualizuj tera"
+
+msgid "Updating filters…"
+msgstr "Aktualizacyjo filtrōw…"
+
+msgid "Regional Lists"
+msgstr "Regionalne listy"
+
+msgid "Custom Subscriptions"
+msgstr "Własne subskrypcyje"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Dodej ino listy HTTPS ôd wydawcōw, ktōrym wierzysz."
+
+msgid "HTTPS List URL"
+msgstr "URL listy HTTPS"
+
+msgid "Custom Rules"
+msgstr "Własne zasady"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Jedna zasada sieci abo skryciŏ CSS na linijo. Skryptylety niy sōm podpiyrane."
+
+msgid "Save Rules"
+msgstr "Zapisz zasady"
+
+msgid "Invalid rule on line"
+msgstr "Niynależytno zasada we liniji"
+
+msgid "Rules saved"
+msgstr "Zasady zapisane"
+
 msgid "No entries"
-msgstr ""
+msgstr "Żŏdyn wpis"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Zakłodki"
 
 msgid "History"
-msgstr ""
+msgstr "Historijo"
 
 msgid "Search"
-msgstr ""
+msgstr "Szukaj"
 
 msgid "Remove Bookmark"
 msgstr "Zym zakłodka"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Naprzōd ôtworz strōna"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Zainstalować jako aplikacyjo web?"
 
 msgid "Name"
 msgstr "Nazwa"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Instaluj"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplikacyjo web zainstalowano"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Ôtworz link"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Ôtworz link na nowej karcie"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Ôtworz link w nowym ôknie"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Ôtworz link w prywatnym ôknie"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Pobierz zwiōnzany plik"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopiuj link"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Ôtworz ôbrŏz na nowej karcie"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Zapisz ôbrŏz"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopiuj ôbrŏz"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopiuj adres ôbrŏzu"
 
 msgid "Undo"
-msgstr ""
+msgstr "Cofnij"
 
 msgid "Redo"
-msgstr ""
+msgstr "Powtōrz"
 
 msgid "Cut"
-msgstr ""
+msgstr "Wytnij"
 
 msgid "Copy"
 msgstr "Kopijuj"
 
 msgid "Paste"
-msgstr ""
+msgstr "Wklej"
 
 msgid "Select All"
-msgstr ""
+msgstr "Zaznacz wszyjsko"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Szukej we internecie"
 
 msgid "Back"
 msgstr "Wstecz"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Załaduj ponownie"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Dodej abo zim zakłodka"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Pobiyranie skōńczōne"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Pobiyranie anulowano"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Pobiyranie niy powiodło sie"
+
+msgid "Save File"
+msgstr "Zapisz plik"
+
+msgid "Save"
+msgstr "Zapisz"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Tego pliku niy szło zapisać"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Niy szło ôtworzić pliku"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Folder pobrań"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Pobrania"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Ôtworz folder pobrań"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Pokŏż wszyjske pobrania"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Zablokowane"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Dostymp ôdprzōny"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Na dysku niy ma dosć placu"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Miano pliku za długie"
 
 msgid "File too large"
-msgstr ""
+msgstr "Plik za wielgi"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Zablokowane ze wzglyndu na bezpieczyństwo"
 
 msgid "Network error"
-msgstr ""
+msgstr "Feler sieci"
 
 msgid "Server error"
-msgstr ""
+msgstr "Feler serwera"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ôstało"
 
 msgid "Paused"
-msgstr ""
+msgstr "Zatrzymane"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Wiyncyj ôpcyjōw"
 
 msgid "Retry"
-msgstr ""
+msgstr "Spróbuj znowu"
+
+msgid "Resume"
+msgstr "Wznowij"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Show in Folder"
+msgstr "Pokŏż w folderze"
+
+msgid "Open File"
+msgstr "Ôtworz plik"
+
+msgid "File no longer available"
+msgstr "Plik już niy istnieje"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopiuj adres pobraniŏ"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Zim z historyje"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Pobierz znowu ze ôryginalnyj strōny"
+
+msgid "Today"
+msgstr "Dziyń"
+
+msgid "Yesterday"
+msgstr "Wczoraj"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Żŏdnych pobrań"
 
 msgid "All"
-msgstr ""
+msgstr "Wszyjsko"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Pobiyro sie"
 
 msgid "Completed"
-msgstr ""
+msgstr "Skōńczōne"
 
 msgid "Failed"
-msgstr ""
+msgstr "Niyudane"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Szukej po pobraniach"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Żŏdne pobranie niy pasuje"
+
+msgid "Try another search or filter."
+msgstr "Sprōbuj inkszy szukani abo filtr."
+
+msgid "Files you download will appear here."
+msgstr "Pliki, ktōre pobiyrosz, pokŏżōm sie tuko."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Nie było moce otworzyć folderu"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pauza wszystko"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Wznowić wszyjske"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Wičyść skōńczōne pobrania"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Włączone"
 
 msgid "Software"
-msgstr ""
+msgstr "Oprogramowaniy"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Zastawiōne"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Niydostympne"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderer"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktywny GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API grafiki"
 
 msgid "Driver"
-msgstr ""
+msgstr "Sterownik"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozycyjo"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasteryzacyjo"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekodowaniy wideo"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Spōłdźałyń WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptōr WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Niy zgłoszōno żŏdnego podpiyranego kodeka"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekoder platformy"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nieznane"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Niy zgłoszōno żŏdnego aktywnego wideo"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ôdświyż, coby używać programowego przekazu klatek."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Czekani na pierwszõ klatka…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Terŏzny ekran"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Odśwież"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Przekŏz klatek"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Przeglōndarka autōmatycznie biere DMA-BUF abo BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafika Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Terŏźnie ôdtwarzane wideo"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Možności dekodera"
+
+msgid "Native Codec Filtering"
+msgstr "Lokalne filtrowanie kodekōw"
+
+msgid "Available"
+msgstr "Dostympny"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Niydostympne w tyj budowie Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekran"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · linearny sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ta budowa CEF niy mo wyjścio HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR je wyłączōne"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · niy ma DMA-BUF z plynucōm punktōm"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · niy ma trybu wyswietlaniŏ"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR pulpitu je wyłączone"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Czekani na klatki HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Wyjście przeglōndarki"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Pokazanie ôkna"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Ôdrzucone klatki wideo"
 
 msgid "discarded"
-msgstr ""
+msgstr "ôdrzucone"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Ôtworz strōna, coby widzieć aktywny tryb."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Czytani informacyj ô grafice…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Ôtworz strōna, coby widzieć informacje ô grafice Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Autōmatycznie"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Preferowany backend"
 
 msgid "Preferences"
 msgstr "Preferencje"
 
 msgid "General"
-msgstr ""
+msgstr "Ôgōlne"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Maszyna szukaniŏ i pobrania"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Wyglōnd"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Karty i pasek narzędzi"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Prywatność"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historijo i profile"
+
+msgid "Ad Blocking"
+msgstr "Blokowanie reklam"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklamy, trackery, listy filtrōw i wyjątki"
 
 msgid "Performance"
-msgstr ""
+msgstr "Wydajność"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Pamięć i tempo klatek"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Akceleracyjo sprzōntowo"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Ôdtwarzanie wideo"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Kodeki wideo i strōny"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplikacyje web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Zainstalowane launchery"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Szukaj w ustawiyńach"
 
 msgid "No results"
-msgstr ""
+msgstr "Bez rezultatōw"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Maszyna szukaniŏ"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Pytej, kaj zapisać"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Jeźli niy, pliki sie zapisujōm w Pobraniach."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Piynowe karty"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Pokŏż karty na bocznym pasku."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Pokŏż boczny pasek kart"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Naciś F9, coby przełōnczyć boczny pasek piynowych kart."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Podglōndy kart"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Pokŏż podglōnd, jak kursoł wedzie na karcie."
+
+msgid "Show Reload in Toolbar"
+msgstr "Pokŏż przycisk Ôdświyż na pasku narzędzi"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Przenieś Ôdświyż z paska adresu na przyciski nawigacyje."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Wičyść historijo przeglōndaniŏ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Wičyść historijo przeglōndaniŏ?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Zakłodki i dane strōn zostanōm."
 
 msgid "Clear"
-msgstr ""
+msgstr "Wičyść"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Zim starszy profil Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox tyż może używać tego profilu. Jego zakłodki, hasła i inksze dane przepadnōm."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Trwale usunōnć tyn profil?"
 
 msgid "Delete"
 msgstr "Skasuj"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Zmiany wejdom w życie po sztartowaniu przeglōndarki ôd nowa."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Niyaktywne karty"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Uśpij niyaktywne karty"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ôdloaduj karty w tle i ôdświyż je, jak sie je wybierze. Wielgi nacisk pamiynci może je ôdloadować szybcyj. Ôstŏw ôtwarte karty ze mediami, rozmōwami, pobraniami i niyzapisanymi tekstami."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minūt"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minūt"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minūt"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minūt"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 godzina"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Uśpij po"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Nigdy niy usypiaj tych domen (ôdzielōnych kōmōm)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Mniej używaniŏ pamiynci"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Żōndŏ do trzech procesōw renderera i 64 MiB pamiynci podręcznyj na dysku. Uśpione strōny ograniczŏ do 30 FPS. Przewijanie zaczynŏ sie ôd szyfkōści ôdświyżaniŏ ekranu i zwalniŏ pod ciynżarym. Wideo idzie za szyfkōściōm ôdświyżaniŏ ekranu. Używa myńszych podglōndōw. Włōnczōne autōmatycznie przi 2 GiB RAM abo mniej."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Wysoki zakreś dynamiczny"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Używŏj HDR na podpiyranych ekranach Wayland, jak je włōnczōne we ustawiyńach pulpitu. Sztartuj przeglōndarkã ôd nowa, coby zmiany wlyzły."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Te preferencyje dotyczyjom nowych kart."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Lokalne filtrowanie kodekōw żōndŏ budowy Chromium UFLinux. Ta budowa używŏ ôryginalnych kodekōw Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Preferuj dekodowaniy sprzōntowe"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Ino preferowane kodeki"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Zwolnij wszyjske kodeki"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Kodeki wideo"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Używŏj ôryginalnych"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Usuniyńcie launchera zachowo jego dane strōny."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Żŏdna aplikacyjo web niy je zainstalowano"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Zim launchera"
+
+msgid "Could not start the web engine"
+msgstr "Niy szło sztartować silnika web"
 
 msgid "Web Browser"
-msgstr "Przeglądarka internetowa"
+msgstr "Przeglōndarka internetowa"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Pokŏż abo skryj boczny pasek kart"
+
+msgid "Search or enter an address"
+msgstr "Szukej abo wpisz adres"
 
 msgid "New Tab"
 msgstr "Nowo karta"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nowe ôkno"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nowe prywatne ôkno"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Zainstaluj jako aplikacyjo web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Ôtworz w przeglōndarce"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Zastopuj ladowanie"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Najdz na strōnie"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Pełny ekran"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Uśpij karty w tle…"
 
 msgid "Main Menu"
 msgstr "Główne menu"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Przeglōnd kart"
+
+msgid "Tabs"
+msgstr "Karty"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Nieprawidłowy adres"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Uśpić karty w tle?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Karty ôdświyżōm sie, jak sie je wybierze. Niyzapisane zmiany i ôdtwarzanie mediōw przepadnōm."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Uśpij karty"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Prywatne przeglōndanie"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Tej strōny niy szło ôtworzić"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Anulować aktywne pobrania?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Zawrasiyńcie tera zastopuje niyskōńczōne pobrania."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Kōntynuuj pobiyranie"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Anuluj pobrania"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Ôbrŏzu niy szło skopiować"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Tej strōny niy szło pokazać"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Dane strōny"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certyfikat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Podmiot"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Wydawca"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Należyte ôd"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Należyte do"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Numer seryjny"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Odcisk palca SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certyfikat wydawcy"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lokalny plik"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Feler certyfikatu"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Miyszano zawartość"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Połączenie je bezpieczne"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Połączenie niy je potwierdzōne"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Połączenie je niybezpieczne"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Pokŏż certyfikat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Uśpione"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Historijo i cookies sōm zachowane ino w tym ôknie."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Zawrzij kartã"
+
+msgid "Reset Zoom"
+msgstr "Prziwrōć powiynkszyni"
+
+msgid "Zoom Out"
+msgstr "Pōmyńsz"
+
+msgid "Zoom In"
+msgstr "Powiynksz"
+
+msgid "Bookmark Page"
+msgstr "Zakłodka strōny"
+
+msgid "Previous Match"
+msgstr "Piyrwotne pasowani"
+
+msgid "Next Match"
+msgstr "Nastympne pasowani"
+
+msgid "Close Search"
+msgstr "Zawrzij szukani"
 
 msgid "Browse the World Wide Web"
 msgstr "Przezdrzij internet"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

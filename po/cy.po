@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n "
 "== 3 ? 3 : n == 6 ? 4 : 5);\n"
 
+msgid "Last updated"
+msgstr "Diweddarwyd ddiwethaf"
+
+msgid "Included with the browser"
+msgstr "Wedi'i gynnwys gyda'r porwr"
+
+msgid "Not downloaded"
+msgstr "Heb ei lawrlwytho"
+
+msgid "Update failed"
+msgstr "Methodd y diweddariad"
+
+msgid "Remove Subscription"
+msgstr "Tynnu Tanysgrifiad"
+
+msgid "Remove Exception"
+msgstr "Tynnu Eithriad"
+
+msgid "Protection"
+msgstr "Diogelwch"
+
+msgid "Block Ads and Trackers"
+msgstr "Blocio Hysbysebion a Cholonwyr"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Yn effeithio ar ffenestri arferol, ffenestri preifat ac apiau gwe wedi'u gosod."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Cuddio Lleoedd Hysbyseb Gwag"
+
+msgid "Excepted in regular settings"
+msgstr "Wedi'i eithrio yn y gosodiadau arferol"
+
+msgid "Allow ads in this private window"
+msgstr "Caniatáu hysbysebion yn y ffenestr breifat hon"
+
+msgid "Allow ads on this website"
+msgstr "Caniatáu hysbysebion ar y wefan hon"
+
+msgid "Reload Page"
+msgstr "Ail-lwytho'r Tudalen"
+
+msgid "Requests blocked on this page"
+msgstr "Ceisiadau wedi'u blocio ar y dudalen hon"
+
+msgid "Reload open pages after changing filters."
+msgstr "Ail-lwytho tudalennau agor ar ôl newid hidlwyr."
+
+msgid "Website Exceptions"
+msgstr "Eithriadau Gwefan"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Anghofir eithriadau newydd pan gaiff y ffenestr breifat hon ei chau."
+
+msgid "Add Website"
+msgstr "Ychwanegu Gwefan"
+
+msgid "Filter Lists"
+msgstr "Rhestrau Hidlo"
+
+msgid "Update Automatically"
+msgstr "Diweddaru'n Awtomatig"
+
+msgid "Check enabled lists every four days."
+msgstr "Gwirio'r rhestrau galluog bob pedwar diwrnod."
+
+msgid "Update Now"
+msgstr "Diweddaru Nawr"
+
+msgid "Updating filters…"
+msgstr "Yn diweddaru hidlwyr…"
+
+msgid "Regional Lists"
+msgstr "Rhestrau Rhanbarthol"
+
+msgid "Custom Subscriptions"
+msgstr "Tanysgrifiadau Pwrpasol"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ychwanegu rhestrau HTTPS gan gyhoeddwyr yr ydych yn ymddiried yn unig."
+
+msgid "HTTPS List URL"
+msgstr "URL y Rhestr HTTPS"
+
+msgid "Custom Rules"
+msgstr "Rheolau Pwrpasol"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Un rheol guddio rhwydwaith neu CSS ym mhob rhes. Ni chefnogir sgriptlets."
+
+msgid "Save Rules"
+msgstr "Cadw Rheolau"
+
+msgid "Invalid rule on line"
+msgstr "Rheol annilys ar linell"
+
+msgid "Rules saved"
+msgstr "Wedi cadw'r rheolau"
+
 msgid "No entries"
-msgstr ""
+msgstr "Dim cofnodion"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Nodfarchnodion"
 
 msgid "History"
-msgstr ""
+msgstr "Hanes"
 
 msgid "Search"
-msgstr ""
+msgstr "Chwilio"
 
 msgid "Remove Bookmark"
 msgstr "Tynnu Nodmarc"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Agorwch wefan yn gyntaf"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Gosod fel Ap Gwe?"
 
 msgid "Name"
 msgstr "Enw"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "Gosod"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Wedi gosod yr ap gwe"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Agor Dolen"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Agor Dolen mewn Tab Newydd"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Agor Dolen mewn Ffenestr Newydd"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Agor Dolen mewn Ffenestr Breifat"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Lawrlwytho'r Ffeil Gysylltiedig"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Copïo'r Dolen"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Agor Llun mewn Tab Newydd"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Cadw Llun"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Copïo Llun"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Copïo Cyfeiriad y Llun"
 
 msgid "Undo"
-msgstr ""
+msgstr "Dileu"
 
 msgid "Redo"
-msgstr ""
+msgstr "Ail-wneud"
 
 msgid "Cut"
-msgstr ""
+msgstr "Torri"
 
 msgid "Copy"
 msgstr "Copïo"
 
 msgid "Paste"
-msgstr ""
+msgstr "Gludo"
 
 msgid "Select All"
-msgstr ""
+msgstr "Dewis Popeth"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Chwilio'r Gwe"
 
 msgid "Back"
 msgstr "Ôl"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "Ail-lwytho"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Toglo Nodfarchnod"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Lawrlwythiad wedi'i gwblhau"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Lawrlwythiad wedi'i ganslo"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Lawrlwythiad wedi methu"
+
+msgid "Save File"
+msgstr "Cadw Ffeil"
+
+msgid "Save"
+msgstr "Cadw"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Methodd cadw'r ffeil hon"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Methwyd agor y ffeil"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Ffolder Lawrlwythiadau"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Lawrlwythiadau"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Agor Ffolder Lawrlwythiadau"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Dangos Pob Lawrlwythiad"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Wedi'i ryddhau"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Gwrthodwyd mynediad"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Dim digon o le ar y ddisg"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Enw ffeil yn rhy hir"
 
 msgid "File too large"
-msgstr ""
+msgstr "Ffeil yn rhy fawr"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Wedi'i flocio er diogelwch"
 
 msgid "Network error"
-msgstr ""
+msgstr "Gwall rhwydwaith"
 
 msgid "Server error"
-msgstr ""
+msgstr "Gwall gweinydd"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ar ôl"
 
 msgid "Paused"
-msgstr ""
+msgstr "Wedi seibio"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Mwy o Opsiynau"
 
 msgid "Retry"
-msgstr ""
+msgstr "Ailgeisio"
+
+msgid "Resume"
+msgstr "Ailgychwyn"
+
+msgid "Pause"
+msgstr "Seibio"
+
+msgid "Show in Folder"
+msgstr "Dangos yn y Ffolder"
+
+msgid "Open File"
+msgstr "Agor Ffeil"
+
+msgid "File no longer available"
+msgstr "Nid yw'r ffeil ar gael mwyach"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Copïo Cyfeiriad y Lawrlwythiad"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Tynnu o'r Hanes"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Lawrlwytho eto o'r dudalen wreiddiol"
+
+msgid "Today"
+msgstr "Heddiw"
+
+msgid "Yesterday"
+msgstr "Ddoe"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Dim lawrlwythiadau"
 
 msgid "All"
-msgstr ""
+msgstr "I gyd"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Yn lawrlwytho"
 
 msgid "Completed"
-msgstr ""
+msgstr "Wedi cwblhau"
 
 msgid "Failed"
-msgstr ""
+msgstr "Wedi methu"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Chwilio lawrlwythiadau"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Dim Lawrlwythiadau Cyfatebol"
+
+msgid "Try another search or filter."
+msgstr "Rhowch geisiad arall neu newidiwch yr hidlydd."
+
+msgid "Files you download will appear here."
+msgstr "Bydd ffeiliau a lawrlwythwch yn ymddangos yma."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Ni lwyddwyd i agor y ffolder"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Oedi Popeth"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Ailgychwyn Popeth"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Clirio Lawrlwythiadau Wedi Cwblhau"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Wedi'i alluogi"
 
 msgid "Software"
-msgstr ""
+msgstr "Meddalwedd"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Wedi'i analluogi"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Ddim ar gael"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Rendrwr"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU Weithredol"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API Graffeg"
 
 msgid "Driver"
-msgstr ""
+msgstr "Gyrrwr"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Cyfansoddi"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastreiddio"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dadgodio Fideo"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Rhyngweithredd WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Addasydd WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Proffil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Ni adroddwyd ceodiacau a gefnogir"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dadgodrydd platfform"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Anhysbys"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Ni adroddwyd fideo bywiog"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ail-lwythwch i ddefnyddio cludo ffrâm meddalwedd."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Yn aros am y ffrâm gyntaf…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Yr Arddangosiad Cyfredol"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Adnewyddu"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Cludo Ffrâm"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Mae'r porwr yn dewis DMA-BUF neu BGRA yn awtomatig."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Graffeg Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Chwarae Fideo Cyfredol"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Galluoedd Dadgodryddion"
+
+msgid "Native Codec Filtering"
+msgstr "Hidlo Ceodiacau Brodorol"
+
+msgid "Available"
+msgstr "Ar gael"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Ddim ar gael yn y hadeilhad Chromium hwn"
 
 msgid "Display"
-msgstr ""
+msgstr "Dangos"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB Llinol (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Mae'r hadeilhad CEF hwn yn brin o allbwn HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR i ffwrdd"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF pynnod arnofiol ar goll"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Modd arddangos ar goll"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR y penbwrdd i ffwrdd"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Yn aros am fframiau HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Allbwn y Porwr"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Cyflwyno Ffenestri"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Fframiau Fideo a Fwrlwyd"
 
 msgid "discarded"
-msgstr ""
+msgstr "wedi'i daflu"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Agorwch wefan i weld y modd weithredol."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Yn darllen gwybodaeth graffeg…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Agorwch wefan i weld gwybodaeth graffeg Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Awtomatig"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Cefnben a ffefrir"
 
 msgid "Preferences"
 msgstr "Dewisiadau"
 
 msgid "General"
-msgstr ""
+msgstr "Cyffredinol"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Peiriant chwilio a lawrlwythiadau"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Ymddangosiad"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Tabiau a'r bar offer"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Preifatrwydd"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Hanes a phroffiliau"
+
+msgid "Ad Blocking"
+msgstr "Blocio Hysbysebion"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Hysbysebion, colonwyr, rhestrau hidlo ac eithriadau"
 
 msgid "Performance"
-msgstr ""
+msgstr "Perfformiad"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Cof a chyfradd ffrâm"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Cyflymu Caledwedd"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Chwarae Fideo"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Ceodiacau fideo a gwefannau"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Apiau Gwe"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Cychwynwyr wedi'u gosod"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Gosodiadau chwilio"
 
 msgid "No results"
-msgstr ""
+msgstr "Dim canlyniadau"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Peiriant Chwilio"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Gofyn Ble i'w Gadw"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Fel arall, cadwir ffeiliau yn Lawrlwythiadau."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Tabiau Fertigol"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Dangos tabiau mewn bar ochr."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Dangos Bar Ochr Tabiau"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Pwyswch F9 i doglo'r bar ochr tabiau fertigol."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Rhagolwg Tabiau"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Dangos rhagolwg wrth hofran dros dab."
+
+msgid "Show Reload in Toolbar"
+msgstr "Dangos Ail-lwytho yn y Bar Offer"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Symudwch Ail-lwytho o'r bar cyfeiriad i'r botymau llywio."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Clirio Hanes Pori…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Clirio Hanes Pori?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Cadwir nodfarchnodion a data'r wefan."
 
 msgid "Clear"
-msgstr ""
+msgstr "Clir"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Tynnu Hen Broffil Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Efallai y bydd Firefox hefyd yn defnyddio'r proffil hwn. Bydd eich nodfarchnodion, cyfareirau a data arall ar goll."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Dileu'r proffil hwn yn barhaol?"
 
 msgid "Delete"
 msgstr "Dileu"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Mae newidiadau yn dod i rym pan ailddechreuir y porwr."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Tabiau Anweithredol"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Atal Tabiau Anweithredol"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Rhyddhau tabiau cefndir ac ail-lwytho nhw pan ddewisir. Gall gwasgedd cof critigol ryddhau tabiau'n gynt. Cadwch dabiau sydd â chyfryngau, galwadau, lawrlwythiadau neu fewnbwn heb ei gadw yn agored."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 munud"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 munud"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 munud"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 munud"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 awr"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Atal Ar ôl"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Peidiwch ag atal y parthau hyn byth (wedi'u gwahanu gan goma)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Lleihau Defnydd Cof"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Yn gofyn am hyd at dri phroses rendro a chach ddisg o 64 MiB. Yn cyfyngu tudalennau segur i 30 FPS. Mae sgrolio yn dechrau ar gyfradd adnewyddu'r sgrin ac yn arafu o dan lwyth. Mae fideo yn dilyn cyfradd adnewyddu'r sgrin. Yn defnyddio rhagolwg llai. Wedi'i alluogi'n ddiofyn ar 2 GiB o gof neu lai."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Ystod Ddeinamig Uchel"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Defnyddiwch HDR ar sgriniau Wayland cydnaws pan fo ymlaen yng ngosodiadau'r penbwrdd. Ailddechrewch y porwr i gymhwyso newidiadau."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Mae'r dewisiadau hyn yn effeithio ar dabiau newydd."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Mae hidlo ceodiacau brodorol yn gofyn am hadeilhad Chromium UFLinux. Mae'r hadeiliad hwn yn defnyddio dewisiadau ceodiacau diofyn Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Ffafrio dadgodio caledwedd"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Ceodiacau a ffefrir yn unig"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Caniatáu pob ceodiac"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Ceodiacau Fideo"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Defnyddio'r Diofyn"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Mae tynnu cychwynnydd yn cadw data'r wefan."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Dim apiau gwe wedi'u gosod"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Tynnu Cychwynnydd"
+
+msgid "Could not start the web engine"
+msgstr "Methodd cychwyn y peiriant gwe"
 
 msgid "Web Browser"
 msgstr "Porwr gwe"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Toglo Bar Ochr Tabiau"
+
+msgid "Search or enter an address"
+msgstr "Chwilio neu deipio cyfeiriad"
 
 msgid "New Tab"
 msgstr "Tab Newydd"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Ffenest newydd"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Ffenest breifat newydd"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Gosod fel Ap Gwe…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Agor yn y Porwr"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Peidio â Chlwytho"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Chwilio o fewn y Dudalen"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Sgrin Lawn"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Rhyddhau Tabiau Cefndir…"
 
 msgid "Main Menu"
 msgstr "Prif Fwydlen"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Trosolwg Tabiau"
+
+msgid "Tabs"
+msgstr "Tabiau"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Cyfeiriad annilys"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Rhyddhau tabiau cefndir?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Bydd tabiau'n ail-lwytho pan eu dewiswch. Bydd newidiadau heb eu cadw a chwarae cyfryngau ar goll."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Rhyddhau Tabiau"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Pori Preifat"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Methodd agor y dudalen hon"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Canslo lawrlwythiadau bywiog?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Bydd cau nawr yn stopio lawrlwythiadau heb eu gorffen."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Parhau i Lawrlwytho"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Canslo Lawrlwythiadau"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Methodd copïo'r llun"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Methodd arddangos y dudalen hon"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Gwybodaeth Safle"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Tystysgrif"
 
 msgid "Subject"
-msgstr ""
+msgstr "Pwnc"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Cyhoeddwr"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Dilys O"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Dilys Hyd"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Rhif Cyfresol"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Olion Bys SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Tystysgrif y Cyhoeddwr"
 
 msgid "Local File"
-msgstr ""
+msgstr "Ffeil Leol"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Gwall Tystysgrif"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Cynnwys Cymysg"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Cysylltiad Diogel"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Cysylltiad Heb ei Wirio"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Cysylltiad Dim yn Ddiogel"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Gweld Tystysgrif"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Wedi atal"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Cadwir hanes a chwcis yn y ffenestr hon yn unig."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Cau Tab"
+
+msgid "Reset Zoom"
+msgstr "Ailosod Chwyddo"
+
+msgid "Zoom Out"
+msgstr "Chwyddo Allan"
+
+msgid "Zoom In"
+msgstr "Chwyddo i Mewn"
+
+msgid "Bookmark Page"
+msgstr "Ticio'r Dudalen"
+
+msgid "Previous Match"
+msgstr "Cyfatebiaeth Flaen"
+
+msgid "Next Match"
+msgstr "Cyfatebiaeth Nesaf"
+
+msgid "Close Search"
+msgstr "Cau Chwilio"
 
 msgid "Browse the World Wide Web"
 msgstr "Pori'r gwe"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

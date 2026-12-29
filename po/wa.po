@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "Dierin mete a djour"
+
+msgid "Included with the browser"
+msgstr "Vinåve avou l' navigateur"
+
+msgid "Not downloaded"
+msgstr "Nén tchårjî"
+
+msgid "Update failed"
+msgstr "Mete a djour ratouké"
+
+msgid "Remove Subscription"
+msgstr "Oister l' abonmint"
+
+msgid "Remove Exception"
+msgstr "Oister l' eccepcion"
+
+msgid "Protection"
+msgstr "Proteksyon"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokî les anonces et les trakeus"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "S' aplike ås purneas ordinaires, ås purneas privés et ås aplicåcions wibe astalêyes."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Cachî les plaeces vûdes d' anonces"
+
+msgid "Excepted in regular settings"
+msgstr "Exceptou dins les rangumints ordinaires"
+
+msgid "Allow ads in this private window"
+msgstr "Permete les anonces e ç' purnea privé ci"
+
+msgid "Allow ads on this website"
+msgstr "Permete les anonces so ç' waibe ci"
+
+msgid "Reload Page"
+msgstr "Ritcharjî l' pådje"
+
+msgid "Requests blocked on this page"
+msgstr "Requetes blocêyes so ciste pådje ci"
+
+msgid "Reload open pages after changing filters."
+msgstr "Ritcharjî les pådjes drovowes après awè candjî les filtres."
+
+msgid "Website Exceptions"
+msgstr "Excepcions di waibe"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Les noveas excepcions sont rovyîs cwand ç' purnea privé ci si clot."
+
+msgid "Add Website"
+msgstr "Radjouter ene waibe"
+
+msgid "Filter Lists"
+msgstr "Lyisses di filtres"
+
+msgid "Update Automatically"
+msgstr "Mete a djour otomatike"
+
+msgid "Check enabled lists every four days."
+msgstr "Verifyî les lyisses activêyes tos les cwate djoûs."
+
+msgid "Update Now"
+msgstr "Mete a djour asteure"
+
+msgid "Updating filters…"
+msgstr "Metaedje a djour des filtres…"
+
+msgid "Regional Lists"
+msgstr "Lyisses regionåles"
+
+msgid "Custom Subscriptions"
+msgstr "Vos abonmints"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Radjoutez seulmint des lyisses HTTPS d' edjeurs k' vos fiyoz."
+
+msgid "HTTPS List URL"
+msgstr "URL del lyisse HTTPS"
+
+msgid "Custom Rules"
+msgstr "Vos rgûles"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Onne rgûle di catchaedje metchoe ou CSS pa roye. Les scriptlets ni sont nén sihowés."
+
+msgid "Save Rules"
+msgstr "Schåver les rgûles"
+
+msgid "Invalid rule on line"
+msgstr "Rgûle nén valåbe e roye"
+
+msgid "Rules saved"
+msgstr "Rgûles schåvêyes"
+
 msgid "No entries"
-msgstr ""
+msgstr "Nén d' intrêyes"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Markieus"
 
 msgid "History"
-msgstr ""
+msgstr "Istwere"
 
 msgid "Search"
-msgstr ""
+msgstr "Trovêye"
 
 msgid "Remove Bookmark"
 msgstr "Oster l' markieu"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Drouvez prumirmint ene waibe"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Astaler come aplicåcion wibe?"
 
 msgid "Name"
 msgstr "No"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Staler"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplicåcion wibe astalêye"
 
 msgid "OK"
-msgstr ""
+msgstr "'l est bon"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Drouver l' loyén"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Drouver l' loyén e novele lingalette"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Drouver l' loyén e novea purnea"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Drouver l' loyén e purnea privé"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Tchårjî l' fitchî loyî"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Copî l' loyén"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Drouver l' imådje e novele lingalette"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Schåver l' imådje"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Copî l' imådje"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Copî l' adrame di l' imådje"
 
 msgid "Undo"
-msgstr ""
+msgstr "Rivocî"
 
 msgid "Redo"
-msgstr ""
+msgstr "Rifé"
 
 msgid "Cut"
-msgstr ""
+msgstr "Coper"
 
 msgid "Copy"
 msgstr "Copî"
 
 msgid "Paste"
-msgstr ""
+msgstr "Coler"
 
 msgid "Select All"
-msgstr ""
+msgstr "Tchoezi tot"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Cweri sol waibe"
 
 msgid "Back"
 msgstr "Arrière"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Recharger"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Candjî l' markieu"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Tchårjmint fini"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Tchårjmint rinoncî"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Tchårjmint ratouké"
+
+msgid "Save File"
+msgstr "Schåver l' fitchî"
+
+msgid "Save"
+msgstr "Saver"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Nén possibe di schåver ç' fitchî ci"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Nén moyén d' louvir l' fitchî"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Dossî des tchårjmints"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Tchårjmints"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Drouver l' dossî des tchårjmints"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Mostrî tos les tchårjmints"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Aresté"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Access refuzé"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Trop pô di plaece e disque"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "No do fitchî trop long"
 
 msgid "File too large"
-msgstr ""
+msgstr "Fitchî trop grand"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Bloké po l' seuretè"
 
 msgid "Network error"
-msgstr ""
+msgstr "Aroke di rneté"
 
 msgid "Server error"
-msgstr ""
+msgstr "Aroke do sierveu"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "dimanant"
 
 msgid "Paused"
-msgstr ""
+msgstr "Djoké"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "D' ôtes opsions"
 
 msgid "Retry"
-msgstr ""
+msgstr "Rtessayî"
+
+msgid "Resume"
+msgstr "Rprinde"
+
+msgid "Pause"
+msgstr "Mete so pî"
+
+msgid "Show in Folder"
+msgstr "Mostrî e dossî"
+
+msgid "Open File"
+msgstr "Drouver l' fitchî"
+
+msgid "File no longer available"
+msgstr "Fitchî ni pus disponibe"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Copî l' adrame do tchårjmint"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Oister di l' istwere"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Ri-tchårjî del pådje d' origine"
+
+msgid "Today"
+msgstr "Djouy"
+
+msgid "Yesterday"
+msgstr "Yer"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Nou tchårjmint"
 
 msgid "All"
-msgstr ""
+msgstr "Tous"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Tchårjmint en cour"
 
 msgid "Completed"
-msgstr ""
+msgstr "Fini"
 
 msgid "Failed"
-msgstr ""
+msgstr "Ratouké"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Cweri dins les tchårjmints"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Nou tchårjmint k' cåve"
+
+msgid "Try another search or filter."
+msgstr "Sayoz èn ôte cwerou ou èn ôte filtre."
+
+msgid "Files you download will appear here."
+msgstr "Les fitchîs k' vos tchårjîz parèssît chal."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "N' a nén pô stî possibe di drouvri l' dossî"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Mettre tout en pause"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Rprinde tot"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Vidrî les tchårjmints finis"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Activé"
 
 msgid "Software"
-msgstr ""
+msgstr "Logiciyel"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Disactivê"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nén disponibe"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderisseur"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU actif"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API grafike"
 
 msgid "Driver"
-msgstr ""
+msgstr "Pilote"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Compozaedje"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastérizaedje"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Decôdaedje video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interoperåbilîté WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptêu WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Nou codec sihouwé signalé"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Decôdeu d' plâtefôme"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nén cnoxhou"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Nou video actif signalé"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ritcharjî po siervi l' transfer di cadres pa logiciyel."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Atinte del prumire cadre…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Waitroûle actuwel"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Rfréxhî"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transfer di cadres"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Li navigateur tchoezi otomatikemint DMA-BUF ou BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafike di Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Lectûre video actuwelle"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Powirs do decôdeu"
+
+msgid "Native Codec Filtering"
+msgstr "Filtråcion native di codecs"
+
+msgid "Available"
+msgstr "Disponibe"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nén disponibe e ciste build di Chromium la"
 
 msgid "Display"
-msgstr ""
+msgstr "Waitroûle"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB linéire (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ciste build di CEF n' a nén d' rexhowe HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR disactivêye"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF a pont flotant nén disponibe"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Mode d' waitroûle nén disponibe"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR do burô disactif"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Atinte di cadres HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Rexhowe do navigateur"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Presentåcion do purnea"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Cadres video abandnêyes"
 
 msgid "discarded"
-msgstr ""
+msgstr "abandnêyes"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Drouvez ene waibe po vey l' mode actif."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Leyaedje des informåcions grafikes…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Drouvez ene waibe po vey les informåcions grafikes di Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatike"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend tchoezi"
 
 msgid "Preferences"
 msgstr "Préférences"
 
 msgid "General"
-msgstr ""
+msgstr "Djenerå"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Moteur di cwerou et tchårjmints"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Aperance"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Lingalettes et bancau d' usteyes"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Vie privée"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Istwere et profils"
+
+msgid "Ad Blocking"
+msgstr "Blocaedje d' anonces"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Anonces, trakeus, lyisses di filtres et excepcions"
 
 msgid "Performance"
-msgstr ""
+msgstr "Preståcion"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memwere et rindou di cadres"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Aceleråcion do matériel"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Lectûre video"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Codecs video et waibes"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplicåcions wibe"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Lanceus astalés"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Tchircî dins les rangumints"
 
 msgid "No results"
-msgstr ""
+msgstr "Nén rèsultat"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Moteur di cwerou"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Dimander wou schåver"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Sinon les fitchîs sont schåvés e Tchårjmints."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Lingalettes veyåles"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Mostrî les lingalettes e lisse di costé."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Mostrî l' lisse di costé des lingalettes"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Piczî F9 po candjî l' lisse di costé des lingalettes veyåles."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Veyowes di dvance des lingalettes"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Mostrî ene veye di dvance cwand on passe so ene lingalette."
+
+msgid "Show Reload in Toolbar"
+msgstr "Mostrî Ritcharjî e bancau d' usteyes"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Ripoizer Ritcharjî do bancau d' adrame viè les boton d' navigåcion."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Vidrî l' istwere di navigåcion…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Vidrî l' istwere di navigåcion?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Les markieus et les dnêyes di waibe dimorront."
 
 msgid "Clear"
-msgstr ""
+msgstr "Vidrî"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Oister l' vî profil di Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox pout eto siervi ç' profil ci. Ses markieus, passwords et ôtes dnêyes seront pierdous."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Disfacer po todi ci profil ci?"
 
 msgid "Delete"
 msgstr "Disfacer"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Les candjmints prindont leu effete cwand li navigateur rimintera."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Lingalettes inactives"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Suspind les lingalettes inactives"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Les lingalettes e fond seront discharjîdres et ritcharjîdres cwand on les tchoezi. Ene pressyon metowåve so l' memwere pout les discharjî pus tote. Waihtîz les lingalettes avou do media, des apels, des tchårjmints ou des saises nén schåvêyes."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 munutes"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 munutes"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 munutes"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 munutes"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 eure"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Suspind après"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "N' jamais suspindre ces domins la (sparés pa des comas)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Ridure l' eployaedje del memwere"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Dimande disk' a troes processûs di renderissage et on cache disque di 64 MiB. Limite les pådjes e parece a 30 FPS. Li defilemint comince al vitesse d' afraixhixhaedje do waitroûle et ralintixh sol tchedje. Li video shût li vitesse d' afraixhixhaedje do waitroûle. Eploye des pus ptitès veyowes di dvance. Activé pa dfôt a 2 GiB di RAM ou moens."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Hôte gamme dinåmike"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Siervi l' HDR so les waitroûles Wayland ki cåvnut, cwand c' est activé e rangumints do burô. Riaperîxhoz li navigateur po apliker les candjmints."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ces préférences la s' apliként ås noveles lingalettes."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Li filtråcion native di codecs dimande li build di Chromium d' UFLinux. Ciste build la eploye les tchoezixhaedjes di codecs pa dfôt di Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Préferer l' decôdaedje pa matériel"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Seulmint les codecs tchoezis"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Permete tos les codecs"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Codecs video"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Siervi l' pa dfôt"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Oister on lanceus waihte ses dnêyes di waibe."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Noune aplicåcion wibe astalêye"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Oister l' lanceus"
+
+msgid "Could not start the web engine"
+msgstr "Nén possibe d' enonder li moteur wibe"
 
 msgid "Web Browser"
 msgstr "Navigateur web"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Candjî l' lisse di costé des lingalettes"
+
+msgid "Search or enter an address"
+msgstr "Cweri ou intrer ene adrame"
 
 msgid "New Tab"
 msgstr "Novele lingalette"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Novea purnea"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Novea purnea privé"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Astaler come aplicåcion wibe…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Drouver e navigateur"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Arester l' tchedje"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Trover el pådje"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Waitroûle plin"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Discharjî les lingalettes e fond…"
 
 msgid "Main Menu"
 msgstr "Menu principal"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Vuwe des lingalettes"
+
+msgid "Tabs"
+msgstr "Lingalettes"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Adrame nén valåbe"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Discharjî les lingalettes e fond?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Les lingalettes ritcharjîront cwand vos les tchoezirîz. Les candjmints nén schåvés et al lectûre des medias seront pierdous."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Discharjî les lingalettes"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Navigåcion privée"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Nén possibe di drouver ciste pådje ci"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Rinoncer ås tchårjmints en cour?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Clôre asteure arestera les tchårjmints nén finis."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Continwer li tchårjmint"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Rinoncer ås tchårjmints"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Nén possibe di copî l' imådje"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Nén possibe di mostrî ciste pådje ci"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Informåcions do site"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certicat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Sudjet"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Emeteu"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Valåbe dispu"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Valåbe disk' a"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Numéro de série"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Empreinte SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certicat di l' emeteu"
 
 msgid "Local File"
-msgstr ""
+msgstr "Fitchî locå"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Aroke di certicat"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Contnou melangî"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Conexhion seure"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Conexhion nén verifiêye"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Conexhion nén seure"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Vey l' certicat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Suspindou"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "L' istwere et les cookies ni sont waihtîs ki e ç' purnea ci."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Clôre l' lingalette"
+
+msgid "Reset Zoom"
+msgstr "Rimete l' zoom"
+
+msgid "Zoom Out"
+msgstr "Rissere"
+
+msgid "Zoom In"
+msgstr "Agrandi"
+
+msgid "Bookmark Page"
+msgstr "Mete l' pådje e markieu"
+
+msgid "Previous Match"
+msgstr "Trovale di dvant"
+
+msgid "Next Match"
+msgstr "Trovale shuvant"
+
+msgid "Close Search"
+msgstr "Clôre l' cwerou"
 
 msgid "Browse the World Wide Web"
 msgstr "Naviguêye so l' waibe"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

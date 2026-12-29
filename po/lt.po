@@ -14,26 +14,125 @@ msgstr ""
 "19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : "
 "2;\n"
 
+msgid "Last updated"
+msgstr "Paskutinį kartą atnaujinta"
+
+msgid "Included with the browser"
+msgstr "Įtraukta į naršyklę"
+
+msgid "Not downloaded"
+msgstr "Neatsiųsta"
+
+msgid "Update failed"
+msgstr "Atnaujinti nepavyko"
+
+msgid "Remove Subscription"
+msgstr "Pašalinti prenumeratą"
+
+msgid "Remove Exception"
+msgstr "Pašalinti išimtį"
+
+msgid "Protection"
+msgstr "Apsauga"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokuoti reklamas ir seklius"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Taikoma įprastiems langams, privatiems langams ir įdiegtoms žiniatinklio programėlėms."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Slėpti tuščias reklamų vietas"
+
+msgid "Excepted in regular settings"
+msgstr "Įprastuose nustatymuose pažymėta kaip išimtis"
+
+msgid "Allow ads in this private window"
+msgstr "Leisti reklamas šiame privačiame lange"
+
+msgid "Allow ads on this website"
+msgstr "Leisti reklamas šioje svetainėje"
+
+msgid "Reload Page"
+msgstr "Įkelti puslapį iš naujo"
+
+msgid "Requests blocked on this page"
+msgstr "Šiame puslapyje užblokuotos užklausos"
+
+msgid "Reload open pages after changing filters."
+msgstr "Pakeitus filtrus įkelti atidarytus puslapius iš naujo."
+
+msgid "Website Exceptions"
+msgstr "Svetainių išimtys"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Naujos išimtys pamirštamos užverus šį privatų langą."
+
+msgid "Add Website"
+msgstr "Pridėti svetainę"
+
+msgid "Filter Lists"
+msgstr "Filtrų sąrašai"
+
+msgid "Update Automatically"
+msgstr "Atnaujinti automatiškai"
+
+msgid "Check enabled lists every four days."
+msgstr "Įjungti sąrašai tikrinami kas keturias dienas."
+
+msgid "Update Now"
+msgstr "Atnaujinti dabar"
+
+msgid "Updating filters…"
+msgstr "Atnaujinami filtrai…"
+
+msgid "Regional Lists"
+msgstr "Regioniniai sąrašai"
+
+msgid "Custom Subscriptions"
+msgstr "Pasirinktinės prenumeratos"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Pridėkite tik patikimų leidėjų HTTPS sąrašus."
+
+msgid "HTTPS List URL"
+msgstr "Sąrašo HTTPS URL"
+
+msgid "Custom Rules"
+msgstr "Pasirinktinės taisyklės"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Po vieną tinklo arba CSS slėpimo taisyklę eilutėje. Skriptukai nepalaikomi."
+
+msgid "Save Rules"
+msgstr "Įrašyti taisykles"
+
+msgid "Invalid rule on line"
+msgstr "Netinkama taisyklė, eilutė"
+
+msgid "Rules saved"
+msgstr "Taisyklės įrašytos"
+
 msgid "No entries"
-msgstr ""
+msgstr "Nėra įrašų"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Žymelės"
 
 msgid "History"
-msgstr ""
+msgstr "Istorija"
 
 msgid "Search"
-msgstr ""
+msgstr "Paieška"
 
 msgid "Remove Bookmark"
 msgstr "Pašalinti žymelę"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Pirmiausia atidarykite svetainę"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Įdiegti kaip žiniatinklio programėlę?"
 
 msgid "Name"
 msgstr "Vardas"
@@ -45,61 +144,61 @@ msgid "Install"
 msgstr "Įdiegti"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Žiniatinklio programėlė įdiegta"
 
 msgid "OK"
-msgstr ""
+msgstr "Gerai"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Atidaryti nuorodą"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Atidaryti nuorodą naujoje kortelėje"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Atidaryti nuorodą naujame lange"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Atidaryti nuorodą privatiniame lange"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Atsisiųsti susietą failą"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopijuoti nuorodą"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Atidaryti vaizdą naujoje kortelėje"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Įrašyti vaizdą"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopijuoti vaizdą"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopijuoti vaizdo adresą"
 
 msgid "Undo"
-msgstr ""
+msgstr "Atšaukti"
 
 msgid "Redo"
-msgstr ""
+msgstr "Grąžinti"
 
 msgid "Cut"
-msgstr ""
+msgstr "Iškirpti"
 
 msgid "Copy"
 msgstr "Kopijuoti"
 
 msgid "Paste"
-msgstr ""
+msgstr "Įklijuoti"
 
 msgid "Select All"
-msgstr ""
+msgstr "Pažymėti viską"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Ieškoti internete"
 
 msgid "Back"
 msgstr "Atgal"
@@ -111,451 +210,487 @@ msgid "Reload"
 msgstr "Pakartotinai įkelti"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Pridėti/šalinti žymelę"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Atsiuntimas baigtas"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Atsiuntimas atšauktas"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Atsiuntimas nepavyko"
+
+msgid "Save File"
+msgstr "Įrašyti failą"
+
+msgid "Save"
+msgstr "Įrašyti"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Nepavyko įrašyti šio failo"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Failo atidaryti nepavyko"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Atsiuntimų aplankas"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Atsiuntimai"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Atidaryti atsiuntimų aplanką"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Rodyti visus atsiuntimus"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Nutraukta"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Priėjimas atmestas"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Nepakanka disko vietos"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Failo pavadinimas per ilgas"
 
 msgid "File too large"
-msgstr ""
+msgstr "Failas per didelis"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Užblokuota saugumui"
 
 msgid "Network error"
-msgstr ""
+msgstr "Tinklo klaida"
 
 msgid "Server error"
-msgstr ""
+msgstr "Serverio klaida"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "liko"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pauzė"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Daugiau parinkčių"
 
 msgid "Retry"
-msgstr ""
+msgstr "Pabandyti dar kartą"
+
+msgid "Resume"
+msgstr "Tęsti"
+
+msgid "Pause"
+msgstr "Pristabdyti"
+
+msgid "Show in Folder"
+msgstr "Rodyti aplanke"
+
+msgid "Open File"
+msgstr "Atidaryti failą"
+
+msgid "File no longer available"
+msgstr "Failas nebeprieinamas"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopijuoti atsiuntimo adresą"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Šalinti iš istorijos"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Vėl atsisiųsti iš pradinio puslapio"
+
+msgid "Today"
+msgstr "Šiandien"
+
+msgid "Yesterday"
+msgstr "Vakar"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Nėra atsiuntimų"
 
 msgid "All"
-msgstr ""
+msgstr "Visi"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Atsiunčiama"
 
 msgid "Completed"
-msgstr ""
+msgstr "Užbaigta"
 
 msgid "Failed"
-msgstr ""
+msgstr "Nepavyko"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Ieškoti atsiuntimuose"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Nėra atitinkančių atsiuntimų"
+
+msgid "Try another search or filter."
+msgstr "Pabandykite kitą užklausą arba filtrą."
+
+msgid "Files you download will appear here."
+msgstr "Čia atsiras atsisiųsti failai."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Aplanko atidaryti nepavyko"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Susilaikykite viską"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Tęsti viską"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Išvalyti užbaigtus atsiuntimus"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Įjungta"
 
 msgid "Software"
-msgstr ""
+msgstr "Programa"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Išjungta"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nepasiekiama"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Piešėjas"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktyvus GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafikos API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Tvarkyklė"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozitavimas"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastrolizavimas"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Vaizdo įrašų dekodavimas"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU sąveika"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU adapteris"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profilis"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Apie palaikomus kodekus nepranešta"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platformos dekoderis"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nežinomas"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Apie aktyvų vaizdo įrašą nepranešta"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Įkelkite puslapį iš naujo, kad būtų naudojamas programinis kadrų perdavimas."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Laukiama pirmo kadro…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Dabartinis ekranas"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Atnaujinti"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Kadrų perdavimas"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Naršyklė pati pasirenka DMA-BUF arba BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium grafika"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Dabartinis vaizdo įrašo atkūrimas"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Dekodero galimybės"
+
+msgid "Native Codec Filtering"
+msgstr "Platformos kodekų filtravimas"
+
+msgid "Available"
+msgstr "Prieinami"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nepasiekiama šioje Chromium laidoje"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekranas"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Tiesinis sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ši CEF laida neturi HDR išvesties"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR išjungtas"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Slankiojo kablelio DMA-BUF nepasiekiamas"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Ekrano režimas nepasiekiamas"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Darbalaukio HDR išjungtas"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Laukiama HDR kadrų"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Naršyklės išvestis"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Lango atvaizdavimas"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Pamesti vaizdo įrašo kadrai"
 
 msgid "discarded"
-msgstr ""
+msgstr "atmesta"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Atidarykite svetainę, kad matytumėte aktyvų režimą."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Skaitoma grafikos informacija…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Atidarykite svetainę, kad matytumėte Chromium grafikos informaciją."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatinis"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Pageidaujama posistemė"
 
 msgid "Preferences"
 msgstr "Nustatymai"
 
 msgid "General"
-msgstr ""
+msgstr "Bendra"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Paieškos sistema ir atsiuntimai"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Išvaizda"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Kortelės ir įrankinė"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privatumas"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Istorija ir profiliai"
+
+msgid "Ad Blocking"
+msgstr "Reklamų blokavimas"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklamos, sekliai, filtrų sąrašai ir išimtys"
 
 msgid "Performance"
-msgstr ""
+msgstr "Našumas"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Atmintis ir kadrų dažnis"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Aparatinis spartinimas"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Vaizdo įrašų atkūrimas"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Vaizdo kodekai ir svetainės"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Žiniatinklio programėlės"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Įdiegtos paleidyklės"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Ieškoti nuostatų"
 
 msgid "No results"
-msgstr ""
+msgstr "Rezultatų nerasta"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Paieškos sistema"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Klausti, kur įrašyti"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Priešingu atveju failai įrašomi į Atsiuntimų aplanką."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Vertikalios kortelės"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Rodyti korteles šoninėje juostoje."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Rodyti kortelių šoninę juostą"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Paspauskite F9, kad perjungtumėte vertikalių kortelių šoninę juostą."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Kortelių peržiūros"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Rodyti peržiūrą užvedus pelę ant kortelės."
+
+msgid "Show Reload in Toolbar"
+msgstr "Rodyti įrankinėje įkėlimo iš naujo mygtuką"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Perkelti įkėlimą iš naujo iš adreso juostos į naršymo mygtukus."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Išvalyti naršymo istoriją…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Išvalyti naršymo istoriją?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Žymelės ir svetainių duomenys bus išsaugoti."
 
 msgid "Clear"
-msgstr ""
+msgstr "Aišku"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Šalinti seną Firefox profilį…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox taip pat gali naudoti šį profilį. Jo žymelės, slaptažodžiai ir kiti duomenys bus prarasti."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Negrįžtamai ištrinti šį profilį?"
 
 msgid "Delete"
 msgstr "Ištrinti"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Pakeitimai įsigalios paleidus naršyklę iš naujo."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Neaktyvios kortelės"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Pristabdyti neaktyvias korteles"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Iškraukite fono korteles ir įkelkite jas iš naujo pasirinkę. Esant kritiniam atminties trūkumui kortelės gali būti iškrautos anksčiau. Laikykite atidarytas korteles, kuriose leidžiama media, vyksta skambučiai ar atsiuntimai arba yra neišsaugota įvestis."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 min."
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 min."
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 min."
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 min."
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 val."
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Pristabdyti po"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Niekada nepristabdyti šių domenų (atskirti kableliais)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Mažinti atminties naudojimą"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Prireikia iki trijų piešėjų procesų ir 64 MiB disko podėlį. Neaktyvūs puslapiai apribojami iki 30 FPS. Slinktis pradedama ekrano atnaujinimo dažniu ir sulėtėja esant apkrovai. Vaizdo įrašas laikosi ekrano atnaujinimo dažnio. Naudojamos mažesnės peržiūros. Įgalinta numatytai, jei RAM ne daugiau kaip 2 GiB."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Platus dinaminis diapazonas"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Naudoti HDR suderinamuose Wayland ekranuose, kai tai įjungta darbalaukio nustatymuose. Paleiskite naršyklę iš naujo, kad pakeitimai būtų pritaikyti."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Šie nustatymai taikomi naujoms kortelėms."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Platformos kodekų filtravimui reikia UFLinux Chromium laidos. Ši laida naudoja numatytuosius Chromium kodekų pasirinkimus."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Teikti pirmenybę aparatiniam dekodavimui"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Tik pageidaujami kodekai"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Leisti visus kodekus"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Vaizdo kodekai"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Naudoti numatytąjį"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Pašalinus paleidyklę jos svetainės duomenys išsaugomi."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Neįdiegta jokių žiniatinklio programėlių"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Pašalinti paleidyklę"
+
+msgid "Could not start the web engine"
+msgstr "Nepavyko paleisti žiniatinklio variklio"
 
 msgid "Web Browser"
 msgstr "Žiniatinklio naršyklė"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Perjungti kortelių šoninę juostą"
+
+msgid "Search or enter an address"
+msgstr "Ieškokite arba įveskite adresą"
 
 msgid "New Tab"
 msgstr "Nauja kortelė"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Naujas langas"
@@ -564,291 +699,145 @@ msgid "New Private Window"
 msgstr "Naujas privatus langas"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Įdiegti kaip žiniatinklio programėlę…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Atidaryti naršyklėje"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Nutraukti įkėlimą"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Rasti puslapyje"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Visas ekranas"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Iškrauti fono korteles…"
 
 msgid "Main Menu"
 msgstr "Pagrindinis meniu"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Kortelių apžvalga"
+
+msgid "Tabs"
+msgstr "Kortelės"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Netinkamas adresas"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Iškrauti fono korteles?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Kortelės bus įkeltos iš naujo jas pasirinkus. Neišsaugoti pakeitimai ir media grojimas bus prarasti."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Iškrauti korteles"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privatus naršymas"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Nepavyko atidaryti šio puslapio"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Atšaukti aktyvius atsiuntimus?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Užverus dabar, nebaigti atsiuntimai bus sustabdyti."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Tęsti atsiuntimą"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Atšaukti atsiuntimus"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Nepavyko nukopijuoti vaizdo"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Nepavyko parodyti šio puslapio"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Svetainės informacija"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Liudijimas"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subjektas"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Išdavėjas"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Galioja nuo"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Galioja iki"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Serijos numeris"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 atspaudas"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Išdavėjo liudijimas"
 
 msgid "Local File"
-msgstr ""
+msgstr "Vietinis failas"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Liudijimo klaida"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Maišytas turinys"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Ryšys saugus"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Ryšys nepatvirtintas"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Ryšys nesaugus"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Peržiūrėti liudijimą"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Sustabdyta"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Istorija ir slapukai laikomi tik šiame lange."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Užverti kortelę"
+
+msgid "Reset Zoom"
+msgstr "Atstatyti mastelį"
+
+msgid "Zoom Out"
+msgstr "Mažinti"
+
+msgid "Zoom In"
+msgstr "Didinti"
+
+msgid "Bookmark Page"
+msgstr "Įtraukti puslapį į žymes"
+
+msgid "Previous Match"
+msgstr "Ankstesnis atitikmuo"
+
+msgid "Next Match"
+msgstr "Kitas atitikmuo"
+
+msgid "Close Search"
+msgstr "Užverti paiešką"
 
 msgid "Browse the World Wide Web"
 msgstr "Naršyti webą"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

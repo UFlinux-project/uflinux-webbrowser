@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "ອັບເດດຄັ້ງສຸດທ້າຍ"
+
+msgid "Included with the browser"
+msgstr "ມາພ້ອມກັບບຣາວເຊີ"
+
+msgid "Not downloaded"
+msgstr "ຍັງບໍ່ໄດ້ດາວໂຫຼດ"
+
+msgid "Update failed"
+msgstr "ອັບເດດບໍ່ສຳເລັດ"
+
+msgid "Remove Subscription"
+msgstr "ລຶກການສະໝັກອອກ"
+
+msgid "Remove Exception"
+msgstr "ລຶກກໍລະນີຍົກເວັ້ນອອກ"
+
+msgid "Protection"
+msgstr "ການປ້ອງກັນ"
+
+msgid "Block Ads and Trackers"
+msgstr "ບັງໂຄສະນາ ແລະ ຕົວຕິດຕາມ"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ໃຊ້ກັບໜ້າຕ່າງປົກກະຕິ, ໜ້າຕ່າງສ່ວນຕົວ ແລະ ແອັບເວັບທີ່ຕິດຕັ້ງໄວ້"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ເຊື່ອງພື້ນທີ່ໂຄສະນາຫວ່າງ"
+
+msgid "Excepted in regular settings"
+msgstr "ຖືກຍົກເວັ້ນຢູ່ໃນການຕັ້ງຄ່າປົກກະຕິ"
+
+msgid "Allow ads in this private window"
+msgstr "ອະນຸຍາດໂຄສະນາໃນໜ້າຕ່າງສ່ວນຕົວນີ້"
+
+msgid "Allow ads on this website"
+msgstr "ອະນຸຍາດໂຄສະນາໃນເວັບໄຊນີ້"
+
+msgid "Reload Page"
+msgstr "ໂຫຼດໜ້ານີ້ໃໝ່"
+
+msgid "Requests blocked on this page"
+msgstr "ຄຳຮ້ອງທີ່ຖືກບັງຢູ່ໜ້ານີ້"
+
+msgid "Reload open pages after changing filters."
+msgstr "ໂຫຼດໜ້າທີ່ເປີດຢູ່ໃໝ່ຫຼັງຈາກປ່ຽນຕົວກອງ"
+
+msgid "Website Exceptions"
+msgstr "ກໍລະນີຍົກເວັ້ນຂອງເວັບໄຊ"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ກໍລະນີຍົກເວັ້ນໃໝ່ຈະຖືກລືມເມື່ອປິດໜ້າຕ່າງສ່ວນຕົວນີ້"
+
+msgid "Add Website"
+msgstr "ເພີ່ມເວັບໄຊ"
+
+msgid "Filter Lists"
+msgstr "ລາຍຊື່ຕົວກອງ"
+
+msgid "Update Automatically"
+msgstr "ອັບເດດອັດຕະໂນມັດ"
+
+msgid "Check enabled lists every four days."
+msgstr "ກວດສອບລາຍຊື່ທີ່ເປີດໃຊ້ທຸກໆສີ່ວັນ"
+
+msgid "Update Now"
+msgstr "ອັບເດດດຽວນີ້"
+
+msgid "Updating filters…"
+msgstr "ກຳລັງອັບເດດຕົວກອງ…"
+
+msgid "Regional Lists"
+msgstr "ລາຍຊື່ພາກພື້ນ"
+
+msgid "Custom Subscriptions"
+msgstr "ການສະໝັກກຳນົດເອງ"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "ເພີ່ມແຕ່ລາຍຊື່ HTTPS ຈາກຜູ້ເຜີຍແຜ່ທີ່ທ່ານເຊື່ອຖື"
+
+msgid "HTTPS List URL"
+msgstr "URL ລາຍຊື່ HTTPS"
+
+msgid "Custom Rules"
+msgstr "ກົດເກນກຳນົດເອງ"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ໜຶ່ງກົດເກນເຄືອຂ່າຍ ຫຼື ການເຊື່ອງ CSS ຕໍ່ໜຶ່ງບັນທັດ. ບໍ່ຮອງຮັບ scriptlet."
+
+msgid "Save Rules"
+msgstr "ບັນທຶກກົດເກນ"
+
+msgid "Invalid rule on line"
+msgstr "ກົດເກນບໍ່ຖືກຕ້ອງ, ບັນທັດ"
+
+msgid "Rules saved"
+msgstr "ບັນທຶກກົດເກນແລ້ວ"
+
 msgid "No entries"
-msgstr ""
+msgstr "ບໍ່ມີລາຍການ"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "ທີ່ຄັດລັອກ"
 
 msgid "History"
-msgstr ""
+msgstr "ປະຫວັດ"
 
 msgid "Search"
-msgstr ""
+msgstr "ຄົ້ນ​ຫາ"
 
 msgid "Remove Bookmark"
 msgstr "ລົບບຸກມາກ"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ເປີດເວັບໄຊກ່ອນ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "ຕິດຕັ້ງເປັນແອັບເວັບບໍ່?"
 
 msgid "Name"
 msgstr "ຊື່"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ຕິດຕັ້ງ"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ຕິດຕັ້ງແອັບເວັບແລ້ວ"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "ເປີດລິ້ງ"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "ເປີດລິ້ງໃນແທັບໃໝ່"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "ເປີດລິ້ງໃນໜ້າຕ່າງໃໝ່"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "ເປີດລິ້ງໃນໜ້າຕ່າງສ່ວນຕົວ"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "ດາວໂຫຼດໄຟລ໌ທີ່ລິ້ງຢູ່"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "ສຳເນົາລິ້ງ"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "ເປີດຮູບພາບໃນແທັບໃໝ່"
 
 msgid "Save Image"
-msgstr ""
+msgstr "ບັນທຶກຮູບພາບ"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "ສຳເນົາຮູບພາບ"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "ສຳເນົາທີ່ຢູ່ຮູບພາບ"
 
 msgid "Undo"
-msgstr ""
+msgstr "ຍົກເລີກການກະທຳ"
 
 msgid "Redo"
-msgstr ""
+msgstr "ເຮັດຊ້ຳ"
 
 msgid "Cut"
-msgstr ""
+msgstr "ຕັດ"
 
 msgid "Copy"
 msgstr "ສຳເນົາ"
 
 msgid "Paste"
-msgstr ""
+msgstr "ວາງ"
 
 msgid "Select All"
-msgstr ""
+msgstr "ເລືອກທັງໝົດ"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ຄົ້ນຫາເທິງເວັບ"
 
 msgid "Back"
 msgstr "ກັບຄືນ"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "ໂຫຼດຄືນ"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "ເພີ່ມ/ລຶກທີ່ຄັດລັອກ"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ດາວໂຫຼດສຳເລັດແລ້ວ"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ຍົກເລີກການດາວໂຫຼດແລ້ວ"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ດາວໂຫຼດລົ້ມເຫຼວ"
+
+msgid "Save File"
+msgstr "ບັນທຶກໄຟລ໌"
+
+msgid "Save"
+msgstr "ບັນທຶກ"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ບໍ່ສາມາດບັນທຶກໄຟລ໌ນີ້ໄດ້"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ບໍ່ສາມາດເປີດໄຟລ໌ໄດ້"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ໂຟນເດີດາວໂຫຼດ"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ການດາວໂຫຼດ"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ເປີດໂຟນເດີດາວໂຫຼດ"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ສະແດງການດາວໂຫຼດທັງໝົດ"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "ຖືກຂັດຂວາງ"
 
 msgid "Access denied"
-msgstr ""
+msgstr "ບໍ່ໃຫ້ເຂົ້າເຖິງ"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "ພື້ນທີ່ໃນດິສກບໍ່ພຽງພໍ"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ຊື່ໄຟລ໌ຍາວເກີນໄປ"
 
 msgid "File too large"
-msgstr ""
+msgstr "ໄຟລ໌ໃຫຍ່ເກີນໄປ"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "ບັງເນື່ອງຈາກຄວາມປອດໄພ"
 
 msgid "Network error"
-msgstr ""
+msgstr "ຂໍ້ຜິດພາດເຄືອຂ່າຍ"
 
 msgid "Server error"
-msgstr ""
+msgstr "ຂໍ້ຜິດພາດເຊີບເວີ"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ຍັງເຫຼືອ"
 
 msgid "Paused"
-msgstr ""
+msgstr "ຢຸດຊົ່ວຄາວ"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "ຕົວເລືອກເພີ່ມເຕີມ"
 
 msgid "Retry"
-msgstr ""
+msgstr "ລອງອີກເທື່ອ"
+
+msgid "Resume"
+msgstr "ເຮັດຕໍ່"
+
+msgid "Pause"
+msgstr "ຢຸດຊົ່ວຄາວ"
+
+msgid "Show in Folder"
+msgstr "ສະແດງໃນໂຟນເດີ"
+
+msgid "Open File"
+msgstr "ເປີດໄຟລ໌"
+
+msgid "File no longer available"
+msgstr "ໄຟລ໌ນີ້ບໍ່ໃຊ້ໄດ້ອີກຕໍ່ໄປ"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ສຳເນົາທີ່ຢູ່ດາວໂຫຼດ"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ລຶກອອກຈາກປະຫວັດ"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "ດາວໂຫຼດໃໝ່ຈາກໜ້າຕົ້ນສະບັບ"
+
+msgid "Today"
+msgstr "ມື້​ນີ້"
+
+msgid "Yesterday"
+msgstr "ມື້ວານ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ບໍ່ມີການດາວໂຫຼດ"
 
 msgid "All"
-msgstr ""
+msgstr "ທັງໝົດ"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ກຳລັງດາວໂຫຼດ"
 
 msgid "Completed"
-msgstr ""
+msgstr "ສຳເລັດແລ້ວ"
 
 msgid "Failed"
-msgstr ""
+msgstr "ລົ້ມເຫຼວ"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ຄົ້ນຫາໃນການດາວໂຫຼດ"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ບໍ່ມີການດາວໂຫຼດທີ່ກົງກັນ"
+
+msgid "Try another search or filter."
+msgstr "ລອງຄຳຄົ້ນຫາ ຫຼື ຕົວກອງອື່ນ"
+
+msgid "Files you download will appear here."
+msgstr "ໄຟລ໌ທີ່ທ່ານດາວໂຫຼດຈະປາກົດຢູ່ນີ້"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ບໍ່ສາມາດເປີດໂຟ່ນໄດ້"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ຢຸດທັງໝົດ"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ສືບຕໍ່ທັງໝົດ"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "ລ້າງການດາວໂຫຼດທີ່ສຳເລັດແລ້ວ"
 
 msgid "Enabled"
-msgstr ""
+msgstr "ເປີດໃຊ້ງານ"
 
 msgid "Software"
-msgstr ""
+msgstr "ຊອບແວ"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ປິດໃຊ້ງານ"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "ບໍ່ສາມາດໃຊ້ໄດ້"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ເຄື່ອງສະແດງຜົນ"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU ທີ່ໃຊ້ຢູ່"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API ແກຣຟິກ"
 
 msgid "Driver"
-msgstr ""
+msgstr "ໄດຣເວີ"
 
 msgid "Compositing"
-msgstr ""
+msgstr "ການປະສານພາບ"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ການແປງເປັນຣາສເຕີ"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "ການແກະລະຫັດວິດີໂອ"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "ການເຮັດວຽກຮ່ວມກັບ WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "ອາດາບເຕີ WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "ໂປຣໄຟລ໌"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "ບໍ່ມີຂ່າວເລື່ອງໂຄເດັກທີ່ຮອງຮັບ"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "ຕົວແກະລະຫັດຂອງແພລດຟອມ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ບໍ່ຮູ້ຈັກ"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "ບໍ່ມີຂ່າວເລື່ອງວິດີໂອທີ່ກຳລັງໃຊ້"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "ໂຫຼດໜ້າໃໝ່ເພື່ອໃຊ້ການສົ່ງຖ່າຍກອບດ້ວຍຊອບແວ"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "ກຳລັງລໍຖ້າກອບທຳອິດ…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "ຈໍທີ່ໃຊ້ຢູ່"
 
 msgid "Refresh"
-msgstr ""
+msgstr "ປັບໃໝ່"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "ການສົ່ງຖ່າຍກອບ"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "ບຣາວເຊີເລືອກ DMA-BUF ຫຼື BGRA ເອງ"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "ແກຣຟິກຂອງ Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "ການຫຼິ້ນວິດີໂອປັດຈຸບັນ"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "ສະມັດຕະພາບຂອງຕົວແກະລະຫັດ"
+
+msgid "Native Codec Filtering"
+msgstr "ການກັ່ນຕອງໂຄເດັກຂອງແພລດຟອມ"
+
+msgid "Available"
+msgstr "ມີໃຫ້ໃຊ້"
+
+msgid "Unavailable in this Chromium build"
+msgstr "ບໍ່ໃຊ້ໄດ້ໃນການກໍ່ສ້າງ Chromium ນີ້"
 
 msgid "Display"
-msgstr ""
+msgstr "ຈໍສະແດງຜົນ"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ເສັ້ນຊື່ (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ການກໍ່ສ້າງ CEF ນີ້ບໍ່ມີອອດ HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · ປິດ HDR ໄວ້"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ບໍ່ມີ DMA-BUF ແບບຈຸດລອຍ"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ໂໝດຈໍບໍ່ໃຊ້ໄດ້"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · ປິດ HDR ເທິງໜ້າຈໍ"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · ກຳລັງລໍຖ້າກອບ HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ອອດຂອງບຣາວເຊີ"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ການສະແດງໜ້າຕ່າງ"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "ກອບວິດີໂອທີ່ຫາຍໄປ"
 
 msgid "discarded"
-msgstr ""
+msgstr "ທິ້ງໄປແລ້ວ"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ເປີດເວັບໄຊເພື່ອເບິ່ງໂໝດທີ່ໃຊ້ຢູ່"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ກຳລັງອ່ານຂໍ້ມູນແກຣຟິກ…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "ເປີດເວັບໄຊເພື່ອເບິ່ງຂໍ້ມູນແກຣຟິກຂອງ Chromium"
 
 msgid "Automatic"
-msgstr ""
+msgstr "ອັດຕະໂນມັດ"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "ແບັກເອນດ໌ທີ່ເລືອກ"
 
 msgid "Preferences"
 msgstr "ການ​ຕັ້ງ​ຄ່າ​ທີ່​ຕ້ອງ​ການ"
 
 msgid "General"
-msgstr ""
+msgstr "ທົ່ວໄປ"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "ເຄື່ອງມືຄົ້ນຫາ ແລະ ການດາວໂຫຼດ"
 
 msgid "Appearance"
-msgstr ""
+msgstr "ຮູບ​ລັກ"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ແທັບ ແລະ ແຖບເຄື່ອງມື"
 
 msgid "Privacy"
-msgstr ""
+msgstr "ຄວາມເປັນສ່ວນຕົວ"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ປະຫວັດ ແລະ ໂປຣໄຟລ໌"
+
+msgid "Ad Blocking"
+msgstr "ການບັງໂຄສະນາ"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ໂຄສະນາ, ຕົວຕິດຕາມ, ລາຍຊື່ຕົວກອງ ແລະ ກໍລະນີຍົກເວັ້ນ"
 
 msgid "Performance"
-msgstr ""
+msgstr "ປະສິດທິພາບ"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "ຄວາມຈຳ ແລະ ອັດຕາກອບ"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "ການເລັ່ງດ້ວຍຮາດແວ"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "ການຫຼິ້ນວິດີໂອ"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "ໂຄເດັກວິດີໂອ ແລະ ເວັບໄຊ"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ແອັບເວັບ"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "ໄອຄອນເປີດໃຊ້ທີ່ຕິດຕັ້ງໄວ້"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ຄົ້ນຫາການຕັ້ງຄ່າ"
 
 msgid "No results"
-msgstr ""
+msgstr "ບໍ່ມີຜົນ"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "ເຄື່ອງມືຄົ້ນຫາ"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "ຖາມວ່າຈະບັນທຶກໄວ້ໃສ"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "ຖ້າບໍ່ດັ່ງນັ້ນຈະບັນທຶກໄຟລ໌ໄວ້ໃນໂຟນເດີດາວໂຫຼດ"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "ແທັບຕັ້ງ"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ສະແດງແທັບໃນແຖບຂ້າງ"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "ສະແດງແຖບຂ້າງແທັບ"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "ກົດ F9 ເພື່ອສະຫຼັບແຖບຂ້າງແທັບຕັ້ງ"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "ຕົວເບິ່ງກ່ອນຂອງແທັບ"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "ສະແດງຕົວເບິ່ງກ່ອນເມື່ອຊີ້ເທິງແທັບ"
+
+msgid "Show Reload in Toolbar"
+msgstr "ສະແດງປຸ່ມໂຫຼດໃໝ່ໃນແຖບເຄື່ອງມື"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "ຍ້າຍປຸ່ມໂຫຼດໃໝ່ຈາກແຖບທີ່ຢູ່ໄປຫາປຸ່ມນຳທາງ"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ລ້າງປະຫວັດການທ່ອງເວັບ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ລ້າງປະຫວັດການທ່ອງເວັບບໍ່?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ຈະເກັບທີ່ຄັດລັອກ ແລະ ຂໍ້ມູນເວັບໄຊໄວ້"
 
 msgid "Clear"
-msgstr ""
+msgstr "ໃສ"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "ລຶກໂປຣໄຟລ໌ Firefox ເກົ່າອອກ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ອາດໃຊ້ໂປຣໄຟລ໌ນີ້ເຊັ່ນກັນ. ທີ່ຄັດລັອກ, ລະຫັດຜ່ານ ແລະ ຂໍ້ມູນອື່ນຈະຫາຍໄປ"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ລຶບໂປຣໄຟລ໌ນີ້ຖາວອນບໍ່?"
 
 msgid "Delete"
 msgstr "ລຶບ"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ການປ່ຽນແປງຈະມີຜົນເມື່ອເປີດບຣາວເຊີໃໝ່"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "ແທັບທີ່ບໍ່ໃຊ້"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "ພັກແທັບທີ່ບໍ່ໃຊ້"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "ຄາຍໂຫຼດແທັບພື້ນຫຼັງ ແລະ ໂຫຼດໃໝ່ເມື່ອເລືອກ. ຄວາມຈຳທີ່ຕຶງຄຽດອາດຄາຍໂຫຼດແທັບໄວຂຶ້ນ. ຈະແປບແທັບທີ່ມີສື່, ການໂທ, ການດາວໂຫຼດ ຫຼື ຂໍ້ມູນຍັງບໍ່ທັນບັນທຶກໄວ້"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 ນາທີ"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 ນາທີ"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 ນາທີ"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 ນາທີ"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 ຊົ່ວໂມງ"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "ພັກຫຼັງຈາກ"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ຢ່າພັກໂດເມນເຫຼົ່ານີ້ເລີຍ (ຄັດດ້ວຍຈຸດຝຸ່ນ)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "ໃຊ້ຄວາມຈຳໜ້ອຍລົງ"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "ຕ້ອງໃຊ້ໂປຣເຊສຕົວແຕ້ມສູງສຸດສາມຕົວ ແລະ ແຄຊ ດິສກ 64 MiB. ຈຳກັດໜ້າທີ່ບໍ່ໃຊ້ໄວ້ທີ່ 30 FPS. ການເລື່ອນເລີ່ມດ້ວຍອັດຕາອັບເດດຈໍ ແລະ ຊ້າລົງເມື່ອໜັກ. ວິດີໂອຕາມອັດຕາອັບເດດຈໍ. ໃຊ້ຕົວເບິ່ງກ່ອນທີ່ນ້ອຍລົງ. ເປີດໃຊ້ແຕ່ຕົ້ນຖ້າ RAM ມີ 2 GiB ຫຼື ໜ້ອຍກວ່າ"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ຊ່ວງໄດນາມິກສູງ"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ໃຊ້ HDR ເທິງຈໍ Wayland ທີ່ກົງກັນ ເມື່ອເປີດໃຊ້ຢູ່ໃນການຕັ້ງຄ່າຂອງລະບົບ. ເປີດບຣາວເຊີໃໝ່ເພື່ອໃຊ້ການປ່ຽນແປງ"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ການຕັ້ງຄ່າເຫຼົ່ານີ້ໃຊ້ກັບແທັບໃໝ່"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "ການກັ່ນຕອງໂຄເດັກຂອງແພລດຟອມຕ້ອງໃຊ້ການກໍ່ສ້າງ Chromium ຂອງ UFLinux. ການກໍ່ສ້າງນີ້ໃຊ້ການເລືອກໂຄເດັກມາດຕະຖານຂອງ Chromium"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ນິຍົມການແກະລະຫັດດ້ວຍຮາດແວ"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "ສະເພາະໂຄເດັກທີ່ນິຍົມ"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ອະນຸຍາດໂຄເດັກທັງໝົດ"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "ໂຄເດັກວິດີໂອ"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ໃຊ້ຄ່າເລີ່ມຕົ້ນ"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "ຈະເກັບຂໍ້ມູນເວັບໄຊໄວ້ ເຖິງລຶກໄອຄອນເປີດໃຊ້ອອກ"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ບໍ່ມີແອັບເວັບທີ່ຕິດຕັ້ງໄວ້"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "ລຶກໄອຄອນເປີດໃຊ້ອອກ"
+
+msgid "Could not start the web engine"
+msgstr "ເປີດເອນຈິນເວັບບໍ່ໄດ້"
 
 msgid "Web Browser"
 msgstr "ຕົວເບິ່ງເວັບ"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "ສະຫຼັບແຖບຂ້າງແທັບ"
+
+msgid "Search or enter an address"
+msgstr "ຄົ້ນຫາ ຫຼື ພິມທີ່ຢູ່"
 
 msgid "New Tab"
 msgstr "ແທັບໃໝ່"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "ໜ້າຕ່າງໃໝ່"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "ໜ້າຕ່າງສ່ວນຕົວໃໝ່"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ຕິດຕັ້ງເປັນແອັບເວັບ…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ເປີດໃນບຣາວເຊີ"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "ຢຸດການໂຫຼດ"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "ຄົ້ນຫາໃນໜ້າ"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "ເຕັມຈໍ"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "ຄາຍໂຫຼດແທັບພື້ນຫຼັງ…"
 
 msgid "Main Menu"
 msgstr "ເມນູຫຼັກ"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "ມຸມມອງແທັບລວມ"
+
+msgid "Tabs"
+msgstr "ແທັບ"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ທີ່ຢູ່ບໍ່ຖືກຕ້ອງ"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "ຄາຍໂຫຼດແທັບພື້ນຫຼັງບໍ່?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "ແທັບຈະໂຫຼດໃໝ່ເມື່ອທ່ານເລືອກ. ການປ່ຽນແປງທີ່ຍັງບໍ່ທັນບັນທຶກ ແລະ ການຫຼິ້ນສື່ຈະຫາຍໄປ"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ຄາຍໂຫຼດແທັບ"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "ການທ່ອງເວັບແບບສ່ວນຕົວ"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ເປີດໜ້ານີ້ບໍ່ໄດ້"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "ຍົກເລີກການດາວໂຫຼດທີ່ກຳລັງດຳເນີນບໍ່?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ການປິດດຽວນີ້ຈະຢຸດການດາວໂຫຼດທີ່ຍັງບໍ່ທັນສຳເລັດ"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ດາວໂຫຼດຕໍ່"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ຍົກເລີກການດາວໂຫຼດ"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "ສຳເນົາຮູບພາບບໍ່ໄດ້"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ສະແດງໜ້ານີ້ບໍ່ໄດ້"
 
 msgid "Site Information"
-msgstr ""
+msgstr "ຂໍ້ມູນເວັບໄຊ"
 
 msgid "Certificate"
-msgstr ""
+msgstr "ໃບຢັ້ງຢືນ"
 
 msgid "Subject"
-msgstr ""
+msgstr "ຫົວຂໍ້"
 
 msgid "Issuer"
-msgstr ""
+msgstr "ຜູ້ອອກໃບຢັ້ງຢືນ"
 
 msgid "Valid From"
-msgstr ""
+msgstr "ໃຊ້ໄດ້ຕັ້ງແຕ່"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "ໃຊ້ໄດ້ຮອດ"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "ເລກປະຈຳເຄື່ອງ"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "ລາຍນິ້ວມື SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "ໃບຢັ້ງຢືນຂອງຜູ້ອອກ"
 
 msgid "Local File"
-msgstr ""
+msgstr "ໄຟລ໌ໃນເຄື່ອງ"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "ຂໍ້ຜິດພາດໃບຢັ້ງຢືນ"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "ເນື້ອຫາປະສົມ"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ປອດໄພ"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "ຍັງບໍ່ໄດ້ຢືນຢັນການເຊື່ອມຕໍ່"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "ການເຊື່ອມຕໍ່ບໍ່ປອດໄພ"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "ເບິ່ງໃບຢັ້ງຢືນ"
 
 msgid "Suspended"
-msgstr ""
+msgstr "ຖືກພັກ"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ຈະເກັບປະຫວັດ ແລະ ຄຸກກີໄວ້ໃນໜ້າຕ່າງນີ້ເທົ່ານັ້ນ"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ປິດແທັບ"
+
+msgid "Reset Zoom"
+msgstr "ຕັ້ງຄ່າຊູມຄືນ"
+
+msgid "Zoom Out"
+msgstr "ຊູມອອກ"
+
+msgid "Zoom In"
+msgstr "ຊູມເຂົ້າ"
+
+msgid "Bookmark Page"
+msgstr "ເກັບໜ້ານີ້ເປັນທີ່ຄັດລັອກ"
+
+msgid "Previous Match"
+msgstr "ຜົນກົງກ່ອນໜ້າ"
+
+msgid "Next Match"
+msgstr "ຜົນກົງຕໍ່ໄປ"
+
+msgid "Close Search"
+msgstr "ປິດການຄົ້ນຫາ"
 
 msgid "Browse the World Wide Web"
 msgstr "ທ່ອງເວັບ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

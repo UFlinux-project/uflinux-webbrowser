@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Përditësuar së fundi"
+
+msgid "Included with the browser"
+msgstr "I përfshirë me shfletuesin"
+
+msgid "Not downloaded"
+msgstr "I pa shkarkuar"
+
+msgid "Update failed"
+msgstr "Përditësimi dështoi"
+
+msgid "Remove Subscription"
+msgstr "Hiq abonimin"
+
+msgid "Remove Exception"
+msgstr "Hiq përjashtimin"
+
+msgid "Protection"
+msgstr "Mbrojtje"
+
+msgid "Block Ads and Trackers"
+msgstr "Blloko reklamat dhe gjurmuesit"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Vlen për dritaret e zakonshme, ato private dhe aplikativat web të instaluara."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Fshih hapësirat bosh të reklamave"
+
+msgid "Excepted in regular settings"
+msgstr "I përjashtuar te cilësimet e zakonshme"
+
+msgid "Allow ads in this private window"
+msgstr "Lejo reklamat në këtë dritare private"
+
+msgid "Allow ads on this website"
+msgstr "Lejo reklamat në këtë sajt"
+
+msgid "Reload Page"
+msgstr "Rilargo faqen"
+
+msgid "Requests blocked on this page"
+msgstr "Kërkesa të bllokuara në këtë faqe"
+
+msgid "Reload open pages after changing filters."
+msgstr "Rilargo faqet e hapura pasi të ndryshosh filtrat."
+
+msgid "Website Exceptions"
+msgstr "Përjashtimet e sajteve"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Përjashtimet e reja harrohen kur mbyllet kjo dritare private."
+
+msgid "Add Website"
+msgstr "Shto sajt"
+
+msgid "Filter Lists"
+msgstr "Listat e filtrave"
+
+msgid "Update Automatically"
+msgstr "Përditëso automatikisht"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontrollo listat e aktivizuara çdo katër ditë."
+
+msgid "Update Now"
+msgstr "Përditëso tani"
+
+msgid "Updating filters…"
+msgstr "Po përditësohen filtrat…"
+
+msgid "Regional Lists"
+msgstr "Listat rajonale"
+
+msgid "Custom Subscriptions"
+msgstr "Abonime të personalizuara"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Shto vetëm lista HTTPS nga botues me të cilët ke besim."
+
+msgid "HTTPS List URL"
+msgstr "URL-ja e listës HTTPS"
+
+msgid "Custom Rules"
+msgstr "Rregulla të personalizuara"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Një rregull rrjeti ose fshehjeje CSS për rresht. Scriptlet-et nuk mbështeten."
+
+msgid "Save Rules"
+msgstr "Ruaj rregullat"
+
+msgid "Invalid rule on line"
+msgstr "Rregull i pavlefshëm në rreshtin"
+
+msgid "Rules saved"
+msgstr "Rregullat u ruajtën"
+
 msgid "No entries"
-msgstr ""
+msgstr "Asnjë zë"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Faqeruajtësit"
 
 msgid "History"
-msgstr ""
+msgstr "Historiku"
 
 msgid "Search"
-msgstr ""
+msgstr "Kërko"
 
 msgid "Remove Bookmark"
 msgstr "Hiq Faqeruajtësin"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Hap së pari një sajt"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Ta instaloj si aplikativ web?"
 
 msgid "Name"
 msgstr "Emri"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Instalo"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplikativa web u instalua"
 
 msgid "OK"
-msgstr ""
+msgstr "Në rregull"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Hap lidhjen"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Hap lidhjen në skedë të re"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Hap lidhjen në dritare të re"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Hap lidhjen në dritare private"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Shkarko skedarin e lidhur"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopjo lidhjen"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Hap figurën në skedë të re"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Ruaj figurën"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopjo figurën"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopjo adresën e figurës"
 
 msgid "Undo"
-msgstr ""
+msgstr "Anulo"
 
 msgid "Redo"
-msgstr ""
+msgstr "Ribëj"
 
 msgid "Cut"
-msgstr ""
+msgstr "Preu"
 
 msgid "Copy"
 msgstr "Kopjo"
 
 msgid "Paste"
-msgstr ""
+msgstr "Copjo"
 
 msgid "Select All"
-msgstr ""
+msgstr "Përzgjidh të gjitha"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Kërko në web"
 
 msgid "Back"
 msgstr "Prapa"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Rilargoj"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Shto ose hiq faqeruajtësin"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Shkarkimi u plotësua"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Shkarkimi u anulua"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Shkarkimi dështoi"
+
+msgid "Save File"
+msgstr "Ruaj skedarin"
+
+msgid "Save"
+msgstr "Ruaj"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ky skedar nuk u ruajt dot"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Skedari nuk mund të hapej"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Dosja e shkarkimeve"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Shkarkimet"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Hap dosjen e shkarkimeve"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Shfaq të gjitha shkarkimet"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "I ndërprerë"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Akses i refuzuar"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Hapësirë e pamjaftueshme në disk"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Emri i skedarit shumë i gjatë"
 
 msgid "File too large"
-msgstr ""
+msgstr "Skedari shumë i madh"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "I bllokuar për siguri"
 
 msgid "Network error"
-msgstr ""
+msgstr "Gabim rrjeti"
 
 msgid "Server error"
-msgstr ""
+msgstr "Gabim shërbyesi"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "mbeten"
 
 msgid "Paused"
-msgstr ""
+msgstr "Në pauzë"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Më shumë mundësi"
 
 msgid "Retry"
-msgstr ""
+msgstr "Ripërpito"
+
+msgid "Resume"
+msgstr "Vazhdo"
+
+msgid "Pause"
+msgstr "Pauzë"
+
+msgid "Show in Folder"
+msgstr "Shfaq në dosje"
+
+msgid "Open File"
+msgstr "Hap skedarin"
+
+msgid "File no longer available"
+msgstr "Skedari nuk është më i disponueshëm"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopjo adresën e shkarkimit"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Hiq nga historiku"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Shkarko sërish nga faqja origjinale"
+
+msgid "Today"
+msgstr "Sot"
+
+msgid "Yesterday"
+msgstr "Dje"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Asnjë shkarkim"
 
 msgid "All"
-msgstr ""
+msgstr "Të gjitha"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Po shkarkohet"
 
 msgid "Completed"
-msgstr ""
+msgstr "Të përfunduar"
 
 msgid "Failed"
-msgstr ""
+msgstr "Të dështuar"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Kërko në shkarkime"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Asnjë shkarkim që përputhet"
+
+msgid "Try another search or filter."
+msgstr "Provo një kërkim ose filtër tjetër."
+
+msgid "Files you download will appear here."
+msgstr "Skedarët që shkarkoni do të shfaqen këtu."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Nuk u hap dosja"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pauzo të gjitha"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Vazhdo të Gjitha"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Pastro shkarkimet e përfunduara"
 
 msgid "Enabled"
-msgstr ""
+msgstr "I aktivizuar"
 
 msgid "Software"
-msgstr ""
+msgstr "Programet"
 
 msgid "Disabled"
-msgstr ""
+msgstr "I çaktivizuar"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "I padisponueshëm"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderuesi"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU-ja aktive"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API-ja e grafikës"
 
 msgid "Driver"
-msgstr ""
+msgstr "Përdorues"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozimi"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterizimi"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekodimi i videos"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Ndërveprimtaria e WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Përshtatësi i WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Nuk u njoftua asnjë kodek i mbështetur"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekoderi i platformës"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nuk njihet"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Nuk u njoftua asnjë video aktive"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Rilargo që të përdoret transferimi i kuadrove me softuer."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Pritet kuadri i parë…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Ekrani aktual"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Rifresko"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transporti i kuadrove"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Shfletuesi zgjedh automatikisht DMA-BUF ose BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafika e Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Riprodhimi aktual i videos"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Aftësitë e dekoderit"
+
+msgid "Native Codec Filtering"
+msgstr "Filtrimi vendas i kodekeve"
+
+msgid "Available"
+msgstr "I disponueshëm"
+
+msgid "Unavailable in this Chromium build"
+msgstr "I padisponueshëm në këtë ndërtim Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekrani"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB linear (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ky ndërtim CEF nuk ka dalje HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR i çaktivizuar"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF me presje lëvizëse i padisponueshëm"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Modaliteti i ekranit i padisponueshëm"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR i desktopit është i fikur"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Priten kuadrot HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Dalja e shfletuesit"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Paraqitja e dritares"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Kuadrot e videos të hedhura"
 
 msgid "discarded"
-msgstr ""
+msgstr "të hedhura"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Hap një sajt për të parë modalitetin aktiv."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Po lexohen të dhënat e grafikës…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Hap një sajt për të parë të dhënat e grafikës së Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatik"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend-i i parapëlqyer"
 
 msgid "Preferences"
 msgstr "Parapëlqimet"
 
 msgid "General"
-msgstr ""
+msgstr "Të përgjithshme"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Motori i kërkimit dhe shkarkimet"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Paraqitja"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Skedet dhe shiriti i mjeteve"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privatësia"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historiku dhe profilet"
+
+msgid "Ad Blocking"
+msgstr "Bllokimi i reklamave"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklama, gjurmues, lista filtrash dhe përjashtime"
 
 msgid "Performance"
-msgstr ""
+msgstr "Performanca"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memoria dhe shkalla e kuadrove"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Përshpejtim Hardware"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Riprodhimi i videos"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Kodeket e videos dhe sajtete"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplikativat web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Nisësit e instaluar"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Kërko cilësimet"
 
 msgid "No results"
-msgstr ""
+msgstr "Asnjë Rezultat"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Motori i kërkimit"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Pyet ku të ruhet"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Ndryshe, skedarët ruhen te Shkarkimet."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Skede vertikale"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Shfaq skedet në një shirit anësor."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Shfaq shiritin anësor të skedeve"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Shtyp F9 për të shfaqur ose fshehur shiritin anësor të skedeve vertikale."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Pamjet paraprake të skedeve"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Shfaq një pamje paraprake kur kalon mbi një skedë."
+
+msgid "Show Reload in Toolbar"
+msgstr "Shfaq butonin Rilargo në shiritin e mjeteve"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Zhvendos Rilargo nga shiriti i adresës te butonat e lëvizjes."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Pastro historikun e shfletimit…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Të pastrohet historiku i shfletimit?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Faqeruajtësit dhe të dhënat e sajteve ruhen."
 
 msgid "Clear"
-msgstr ""
+msgstr "Pastro"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Hiq profilin e vjetër të Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Edhe Firefox mund të përdorë këtë profil. Faqeruajtësit, fjalëkalimet dhe të dhënat e tij do të humbin."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Të fshihet përgjithmonë ky profil?"
 
 msgid "Delete"
 msgstr "Fshi"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Ndryshimet zbatohen kur të rindizet shfletuesi."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Skede joaktive"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Suspendo skedet joaktive"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Çngarko skedet në prapavijë dhe ringarkoji kur të përzgjidhen. Ngarkesa kritike e memories mund t’i çngarkojë skedet më herët. Laj të hapura skedet me media, thirrje, shkarkime ose shkresa të paruajtura."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minuta"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minuta"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minuta"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minuta"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 orë"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Suspendo pas"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Mos suspendo kurrë këto përkatësi (të ndara me presje)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Pakto përdorimin e memories"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Kërkon deri në tri procese renderues dhe një kesh disku 64 MiB. I kufizon faqet e paisura në 30 FPS. Rrëshqitja fillon me shpejtësinë e rifreskimit të ekranit dhe ngadalësohet në ngarkesë. Videoja ndjek shpejtësinë e rifreskimit të ekranit. Përdor pamje paraprake më të vogla. Aktivizohet si parazgjedhje me 2 GiB RAM ose më pak."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Gamë e lartë dinamike"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Përdor HDR në ekranet Wayland të përputhshëm kur aktivizohet te cilësimet e desktopit. Rindiz shfletuesin që të zbatohen ndryshimet."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Këto parapëlqime vlejnë për skedet e reja."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Filtrimi vendas i kodekeve kërkon ndërtimin UFLinux të Chromium. Ky ndërtim përdor zgjedhjet parazgjedhje të kodekeve të Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Parapëlko dekodimin me hardware"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Vetëm kodeket e parapëlqyer"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Lejo të gjitha kodeket"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Kodeket e videos"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Përdor parazgjedhjet"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Heqja e një nisësi ruan të dhënat e tij të sajtit."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Asnjë aplikativ web i instaluar"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Hiq nisësin"
+
+msgid "Could not start the web engine"
+msgstr "Motori web nuk u nis dot"
 
 msgid "Web Browser"
-msgstr "Shfletuesin Web"
+msgstr "Shfletuesi Web"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Shfaq ose fsheh shiritin anësor të skedeve"
+
+msgid "Search or enter an address"
+msgstr "Kërko ose jep një adresë"
 
 msgid "New Tab"
 msgstr "Skedë e re"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Dritare e re"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Dritare e re private"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Instalo si aplikativ web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Hap në shfletues"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Ndalo ngarkimin"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Gjej në faqe"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Sa ekrani"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Çngarko skedet në prapavijë…"
 
 msgid "Main Menu"
 msgstr "Menyja kryesore"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Pamja e përgjithshme e skedeve"
+
+msgid "Tabs"
+msgstr "Skedet"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Adresë e pavlefshme"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Të çngarkohen skedet në prapavijë?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Skedet do të ringarkohen kur t’i përzgjidhni. Ndryshimet e paruajtura dhe riprodhimi i medias do të humbin."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Çngarko skedet"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Shfletim privat"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Kjo faqe nuk u hap dot"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Të anulohen shkarkimet aktive?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Mbyllja tani do të ndalë shkarkimet e papërfunduara."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Vazhdo shkarkimin"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Anulo shkarkimet"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Figura nuk u kopjua dot"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Kjo faqe nuk u shfaq dot"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Të dhënat e sajtit"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certifikata"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subjekti"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Lëshuesi"
 
 msgid "Valid From"
-msgstr ""
+msgstr "E vlefshme nga"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "E vlefshme deri"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Numri Serik"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Shenja e gishtit SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certifikata e lëshuesit"
 
 msgid "Local File"
-msgstr ""
+msgstr "Skedar lokal"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Gabim certifikate"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Përmbajtje e përzier"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Lidhje e sigurt"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Lidhje e pavërtetuar"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Lidhje e pasigurt"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Shiko certifikatën"
 
 msgid "Suspended"
-msgstr ""
+msgstr "I suspenduar"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Historiku dhe biskotat ruhen vetëm në këtë dritare."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Mbyll Skedën"
+
+msgid "Reset Zoom"
+msgstr "Rikthe zmadhimin"
+
+msgid "Zoom Out"
+msgstr "Zvogëlo"
+
+msgid "Zoom In"
+msgstr "Zmadho"
+
+msgid "Bookmark Page"
+msgstr "Shto te faqeruajtësit"
+
+msgid "Previous Match"
+msgstr "Përputhja e mëparshme"
+
+msgid "Next Match"
+msgstr "Përputhja tjetër"
+
+msgid "Close Search"
+msgstr "Mbyll kërkimin"
 
 msgid "Browse the World Wide Web"
 msgstr "Shfletoni rrjetin"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

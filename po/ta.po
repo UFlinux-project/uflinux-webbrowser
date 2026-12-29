@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "கடைசியாகப் புதுப்பிக்கப்பட்டது"
+
+msgid "Included with the browser"
+msgstr "உலாவுடன் வழங்கப்படும்"
+
+msgid "Not downloaded"
+msgstr "பதிவிறக்கப்படவில்லை"
+
+msgid "Update failed"
+msgstr "புதுப்பிப்பு தோல்வியடைந்தது"
+
+msgid "Remove Subscription"
+msgstr "சந்தாவை நீக்கு"
+
+msgid "Remove Exception"
+msgstr "விதிவிலக்கை நீக்கு"
+
+msgid "Protection"
+msgstr "பாதுகாப்பு"
+
+msgid "Block Ads and Trackers"
+msgstr "விளம்பரங்களையும் தடமறிவனவையும் தடுக்கவும்"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "சாதாரண சாளரங்கள், தனியார் சாளரங்கள், நிறுவப்பட்ட வலைப் பயன்பாடுகள் ஆகியவற்றுக்குப் பொருந்தும்."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "காலி விளம்பர இடங்களை மறைக்கவும்"
+
+msgid "Excepted in regular settings"
+msgstr "சாதாரண அமைவுகளில் விதிவிலக்கு"
+
+msgid "Allow ads in this private window"
+msgstr "இந்தத் தனியார் சாளரத்தில் விளம்பரங்களை அனுமதிக்கவும்"
+
+msgid "Allow ads on this website"
+msgstr "இந்தத் தளத்தில் விளம்பரங்களை அனுமதிக்கவும்"
+
+msgid "Reload Page"
+msgstr "பக்கத்தைப் புதுப்பிக்கவும்"
+
+msgid "Requests blocked on this page"
+msgstr "இந்தப் பக்கத்தில் தடுக்கப்பட்ட கோரிக்கைகள்"
+
+msgid "Reload open pages after changing filters."
+msgstr "வடிகட்டிகளை மாற்றிய பிறகு திறந்த பக்கங்களை மீண்டும் ஏற்றவும்."
+
+msgid "Website Exceptions"
+msgstr "தள விதிவிலக்குகள்"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "இந்தத் தனியார் சாளரம் மூடும்போது புதிய விதிவிலக்குகள் மறக்கப்படும்."
+
+msgid "Add Website"
+msgstr "தளத்தைச் சேர்க்கவும்"
+
+msgid "Filter Lists"
+msgstr "வடிகட்டிப் பட்டியல்கள்"
+
+msgid "Update Automatically"
+msgstr "தானாகப் புதுப்பிக்கவும்"
+
+msgid "Check enabled lists every four days."
+msgstr "செயல்படும் பட்டியல்களை நான்கு நாட்களுக்கு ஒருமுறை சரிபார்க்கவும்."
+
+msgid "Update Now"
+msgstr "இப்போது புதுப்பிக்கவும்"
+
+msgid "Updating filters…"
+msgstr "வடிகட்டிகள் புதுப்பிக்கப்படுகின்றன…"
+
+msgid "Regional Lists"
+msgstr "மண்டலப் பட்டியல்கள்"
+
+msgid "Custom Subscriptions"
+msgstr "சிறப்புச் சந்தாக்கள்"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "நம்பக்கூடிய வெளியீட்டாளர்களின் HTTPS பட்டியல்களை மட்டுமே சேர்க்கவும்."
+
+msgid "HTTPS List URL"
+msgstr "HTTPSப் பட்டியல் URL"
+
+msgid "Custom Rules"
+msgstr "சிறப்பு விதிகள்"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ஒவ்வொரு வரியிலும் ஒரு வலை அல்லது CSS மறைக்கும் விதி. ஸ்கிரிப்ட்லெட்டுகள் ஆதரிக்கப்படவில்லை."
+
+msgid "Save Rules"
+msgstr "விதிகளைச் சேமிக்கவும்"
+
+msgid "Invalid rule on line"
+msgstr "வரியில் தவறான விதி"
+
+msgid "Rules saved"
+msgstr "விதிகள் சேமிக்கப்பட்டன"
+
 msgid "No entries"
-msgstr ""
+msgstr "எந்த இடுகையும் இல்லை"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "புத்தககுறியீடுகள்"
 
 msgid "History"
-msgstr ""
+msgstr "வரலாறு"
 
 msgid "Search"
-msgstr ""
+msgstr "தேடு"
 
 msgid "Remove Bookmark"
 msgstr "புத்தககுறியீட்டை நீக்கு"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "முதலில் ஒரு தளத்தைத் திறக்கவும்"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "வலைப் பயன்பாடாக நிறுவவா?"
 
 msgid "Name"
 msgstr "பெயர்"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "நிறுவு"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "வலைப் பயன்பாடு நிறுவப்பட்டது"
 
 msgid "OK"
-msgstr ""
+msgstr "சரி"
 
 msgid "Open Link"
-msgstr ""
+msgstr "இணைப்பைத் திறக்கவும்"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "இணைப்பைப் புதிய தாவலில் திறக்கவும்"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "இணைப்பைப் புதிய சாளரத்தில் திறக்கவும்"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "இணைப்பைத் தனியார் சாளரத்தில் திறக்கவும்"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "இணைக்கப்பட்ட கோப்பைப் பதிவிறக்கவும்"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "இணைப்பை நகலெடுக்கவும்"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "படத்தைப் புதிய தாவலில் திறக்கவும்"
 
 msgid "Save Image"
-msgstr ""
+msgstr "படத்தைச் சேமிக்கவும்"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "படத்தை நகலெடுக்கவும்"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "பட முகவரியை நகலெடுக்கவும்"
 
 msgid "Undo"
-msgstr ""
+msgstr "செயல் நீக்கு"
 
 msgid "Redo"
-msgstr ""
+msgstr "மீண்டும் செய்"
 
 msgid "Cut"
-msgstr ""
+msgstr "வெட்டு"
 
 msgid "Copy"
 msgstr "நகலெடு"
 
 msgid "Paste"
-msgstr ""
+msgstr "ஒட்டு"
 
 msgid "Select All"
-msgstr ""
+msgstr "அனைத்தையும் தேர்ந்தெடுக்கவும்"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "வலையில் தேடு"
 
 msgid "Back"
 msgstr "பின்"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "மறுஏற்ற"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "புத்தககுறியீட்டைச் சேர்க்க அல்லது நீக்க"
 
 msgid "Download complete"
-msgstr ""
+msgstr "பதிவிறக்கம் முடிந்தது"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "பதிவிறக்கம் ரத்து செய்யப்பட்டது"
 
 msgid "Download failed"
-msgstr ""
+msgstr "பதிவிறக்கம் தோல்வியடைந்தது"
+
+msgid "Save File"
+msgstr "கோப்பைச் சேமிக்கவும்"
+
+msgid "Save"
+msgstr "சேமி"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "இந்தக் கோப்பைச் சேமிக்க முடியவில்லை"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "கோப்பைத் திறக்க முடியவில்லை"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "பதிவிறக்கக் கோப்புறை"
 
 msgid "Downloads"
-msgstr ""
+msgstr "பதிவிறக்கங்கள்"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "பதிவிறக்கக் கோப்புறையைத் திறக்கவும்"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "அனைத்துப் பதிவிறக்கங்களையும் காட்டு"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "தடுக்கப்பட்டது"
 
 msgid "Access denied"
-msgstr ""
+msgstr "அணுகல் மறுக்கப்பட்டது"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "வட்டில் போதிய இடம் இல்லை"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "கோப்புப் பெயர் மிக நீளம்"
 
 msgid "File too large"
-msgstr ""
+msgstr "கோப்பு மிகப் பெரியது"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "பாதுகாப்புக் காரணங்களுக்காகத் தடுக்கப்பட்டது"
 
 msgid "Network error"
-msgstr ""
+msgstr "இணையப் பிழை"
 
 msgid "Server error"
-msgstr ""
+msgstr "சேவையகப் பிழை"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "மீதம்"
 
 msgid "Paused"
-msgstr ""
+msgstr "இடை நிறுத்தப்பட்டது"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "மேலும் விருப்பங்கள்"
 
 msgid "Retry"
-msgstr ""
+msgstr "மீண்டும் முயற்சி"
+
+msgid "Resume"
+msgstr "மீண்டும் தொடர்"
+
+msgid "Pause"
+msgstr "இடைநிறுத்த"
+
+msgid "Show in Folder"
+msgstr "கோப்புறையில் காட்டு"
+
+msgid "Open File"
+msgstr "கோப்பைத் திறக்கவும்"
+
+msgid "File no longer available"
+msgstr "கோப்பு இனி இல்லை"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "பதிவிறக்க முகவரியை நகலெடுக்கவும்"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "வரலாற்றில் இருந்து நீக்கு"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "அசல் பக்கத்தில் இருந்து மீண்டும் பதிவிறக்கவும்"
+
+msgid "Today"
+msgstr "இன்று"
+
+msgid "Yesterday"
+msgstr "நேற்று"
 
 msgid "No downloads"
-msgstr ""
+msgstr "பதிவிறக்கங்கள் எதுவும் இல்லை"
 
 msgid "All"
-msgstr ""
+msgstr "எல்லா"
 
 msgid "Downloading"
-msgstr ""
+msgstr "பதிவிறக்கம் நடக்கிறது"
 
 msgid "Completed"
-msgstr ""
+msgstr "முடிந்தவை"
 
 msgid "Failed"
-msgstr ""
+msgstr "தோற்றவை"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "பதிவிறக்கங்களில் தேடு"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "பொருந்தும் பதிவிறக்கம் இல்லை"
+
+msgid "Try another search or filter."
+msgstr "வேறு தேடல் அல்லது வடிகட்டியை முயலவும்."
+
+msgid "Files you download will appear here."
+msgstr "நீங்கள் பதிவிறக்கும் கோப்புகள் இங்கே தோன்றும்."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "கோப்புறையைத் திறக்க முடியவில்லை"
 
 msgid "Pause All"
-msgstr ""
+msgstr "அனைத்தையும் நிறுத்து"
 
 msgid "Resume All"
-msgstr ""
+msgstr "அனைத்தையும் தொடரவும்"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "முடிந்த பதிவிறக்கங்களை அழிக்கவும்"
 
 msgid "Enabled"
-msgstr ""
+msgstr "செயலாக்கப்பட்டது"
 
 msgid "Software"
-msgstr ""
+msgstr "மென்பொருள்"
 
 msgid "Disabled"
-msgstr ""
+msgstr "முடக்கப்பட்டது"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "கிடைக்கவில்லை"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ரெண்டரர்"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "செயல்படும் GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "வரைபட API"
 
 msgid "Driver"
-msgstr ""
+msgstr "இயக்கி"
 
 msgid "Compositing"
-msgstr ""
+msgstr "கூட்டிணைவு"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ராஸ்டரைத்தல்"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "வீடியோ டிகோடிங்"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU இடைசெயல்பாடு"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU இணக்கி"
 
 msgid "Profile"
-msgstr ""
+msgstr "சுயவிவரம்"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "ஆதரிக்கப்படும் குறியாக்கிகள் எதுவும் புகரிடப்படவில்லை"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "வேடிகை டிகோடர்"
 
 msgid "Unknown"
-msgstr ""
+msgstr "தெரியாத"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "செயல்படும் வீடியோ எதுவும் புகரிடப்படவில்லை"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "மென்பொருள் சட்டகம் மாற்றத்தைப் பயன்படுத்தப் பக்கத்தை மீண்டும் ஏற்றவும்."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "முதல் சட்டகத்திற்காகக் காத்திருக்கிறது…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "தற்போதைய திரை"
 
 msgid "Refresh"
-msgstr ""
+msgstr "புதுப்பிக்க"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "சட்டகப் போக்குவரத்து"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "DMA-BUF அல்லது BGRA-ஐ உலாவி தானாகத் தேர்ந்தெடுக்கும்."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium வரைபடம்"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "தற்போது இயங்கும் வீடியோ"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "டிகோடர் திறன்கள்"
+
+msgid "Native Codec Filtering"
+msgstr "உள்ளூர் குறியாக்கி வடிகட்டல்"
+
+msgid "Available"
+msgstr "கிடைக்கிறது"
+
+msgid "Unavailable in this Chromium build"
+msgstr "இந்த Chromium உருவாக்கத்தில் கிடைக்கவில்லை"
 
 msgid "Display"
-msgstr ""
+msgstr "திரை"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · நேரியல் sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · இந்த CEF உருவாக்கத்தில் HDR வெளியீடு இல்லை"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR முடக்கப்பட்டுள்ளது"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ஃப்ளோட்டிங்-பாயிண்ட் DMA-BUF இல்லை"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · திரை முறை இல்லை"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · பணிமேடை HDR முடக்கப்பட்டுள்ளது"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR சட்டகங்களுக்காகக் காத்திருக்கிறது"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "உலாவிய வெளியீடு"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "சாளர சமர்ப்பணம்"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "நிராகரிக்கப்பட்ட வீடியோ சட்டகங்கள்"
 
 msgid "discarded"
-msgstr ""
+msgstr "நிராகரிக்கப்பட்டது"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "செயல்படும் முறையைப் பார்க்க ஒரு தளத்தைத் திறக்கவும்."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "வரைபடத் தரவு படிக்கப்படுகிறது…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium வரைபடத் தரவைப் பார்க்க ஒரு தளத்தைத் திறக்கவும்."
 
 msgid "Automatic"
-msgstr ""
+msgstr "தானியங்கி"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "விருப்பப் பின்தளம்"
 
 msgid "Preferences"
 msgstr "முன்னுரிமைகள்"
 
 msgid "General"
-msgstr ""
+msgstr "பொது"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "தேடுபொறியும் பதிவிறக்கங்களும்"
 
 msgid "Appearance"
-msgstr ""
+msgstr "தோற்றம்"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "தாவல்களும் கருவிப் பட்டியும்"
 
 msgid "Privacy"
-msgstr ""
+msgstr "தனியுரிமை"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "வரலாறும் சுயவிவரங்களும்"
+
+msgid "Ad Blocking"
+msgstr "விளம்பரத் தடுப்பு"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "விளம்பரங்கள், தடமறிவன, வடிகட்டிப் பட்டியல்கள், விதிவிலக்குகள்"
 
 msgid "Performance"
-msgstr ""
+msgstr "செயல்திறன்"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "நினைவகமும் சட்டக விகிதமும்"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "வன்பொருள் முடுக்கம்"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "வீடியோ இயக்கம்"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "வீடியோ குறியாக்கிகள் மற்றும் தளங்கள்"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "வலைப் பயன்பாடுகள்"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "நிறுவப்பட்ட தொடக்கிகள்"
 
 msgid "Search settings"
-msgstr ""
+msgstr "தேடல் அமைப்புகள்"
 
 msgid "No results"
-msgstr ""
+msgstr "எந்த முடிவும் இல்லை"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "தேடுபொறி"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "எங்கே சேமிக்க வேண்டும் என்று கேட்கவும்"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "இல்லையெனில் கோப்புகள் பதிவிறக்கங்களில் சேமிக்கப்படும்."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "செங்குத்துத் தாவல்கள்"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "தாவல்களைப் பக்கவாட்டுப் பட்டியில் காட்டவும்."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "தாவல் பக்கவாட்டுப் பட்டியைக் காட்டு"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "செங்குத்துத் தாவல் பக்கவாட்டுப் பட்டிக்கு F9 அழுத்தவும்."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "தாவல் முன்னோட்டங்கள்"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "சுட்டி ஒரு தாவலின் மேல் செல்லும்போது முன்னோட்டம் காட்டவும்."
+
+msgid "Show Reload in Toolbar"
+msgstr "கருவிப் பட்டியில் மீஏற்றல் பொத்தானைக் காட்டு"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "மீஏற்றல் பொத்தானை முகவரிப் பட்டியிலிருந்து செலுத்து பொத்தானங்களுக்கு நகர்த்தவும்."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "உலாவல் வரலாற்றை அழிக்கவும்…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "உலாவல் வரலாற்றை அழிக்கவா?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "புத்தககுறியீடுகளும் தளத் தரவும் தக்கவைக்கப்படும்."
 
 msgid "Clear"
-msgstr ""
+msgstr "அழி"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "பழைய Firefox சுயவிவரத்தை நீக்கவும்…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox இந்தச் சுயவிவரத்தையும் பயன்படுத்தலாம். அதன் புத்தககுறியீடுகள், கடவுச்சொற்கள், பிற தரவு ஆகியவை இழக்கப்படும்."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "இந்தச் சுயவிவரத்தை நிரந்தரமாக அழிக்கவா?"
 
 msgid "Delete"
 msgstr "நீக்கு"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "உலாவி மீண்டும் தொடங்கும்போது மாற்றங்கள் பொருந்தும்."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "செயலற்ற தாவல்கள்"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "செயலற்ற தாவல்களை இடைநிறுத்து"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "பின்னணி தாவல்களை நீக்கி, தேர்ந்தெடுக்கும்போது மீண்டும் ஏற்றவும். அதிக நினைவக அழுத்தம் தாவல்களை விரைவில் நீக்கலாம். ஊடகம், அழைப்புகள், பதிவிறக்கங்கள், சேமிக்கப்படாத உரை ஆகியவை உள்ள தாவல்களைத் திறந்தே வைக்கவும்."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 நிமிடங்கள்"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 நிமிடங்கள்"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 நிமிடங்கள்"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 நிமிடங்கள்"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 மணி நேரம்"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "இடைநிறுத்தும் நேரம்"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "இந்த டொமைன்களை ஒருபோதும் இடைநிறுத்த வேண்டாம் (காற்புள்ளியால் பிரிக்கவும்)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "நினைவகப் பயன்பாட்டைக் குறைக்கவும்"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "மூன்று ரெண்டரர் செயல்முறைகள் வரை, 64 MiB தட்டு கேஷ் ஆகியவை தேவை. செயலற்ற பக்கங்களை 30 FPS ஆக வரையறுக்கும். உருட்டுதல் திரைப் புதுப்பிப்பு வேகத்தில் தொடங்கி, சுமைக்குக் கீழே மெதுவாகும். வீடியோ திரைப் புதுப்பிப்பு வேகத்தைப் பின்பற்றும். சிறிய முன்னோட்டங்களைப் பயன்படுத்தும். 2 GiB RAM அல்லது குறைவாக இருந்தால் இயல்பாக இயக்கப்படும்."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "அதிக இயக்கவியல் வரம்பு"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "பணிமேடை அமைவுகளில் இயக்கப்பட்டிருந்தால் ஆதரிக்கும் Wayland திரைகளில் HDR பயன்படுத்தவும். மாற்றங்களைப் பொருத்த உலாவியை மீண்டும் தொடங்கவும்."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "இந்த முன்னுரிமைகள் புதிய தாவல்களுக்குப் பொருந்தும்."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "உள்ளூர் குறியாக்கி வடிகட்டலுக்கு UFLinux Chromium உருவாக்கம் தேவை. இந்த உருவாக்கம் Chromium இயல்புநிலைக் குறியாக்கிகளைப் பயன்படுத்துகிறது."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "வன்பொருள் டிகோடிங்குக்கு முன்னுரிமை"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "விருப்பக் குறியாக்கிகள் மட்டுமே"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "அனைத்துக் குறியாக்கிகளையும் அனுமதிக்கவும்"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "வீடியோ குறியாக்கிகள்"
 
 msgid "Use Default"
-msgstr ""
+msgstr "இயல்புநிலையைப் பயன்படுத்து"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "தொடக்கியை நீக்கினாலும் அதன் தளத் தரவு தக்கவைக்கப்படும்."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "வலைப் பயன்பாடுகள் எதுவும் நிறுவப்படவில்லை"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "தொடக்கியை நீக்கு"
+
+msgid "Could not start the web engine"
+msgstr "வலை இயந்திரத்தைத் தொடங்க முடியவில்லை"
 
 msgid "Web Browser"
 msgstr "வெப் உலாவி"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "தாவல் பக்கவாட்டுப் பட்டியைக் காட்டு அல்லது மறை"
+
+msgid "Search or enter an address"
+msgstr "தேடு அல்லது முகவரியைத் தட்டச்சு செய்"
 
 msgid "New Tab"
 msgstr "புதிய தாவல்"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "புதிய சாளரம்"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "புதிய தனியார் சாளரம்"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "வலைப் பயன்பாடாக நிறுவு…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "உலாவியில் திறக்கவும்"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "ஏற்றலை நிறுத்து"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "பக்கத்தில் கண்டுபிடி"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "முழுத் திரை"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "பின்னணி தாவல்களை இடைநிறுத்து…"
 
 msgid "Main Menu"
 msgstr "முதன்மை மெனு"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "தாவல் மேலோட்டம்"
+
+msgid "Tabs"
+msgstr "தாவல்கள்"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "தவறான முகவரி"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "பின்னணி தாவல்களை இடைநிறுத்தவா?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "நீங்கள் தேர்ந்தெடுக்கும்போது தாவல்கள் மீண்டும் ஏற்றப்படும். சேமிக்கப்படாத மாற்றங்களும் ஊடக இயக்கமும் இழக்கப்படும்."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "தாவல்களை இடைநிறுத்து"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "தனியார் உலாவுதல்"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "இந்தப் பக்கத்தைத் திறக்க முடியவில்லை"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "செயல்படும் பதிவிறக்கங்களை ரத்து செய்யவா?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "இப்போது மூடினால் முடியாத பதிவிறக்கங்கள் நின்றுவிடும்."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "பதிவிறக்கத்தைத் தொடரவும்"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "பதிவிறக்கங்களை ரத்து செய்"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "படத்தை நகலெடுக்க முடியவில்லை"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "இந்தப் பக்கத்தைக் காட்ட முடியவில்லை"
 
 msgid "Site Information"
-msgstr ""
+msgstr "தளத் தரவு"
 
 msgid "Certificate"
-msgstr ""
+msgstr "சான்றிதழ்"
 
 msgid "Subject"
-msgstr ""
+msgstr "பொருள்"
 
 msgid "Issuer"
-msgstr ""
+msgstr "வழங்குநர்"
 
 msgid "Valid From"
-msgstr ""
+msgstr "செல்லுபடியாகும் தேதி"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "வரை செல்லுபடியாகும்"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "வரிசை எண்"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 கைரேகை"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "வழங்குநர் சான்றிதழ்"
 
 msgid "Local File"
-msgstr ""
+msgstr "உள்ளூர் கோப்பு"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "சான்றிதழ் பிழை"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "கலவை உள்ளடக்கம்"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "இணைப்பு பாதுகாப்பானது"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "இணைப்பு சரிபார்க்கப்படவில்லை"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "இணைப்பு பாதுகாப்பற்றது"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "சான்றிதழைக் காண்க"
 
 msgid "Suspended"
-msgstr ""
+msgstr "இடைநிறுத்தப்பட்டது"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "வரலாறும் குக்கீகளும் இந்தச் சாளரத்தில் மட்டுமே வைக்கப்படும்."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "தாவலை மூடு"
+
+msgid "Reset Zoom"
+msgstr "அளவை மீட்டமை"
+
+msgid "Zoom Out"
+msgstr "சிறிதாக்கு"
+
+msgid "Zoom In"
+msgstr "பெரிதாக்கு"
+
+msgid "Bookmark Page"
+msgstr "பக்கத்தைப் புத்தககுறியீடு செய்"
+
+msgid "Previous Match"
+msgstr "முந்தைய பொருத்தம்"
+
+msgid "Next Match"
+msgstr "அடுத்த பொருத்தம்"
+
+msgid "Close Search"
+msgstr "தேடலை மூடு"
 
 msgid "Browse the World Wide Web"
 msgstr "வலைத்தளத்தை உலாவு"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

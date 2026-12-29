@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "อัปเดตล่าสุด"
+
+msgid "Included with the browser"
+msgstr "มาพร้อมเบราว์เซอร์"
+
+msgid "Not downloaded"
+msgstr "ยังไม่ได้ดาวน์โหลด"
+
+msgid "Update failed"
+msgstr "อัปเดตไม่สำเร็จ"
+
+msgid "Remove Subscription"
+msgstr "ลบการสมัครรับ"
+
+msgid "Remove Exception"
+msgstr "ลบข้อยกเว้น"
+
+msgid "Protection"
+msgstr "การป้องกัน"
+
+msgid "Block Ads and Trackers"
+msgstr "บล็อกโฆษณาและตัวติดตาม"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ใช้ได้กับหน้าต่างปกติ หน้าต่างส่วนตัว และเว็บแอปที่ติดตั้งแล้ว"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ซ่อนช่องว่างโฆษณาที่ว่างเปล่า"
+
+msgid "Excepted in regular settings"
+msgstr "ได้รับการยกเว้นในการตั้งค่าปกติ"
+
+msgid "Allow ads in this private window"
+msgstr "อนุญาตโฆษณาในหน้าต่างส่วนตัวนี้"
+
+msgid "Allow ads on this website"
+msgstr "อนุญาตโฆษณาบนไซต์นี้"
+
+msgid "Reload Page"
+msgstr "โหลดหน้าใหม่อีกครั้ง"
+
+msgid "Requests blocked on this page"
+msgstr "คำขอที่ถูกบล็อกในหน้านี้"
+
+msgid "Reload open pages after changing filters."
+msgstr "โหลดหน้าที่เปิดอยู่ทั้งหมดใหม่หลังเปลี่ยนตัวกรอง"
+
+msgid "Website Exceptions"
+msgstr "ข้อยกเว้นของไซต์"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ข้อยกเว้นใหม่จะถูกลืมเมื่อปิดหน้าต่างส่วนตัวนี้"
+
+msgid "Add Website"
+msgstr "เพิ่มไซต์"
+
+msgid "Filter Lists"
+msgstr "รายการตัวกรอง"
+
+msgid "Update Automatically"
+msgstr "อัปเดตอัตโนมัติ"
+
+msgid "Check enabled lists every four days."
+msgstr "ตรวจสอบรายการที่เปิดใช้อยู่ทุกสี่วัน"
+
+msgid "Update Now"
+msgstr "อัปเดตตอนนี้"
+
+msgid "Updating filters…"
+msgstr "กำลังอัปเดตตัวกรอง…"
+
+msgid "Regional Lists"
+msgstr "รายการระดับภูมิภาค"
+
+msgid "Custom Subscriptions"
+msgstr "การสมัครรับแบบกำหนดเอง"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "เพิ่มเฉพาะรายการ HTTPS จากผู้เผยแพร่ที่คุณไว้วางใจ"
+
+msgid "HTTPS List URL"
+msgstr "URL ของรายการ HTTPS"
+
+msgid "Custom Rules"
+msgstr "กฎที่กำหนดเอง"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "กฎเครือข่ายหรือกฎซ่อน CSS หนึ่งข้อต่อบรรทัด ไม่รองรับสคริปต์เล็ต"
+
+msgid "Save Rules"
+msgstr "บันทึกกฎ"
+
+msgid "Invalid rule on line"
+msgstr "กฎไม่ถูกต้องในบรรทัด"
+
+msgid "Rules saved"
+msgstr "บันทึกกฎแล้ว"
+
 msgid "No entries"
-msgstr ""
+msgstr "ไม่มีรายการ"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "ที่คั่นหน้า"
 
 msgid "History"
-msgstr ""
+msgstr "ประวัติ"
 
 msgid "Search"
-msgstr ""
+msgstr "ค้นหา"
 
 msgid "Remove Bookmark"
 msgstr "ลบที่คั่นหน้า"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "เปิดไซต์ก่อน"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "ติดตั้งเป็นเว็บแอปหรือไม่"
 
 msgid "Name"
 msgstr "ชื่อ"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ติดตั้ง"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ติดตั้งเว็บแอปแล้ว"
 
 msgid "OK"
-msgstr ""
+msgstr "เรียบร้อยดี"
 
 msgid "Open Link"
-msgstr ""
+msgstr "เปิดลิงก์"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "เปิดลิงก์ในแท็บใหม่"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "เปิดลิงก์ในหน้าต่างใหม่"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "เปิดลิงก์ในหน้าต่างส่วนตัว"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "ดาวน์โหลดไฟล์ที่ลิงก์ไว้"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "คัดลอกลิงก์"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "เปิดรูปภาพในแท็บใหม่"
 
 msgid "Save Image"
-msgstr ""
+msgstr "บันทึกรูปภาพ"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "คัดลอกรูปภาพ"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "คัดลอกที่อยู่รูปภาพ"
 
 msgid "Undo"
-msgstr ""
+msgstr "เรียกคืน"
 
 msgid "Redo"
-msgstr ""
+msgstr "ทำซ้ำ"
 
 msgid "Cut"
-msgstr ""
+msgstr "ตัด"
 
 msgid "Copy"
 msgstr "คัดลอก"
 
 msgid "Paste"
-msgstr ""
+msgstr "วาง"
 
 msgid "Select All"
-msgstr ""
+msgstr "เลือกทั้งหมด"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ค้นหาบนเว็บ"
 
 msgid "Back"
 msgstr "ถอยกลับ"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "โหลดใหม่"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "เพิ่มหรือลบที่คั่นหน้า"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ดาวน์โหลดเสร็จสิ้น"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ยกเลิกการดาวน์โหลดแล้ว"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ดาวน์โหลดไม่สำเร็จ"
+
+msgid "Save File"
+msgstr "บันทึกไฟล์"
+
+msgid "Save"
+msgstr "บันทึก"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ไม่สามารถบันทึกไฟล์นี้ได้"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ไม่สามารถเปิดไฟล์ได้"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "โฟลเดอร์ดาวน์โหลด"
 
 msgid "Downloads"
-msgstr ""
+msgstr "การดาวน์โหลด"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "เปิดโฟลเดอร์ดาวน์โหลด"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "แสดงการดาวน์โหลดทั้งหมด"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "ถูกบล็อก"
 
 msgid "Access denied"
-msgstr ""
+msgstr "ปฏิเสธการเข้าถึง"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "พื้นที่ดิสก์ไม่เพียงพอ"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ชื่อไฟล์ยาวเกินไป"
 
 msgid "File too large"
-msgstr ""
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "ถูกบล็อกเพื่อความปลอดภัย"
 
 msgid "Network error"
-msgstr ""
+msgstr "ข้อผิดพลาดเครือข่าย"
 
 msgid "Server error"
-msgstr ""
+msgstr "ข้อผิดพลาดของเซิร์ฟเวอร์"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "เหลือ"
 
 msgid "Paused"
-msgstr ""
+msgstr "หยุดพัก"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "ตัวเลือกเพิ่มเติม"
 
 msgid "Retry"
-msgstr ""
+msgstr "ลองใหม่"
+
+msgid "Resume"
+msgstr "ทำงานต่อ"
+
+msgid "Pause"
+msgstr "พัก"
+
+msgid "Show in Folder"
+msgstr "แสดงในโฟลเดอร์"
+
+msgid "Open File"
+msgstr "เปิดไฟล์"
+
+msgid "File no longer available"
+msgstr "ไม่มีไฟล์นี้อีกแล้ว"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "คัดลอกที่อยู่การดาวน์โหลด"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ลบออกจากประวัติ"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "ดาวน์โหลดอีกครั้งจากหน้าต้นทาง"
+
+msgid "Today"
+msgstr "วันนี้"
+
+msgid "Yesterday"
+msgstr "เมื่อวาน"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ไม่มีการดาวน์โหลด"
 
 msgid "All"
-msgstr ""
+msgstr "ทั้งหมด"
 
 msgid "Downloading"
-msgstr ""
+msgstr "กำลังดาวน์โหลด"
 
 msgid "Completed"
-msgstr ""
+msgstr "เสร็จสิ้นแล้ว"
 
 msgid "Failed"
-msgstr ""
+msgstr "ล้มเหลว"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ค้นหาในการดาวน์โหลด"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ไม่มีการดาวน์โหลดที่ตรงกัน"
+
+msgid "Try another search or filter."
+msgstr "ลองใช้คำค้นหาหรือตัวกรองอื่น"
+
+msgid "Files you download will appear here."
+msgstr "ไฟล์ที่คุณดาวน์โหลดจะแสดงที่นี่"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ไม่สามารถเปิดโฟลเดอร์ได้"
 
 msgid "Pause All"
-msgstr ""
+msgstr "หยุดทั้งหมด"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ดำเนินการต่อทั้งหมด"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "ล้างการดาวน์โหลดที่เสร็จสิ้น"
 
 msgid "Enabled"
-msgstr ""
+msgstr "เปิดใช้งานแล้ว"
 
 msgid "Software"
-msgstr ""
+msgstr "ซอฟต์แวร์"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ปิดใช้งาน"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "ไม่พร้อมใช้งาน"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ตัวเรนเดอร์"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU ที่ใช้งานอยู่"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API กราฟิก"
 
 msgid "Driver"
-msgstr ""
+msgstr "ไดรเวอร์"
 
 msgid "Compositing"
-msgstr ""
+msgstr "การคอมโพสิต"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "การแรสเทอไรซ์"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "การถอดรหัสวิดีโอ"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "การทำงานร่วมกันของ WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "อะแดปเตอร์ WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "โปรไฟล์"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "ไม่มีการรายงานตัวเข้ารหัสที่รองรับ"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "ตัวถอดรหัสของแพลตฟอร์ม"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ไม่ทราบ"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "ไม่มีการรายงานวิดีโอที่ใช้งานอยู่"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "โหลดหน้าใหม่เพื่อใช้การส่งผ่านเฟรมด้วยซอฟต์แวร์"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "กำลังรอเฟรมแรก…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "จอที่ใช้งานปัจจุบัน"
 
 msgid "Refresh"
-msgstr ""
+msgstr "รีเฟรช"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "การส่งผ่านเฟรม"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "เบราว์เซอร์จะเลือก DMA-BUF หรือ BGRA อัตโนมัติ"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "กราฟิกของ Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "วิดีโอที่กำลังเล่นอยู่"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "ความสามารถของตัวถอดรหัส"
+
+msgid "Native Codec Filtering"
+msgstr "การกรองตัวเข้ารหัสแบบเนทีฟ"
+
+msgid "Available"
+msgstr "พร้อมใช้งาน"
+
+msgid "Unavailable in this Chromium build"
+msgstr "ไม่มีในการสร้าง Chromium นี้"
 
 msgid "Display"
-msgstr ""
+msgstr "ดิสเพลย์"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB เชิงเส้น (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · การสร้าง CEF นี้ไม่มีเอาต์พุต HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · ปิด HDR อยู่"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ไม่มี DMA-BUF แบบจุดทศนิยมเคลื่อนที่"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ไม่มีโหมดจอแสดงผล"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR ของเดสก์ท็อปถูกปิดอยู่"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · กำลังรอเฟรม HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "เอาต์พุตของเบราว์เซอร์"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "การนำเสนอหน้าต่าง"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "เฟรมวิดีโอที่ทิ้งไป"
 
 msgid "discarded"
-msgstr ""
+msgstr "ถูกทิ้ง"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "เปิดไซต์เพื่อดูโหมดที่ใช้งานอยู่"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "กำลังอ่านข้อมูลกราฟิก…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "เปิดไซต์เพื่อดูข้อมูลกราฟิกของ Chromium"
 
 msgid "Automatic"
-msgstr ""
+msgstr "อัตโนมัติ"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "แบ็กเอนด์ที่ต้องการ"
 
 msgid "Preferences"
 msgstr "ปรับแต่ง"
 
 msgid "General"
-msgstr ""
+msgstr "ทั่วไป"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "เครื่องมือค้นหาและการดาวน์โหลด"
 
 msgid "Appearance"
-msgstr ""
+msgstr "รูปโฉม"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "แท็บและแถบเครื่องมือ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "ความเป็นส่วนตัว"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ประวัติและโปรไฟล์"
+
+msgid "Ad Blocking"
+msgstr "การบล็อกโฆษณา"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "โฆษณา ตัวติดตาม รายการตัวกรอง และข้อยกเว้น"
 
 msgid "Performance"
-msgstr ""
+msgstr "สมรรถนะ"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "หน่วยความจำและอัตราเฟรม"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "การเร่งด้วยฮาร์ดแวร์"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "การเล่นวิดีโอ"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "ตัวเข้ารหัสวิดีโอและไซต์"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "เว็บแอป"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "ตัวเปิดใช้ที่ติดตั้งแล้ว"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ค้นหาการตั้งค่า"
 
 msgid "No results"
-msgstr ""
+msgstr "ไม่พบผลลัพธ์"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "เครื่องมือค้นหา"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "ถามตำแหน่งที่จะบันทึก"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "หากปิดอยู่ ไฟล์จะถูกบันทึกไว้ในดาวน์โหลด"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "แท็บแนวตั้ง"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "แสดงแท็บในแถบด้านข้าง"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "แสดงแถบด้านข้างแท็บ"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "กด F9 เพื่อสลับแถบด้านข้างแท็บแนวตั้ง"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "ตัวอย่างแท็บ"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "แสดงตัวอย่างเมื่อชี้ที่แท็บ"
+
+msgid "Show Reload in Toolbar"
+msgstr "แสดงปุ่มโหลดใหม่อีกครั้งในแถบเครื่องมือ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "ย้ายปุ่มโหลดใหม่อีกครั้งจากแถบที่อยู่ไปยังปุ่มนำทาง"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ล้างประวัติการท่องเว็บ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ล้างประวัติการท่องเว็บหรือไม่"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ที่คั่นหน้าและข้อมูลไซต์จะถูกเก็บไว้"
 
 msgid "Clear"
-msgstr ""
+msgstr "ล้าง"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "ลบโปรไฟล์เก่าของ Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox อาจใช้โปรไฟล์นี้ด้วย ที่คั่นหน้า รหัสผ่าน และข้อมูลอื่นจะสูญหาย"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ลบโปรไฟล์นี้อย่างถาวรหรือไม่"
 
 msgid "Delete"
 msgstr "ลบ"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "การเปลี่ยนแปลงจะมีผลเมื่อเบราว์เซอร์เริ่มทำงานใหม่"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "แท็บที่ไม่ใช้งาน"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "พักแท็บที่ไม่ใช้งาน"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "ปลดแท็บเบื้องหลังออกจากหน่วยความจำแล้วโหลดใหม่เมื่อเลือก แรงกดดันหน่วยความจำสูงอาจทำให้ปลดแท็บเร็วขึ้น คงแท็บที่มีสื่อ การโทร การดาวน์โหลด หรือข้อความที่ยังไม่ได้บันทึกไว้"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 นาที"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 นาที"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 นาที"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 นาที"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 ชั่วโมง"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "พักหลังจาก"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "อย่าพักโดเมนเหล่านี้ (คั่นด้วยจุลภาค)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "ลดการใช้หน่วยความจำ"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "ต้องการกระบวนการเรนเดอร์เลอร์สูงสุดสามตัวและแคชดิสก์ 64 MiB จำกัดหน้าที่ไม่ใช้งานไว้ที่ 30 FPS การเลื่อนเริ่มที่อัตรารีเฟรชของจอและช้าลงเมื่อรับภาระ วิดีโอทำตามอัตรารีเฟรชของจอ ใช้ตัวอย่างแสดงก่อนที่มีขนาดเล็กลง เปิดใช้งานโดยค่าเริ่มต้นเมื่อมี RAM 2 GiB หรือน้อยกว่า"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ช่วงไดนามิกสูง"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ใช้ HDR บนจอ Wayland ที่รองรับเมื่อเปิดในการตั้งค่าเดสก์ท็อป เริ่มเบราว์เซอร์ใหม่เพื่อให้มีการเปลี่ยนแปลง"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "การตั้งค่าเหล่านี้ใช้ได้กับแท็บใหม่"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "การกรองตัวเข้ารหัสแบบเนทีฟต้องใช้การสร้าง Chromium ของ UFLinux การสร้างนี้ใช้ตัวเข้ารหัสค่าเริ่มต้นของ Chromium"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "เน้นการถอดรหัสด้วยฮาร์ดแวร์"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "เฉพาะตัวเข้ารหัสที่ต้องการ"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "อนุญาตตัวเข้ารหัสทั้งหมด"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "ตัวเข้ารหัสวิดีโอ"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ใช้ค่าเริ่มต้น"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "การลบตัวเปิดใช้จะยังคงข้อมูลไซต์ไว้"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ไม่มีเว็บแอปที่ติดตั้งไว้"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "ลบตัวเปิดใช้"
+
+msgid "Could not start the web engine"
+msgstr "ไม่สามารถเริ่มเอนจินเว็บได้"
 
 msgid "Web Browser"
 msgstr "เว็บเบราว์เซอร์"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "สลับแถบด้านข้างแท็บ"
+
+msgid "Search or enter an address"
+msgstr "ค้นหาหรือพิมพ์ที่อยู่"
 
 msgid "New Tab"
 msgstr "แท็บใหม่"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "หน้าต่างใหม่"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "หน้าต่างส่วนตัวใหม่"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ติดตั้งเป็นเว็บแอป…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "เปิดในเบราว์เซอร์"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "หยุดโหลด"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "หาในหน้านี้"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "เต็มจอ"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "ปลดแท็บเบื้องหลัง…"
 
 msgid "Main Menu"
 msgstr "เมนูหลัก"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "ภาพรวมแท็บ"
+
+msgid "Tabs"
+msgstr "แท็บ"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ที่อยู่ไม่ถูกต้อง"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "ปลดแท็บเบื้องหลังหรือไม่"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "แท็บจะโหลดใหม่เมื่อคุณเลือก การเปลี่ยนแปลงที่ยังไม่ได้บันทึกและการเล่นสื่อจะสูญหาย"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ปลดแท็บ"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "การท่องเว็บแบบส่วนตัว"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ไม่สามารถเปิดหน้านี้ได้"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "ยกเลิกการดาวน์โหลดที่ใช้งานอยู่หรือไม่"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "การปิดตอนนี้จะหยุดการดาวน์โหลดที่ยังไม่เสร็จ"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ดาวน์โหลดต่อ"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ยกเลิกการดาวน์โหลด"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "ไม่สามารถคัดลอกรูปภาพได้"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ไม่สามารถแสดงหน้านี้ได้"
 
 msgid "Site Information"
-msgstr ""
+msgstr "ข้อมูลไซต์"
 
 msgid "Certificate"
-msgstr ""
+msgstr "ใบรับรอง"
 
 msgid "Subject"
-msgstr ""
+msgstr "หัวข้อ"
 
 msgid "Issuer"
-msgstr ""
+msgstr "ผู้ออกใบรับรอง"
 
 msgid "Valid From"
-msgstr ""
+msgstr "มีผลตั้งแต่วันที่"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "มีผลจนถึงวันที่"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "หมายเลขลำดับ"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "ลายนิ้วมือ SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "ใบรับรองของผู้ออก"
 
 msgid "Local File"
-msgstr ""
+msgstr "ไฟล์ในเครื่อง"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "ข้อผิดพลาดใบรับรอง"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "เนื้อหาผสม"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "การเชื่อมต่อปลอดภัย"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "ไม่ได้ยืนยันการเชื่อมต่อ"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "การเชื่อมต่อไม่ปลอดภัย"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "ดูใบรับรอง"
 
 msgid "Suspended"
-msgstr ""
+msgstr "ถูกพัก"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ประวัติและคุกกี้จะถูกเก็บไว้ในหน้าต่างนี้เท่านั้น"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ปิดแท็บ"
+
+msgid "Reset Zoom"
+msgstr "รีเซ็ตการซูม"
+
+msgid "Zoom Out"
+msgstr "ซูมออก"
+
+msgid "Zoom In"
+msgstr "ซูมเข้า"
+
+msgid "Bookmark Page"
+msgstr "คั่นหน้านี้"
+
+msgid "Previous Match"
+msgstr "ผลตรงกันก่อนหน้า"
+
+msgid "Next Match"
+msgstr "ผลตรงกันถัดไป"
+
+msgid "Close Search"
+msgstr "ปิดการค้นหา"
 
 msgid "Browse the World Wide Web"
 msgstr "เรียกดูเว็บ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

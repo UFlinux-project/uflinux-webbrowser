@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
 
+msgid "Last updated"
+msgstr "Pēdējoreiz atjaunināts"
+
+msgid "Included with the browser"
+msgstr "Iekļauts pārlūkā"
+
+msgid "Not downloaded"
+msgstr "Nav lejupielādēts"
+
+msgid "Update failed"
+msgstr "Neizdevās atjaunināt"
+
+msgid "Remove Subscription"
+msgstr "Noņemt abonementu"
+
+msgid "Remove Exception"
+msgstr "Noņemt izņēmumu"
+
+msgid "Protection"
+msgstr "Aizsardzība"
+
+msgid "Block Ads and Trackers"
+msgstr "Bloķēt reklāmas un izsekotājus"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Attiecas uz parastajiem logiem, privātajiem logiem un instalētajām tīmekļa lietotnēm."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Slēpt tukšās reklāmu vietas"
+
+msgid "Excepted in regular settings"
+msgstr "Parastajos iestatījumos norādīts kā izņēmums"
+
+msgid "Allow ads in this private window"
+msgstr "Atļaut reklāmas šajā privātajā logā"
+
+msgid "Allow ads on this website"
+msgstr "Atļaut reklāmas šajā vietnē"
+
+msgid "Reload Page"
+msgstr "Ielādēt lapu vēlreiz"
+
+msgid "Requests blocked on this page"
+msgstr "Šajā lapā bloķētie pieprasījumi"
+
+msgid "Reload open pages after changing filters."
+msgstr "Pēc filtru maiņas ielādēt atvērtās lapas vēlreiz."
+
+msgid "Website Exceptions"
+msgstr "Vietņu izņēmumi"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Jaunie izņēmumi tiek aizmirsti, aizverot šo privāto logu."
+
+msgid "Add Website"
+msgstr "Pievienot vietni"
+
+msgid "Filter Lists"
+msgstr "Filtru saraksti"
+
+msgid "Update Automatically"
+msgstr "Atjaunināt automātiski"
+
+msgid "Check enabled lists every four days."
+msgstr "Iespējotie saraksti tiek pārbaudīti ik pēc četrām dienām."
+
+msgid "Update Now"
+msgstr "Atjaunināt tagad"
+
+msgid "Updating filters…"
+msgstr "Notiek filtru atjaunināšana…"
+
+msgid "Regional Lists"
+msgstr "Reģionālie saraksti"
+
+msgid "Custom Subscriptions"
+msgstr "Pielāgoti abonementi"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Pievienojiet tikai uzticamu izdevēju HTTPS sarakstus."
+
+msgid "HTTPS List URL"
+msgstr "Saraksta HTTPS URL"
+
+msgid "Custom Rules"
+msgstr "Pielāgoti noteikumi"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Uz katras rindas viens tīkla vai CSS slēpšanas noteikums. Skriptiņi netiek atbalstīti."
+
+msgid "Save Rules"
+msgstr "Saglabāt noteikumus"
+
+msgid "Invalid rule on line"
+msgstr "Nederīgs noteikums, rinda"
+
+msgid "Rules saved"
+msgstr "Noteikumi saglabāti"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ierakstu nav"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Grāmatzīmes"
 
 msgid "History"
-msgstr ""
+msgstr "Vēsture"
 
 msgid "Search"
-msgstr ""
+msgstr "Meklēt"
 
 msgid "Remove Bookmark"
 msgstr "Izņemt grāmatzīmi"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Vispirms atveriet vietni"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Instalēt kā tīmekļa lietotni?"
 
 msgid "Name"
 msgstr "Nosaukums"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "Instalēt"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Tīmekļa lietotne instalēta"
 
 msgid "OK"
-msgstr ""
+msgstr "Labi"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Atvērt saiti"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Atvērt saiti jaunā cilnē"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Atvērt saiti jaunā logā"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Atvērt saiti privātā logā"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Lejupielādēt saistīto failu"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopēt saiti"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Atvērt attēlu jaunā cilnē"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Saglabāt attēlu"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopēt attēlu"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopēt attēla adresi"
 
 msgid "Undo"
-msgstr ""
+msgstr "Atsaukt"
 
 msgid "Redo"
-msgstr ""
+msgstr "Atkārtot"
 
 msgid "Cut"
-msgstr ""
+msgstr "Izgriezt"
 
 msgid "Copy"
 msgstr "Kopēt"
 
 msgid "Paste"
-msgstr ""
+msgstr "Ielīmēt"
 
 msgid "Select All"
-msgstr ""
+msgstr "Atlasīt visu"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Meklēt tīmeklī"
 
 msgid "Back"
 msgstr "Atpakaļ"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "Pārlādēt"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Pievienot/noņemt grāmatzīmi"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Lejupielāde pabeigta"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Lejupielāde atcelta"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Lejupielāde neizdevās"
+
+msgid "Save File"
+msgstr "Saglabāt failu"
+
+msgid "Save"
+msgstr "Saglabāt"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Neizdevās saglabāt šo failu"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Nevarēja atvērt failu"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Lejupielāžu mape"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Lejupielādes"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Atvērt lejupielāžu mapi"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Rādīt visas lejupielādes"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Pārtraukts"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Piekļuve liegta"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Nepietiek vietas diskā"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Faila nosaukums ir par garu"
 
 msgid "File too large"
-msgstr ""
+msgstr "Fails ir par lielu"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Bloķēts drošības labad"
 
 msgid "Network error"
-msgstr ""
+msgstr "Tīkla kļūda"
 
 msgid "Server error"
-msgstr ""
+msgstr "Servera kļūda"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "atlikis"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pauzēts"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Vairāk opciju"
 
 msgid "Retry"
-msgstr ""
+msgstr "Mēģināt vēlreiz"
+
+msgid "Resume"
+msgstr "Turpināt"
+
+msgid "Pause"
+msgstr "Pauzēt"
+
+msgid "Show in Folder"
+msgstr "Rādīt mapē"
+
+msgid "Open File"
+msgstr "Atvērt failu"
+
+msgid "File no longer available"
+msgstr "Fails vairs nav pieejams"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopēt lejupielādes adresi"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Noņemt no vēstures"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Lejupielādēt vēlreiz no sākotnējās lapas"
+
+msgid "Today"
+msgstr "Šodien"
+
+msgid "Yesterday"
+msgstr "Vakar"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Lejupielāžu nav"
 
 msgid "All"
-msgstr ""
+msgstr "Visi"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Notiek lejupielāde"
 
 msgid "Completed"
-msgstr ""
+msgstr "Pabeigti"
 
 msgid "Failed"
-msgstr ""
+msgstr "Neizdevās"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Meklēt lejupielādēs"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Nav atbilstošu lejupielāžu"
+
+msgid "Try another search or filter."
+msgstr "Mēģiniet citu meklēšanas vaicājumu vai filtru."
+
+msgid "Files you download will appear here."
+msgstr "Šeit parādīsies jūsu lejupielādētie faili."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Mapes nevarēja atvērt"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pārtraukt visus"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Turpināt visus"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Notīrīt pabeigtās lejupielādes"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Iespējots"
 
 msgid "Software"
-msgstr ""
+msgstr "Programmatūra"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Atspējots"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nav pieejams"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderētājs"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktīvais GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafikas API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Draiveris"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozitēšana"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterizācija"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Video dekodēšana"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU savstarpējā sadarbspēja"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU adapteris"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profils"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Nav ziņu par atbalstītiem kodekiem"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platformas dekoders"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nezināms"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Nav ziņu par aktīvu video"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ielādējiet lapu vēlreiz, lai izmantotu ar programmatūru veicamo kadru pārsūtīšanu."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Gaida pirmo kadru…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Pašreizējais displejs"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Atsvaidzināt"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Kadru pārsūtīšana"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Pārlūks automātiski izvēlas DMA-BUF vai BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium grafika"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Pašreizējā video atskaņošana"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Dekodera iespējas"
+
+msgid "Native Codec Filtering"
+msgstr "Platformas kodeku filtrēšana"
+
+msgid "Available"
+msgstr "Pieejams"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nav pieejams šajā Chromium būvē"
 
 msgid "Display"
-msgstr ""
+msgstr "Displejs"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Lineārs sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Šajā CEF būvē nav HDR izejas"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR atspējots"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Peldošā komata DMA-BUF nav pieejams"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Displeja režīms nav pieejams"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Darbvirsmas HDR ir izslēgts"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Gaida HDR kadrus"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Pārlūka izvade"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Loga attēlošana"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Zaudētie video kadri"
 
 msgid "discarded"
-msgstr ""
+msgstr "izmests"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Atveriet vietni, lai redzētu aktīvo režīmu."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Nolasa grafikas informāciju…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Atveriet vietni, lai redzētu Chromium grafikas informāciju."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automātiski"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Vēlamā aizmugursistēma"
 
 msgid "Preferences"
 msgstr "Iestatījumi"
 
 msgid "General"
-msgstr ""
+msgstr "Vispārīgi"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Meklētājsistēma un lejupielādes"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Izskats"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Cilnes un rīkjosla"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privātums"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Vēsture un profili"
+
+msgid "Ad Blocking"
+msgstr "Reklāmu bloķēšana"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklāmas, izsekotāji, filtru saraksti un izņēmumi"
 
 msgid "Performance"
-msgstr ""
+msgstr "Veiktspēja"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Atmiņa un kadru frekvence"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Aparatūras paātrinājums"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Video atskaņošana"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Video kodeki un vietnes"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Tīmekļa lietotnes"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Instalētās paleides"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Meklēšanas iestatījumi"
 
 msgid "No results"
-msgstr ""
+msgstr "Nav rezultātu"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Meklētājsistēma"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Jautāt, kur saglabāt"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Pretējā gadījumā faili tiek saglabāti lejupielāžu mapē."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Vertikālās cilnes"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Rādīt cilnes sānjoslā."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Rādīt cilnu sānjoslu"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Nospiediet F9, lai pārslēgtu vertikālo cilnu sānjoslu."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Cilņu priekšskatījumi"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Rādīt priekšskatījumu, uzvedinot kursoru virs cilnes."
+
+msgid "Show Reload in Toolbar"
+msgstr "Rādīt pārlādēšanas pogu rīkjoslā"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Pārvietot pārlādēšanas pogu no adreses joslas uz navigācijas pogām."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Notīrīt pārlūkošanas vēsturi…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Notīrīt pārlūkošanas vēsturi?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Grāmatzīmes un vietnes dati tiks saglabāti."
 
 msgid "Clear"
-msgstr ""
+msgstr "Skaidrs"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Noņemt veco Firefox profilu…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Arī Firefox var izmantot šo profilu. Tā grāmatzīmes, paroles un citi dati tiks zaudēti."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Neatgriezeniski dzēst šo profilu?"
 
 msgid "Delete"
 msgstr "Dzēst"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Izmaiņas stājas spēkā pēc pārlūka pārstartēšanas."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Neaktīvās cilnes"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Apturēt neaktīvās cilnes"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Izlādē fona cilnes un ielādē tās no jauna, kad tās izvēlaties. Pie liela atmiņas spiediena cilnes var tikt izlādētas ātrāk. Atstājiet atvērtas cilnes, kurās atskaņo mediju, notiek zvani, lejupielādes vai ir nesaglabāti ievadījumi."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minūtes"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minūtes"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minūtes"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minūtes"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 stunda"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Apturēt pēc"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Nekad neapturēt šos domēnus (atdalīt ar komatu)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Samazināt atmiņas lietošanu"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Nepieciešams līdz trim renderētāju procesiem un 64 MiB diska kešatmiņa. Neaktīvās lapas ierobežo līdz 30 FPS. Ritināšana sākas ar displeja atsvaidzes intensitāti un pie slodzes palēninās. Video seko displeja atsvaidzes intensitātei. Izmanto mazākus priekšskatījumus. Pēc noklusējuma iespējots, ja RAM ir 2 GiB vai mazāk."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Plašs dinamiskais diapazons"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Izmantojiet HDR saderīgos Wayland displejos, ja tas iespējots darbvirsmas iestatījumos. Lai izmaiņas stātos spēkā, pārstartējiet pārlūku."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Šie iestatījumi attiecas uz jaunām cilnēm."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Platformas kodeku filtrēšanai ir nepieciešama UFLinux Chromium būve. Šī būve izmanto noklusējuma Chromium kodeku izvēles."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Dot priekšroku aparatūras dekodēšanai"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Tikai vēlamie kodeki"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Atļaut visus kodekus"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Video kodeki"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Izmantot noklusējumu"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Noņemot paleidi, tās vietnes dati tiek saglabāti."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Nav instalētu tīmekļa lietotņu"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Noņemt paleidi"
+
+msgid "Could not start the web engine"
+msgstr "Neizdevās startēt tīmekļa dzinēju"
 
 msgid "Web Browser"
 msgstr "Tīmekļa pārlūks"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Pārslēgt cilnu sānjoslu"
+
+msgid "Search or enter an address"
+msgstr "Meklējiet vai ievadiet adresi"
 
 msgid "New Tab"
 msgstr "Jauna cilne"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Jauns logs"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Jauns privāts logs"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Instalēt kā tīmekļa lietotni…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Atvērt pārlūkā"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Pārtraukt ielādi"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Atrast lapā"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Pilnekrāna režīms"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Izlādēt fona cilnes…"
 
 msgid "Main Menu"
 msgstr "Galvenā izvēlne"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Cilņu pārskats"
+
+msgid "Tabs"
+msgstr "Cilnes"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Nederīga adrese"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Izlādēt fona cilnes?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Cilnes tiks ielādētas no jauna, kad tās izvēlaties. Nesaglabātās izmaiņas un mediju atskaņošana tiks zaudēta."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Izlādēt cilnes"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privātā pārlūkošana"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Neizdevās atvērt šo lapu"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Atcelt aktīvās lejupielādes?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Aizverot tagad, nepabeigtās lejupielādes tiks apturētas."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Turpināt lejupielādi"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Atcelt lejupielādes"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Neizdevās kopēt attēlu"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Neizdevās attēlot šo lapu"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Vietnes informācija"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertifikāts"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subjekts"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Izdevējs"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Derīgs no"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Derīgs līdz"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Sērijas numurs"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 īkšķpirksts"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Izdevēja sertifikāts"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lokālais fails"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Sertifikāta kļūda"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Jaukts saturs"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Savienojums ir drošs"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Savienojums nav pārbaudīts"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Savienojums nav drošs"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Skatīt sertifikātu"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Apturēts"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Vēsture un sīkdatnes tiek glabātas tikai šajā logā."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Aizvērt cilni"
+
+msgid "Reset Zoom"
+msgstr "Atiestatīt mērogu"
+
+msgid "Zoom Out"
+msgstr "Aztālināt"
+
+msgid "Zoom In"
+msgstr "Pietuvināt"
+
+msgid "Bookmark Page"
+msgstr "Pievienot lapu grāmatzīmēm"
+
+msgid "Previous Match"
+msgstr "Iepriekšējā atbilstība"
+
+msgid "Next Match"
+msgstr "Nākamā atbilstība"
+
+msgid "Close Search"
+msgstr "Aizvērt meklēšanu"
 
 msgid "Browse the World Wide Web"
 msgstr "Pārlūko tīmekli"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

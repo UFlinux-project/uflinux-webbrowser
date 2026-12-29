@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Utoljára frissítve"
+
+msgid "Included with the browser"
+msgstr "Beletartozik a böngészőbe"
+
+msgid "Not downloaded"
+msgstr "Nincs letöltve"
+
+msgid "Update failed"
+msgstr "A frissítés sikertelen"
+
+msgid "Remove Subscription"
+msgstr "Előfizetés eltávolítása"
+
+msgid "Remove Exception"
+msgstr "Kivétel eltávolítása"
+
+msgid "Protection"
+msgstr "Védelem"
+
+msgid "Block Ads and Trackers"
+msgstr "Hirdetések és követők blokkolása"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "A normál ablakokra, privát ablakokra és telepített webalkalmazásokra vonatkozik."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Üres hirdetési helyek elrejtése"
+
+msgid "Excepted in regular settings"
+msgstr "Kivéve a normál beállításokban"
+
+msgid "Allow ads in this private window"
+msgstr "Hirdetések engedélyezése ebben a privát ablakban"
+
+msgid "Allow ads on this website"
+msgstr "Hirdetések engedélyezése ezen a webhelyen"
+
+msgid "Reload Page"
+msgstr "Oldal újratöltése"
+
+msgid "Requests blocked on this page"
+msgstr "Ezen az oldalon blokkolt kérések"
+
+msgid "Reload open pages after changing filters."
+msgstr "Megnyitott oldalak újratöltése a szűrők módosítása után."
+
+msgid "Website Exceptions"
+msgstr "Webhelykivételek"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Új kivételek elfelejtődnek, amikor ez a privát ablak bezárul."
+
+msgid "Add Website"
+msgstr "Webhely hozzáadása"
+
+msgid "Filter Lists"
+msgstr "Szűrőlisták"
+
+msgid "Update Automatically"
+msgstr "Automatikus frissítés"
+
+msgid "Check enabled lists every four days."
+msgstr "Engedélyezett listák ellenőrzése négy naponta."
+
+msgid "Update Now"
+msgstr "Frissítés most"
+
+msgid "Updating filters…"
+msgstr "Szűrők frissítése…"
+
+msgid "Regional Lists"
+msgstr "Regionális listák"
+
+msgid "Custom Subscriptions"
+msgstr "Egyedi előfizetések"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Csak megbízható kiadók HTTPS listáit adja hozzá."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS lista URL"
+
+msgid "Custom Rules"
+msgstr "Egyedi szabályok"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Soronként egy hálózati vagy CSS-előzési szabály. A szkriptek nem támogatottak."
+
+msgid "Save Rules"
+msgstr "Szabályok mentése"
+
+msgid "Invalid rule on line"
+msgstr "Érvénytelen szabály a(z) sorban"
+
+msgid "Rules saved"
+msgstr "Szabályok mentve"
+
 msgid "No entries"
-msgstr ""
+msgstr "Nincs bejegyzés"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Könyvjelzők"
 
 msgid "History"
-msgstr ""
+msgstr "Előzmények"
 
 msgid "Search"
-msgstr ""
+msgstr "Keresés"
 
 msgid "Remove Bookmark"
 msgstr "Könyvjelző eltávolítása"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Először nyisson meg egy webhelyet"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Telepítés webalkalmazásként?"
 
 msgid "Name"
 msgstr "Név"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Telepítés"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Webalkalmazás telepítve"
 
 msgid "OK"
-msgstr ""
+msgstr "Rendben"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Link megnyitása"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Link megnyitása új lapon"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Link megnyitása új ablakban"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Link megnyitása privát ablakban"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Kapcsolódó fájl letöltése"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Link másolása"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Kép megnyitása új lapon"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Kép mentése"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kép másolása"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kép címének másolása"
 
 msgid "Undo"
-msgstr ""
+msgstr "Visszavonás"
 
 msgid "Redo"
-msgstr ""
+msgstr "Újra"
 
 msgid "Cut"
-msgstr ""
+msgstr "Kivágás"
 
 msgid "Copy"
 msgstr "Másolás"
 
 msgid "Paste"
-msgstr ""
+msgstr "Beillesztés"
 
 msgid "Select All"
-msgstr ""
+msgstr "Összes kijelölése"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Keresés a weben"
 
 msgid "Back"
 msgstr "Vissza"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Újratöltés"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Könyvjelző átváltása"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Letöltés befejezve"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Letöltés megszakítva"
 
 msgid "Download failed"
-msgstr ""
+msgstr "A letöltés sikertelen"
+
+msgid "Save File"
+msgstr "Fájl mentése"
+
+msgid "Save"
+msgstr "Mentés"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ez a fájl nem menthető"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "A fájl nem nyitható meg"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Letöltések mappa"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Letöltések"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Letöltések mappa megnyitása"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Összes letöltés megjelenítése"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Megszakítva"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Hozzáférés megtagadva"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Kevés a lemezterület"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "A fájlnév túl hosszú"
 
 msgid "File too large"
-msgstr ""
+msgstr "A fájl túl nagy"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Biztonsági okból blokkolva"
 
 msgid "Network error"
-msgstr ""
+msgstr "Hálózati hiba"
 
 msgid "Server error"
-msgstr ""
+msgstr "Szerverhiba"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "hátra"
 
 msgid "Paused"
-msgstr ""
+msgstr "Szüneteltetve"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "További beállítások"
 
 msgid "Retry"
-msgstr ""
+msgstr "Újrapróbálkozás"
+
+msgid "Resume"
+msgstr "Folytatás"
+
+msgid "Pause"
+msgstr "Szüneteltetés"
+
+msgid "Show in Folder"
+msgstr "Megjelenítés a mappában"
+
+msgid "Open File"
+msgstr "Fájl megnyitása"
+
+msgid "File no longer available"
+msgstr "A fájl már nem érhető el"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Letöltés címének másolása"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Eltávolítás az előzményekből"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Letöltés újra az eredeti oldalról"
+
+msgid "Today"
+msgstr "Ma"
+
+msgid "Yesterday"
+msgstr "Tegnap"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Nincs letöltés"
 
 msgid "All"
-msgstr ""
+msgstr "Összes"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Letöltés"
 
 msgid "Completed"
-msgstr ""
+msgstr "Befejezve"
 
 msgid "Failed"
-msgstr ""
+msgstr "Sikertelen"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Keresés a letöltésekben"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Nincs megfelelő letöltés"
+
+msgid "Try another search or filter."
+msgstr "Próbáljon más keresést vagy szűrőt."
+
+msgid "Files you download will appear here."
+msgstr "A letöltött fájlok itt jelennek meg."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "A mappa nem nyitható meg"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Leállítás Mind"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Összes folytatása"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Befejezett letöltések törlése"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Engedélyezve"
 
 msgid "Software"
-msgstr ""
+msgstr "Szoftver"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Letiltva"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nem érhető el"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderelő"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktív GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafikus API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Sofőr"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozítás"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Raszterezés"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Videó dekódolás"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU közreműködés"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU illesztő"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Nincsenek támogatott kodekek jelentve"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platform dekódoló"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Ismeretlen"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Nincs aktív videó jelentve"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Töltse újra a szoftveres képátvitel használatához."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Várakozás az első képre…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Jelenlegi kijelző"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Frissít"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Képátvitel"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "A böngésző automatikusan választ DMA-BUF vagy BGRA között."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium grafika"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Jelenlegi videólejátszás"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Dekódoló képességei"
+
+msgid "Native Codec Filtering"
+msgstr "Natív kodekszűrés"
+
+msgid "Available"
+msgstr "Szabad"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nem érhető el ebben a Chromium fordításban"
 
 msgid "Display"
-msgstr ""
+msgstr "Kijelző"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · lineáris sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ebből a CEF fordításból hiányzik a HDR kimenet"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR letiltva"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Lebegőpontos DMA-BUF nem érhető el"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Képernyőmód nem érhető el"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Az asztali HDR ki van kapcsolva"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Várakozás HDR képekre"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Böngésző kimenete"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Ablakmegjelenítés"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Elvetett videóképek"
 
 msgid "discarded"
-msgstr ""
+msgstr "elvetve"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Nyisson meg egy webhelyet az aktív mód megtekintéséhez."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Grafikus információk olvasása…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Nyisson meg egy webhelyet a Chromium grafikus információinak megtekintéséhez."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatikus"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Preferált háttérprogram"
 
 msgid "Preferences"
 msgstr "Beállítások"
 
 msgid "General"
-msgstr ""
+msgstr "Általános"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Keresőmotor és letöltések"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Megjelenés"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Lapok és eszköztár"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Adatvédelem"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Előzmények és profilok"
+
+msgid "Ad Blocking"
+msgstr "Hirdetésblokkolás"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Hirdetések, követők, szűrőlisták és kivételek"
 
 msgid "Performance"
-msgstr ""
+msgstr "Teljesítmény"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memória és képkockasebesség"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Hardveres gyorsítás"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Videólejátszás"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Videókodekek és webhelyek"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Webalkalmazások"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Telepített indítók"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Beállítások keresése"
 
 msgid "No results"
-msgstr ""
+msgstr "Nincs találat"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Keresőmotor"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Kérdezze meg, hová mentse"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Ellenkező esetben a fájlok a Letöltések mappába kerülnek."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Függőleges lapok"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Lapok megjelenítése oldalsávban."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Lapok oldalsó megjelenítése"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Nyomja meg az F9-et a függőleges lapoldalsáv megjelenítéséhez vagy elrejtéséhez."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Lapelőnézetek"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Előnézet megjelenítése, ha az egérmutató egy lap felett van."
+
+msgid "Show Reload in Toolbar"
+msgstr "Újratöltés megjelenítése az eszköztáron"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Újratöltés áthelyezése a címsorból a navigációs gombokhoz."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Böngészési előzmények törlése…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Törli a böngészési előzményeket?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "A könyvjelzők és a webhelyadatok megmaradnak."
 
 msgid "Clear"
-msgstr ""
+msgstr "Törlés"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Régi Firefox profil eltávolítása…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "A Firefox is használhatja ezt a profilt. A könyvjelzői, jelszavai és egyéb adatai elvesznek."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Véglegesen eltávolítja ezt a profilt?"
 
 msgid "Delete"
 msgstr "Törlés"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "A módosítások a böngésző újraindításakor lépnek életbe."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Tétlen lapok"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Tétlen lapok altatása"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Háttérlapok kiürítése és újratöltése kiválasztáskor. A kritikus memórianyomás korábban is kiürítheti a lapokat. Tartsa nyitva a médiát, hívásokat, letöltéseket vagy nem mentett bevitelt tartalmazó lapokat."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 perc"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 perc"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 perc"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 perc"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 óra"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Altatás ennyi idő után"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Soha ne altassa ezeket a tartományokat (vesszővel elválasztva)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Memóriahasználat csökkentése"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Legfeljebb három renderelő folyamatot és 64 MiB lemezgyorsítót kér. A tétlen oldalakat 30 FPS-re korlátozza. A görgetés a kijelző frissítési frekvenciájával indul, és terhelés alatt lelassul. A videó követi a kijelző frissítési frekvenciáját. Kisebb előnézeteket használ. Alapértelmezetten bekapcsolva 2 GiB memóriánál vagy kevesebbnél."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Nagy dinamikatartomány"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "HDR használata kompatibilis Wayland kijelzőkön, ha az asztali beállításokban engedélyezve van. Indítsa újra a böngészőt a módosítások alkalmazásához."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ezek a beállítások az új lapokra vonatkoznak."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "A natív kodekszűrés az UFLinux Chromium fordítását igényli. Ez a fordítás a Chromium alapértelmezett kodekkiválasztását használja."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Hardveres dekódolás előnyben részesítése"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Csak előnyben részesített kodekek"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Összes kodek engedélyezése"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Videókodekek"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Alapértelmezés használata"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Egy indító eltávolítása megőrzi a webhely adatait."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Nincsenek telepített webalkalmazások"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Indító eltávolítása"
+
+msgid "Could not start the web engine"
+msgstr "A webmotor nem indítható el"
 
 msgid "Web Browser"
 msgstr "Webböngésző"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Lapoldalsáv átváltása"
+
+msgid "Search or enter an address"
+msgstr "Keresés vagy cím megadása"
 
 msgid "New Tab"
 msgstr "Új lap"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Új ablak"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Új privát ablak"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Telepítés webalkalmazásként…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Megnyitás böngészőben"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Betöltés leállítása"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Keresés az oldalon"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Teljes képernyő"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Háttérlapok kiürítése…"
 
 msgid "Main Menu"
 msgstr "Főmenü"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Lapok áttekintése"
+
+msgid "Tabs"
+msgstr "Lapok"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Érvénytelen cím"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Kiüríti a háttérlapokat?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "A lapok újratöltődnek kiválasztáskor. A nem mentett módosítások és a médialejátszás elveszik."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Lapok kiürítése"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privát böngészés"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Ez az oldal nem nyitható meg"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Megszakítja az aktív letöltéseket?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Az azonnali bezárás leállítja a befejezetlen letöltéseket."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Letöltés folytatása"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Letöltések megszakítása"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "A kép nem másolható"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Ez az oldal nem jeleníthető meg"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Helyinformációk"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Tanúsítvány"
 
 msgid "Subject"
-msgstr ""
+msgstr "Tárgy"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Kibocsátó"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Érvényesség kezdete"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Érvényesség vége"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Sorozatszám"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 ujjlenyomat"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Kibocsátói tanúsítvány"
 
 msgid "Local File"
-msgstr ""
+msgstr "Helyi fájl"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Tanúsítványhiba"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Vegyes tartalom"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "A kapcsolat biztonságos"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "A kapcsolat nincs ellenőrizve"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "A kapcsolat nem biztonságos"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Tanúsítvány megtekintése"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Altatva"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Az előzmények és sütik csak ebben az ablakban őrződnek meg."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Lap bezárása"
+
+msgid "Reset Zoom"
+msgstr "Nagyítás alaphelyzetbe"
+
+msgid "Zoom Out"
+msgstr "Kicsinyítés"
+
+msgid "Zoom In"
+msgstr "Nagyítás"
+
+msgid "Bookmark Page"
+msgstr "Oldal könyvjelzőzése"
+
+msgid "Previous Match"
+msgstr "Előző találat"
+
+msgid "Next Match"
+msgstr "Következő találat"
+
+msgid "Close Search"
+msgstr "Keresés bezárása"
 
 msgid "Browse the World Wide Web"
 msgstr "Böngésszen a weben"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

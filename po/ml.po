@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "അവസാനം പുതുക്കിയത്"
+
+msgid "Included with the browser"
+msgstr "ബ്രൗസറിനൊപ്പം ഉൾപ്പെടുന്നു"
+
+msgid "Not downloaded"
+msgstr "ഡൗൺലോഡ് ചെയ്തിട്ടില്ല"
+
+msgid "Update failed"
+msgstr "പുതുക്കൽ പരാജയപ്പെട്ടു"
+
+msgid "Remove Subscription"
+msgstr "സബ്‌സ്‌ക്രിപ്‌ഷൻ നീക്കം ചെയ്യുക"
+
+msgid "Remove Exception"
+msgstr "അപവാദം നീക്കം ചെയ്യുക"
+
+msgid "Protection"
+msgstr "സംരക്ഷണം"
+
+msgid "Block Ads and Trackers"
+msgstr "പരസ്യങ്ങളും ട്രാക്കർമാരും തടയുക"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "സാധാരണ ജാലകങ്ങളിലും പ്രൈവറ്റ് ജാലകങ്ങളിലും ഇൻസ്റ്റാൾ ചെയ്ത വെബ് ആപ്പുകളിലും ബാധകം."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ഒഴിഞ്ഞ പരസ്യ ഇടങ്ങൾ മറയ്ക്കുക"
+
+msgid "Excepted in regular settings"
+msgstr "സാധാരണ ക്രമീകരണങ്ങളിൽ ഒഴിവാക്കി"
+
+msgid "Allow ads in this private window"
+msgstr "ഈ പ്രൈവറ്റ് ജാലകത്തിൽ പരസ്യങ്ങൾ അനുവദിക്കുക"
+
+msgid "Allow ads on this website"
+msgstr "ഈ വെബ്‌സൈറ്റിൽ പരസ്യങ്ങൾ അനുവദിക്കുക"
+
+msgid "Reload Page"
+msgstr "പേജ് റീലോഡ് ചെയ്യുക"
+
+msgid "Requests blocked on this page"
+msgstr "ഈ പേജിൽ തടഞ്ഞ അഭ്യർത്ഥനകൾ"
+
+msgid "Reload open pages after changing filters."
+msgstr "ഫിൽട്ടറുകൾ മാറ്റിയ ശേഷം തുറന്ന പേജുകൾ വീണ്ടും ലോഡ് ചെയ്യുക."
+
+msgid "Website Exceptions"
+msgstr "വെബ്‌സൈറ്റ് അപവാദങ്ങൾ"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ഈ പ്രൈവറ്റ് ജാലകം അടഞ്ഞാൽ പുതിയ അപവാദങ്ങൾ ഓർത്തിരിക്കില്ല."
+
+msgid "Add Website"
+msgstr "വെബ്‌സൈറ്റ് ചേർക്കുക"
+
+msgid "Filter Lists"
+msgstr "ഫിൽട്ടർ ലിസ്റ്റുകൾ"
+
+msgid "Update Automatically"
+msgstr "സ്വയം പുതുക്കുക"
+
+msgid "Check enabled lists every four days."
+msgstr "പ്രവർത്തനക്ഷമമായ ലിസ്റ്റുകൾ ഓരോ നാല് ദിവസത്തിലും പരിശോധിക്കുക."
+
+msgid "Update Now"
+msgstr "ഇപ്പോൾ പുതുക്കുക"
+
+msgid "Updating filters…"
+msgstr "ഫിൽട്ടറുകൾ പുതുക്കുന്നു…"
+
+msgid "Regional Lists"
+msgstr "പ്രാദേശിക ലിസ്റ്റുകൾ"
+
+msgid "Custom Subscriptions"
+msgstr "ഇഷ്ടാനുസൃത സബ്‌സ്‌ക്രിപ്‌ഷനുകൾ"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "നിങ്ങൾ വിശ്വസിക്കുന്ന പ്രസാധകരുടെ HTTPS ലിസ്റ്റുകൾ മാത്രം ചേർക്കുക."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS ലിസ്റ്റ് URL"
+
+msgid "Custom Rules"
+msgstr "ഇഷ്ടാനുസൃത നിയമങ്ങൾ"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ഓരോ വരിയിലും ഒരു നെറ്റ്‌വർക്ക് അല്ലെങ്കിൽ CSS മറയ്ക്കൽ നിയമം. സ്ക്രിപ്റ്റ്‌ലെറ്റുകൾ പിന്തുണയ്ക്കില്ല."
+
+msgid "Save Rules"
+msgstr "നിയമങ്ങൾ സംരക്ഷിക്കുക"
+
+msgid "Invalid rule on line"
+msgstr "വരിയിൽ അസാധുവായ നിയമം"
+
+msgid "Rules saved"
+msgstr "നിയമങ്ങൾ സംരക്ഷിച്ചു"
+
 msgid "No entries"
-msgstr ""
+msgstr "എൻട്രികളില്ല"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "ബുക്ക്‌മാർക്കുകൾ"
 
 msgid "History"
-msgstr ""
+msgstr "ചരിത്രം"
 
 msgid "Search"
-msgstr ""
+msgstr "തിരയൽ"
 
 msgid "Remove Bookmark"
 msgstr "ബുക്ക്‌മാർക്ക് നീക്കം ചെയ്യുക"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ആദ്യം ഒരു വെബ്‌സൈറ്റ് തുറക്കുക"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "വെബ് ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യണോ?"
 
 msgid "Name"
 msgstr "പേരു്"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ഇന്‍സ്റ്റോള്‍"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "വെബ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തു"
 
 msgid "OK"
-msgstr ""
+msgstr "ശരി"
 
 msgid "Open Link"
-msgstr ""
+msgstr "ലിങ്ക് തുറക്കുക"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "ലിങ്ക് പുതിയ ടാബിൽ തുറക്കുക"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "ലിങ്ക് പുതിയ ജാലകത്തിൽ തുറക്കുക"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "ലിങ്ക് പ്രൈവറ്റ് ജാലകത്തിൽ തുറക്കുക"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "ലിങ്ക് ചെയ്ത ഫയൽ ഡൗൺലോഡ് ചെയ്യുക"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "ലിങ്ക് കോപ്പി ചെയ്യുക"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "ചിത്രം പുതിയ ടാബിൽ തുറക്കുക"
 
 msgid "Save Image"
-msgstr ""
+msgstr "ചിത്രം സംരക്ഷിക്കുക"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "ചിത്രം കോപ്പി ചെയ്യുക"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "ചിത്രത്തിന്റെ വിലാസം കോപ്പി ചെയ്യുക"
 
 msgid "Undo"
-msgstr ""
+msgstr "പൂർവാവസ്ഥയിലാക്കുക"
 
 msgid "Redo"
-msgstr ""
+msgstr "വീണ്ടും ചെയ്യുക"
 
 msgid "Cut"
-msgstr ""
+msgstr "മുറിക്കുക"
 
 msgid "Copy"
 msgstr "പകർത്തുക"
 
 msgid "Paste"
-msgstr ""
+msgstr "ഒട്ടിക്കുക"
 
 msgid "Select All"
-msgstr ""
+msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "വെബിൽ തിരയുക"
 
 msgid "Back"
 msgstr "പുറകോട്ട്"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "റീലോഡ്"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "ബുക്ക്‌മാർക്ക് ചേർക്കുക/നീക്കം ചെയ്യുക"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ഡൗൺലോഡ് പൂർത്തിയായി"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ഡൗൺലോഡ് റദ്ദാക്കി"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ഡൗൺലോഡ് പരാജയപ്പെട്ടു"
+
+msgid "Save File"
+msgstr "ഫയൽ സംരക്ഷിക്കുക"
+
+msgid "Save"
+msgstr "സേവ് ചെയ്യുക"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ഈ ഫയൽ സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ഫയൽ തുറക്കാൻ കഴിഞ്ഞില്ല"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ഡൗൺലോഡ് ഫോൾഡർ"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ഡൗൺലോഡുകൾ"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ഡൗൺലോഡുകൾ ഫോൾഡർ തുറക്കുക"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "എല്ലാ ഡൗൺലോഡുകളും കാണിക്കുക"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "തടസ്സപ്പെട്ടു"
 
 msgid "Access denied"
-msgstr ""
+msgstr "പ്രവേശനം നിരസിച്ചു"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "മതിയായ ഡിസ്ക് ഇടമില്ല"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ഫയൽപേര് വളരെ നീളമുള്ളത്"
 
 msgid "File too large"
-msgstr ""
+msgstr "ഫയൽ വളരെ വലുത്"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "സുരക്ഷയ്ക്കായി തടഞ്ഞു"
 
 msgid "Network error"
-msgstr ""
+msgstr "നെറ്റ്‌വർക്ക് പിശക്"
 
 msgid "Server error"
-msgstr ""
+msgstr "സെർവർ പിശക്"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ബാക്കി"
 
 msgid "Paused"
-msgstr ""
+msgstr "തല്‍ക്കാലികമായി നിറ്‍ത്തിയിരിക്കുന്നു"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "കൂടുതൽ ഓപ്ഷനുകൾ"
 
 msgid "Retry"
-msgstr ""
+msgstr "വീണ്ടും ശ്രമിക്കൽ"
+
+msgid "Resume"
+msgstr "വീണ്ടും തുടങ്ങുക"
+
+msgid "Pause"
+msgstr "വിരാമം"
+
+msgid "Show in Folder"
+msgstr "ഫോൾഡറിൽ കാണിക്കുക"
+
+msgid "Open File"
+msgstr "ഫയൽ തുറക്കുക"
+
+msgid "File no longer available"
+msgstr "ഫയൽ ഇനി ലഭ്യമല്ല"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ഡൗൺലോഡ് വിലാസം കോപ്പി ചെയ്യുക"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ചരിത്രത്തിൽ നിന്ന് നീക്കം ചെയ്യുക"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "യഥാർത്ഥ പേജിൽ നിന്ന് വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക"
+
+msgid "Today"
+msgstr "ഇന്നു്"
+
+msgid "Yesterday"
+msgstr "ഇന്നലെ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ഡൗൺലോഡുകളൊന്നുമില്ല"
 
 msgid "All"
-msgstr ""
+msgstr "എല്ലാം"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ഡൗൺലോഡ് ചെയ്യുന്നു"
 
 msgid "Completed"
-msgstr ""
+msgstr "പൂർത്തിയായി"
 
 msgid "Failed"
-msgstr ""
+msgstr "പരാജയപ്പെട്ടു"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ഡൗൺലോഡുകളിൽ തിരയുക"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ചേരുന്ന ഡൗൺലോഡുകളില്ല"
+
+msgid "Try another search or filter."
+msgstr "മറ്റൊരു തിരയലോ ഫിൽട്ടറോ പരീക്ഷിക്കുക."
+
+msgid "Files you download will appear here."
+msgstr "നിങ്ങൾ ഡൗൺലോഡ് ചെയ്യുന്ന ഫയലുകൾ ഇവിടെ കാണിക്കും."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ഫോൾഡർ തുറക്കാൻ കഴിഞ്ഞില്ല"
 
 msgid "Pause All"
-msgstr ""
+msgstr "എല്ലാം ഇടവേളയിൽ വയ്ക്കുക"
 
 msgid "Resume All"
-msgstr ""
+msgstr "എല്ലാം തുടരുക"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "പൂർത്തിയായ ഡൗൺലോഡുകൾ മായ്ക്കുക"
 
 msgid "Enabled"
-msgstr ""
+msgstr "പ്രവര്‍ത്തന സജ്ജമാക്കിയിരിക്കുന്നു"
 
 msgid "Software"
-msgstr ""
+msgstr "സോഫ്റ്റ്‌വെയര്‍"
 
 msgid "Disabled"
-msgstr ""
+msgstr "പ്രവർത്തനരഹിതം"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "ലഭ്യമല്ല"
 
 msgid "Renderer"
-msgstr ""
+msgstr "റെൻഡറർ"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "സജീവമായ GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "ഗ്രാഫിക്സ് API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ഡ്രൈവര്‍"
 
 msgid "Compositing"
-msgstr ""
+msgstr "കമ്പോസിറ്റിംഗ്"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "റാസ്റ്ററൈസേഷൻ"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "വീഡിയോ ഡീകോഡിംഗ്"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU പരസ്പരപ്രവർത്തനം"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU അഡാപ്റ്റർ"
 
 msgid "Profile"
-msgstr ""
+msgstr "പ്രൊഫൈൽ"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "പിന്തുണയ്ക്കുന്ന കോഡെക്കുകളൊന്നും റിപ്പോർട്ട് ചെയ്തിട്ടില്ല"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "പ്ലാറ്റ്‌ഫോം ഡീകോഡർ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "അപരിചിതം"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "സജീവ വീഡിയോ റിപ്പോർട്ട് ചെയ്തിട്ടില്ല"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "സോഫ്റ്റ്‌വെയർ ഫ്രെയിം കൈമാറ്റം ഉപയോഗിക്കാൻ റീലോഡ് ചെയ്യുക."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "ആദ്യ ഫ്രെയിനായി കാത്തിരിക്കുന്നു…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "നിലവിലെ ഡിസ്പ്ലേ"
 
 msgid "Refresh"
-msgstr ""
+msgstr "റിഫ്രെഷ്"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "ഫ്രെയിം കൈമാറ്റം"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "DMA-BUF അല്ലെങ്കിൽ BGRA ബ്രൗസർ സ്വയം തിരഞ്ഞെടുക്കും."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium ഗ്രാഫിക്സ്"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "നിലവിലെ വീഡിയോ പ്ലേബാക്ക്"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "ഡീകോഡർ സാധ്യതകൾ"
+
+msgid "Native Codec Filtering"
+msgstr "നേറ്റീവ് കോഡെക്ക് ഫിൽട്ടറിംഗ്"
+
+msgid "Available"
+msgstr "ലഭ്യം"
+
+msgid "Unavailable in this Chromium build"
+msgstr "ഈ Chromium ബിൽഡിൽ ലഭ്യമല്ല"
 
 msgid "Display"
-msgstr ""
+msgstr "ഡിസ്പ്ലേ"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · ലീനിയർ sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ഈ CEF ബിൽഡിന് HDR ഔട്ട്പുട്ട് ഇല്ല"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR പ്രവർത്തനരഹിതം"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ഫ്ലോട്ടിംഗ്-പോയിന്റ് DMA-BUF ലഭ്യമല്ല"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ഡിസ്പ്ലേ മോഡ് ലഭ്യമല്ല"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · ഡെസ്ക്ടോപ്പ് HDR ഓഫ് ആണ്"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR ഫ്രെയിനുകൾക്കായി കാത്തിരിക്കുന്നു"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ബ്രൗസർ ഔട്ട്പുട്ട്"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ജാലക അവതരണം"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "നഷ്ടമായ വീഡിയോ ഫ്രെയിമുകൾ"
 
 msgid "discarded"
-msgstr ""
+msgstr "ഒഴിവാക്കിയത്"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "പ്രവർത്തനക്ഷമമായ മോഡ് കാണാൻ ഒരു വെബ്‌സൈറ്റ് തുറക്കുക."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ഗ്രാഫിക്സ് വിവരങ്ങൾ വായിക്കുന്നു…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium ഗ്രാഫിക്സ് വിവരങ്ങൾ കാണാൻ ഒരു വെബ്‌സൈറ്റ് തുറക്കുക."
 
 msgid "Automatic"
-msgstr ""
+msgstr "സ്വയംപ്രവർത്തനം"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "മുൻഗണനയുള്ള ബാക്ക്എൻഡ്"
 
 msgid "Preferences"
 msgstr "മുന്‍ഗണനകള്‍"
 
 msgid "General"
-msgstr ""
+msgstr "പൊതുവായത്"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "തിരയൽ എഞ്ചിനും ഡൗൺലോഡുകളും"
 
 msgid "Appearance"
-msgstr ""
+msgstr "രൂപഭാവം"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ടാബുകളും ടൂൾബാറും"
 
 msgid "Privacy"
-msgstr ""
+msgstr "സ്വകാര്യത"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ചരിത്രവും പ്രൊഫൈലുകളും"
+
+msgid "Ad Blocking"
+msgstr "പരസ്യ തടയൽ"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "പരസ്യങ്ങൾ, ട്രാക്കർമാർ, ഫിൽട്ടർ ലിസ്റ്റുകൾ, അപവാദങ്ങൾ"
 
 msgid "Performance"
-msgstr ""
+msgstr "പ്രകടനം"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "മെമ്മറിയും ഫ്രെയിം നിരക്കും"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "ഹാർഡ്‌വെയർ ആക്സിലറേഷൻ"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "വീഡിയോ പ്ലേബാക്ക്"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "വീഡിയോ കോഡെക്കുകളും വെബ്‌സൈറ്റുകളും"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "വെബ് ആപ്പുകൾ"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "ഇൻസ്റ്റാൾ ചെയ്ത ലോഞ്ചറുകൾ"
 
 msgid "Search settings"
-msgstr ""
+msgstr "തിരച്ചിൽ ക്രമീകരണങ്ങൾ"
 
 msgid "No results"
-msgstr ""
+msgstr "ഫലങ്ങളില്ല"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "തിരയൽ എഞ്ചിൻ"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "എവിടെ സംരക്ഷിക്കണമെന്ന് ചോദിക്കുക"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "ഇല്ലെങ്കിൽ ഫയലുകൾ ഡൗൺലോഡുകളിൽ സംരക്ഷിക്കപ്പെടും."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "ലംബമായ ടാബുകൾ"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ടാബുകൾ ഒരു സൈഡ്ബാറിൽ കാണിക്കുക."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "ടാബ് സൈഡ്ബാർ കാണിക്കുക"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "ലംബ ടാബ് സൈഡ്ബാർ ഓൺ/ഓഫ് ചെയ്യാൻ F9 അമർത്തുക."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "ടാബ് പ്രിവ്യൂകൾ"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "ഒരു ടാബിന് മുകളിൽ മൗസ് വെക്കുമ്പോൾ പ്രിവ്യൂ കാണിക്കുക."
+
+msgid "Show Reload in Toolbar"
+msgstr "ടൂൾബാറിൽ റീലോഡ് കാണിക്കുക"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "വിലാസ ബാറിലെ റീലോഡ് നാവിഗേഷൻ ബട്ടണുകളിലേക്ക് മാറ്റുക."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ബ്രൗസിംഗ് ചരിത്രം മായ്ക്കുക…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ബ്രൗസിംഗ് ചരിത്രം മായ്ക്കണോ?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ബുക്ക്‌മാർക്കുകളും വെബ്‌സൈറ്റ് ഡാറ്റയും നിലനിർത്തും."
 
 msgid "Clear"
-msgstr ""
+msgstr "വ്യക്തം"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "പഴയ Firefox പ്രൊഫൈൽ നീക്കം ചെയ്യുക…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ഈ പ്രൊഫൈൽ ഉപയോഗിച്ചേക്കാം. അതിലെ ബുക്ക്‌മാർക്കുകൾ, പാസ്‌വേഡുകൾ, മറ്റ് ഡാറ്റ എന്നിവ നഷ്ടമാകും."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ഈ പ്രൊഫൈൽ സ്ഥായിയായി ഇല്ലാതാക്കണോ?"
 
 msgid "Delete"
 msgstr "ഇല്ലാതാക്കുക"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ബ്രൗസർ വീണ്ടും തുടങ്ങുമ്പോൾ മാറ്റങ്ങൾ നിലവിൽ വരും."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "നിഷ്ക്രിയ ടാബുകൾ"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "നിഷ്ക്രിയ ടാബുകൾ താൽക്കാലികമായി നിർത്തുക"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "പിന്നണി ടാബുകൾ അൺലോഡ് ചെയ്യുക, തിരഞ്ഞെടുക്കുമ്പോൾ വീണ്ടും ലോഡ് ചെയ്യുക. ഗുരുതരമായ മെമ്മറി സമ്മർദ്ദം ടാബുകൾ നേരത്തെ അൺലോഡ് ചെയ്തേക്കാം. മീഡിയ, കോളുകൾ, ഡൗൺലോഡുകൾ അല്ലെങ്കിൽ സംരക്ഷിക്കാത്ത ഇൻപുട്ട് ഉള്ള ടാബുകൾ തുറന്നിടുക."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 മിനിറ്റ്"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 മിനിറ്റ്"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 മിനിറ്റ്"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 മിനിറ്റ്"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 മണിക്കൂർ"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "താൽക്കാലികമായി നിർത്തേണ്ട സമയം"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ഈ ഡൊമെയ്നുകൾ ഒരിക്കലും നിർത്തരുത് (കോമ വെച്ച് വേർതിരിക്കുക)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "മെമ്മറി ഉപയോഗം കുറയ്ക്കുക"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "മൂന്ന് വരെ റെൻഡറർ പ്രോസസ്സുകളും 64 MiB ഡിസ്ക് കാഷും ആവശ്യപ്പെടുന്നു. നിഷ്ക്രിയ പേജുകളെ 30 FPS ആയി പരിമിതപ്പെടുത്തുന്നു. സ്ക്രോളിംഗ് ഡിസ്പ്ലേ റിഫ്രെഷ് നിരക്കിൽ തുടങ്ങി ഭാരം വരുമ്പോൾ മന്ദഗതിയിലാകും. വീഡിയോ ഡിസ്പ്ലേ റിഫ്രെഷ് നിരക്കിനെ അനുസരിച്ചു നീങ്ങും. ചെറിയ പ്രിവ്യൂകൾ ഉപയോഗിക്കുന്നു. 2 GiB റാമോ അതിൽ കുറവോ ഉള്ളപ്പോൾ ഡിഫോൾട്ടായി പ്രവർത്തിക്കും."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ഉയർന്ന ഡൈനാമിക് ശ്രേണി"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ഡെസ്ക്ടോപ്പ് ക്രമീകരണങ്ങളിൽ പ്രവർത്തനക്ഷമമാക്കിയാൽ പിന്തുണയ്ക്കുന്ന Wayland ഡിസ്പ്ലേകളിൽ HDR ഉപയോഗിക്കുക. മാറ്റങ്ങൾ ബാധകമാക്കാൻ ബ്രൗസർ വീണ്ടും തുടങ്ങുക."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ഈ മുൻഗണനകൾ പുതിയ ടാബുകൾക്ക് ബാധകമാണ്."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "നേറ്റീവ് കോഡെക്ക് ഫിൽട്ടറിംഗിന് UFLinux Chromium ബിൽഡ് വേണം. ഈ ബിൽഡ് Chromiumന്റെ ഡിഫോൾട്ട് കോഡെക്ക് തിരഞ്ഞെടുപ്പുകൾ ഉപയോഗിക്കുന്നു."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ഹാർഡ്‌വെയർ ഡീകോഡിംഗിന് മുൻഗണന നൽകുക"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "മുൻഗണനയുള്ള കോഡെക്കുകൾ മാത്രം"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "എല്ലാ കോഡെക്കുകളും അനുവദിക്കുക"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "വീഡിയോ കോഡെക്കുകൾ"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ഡിഫോൾട്ട് ഉപയോഗിക്കുക"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "ലോഞ്ചർ നീക്കം ചെയ്താൽ അതിലെ വെബ്‌സൈറ്റ് ഡാറ്റ നിലനിൽക്കും."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "വെബ് ആപ്പുകളൊന്നും ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "ലോഞ്ചർ നീക്കം ചെയ്യുക"
+
+msgid "Could not start the web engine"
+msgstr "വെബ് എഞ്ചിൻ തുടങ്ങാൻ കഴിഞ്ഞില്ല"
 
 msgid "Web Browser"
 msgstr "വെബ് ബ്രൗസർ"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "ടാബ് സൈഡ്ബാർ ഓൺ/ഓഫ് ചെയ്യുക"
+
+msgid "Search or enter an address"
+msgstr "തിരയുക അല്ലെങ്കിൽ വിലാസം നൽകുക"
 
 msgid "New Tab"
 msgstr "പുതിയ ടാബ്"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "പുതിയ ജാലകം"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "പുതിയ സ്വകാര്യ ജാലകം"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "വെബ് ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യുക…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ബ്രൗസറിൽ തുറക്കുക"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "ലോഡ് ചെയ്യുന്നത് നിർത്തുക"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "പേജിൽ കണ്ടെത്തുക"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "പൂർണ്ണ സ്ക്രീൻ"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "പിന്നണി ടാബുകൾ അൺലോഡ് ചെയ്യുക…"
 
 msgid "Main Menu"
 msgstr "പ്രധാന മെനു"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "ടാബ് അവലോകനം"
+
+msgid "Tabs"
+msgstr "ടാബുകൾ"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "അസാധുവായ വിലാസം"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "പിന്നണി ടാബുകൾ അൺലോഡ് ചെയ്യണോ?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "നിങ്ങൾ ടാബുകൾ തിരഞ്ഞെടുക്കുമ്പോൾ അവ വീണ്ടും ലോഡ് ചെയ്യും. സംരക്ഷിക്കാത്ത മാറ്റങ്ങളും മീഡിയ പ്ലേബാക്കും നഷ്ടമാകും."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ടാബുകൾ അൺലോഡ് ചെയ്യുക"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "പ്രൈവറ്റ് ബ്രൗസിംഗ്"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ഈ പേജ് തുറക്കാൻ കഴിഞ്ഞില്ല"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "സജീവ ഡൗൺലോഡുകൾ റദ്ദാക്കണോ?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ഇപ്പോൾ അടച്ചാൽ പൂർത്തിയാകാത്ത ഡൗൺലോഡുകൾ നിർത്തും."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ഡൗൺലോഡ് തുടരുക"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ഡൗൺലോഡുകൾ റദ്ദാക്കുക"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "ചിത്രം കോപ്പി ചെയ്യാൻ കഴിഞ്ഞില്ല"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ഈ പേജ് കാണിക്കാൻ കഴിഞ്ഞില്ല"
 
 msgid "Site Information"
-msgstr ""
+msgstr "സൈറ്റ് വിവരങ്ങൾ"
 
 msgid "Certificate"
-msgstr ""
+msgstr "സർട്ടിഫിക്കറ്റ്"
 
 msgid "Subject"
-msgstr ""
+msgstr "വിഷയം"
 
 msgid "Issuer"
-msgstr ""
+msgstr "ഇഷ്യൂവർ"
 
 msgid "Valid From"
-msgstr ""
+msgstr "സാധുത ആരംഭം"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "സാധുത അവസാനം"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "സീരിയല്‍ നംബര്‍"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 ഫിംഗർപ്രിന്റ്"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "ഇഷ്യൂവർ സർട്ടിഫിക്കറ്റ്"
 
 msgid "Local File"
-msgstr ""
+msgstr "ലോക്കൽ ഫയൽ"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "സർട്ടിഫിക്കറ്റ് പിശക്"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "മിശ്ര ഉള്ളടക്കം"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "സുരക്ഷിത കണക്ഷൻ"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "പരിശോധിക്കാത്ത കണക്ഷൻ"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "സുരക്ഷിതമല്ലാത്ത കണക്ഷൻ"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "സർട്ടിഫിക്കറ്റ് കാണുക"
 
 msgid "Suspended"
-msgstr ""
+msgstr "താൽക്കാലികമായി നിർത്തി"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ചരിത്രവും കുക്കികളും ഈ ജാലകത്തിൽ മാത്രം സൂക്ഷിക്കും."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ടാബ് അടയ്ക്കുക"
+
+msgid "Reset Zoom"
+msgstr "സൂം പുനഃസജ്ജമാക്കുക"
+
+msgid "Zoom Out"
+msgstr "സൂം ഔട്ട്"
+
+msgid "Zoom In"
+msgstr "സൂം ഇൻ"
+
+msgid "Bookmark Page"
+msgstr "പേജ് ബുക്ക്‌മാർക്ക് ചെയ്യുക"
+
+msgid "Previous Match"
+msgstr "മുൻപത്തെ പൊരുത്തം"
+
+msgid "Next Match"
+msgstr "അടുത്ത പൊരുത്തം"
+
+msgid "Close Search"
+msgstr "തിരയൽ അടയ്ക്കുക"
 
 msgid "Browse the World Wide Web"
 msgstr "വെബ് ബ്രൗൺ ചെയ്യുക"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

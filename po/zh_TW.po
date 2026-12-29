@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "上次更新"
+
+msgid "Included with the browser"
+msgstr "隨瀏覽器附上"
+
+msgid "Not downloaded"
+msgstr "尚未下載"
+
+msgid "Update failed"
+msgstr "更新失敗"
+
+msgid "Remove Subscription"
+msgstr "移除訂閱"
+
+msgid "Remove Exception"
+msgstr "移除例外"
+
+msgid "Protection"
+msgstr "防護"
+
+msgid "Block Ads and Trackers"
+msgstr "封鎖廣告與追蹤器"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "適用於一般視窗、無痕式視窗與已安裝的網頁應用。"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "隱藏空白廣告位置"
+
+msgid "Excepted in regular settings"
+msgstr "在一般偏好設定中屬例外"
+
+msgid "Allow ads in this private window"
+msgstr "允許這個無痕式視窗顯示廣告"
+
+msgid "Allow ads on this website"
+msgstr "允許這個網站顯示廣告"
+
+msgid "Reload Page"
+msgstr "重新載入頁面"
+
+msgid "Requests blocked on this page"
+msgstr "這個頁面已封鎖的要求"
+
+msgid "Reload open pages after changing filters."
+msgstr "變更篩選條件後請重新載入已開啟的頁面。"
+
+msgid "Website Exceptions"
+msgstr "網站例外"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "關閉這個無痕式視窗後會忘記新增的例外。"
+
+msgid "Add Website"
+msgstr "新增網站"
+
+msgid "Filter Lists"
+msgstr "篩選清單"
+
+msgid "Update Automatically"
+msgstr "自動更新"
+
+msgid "Check enabled lists every four days."
+msgstr "每四天檢查已啟用的清單一次。"
+
+msgid "Update Now"
+msgstr "立即更新"
+
+msgid "Updating filters…"
+msgstr "正在更新篩選清單…"
+
+msgid "Regional Lists"
+msgstr "地區性清單"
+
+msgid "Custom Subscriptions"
+msgstr "自訂訂閱"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "請只新增信任的發布者的 HTTPS 清單。"
+
+msgid "HTTPS List URL"
+msgstr "HTTPS 清單 URL"
+
+msgid "Custom Rules"
+msgstr "自訂規則"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "每行一條網路或 CSS 隱藏規則。不支援指令碼片段。"
+
+msgid "Save Rules"
+msgstr "儲存規則"
+
+msgid "Invalid rule on line"
+msgstr "規則無效，位於第"
+
+msgid "Rules saved"
+msgstr "規則已儲存"
+
 msgid "No entries"
-msgstr ""
+msgstr "沒有項目"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "書籤"
 
 msgid "History"
-msgstr ""
+msgstr "瀏覽記錄"
 
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 msgid "Remove Bookmark"
 msgstr "移除書籤"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "請先開啟一個網站"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "要安裝為網頁應用嗎？"
 
 msgid "Name"
 msgstr "名稱"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "安裝"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "網頁應用已安裝"
 
 msgid "OK"
-msgstr ""
+msgstr "確定"
 
 msgid "Open Link"
-msgstr ""
+msgstr "開啟連結"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "在新分頁開啟連結"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "在新視窗開啟連結"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "在無痕式視窗開啟連結"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "下載連結的檔案"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "複製連結"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "在新分頁開啟圖片"
 
 msgid "Save Image"
-msgstr ""
+msgstr "儲存圖片"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "複製圖片"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "複製圖片網址"
 
 msgid "Undo"
-msgstr ""
+msgstr "還原"
 
 msgid "Redo"
-msgstr ""
+msgstr "重做"
 
 msgid "Cut"
-msgstr ""
+msgstr "剪下"
 
 msgid "Copy"
 msgstr "複製"
 
 msgid "Paste"
-msgstr ""
+msgstr "貼上"
 
 msgid "Select All"
-msgstr ""
+msgstr "全選"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "在網路搜尋"
 
 msgid "Back"
 msgstr "返回"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "重新載入"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "加入或移除書籤"
 
 msgid "Download complete"
-msgstr ""
+msgstr "下載完成"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "下載已取消"
 
 msgid "Download failed"
-msgstr ""
+msgstr "下載失敗"
+
+msgid "Save File"
+msgstr "儲存檔案"
+
+msgid "Save"
+msgstr "儲存"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "無法儲存這個檔案"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "無法開啟檔案"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "下載資料夾"
 
 msgid "Downloads"
-msgstr ""
+msgstr "下載"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "開啟下載資料夾"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "顯示全部下載"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "已中斷"
 
 msgid "Access denied"
-msgstr ""
+msgstr "存取遭拒"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "磁碟空間不足"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "檔名過長"
 
 msgid "File too large"
-msgstr ""
+msgstr "檔案過大"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "基於安全已封鎖"
 
 msgid "Network error"
-msgstr ""
+msgstr "網路錯誤"
 
 msgid "Server error"
-msgstr ""
+msgstr "伺服器錯誤"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "剩餘"
 
 msgid "Paused"
-msgstr ""
+msgstr "已暫停"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "更多選項"
 
 msgid "Retry"
-msgstr ""
+msgstr "重試"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Show in Folder"
+msgstr "在資料夾中顯示"
+
+msgid "Open File"
+msgstr "開啟檔案"
+
+msgid "File no longer available"
+msgstr "檔案已不可用"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "複製下載網址"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "自瀏覽記錄移除"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "從原頁面再次下載"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
 
 msgid "No downloads"
-msgstr ""
+msgstr "沒有下載"
 
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 msgid "Downloading"
-msgstr ""
+msgstr "下載中"
 
 msgid "Completed"
-msgstr ""
+msgstr "完成"
 
 msgid "Failed"
-msgstr ""
+msgstr "失敗"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "搜尋下載"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "沒有符合的下載"
+
+msgid "Try another search or filter."
+msgstr "請嘗試其他搜尋詞或篩選條件。"
+
+msgid "Files you download will appear here."
+msgstr "下載的檔案會顯示在這裡。"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "無法開啟資料夾"
 
 msgid "Pause All"
-msgstr ""
+msgstr "全部暫停"
 
 msgid "Resume All"
-msgstr ""
+msgstr "全部繼續"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "清除已完成的下載"
 
 msgid "Enabled"
-msgstr ""
+msgstr "已啟用"
 
 msgid "Software"
-msgstr ""
+msgstr "軟體"
 
 msgid "Disabled"
-msgstr ""
+msgstr "已停用"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "無法使用"
 
 msgid "Renderer"
-msgstr ""
+msgstr "繪製器"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "使用中 GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "圖形 API"
 
 msgid "Driver"
-msgstr ""
+msgstr "驅動程式"
 
 msgid "Compositing"
-msgstr ""
+msgstr "合成"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "光柵化"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "影片解碼"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU 互通性"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU 配接器"
 
 msgid "Profile"
-msgstr ""
+msgstr "設定檔"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "未回報支援的編碼器"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "平台解碼器"
 
 msgid "Unknown"
-msgstr ""
+msgstr "未知"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "未回報使用中的影片"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "請重新載入以使用軟體影格傳輸。"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "正在等待第一個影格…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "目前顯示器"
 
 msgid "Refresh"
-msgstr ""
+msgstr "重新整理"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "影格傳輸"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "瀏覽器會自動選擇 DMA-BUF 或 BGRA。"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium 圖形"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "目前影片播放"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "解碼器能力"
+
+msgid "Native Codec Filtering"
+msgstr "原生編碼器篩選"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Unavailable in this Chromium build"
+msgstr "這個 Chromium 版本不支援"
 
 msgid "Display"
-msgstr ""
+msgstr "顯示器"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · 線性 sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · 這個 CEF 版本沒有 HDR 輸出"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR 已停用"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · 不支援浮點 DMA-BUF"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · 顯示模式不可用"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · 桌面 HDR 已關閉"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · 正在等待 HDR 影格"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "瀏覽器輸出"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "視窗呈現"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "已丟棄的影片影格"
 
 msgid "discarded"
-msgstr ""
+msgstr "已丟棄"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "請開啟一個網站以檢視使用中模式。"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "正在讀取圖形資訊…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "請開啟一個網站以檢視 Chromium 圖形資訊。"
 
 msgid "Automatic"
-msgstr ""
+msgstr "自動"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "偏好後端"
 
 msgid "Preferences"
 msgstr "偏好設定"
 
 msgid "General"
-msgstr ""
+msgstr "一般"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "搜尋引擎與下載"
 
 msgid "Appearance"
-msgstr ""
+msgstr "外觀"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "分頁與工具列"
 
 msgid "Privacy"
-msgstr ""
+msgstr "隱私"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "瀏覽記錄與設定檔"
+
+msgid "Ad Blocking"
+msgstr "廣告封鎖"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "廣告、追蹤器、篩選清單與例外"
 
 msgid "Performance"
-msgstr ""
+msgstr "效能"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "記憶體與影格率"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "硬體加速"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "影片播放"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "影片編碼器與網站"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "網頁應用"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "已安裝的啟動器"
 
 msgid "Search settings"
-msgstr ""
+msgstr "搜尋設定"
 
 msgid "No results"
-msgstr ""
+msgstr "無結果"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "搜尋引擎"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "詢問儲存位置"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "否則檔案會儲存在下載資料夾。"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "直式分頁"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "在側邊欄顯示分頁。"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "顯示分頁側邊欄"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "按 F9 可切換直式分頁側邊欄。"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "分頁預覽"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "指標停在分頁上時顯示預覽。"
+
+msgid "Show Reload in Toolbar"
+msgstr "在工具列顯示重新載入鈕"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "將重新載入鈕從網址列移到瀏覽按鈕。"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "清除瀏覽記錄…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "清除瀏覽記錄？"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "書籤與網站資料會保留。"
 
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "移除舊的 Firefox 設定檔…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox 也可能使用這個設定檔。它的書籤、密碼與其他資料可能會遺失。"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "要永久刪除這個設定檔嗎？"
 
 msgid "Delete"
 msgstr "刪除"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "變更會在瀏覽器重新啟動後生效。"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "閒置分頁"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "暫停閒置分頁"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "背景分頁會解除載入，選取時再重新載入。記憶體吃緊時可能更早解除載入分頁。有媒體、通話、下載或未儲存輸入內容的分頁請保持開啟。"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 分鐘"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 分鐘"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 分鐘"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 分鐘"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 小時"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "暫停間隔"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "永不暫停這些網域（以逗號分隔）"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "減少記憶體使用"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "最多要求三個算繪程序與 64 MiB 磁碟快取。將閒置頁面限制為 30 FPS。捲動以顯示器更新率開始，負載重時會變慢。影片跟隨顯示器更新率。使用較小的預覽。記憶體為 2 GiB 或更少時預設啟用。"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "高動態範圍"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "在桌面設定中啟用後，在相容的 Wayland 顯示器使用 HDR。請重新啟動瀏覽器以套用變更。"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "這些偏好設定只套用到新分頁。"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "原生編碼器篩選需要 UFLinux Chromium 版本。這個版本使用 Chromium 的預設編碼器選擇。"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "優先使用硬體解碼"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "僅使用偏好編碼器"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "允許所有編碼器"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "影片編碼器"
 
 msgid "Use Default"
-msgstr ""
+msgstr "使用預設值"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "移除啟動器會保留它的網站資料。"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "尚未安裝網頁應用"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "移除啟動器"
+
+msgid "Could not start the web engine"
+msgstr "無法啟動網頁引擎"
 
 msgid "Web Browser"
 msgstr "網頁瀏覽器"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "切換分頁側邊欄"
+
+msgid "Search or enter an address"
+msgstr "搜尋或輸入網址"
 
 msgid "New Tab"
 msgstr "新分頁"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "新增視窗"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "新增無痕式視窗"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "安裝為網頁應用…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "在瀏覽器開啟"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "停止載入"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "在頁面中尋找"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "全螢幕"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "解除載入背景分頁…"
 
 msgid "Main Menu"
 msgstr "主選單"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "分頁總覽"
+
+msgid "Tabs"
+msgstr "分頁"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "位址無效"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "要解除載入背景分頁嗎？"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "選取分頁時它們會重新載入。未儲存的變更與媒體播放會遺失。"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "解除載入分頁"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "無痕式瀏覽"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "無法開啟這個頁面"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "要取消使用中的下載嗎？"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "現在關閉會中止未完成的下載。"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "繼續下載"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "取消下載"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "無法複製圖片"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "無法顯示這個頁面"
 
 msgid "Site Information"
-msgstr ""
+msgstr "網站資訊"
 
 msgid "Certificate"
-msgstr ""
+msgstr "憑證"
 
 msgid "Subject"
-msgstr ""
+msgstr "主旨"
 
 msgid "Issuer"
-msgstr ""
+msgstr "簽發者"
 
 msgid "Valid From"
-msgstr ""
+msgstr "效期開始"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "效期截止"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "序號"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 指紋"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "簽發者憑證"
 
 msgid "Local File"
-msgstr ""
+msgstr "本機檔案"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "憑證錯誤"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "混合內容"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "連線安全"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "連線未驗證"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "連線不安全"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "檢視憑證"
 
 msgid "Suspended"
-msgstr ""
+msgstr "已暫停"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "瀏覽記錄與 Cookie 只保留在這個視窗。"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "關閉分頁"
+
+msgid "Reset Zoom"
+msgstr "重設縮放"
+
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgid "Zoom In"
+msgstr "放大"
+
+msgid "Bookmark Page"
+msgstr "加入書籤"
+
+msgid "Previous Match"
+msgstr "上一個符合"
+
+msgid "Next Match"
+msgstr "下一個符合"
+
+msgid "Close Search"
+msgstr "關閉搜尋"
 
 msgid "Browse the World Wide Web"
 msgstr "瀏覽網頁"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

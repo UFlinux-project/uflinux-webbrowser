@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "Aneggaru n uleqqem"
+
+msgid "Included with the browser"
+msgstr "Yella akked unavigatur"
+
+msgid "Not downloaded"
+msgstr "Ur yettusider ara"
+
+msgid "Update failed"
+msgstr "Aleqqem yecceḍ"
+
+msgid "Remove Subscription"
+msgstr "Kkes abunaman"
+
+msgid "Remove Exception"
+msgstr "Kkes astisnar"
+
+msgid "Protection"
+msgstr "Aḥraz"
+
+msgid "Block Ads and Trackers"
+msgstr "Ɛeḍḍel tapublisite d yineḍfiren"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Tettekk ɣef isfreg imawlan, isfreg idiganen d yisnasen web yettwasebdnen."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Ffer ibaragen n tpublisite ilem"
+
+msgid "Excepted in regular settings"
+msgstr "Astisnar deg iɣewwaren imawlan"
+
+msgid "Allow ads in this private window"
+msgstr "Sireg tapublisite deg ufrag aydigan-a"
+
+msgid "Allow ads on this website"
+msgstr "Sireg tapublisite ɣef usebter-a n Web"
+
+msgid "Reload Page"
+msgstr "Iɣewwed asebter"
+
+msgid "Requests blocked on this page"
+msgstr "Isuter yettwafren ɣef usebter-a"
+
+msgid "Reload open pages after changing filters."
+msgstr "Iɣewwed isebtar yeldin axxaf n ubeddel n ifiltren."
+
+msgid "Website Exceptions"
+msgstr "Istisnaren n yisebtar n Web"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Istisnaren imayuten ttunwen mi yemdel ufrag aydigan-a."
+
+msgid "Add Website"
+msgstr "Rnu asebter n Web"
+
+msgid "Filter Lists"
+msgstr "Imuɣen n ifiltren"
+
+msgid "Update Automatically"
+msgstr "Aleqqem awurman"
+
+msgid "Check enabled lists every four days."
+msgstr "Senqed imuɣen yermiden yal kuẓ n wussan."
+
+msgid "Update Now"
+msgstr "Leqqem tura"
+
+msgid "Updating filters…"
+msgstr "Aleqqem n ifiltren…"
+
+msgid "Regional Lists"
+msgstr "Imuɣen n tamnaḍt"
+
+msgid "Custom Subscriptions"
+msgstr "Ibunamen inek"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Rnu kan imuɣen HTTPS n wid tumined."
+
+msgid "HTTPS List URL"
+msgstr "URL n umuɣ HTTPS"
+
+msgid "Custom Rules"
+msgstr "Tignatin inek"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Yiwet n tgnalt n uẓeṭṭa neɣ n uffer CSS s yal izirig. Iskripuleten ur ttusefraken ara."
+
+msgid "Save Rules"
+msgstr "Ḥerrez tignatin"
+
+msgid "Invalid rule on line"
+msgstr "Tangalt tarameɣtu ɣef yizirig"
+
+msgid "Rules saved"
+msgstr "Tignatin ttwaklesent"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ulac inekcam"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Iɛraḍen"
 
 msgid "History"
-msgstr ""
+msgstr "Amezruy"
 
 msgid "Search"
-msgstr ""
+msgstr "Chikha"
 
 msgid "Remove Bookmark"
 msgstr "Kkes ticreḍt"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Ldi senda asebter n Web"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Sebded d asnas web?"
 
 msgid "Name"
 msgstr "Isem"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Sebded"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Asnas web yettwasebded"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Ldi aseɣwen"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Ldi aseɣwen deg utab amayut"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Ldi aseɣwen deg ufrag amayut"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Ldi aseɣwen deg ufrag aydigan"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Sider afayl n useɣwen"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Senglu aseɣwen"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Ldi tugna deg utab amayut"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Ḥerrez tugna"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Senglu tugna"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Senglu tansa n tugna"
 
 msgid "Undo"
-msgstr ""
+msgstr "Err-d"
 
 msgid "Redo"
-msgstr ""
+msgstr "Ales"
 
 msgid "Cut"
-msgstr ""
+msgstr "Gzem"
 
 msgid "Copy"
 msgstr "Senglu"
 
 msgid "Paste"
-msgstr ""
+msgstr "Sers"
 
 msgid "Select All"
-msgstr ""
+msgstr "Fren krayellan"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Nadi ɣef Web"
 
 msgid "Back"
 msgstr "Tuɣalin"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Iġġedded"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Beddel aɛraḍ"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Asader yemmd"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Asader yettwasemmet"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Asader yecceḍ"
+
+msgid "Save File"
+msgstr "Ḥerrez afayl"
+
+msgid "Save"
+msgstr "Ḥerrez"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ur nezmir ara ad nḥerrez afayl-a"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Ur nezmir ara ad nldi afayl"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Akaram n yisudran"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Kawż"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Ldi akaram n yisudran"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Sken akk isudran"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Yegzem"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Tazright tettwagdel"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Ulac aṭas n umkan ɣef uḍisk"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Isem n ufayl yeggu aṭas"
 
 msgid "File too large"
-msgstr ""
+msgstr "Afayl meqqar aṭas"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Yettwaɛeḍḍel i tɣellist"
 
 msgid "Network error"
-msgstr ""
+msgstr "Tuccḍa n uẓeṭṭa"
 
 msgid "Server error"
-msgstr ""
+msgstr "Tuccḍa n usarwis"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "yelhan"
 
 msgid "Paused"
-msgstr ""
+msgstr "Teḥbes"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Ugar n ismenyifen"
 
 msgid "Retry"
-msgstr ""
+msgstr "Erġa' ipprova"
+
+msgid "Resume"
+msgstr "Kemmel"
+
+msgid "Pause"
+msgstr "Serǧu"
+
+msgid "Show in Folder"
+msgstr "Sken deg uaram"
+
+msgid "Open File"
+msgstr "Ldi afayl"
+
+msgid "File no longer available"
+msgstr "Afayl ulac-it guqqar"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Senglu tansa n uẓader"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Kkes seg umezruy"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Ales asader seg usebter amezwaru"
+
+msgid "Today"
+msgstr "Ass-a"
+
+msgid "Yesterday"
+msgstr "Iḍelli"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Ulac isudran"
 
 msgid "All"
-msgstr ""
+msgstr "Merra"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Asader"
 
 msgid "Completed"
-msgstr ""
+msgstr "Yemmd"
 
 msgid "Failed"
-msgstr ""
+msgstr "Yecceḍ"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Nadi isudran"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Ulac asader i d-ibnan"
+
+msgid "Try another search or filter."
+msgstr "Ɛreḍ anadi neɣ afiltru nniḍen."
+
+msgid "Files you download will appear here."
+msgstr "Ifuyla i tsedareḍ ad d-banen dagi."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Ma daretx n fettet l-folder"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Waqqaf kollo"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Kemmel kullec"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Seyyiḍ isudran yemmden"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Yermed"
 
 msgid "Software"
-msgstr ""
+msgstr "Aseɣẓan"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Yensa"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Ulac"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderer"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU yetteddun"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API n wudlifen"
 
 msgid "Driver"
-msgstr ""
+msgstr "Anuḍaf"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Atemlil"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Arastirizma"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Adikud n vidyu"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Amahal n WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Asmed n WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Apurofil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Ulac kuḍik yettusefraken i d-yettwamlen"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Adikud n uɣatas"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Arussin"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Ulac vidyu yetteddun i d-yettwamlen"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Iɣewwed i useqdec n uɛeddi n yuṭefsuten s useɣẓan."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Aḥder n uṭefsut amezwaru…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Agdil amiran"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Smiren"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Uɛeddi n yuṭefsuten"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Navigatur yettfran DMA-BUF neɣ BGRA s wudem awurman."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Udlifen n Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Turart n vidyu tamirant"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Tizemmar n udikud"
+
+msgid "Native Codec Filtering"
+msgstr "Asefreq n kuḍiken yezgan"
+
+msgid "Available"
+msgstr "Disponibbli"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Ulac-it deg tbnit-a n Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Agdil"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ummid (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Tbnit-a n CEF ur d-tettakk asuffeɣ HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR yensa"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF amagday ulac-it"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Askar n ugdil ulac-it"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR n tnarit yensa"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Aḥder n yuṭefsuten HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Asuffeɣ n unavigatur"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Askan n ufrag"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Yuṭefsuten n vidyu iruḥen"
 
 msgid "discarded"
-msgstr ""
+msgstr "ittwazen"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Ldi asebter n Web i wakken ad twalud askar yetteddun."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Taɣuri n telɣut n wudlifen…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Ldi asebter n Web i wakken ad twalud telɣut n wudlifen n Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Awurman"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend i nefren"
 
 msgid "Preferences"
 msgstr "Ismenyifen"
 
 msgid "General"
-msgstr ""
+msgstr "Amatu"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Amsuɣ n unadi d yisudran"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Timeẓri"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Itabs d ufeggag n yifecka"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Tuffirt"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Amezruy d yipurofilen"
+
+msgid "Ad Blocking"
+msgstr "Aɛeḍḍel n tpublisite"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Tapublisite, nineḍfiren, imuɣen n ifiltren d yistisnaren"
 
 msgid "Performance"
-msgstr ""
+msgstr "Atwal"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Takatut d tirawt n yuṭefsuten"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Asemmɣer n taɣawsa"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Turart n vidyu"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Ikuḍiken n vidyu d yisebtar n Web"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Isnasen web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Imsenkeren yettwasebdnen"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Iɣewwaṛen n unadi"
 
 msgid "No results"
-msgstr ""
+msgstr "Aucun résultat"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Amsuɣ n unadi"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Steqsi anda ara tḥerzed"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Ma ulac, ifuyla ttwaḥerzen ɣer Isudran."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Itabs ibeddumen"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Sken itabs deg ufeggag n yidis."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Sken afeggag n yidis n itabs"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Sit ɣef F9 i ubeddel n ufeggag n yidis n itabs ibeddumen."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Tamuɣliwin senda n itabs"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Sken tamuɣli senda mi yedda uḥerrik ɣef utab."
+
+msgid "Show Reload in Toolbar"
+msgstr "Sken Iɣewwed deg ufeggag n yifecka"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Wwi Iɣewwed seg ufeǧǧag n tansiwin ɣer tqeffalin n uninig."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Seyyiḍ amezruy n uninig…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Seyyiḍ amezruy n uninig?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Iɛraḍen d yismelsen n yisebtar n Web ad ttwaḥerzen."
 
 msgid "Clear"
-msgstr ""
+msgstr "Seyyiḍ"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Kkes apurofil aqbur n Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox yezmer ad iseqdec daɣen apurofil-a. Iɛraḍen-is, awalen n ufin d yismelsen nniden ad ruḥen."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Kkes apurofil-a i lebda?"
 
 msgid "Delete"
 msgstr "Kkes"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Ibeddilen ttmsersen mi d-ittuɣal unavigatur."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Itabs yeḥbsen"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Snuṭṭes itabs yeḥbsen"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Sens itabs n deffir, ɛawed aselmad fell-asen mi ttxetareḍ-ten. Azṭiki n tkatut azgan yezmer ad yenseṭṭes itabs uqbel. Eǧǧ itabs s yimidyasen, isawalen, isudran neɣ inkcamen ur nettwaḥerrez ara yeldin."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 n timiniḍin"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 n timiniḍin"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 n timiniḍin"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 n timiniḍin"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 tsacant"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Snuṭṭes axxaf"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Werǧa ad tnuṭṭsed idomen-a (ttwabedden s tfesna)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Snus aseqdec n tkatut"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Yesra arma d kraḍ n yiklasen n uṛenduru akked 64 MiB n ukeys n uḍisk. Ittgdel isebtar ur nettwaseqdec ɣef 30 FPS. Asunzi ibdad s tirawt n usmel n ugdil, yettarru mi d-ittuqel uẓik. Vidyu iḍefir tirawt n usmel n ugdil. Isseqdac tamuɣliwin timecṭuḥin. Yettwamed s wudem amezwer s 2 GiB n RAM neɣ akgar."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Aḥric anamlay"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Seqdec HDR ɣef ugdil Wayland yemmugen mi yettwamed deg yɣewwaren n tnerit. Ales asenker n unavigatur i useqdec n ibeddilen."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ismenyifen-a tettekk ɣef witabs imayuten."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Asefreq n kuḍiken yezgan yesra tbnit n Chromium n UFLinux. Tbnit-a isseqdac ikuḍiken n udem amezwer n Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Fren adikud n taɣawsa"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Kan kuḍiken i yettwafernen"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Sireg akk ikuḍiken"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Ikuḍiken n vidyu"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Seqdec udem amezwer"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Ukkkes n umsenker ittaǧǧa ismelsen n usebter-is n Web."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Ulac asnas web yettwasebdnen"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Kkes amsenker"
+
+msgid "Could not start the web engine"
+msgstr "Ur nezmir ara ad d-nessenker amsuɣ n Web"
 
 msgid "Web Browser"
 msgstr "Navigatur web"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Beddel afeggag n yidis n itabs"
+
+msgid "Search or enter an address"
+msgstr "Nadi neɣ kcem tansa"
 
 msgid "New Tab"
 msgstr "Tab amayut"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Asfsek amaynut"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Asfreg amaynut aydigan"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Sebded d asnas web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Ldi deg unavigatur"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Seḥbes asali"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Nadi deg usebter"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Agdil meṛṛa"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Seḥbes itabs n deffir…"
 
 msgid "Main Menu"
 msgstr "Umuɣ agejdan"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Tamuɣli ɣef witabs"
+
+msgid "Tabs"
+msgstr "Itabs"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Adris d arameɣtu"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Seḥbes itabs n deffir?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Itabs ad ɛawden aselmad mi ttxetareḍ-ten. Ibeddilen ur nettwaḥerrez ara d turart n yimidyasen ad ruḥen."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Seḥbes itabs"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Unig adigan"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Ur nezmir ara ad nldi asebter-a"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Semmet isudran yetteddun?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Amdal n tura ad yeḥbes isudran ur nemmden."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Kemmel asader"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Semmet isudran"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Ur nezmir ara ad nsenglu tugna"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Ur nezmir ara ad nsekn asebter-a"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Talɣut n usebter"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Ċertifikat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Asent"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Amsuddus"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Anig seg"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Anig ar"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Uṭṭun n umazrar"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Tacreḍt n uḍar SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Tcahidt n umsuddus"
 
 msgid "Local File"
-msgstr ""
+msgstr "Afayl adigan"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Tuccḍa n tcahidt"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Agbur amixtut"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Tuqqna s tɣellist"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Tuqqna ur tettwaḥeqqaq ara"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Tuqqni war tɣellist"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Wali tcahidt"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Yettwasnuṭṭes"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Amezruy d yikukiyuten ttwaḥerzen kan deg ufrag-a."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Mdel tab"
+
+msgid "Reset Zoom"
+msgstr "Ales awennez n teɣzi"
+
+msgid "Zoom Out"
+msgstr "Simeẓ"
+
+msgid "Zoom In"
+msgstr "Simɣur"
+
+msgid "Bookmark Page"
+msgstr "Rnu aɛraḍ"
+
+msgid "Previous Match"
+msgstr "Nniḍen n udfir"
+
+msgid "Next Match"
+msgstr "Nniḍen d-ittedden"
+
+msgid "Close Search"
+msgstr "Mdel anadi"
 
 msgid "Browse the World Wide Web"
 msgstr "Inig deg Web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Nûvekirina dawî"
+
+msgid "Included with the browser"
+msgstr "Bi gerokê re tê"
+
+msgid "Not downloaded"
+msgstr "Nehatiye daxistin"
+
+msgid "Update failed"
+msgstr "Nûvekirin ser neket"
+
+msgid "Remove Subscription"
+msgstr "Abonetiyê jê bibe"
+
+msgid "Remove Exception"
+msgstr "Îstîsnayê jê bibe"
+
+msgid "Protection"
+msgstr "Parastin"
+
+msgid "Block Ads and Trackers"
+msgstr "Reklaman û şopîneran asteng bike"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Ji paceyên asayî, paceyên taybet û sepanên webê yên sazkirî re derbas dibe."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Cihên reklama vala veşêre"
+
+msgid "Excepted in regular settings"
+msgstr "Di mîhengên asayî de wekî îstîsna ye"
+
+msgid "Allow ads in this private window"
+msgstr "Di vê paceya taybet de destûrê bide reklaman"
+
+msgid "Allow ads on this website"
+msgstr "Li ser vê malperê destûrê bide reklaman"
+
+msgid "Reload Page"
+msgstr "Rûpelê ji nû ve bar bike"
+
+msgid "Requests blocked on this page"
+msgstr "Daxwazên li vê rûpelê hatine astengkirin"
+
+msgid "Reload open pages after changing filters."
+msgstr "Piştî guhertina parzûnan rûpelên vekirî ji nû ve bar bike."
+
+msgid "Website Exceptions"
+msgstr "Îstîsnayên malperê"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Îstîsnayên nû dema ev paceya taybet were girtin ji bîr dibin."
+
+msgid "Add Website"
+msgstr "Malperê lê zêde bike"
+
+msgid "Filter Lists"
+msgstr "Lîsteyên parzûnê"
+
+msgid "Update Automatically"
+msgstr "Bixwe nûve bike"
+
+msgid "Check enabled lists every four days."
+msgstr "Lîsteyên çalak her çar rojan carekê kontrol bike."
+
+msgid "Update Now"
+msgstr "Niha nûve bike"
+
+msgid "Updating filters…"
+msgstr "Parzûn tên nûvekirin…"
+
+msgid "Regional Lists"
+msgstr "Lîsteyên herêmî"
+
+msgid "Custom Subscriptions"
+msgstr "Abonetiyên xwe"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Tenê lîsteyên HTTPS yên weşangerên ku pê bawerî bike lê zêde bike."
+
+msgid "HTTPS List URL"
+msgstr "URL ya lîsteya HTTPS"
+
+msgid "Custom Rules"
+msgstr "Rêzikên xwe"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Li ser her xetê rêzikeke torê an veşartina CSS. Skriptlet nayên piştgirîkirin."
+
+msgid "Save Rules"
+msgstr "Rêzikan tomar bike"
+
+msgid "Invalid rule on line"
+msgstr "Rêzika nederbasdar, xet"
+
+msgid "Rules saved"
+msgstr "Rêzik hatin tomarkirin"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ti babet tune"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Nîşandar"
 
 msgid "History"
-msgstr ""
+msgstr "Dîrok"
 
 msgid "Search"
-msgstr ""
+msgstr "Lêgerîn"
 
 msgid "Remove Bookmark"
 msgstr "Nîşanê rake"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Pêşî malperekê veke"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Wekî sepana webê were sazkirin?"
 
 msgid "Name"
 msgstr "Nav"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Saz bike"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Sepana webê hate sazkirin"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Girêdanê veke"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Girêdanê di hilpekîneke nû de veke"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Girêdanê di paceyeke nû de veke"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Girêdanê di paceyeke taybet de veke"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Pela girêdayî daxîne"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Girêdanê kopî bike"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Wêneyê di hilpekîneke nû de veke"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Wêneyê tomar bike"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Wêneyê kopî bike"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Navnîşana wêneyê kopî bike"
 
 msgid "Undo"
-msgstr ""
+msgstr "Vegerîne paşve"
 
 msgid "Redo"
-msgstr ""
+msgstr "Dîsa bike"
 
 msgid "Cut"
-msgstr ""
+msgstr "Jêkirin"
 
 msgid "Copy"
 msgstr "Ji ber bigire"
 
 msgid "Paste"
-msgstr ""
+msgstr "Pêvekirin"
 
 msgid "Select All"
-msgstr ""
+msgstr "Hemûyan hilbijêre"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Li ser torê bigere"
 
 msgid "Back"
 msgstr "Vegerê"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Ji nû ve bar bike"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Nîşandarê biguherîne"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Daxistin temam bû"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Daxistin hate betalkirin"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Daxistin ser neket"
+
+msgid "Save File"
+msgstr "Pelê tomar bike"
+
+msgid "Save"
+msgstr "Tomarkirin"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ev pel nekarî were tomarkirin"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Pel nekarî were vekirin"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Peldanka Daxistanan"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Daxistin"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Peldanka Daxistanan veke"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Hemû daxistaniyan nîşan bide"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Hatiye qutkirin"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Gihandin qedexe ye"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Cihê dîskê têrê nake"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Navê pelê pir dirêj e"
 
 msgid "File too large"
-msgstr ""
+msgstr "Pel pir mezin e"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Ji bo ewlehî hate astengkirin"
 
 msgid "Network error"
-msgstr ""
+msgstr "Çewtiya torê"
 
 msgid "Server error"
-msgstr ""
+msgstr "Çewtiya pêşkêşkar"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "maye"
 
 msgid "Paused"
-msgstr ""
+msgstr "Hatiye rawestandin"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Vebijarkên din"
 
 msgid "Retry"
-msgstr ""
+msgstr "Dîsa hewl bidin"
+
+msgid "Resume"
+msgstr "Berdewam bike"
+
+msgid "Pause"
+msgstr "Rawestan"
+
+msgid "Show in Folder"
+msgstr "Di peldankê de nîşan bide"
+
+msgid "Open File"
+msgstr "Pelê veke"
+
+msgid "File no longer available"
+msgstr "Pel êdî berdest nîne"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Navnîşana daxistinê kopî bike"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Ji dîrokê jê bibe"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Ji rûpela orîjînal dîsa daxîne"
+
+msgid "Today"
+msgstr "Îro"
+
+msgid "Yesterday"
+msgstr "Duh"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Daxistin tune"
 
 msgid "All"
-msgstr ""
+msgstr "Hemû"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Tê daxistin"
 
 msgid "Completed"
-msgstr ""
+msgstr "Temam bû"
 
 msgid "Failed"
-msgstr ""
+msgstr "Ser neket"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Di daxistanan de bigere"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Daxistina lihevhatî tune"
+
+msgid "Try another search or filter."
+msgstr "Lêgerîn an parzûneke din biceribîne."
+
+msgid "Files you download will appear here."
+msgstr "Pelên ku daxînî li vir xuya dikin."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Nekarî peldankê vekim"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Hemû rawestîne"
 
 msgid "Resume All"
-msgstr ""
+msgstr "بەردەوامبوون بە هەموو"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Daxistinên temam paqij bike"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Çalak"
 
 msgid "Software"
-msgstr ""
+msgstr "Nivîsbarî"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ناچالاک"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "بەردەست نییە"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderker"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU ya çalak"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "APIya grafîkê"
 
 msgid "Driver"
-msgstr ""
+msgstr "Ajoger"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozîsyon"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterîzekirin"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Veqetandina vîdyoyê"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Xebata hevbeş a WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptera WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profîl"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Ti kodeka piştgirîkirî nehat raporkirin"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Veqetînera platformê"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nenas"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Ti vîdyoya çalak nehat raporkirin"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ji bo veguhestina çarçoveyan bi nivîsbariyê rûpelê ji nû ve bar bike."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Çarçoveya yekem tê bendewarkirin…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Dîmendera heyî"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Nûvekirin"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Veguhestina çarçoveyan"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Gerok DMA-BUF an BGRA bixwe hildibijêre."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafîka Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Lêdana vîdyoyê ya niha"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Taybetmendiyên veqetîner"
+
+msgid "Native Codec Filtering"
+msgstr "Parzûnkirina kodekên xwecihî"
+
+msgid "Available"
+msgstr "Berdest"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Di vê avakirina Chromium de berdest nîne"
 
 msgid "Display"
-msgstr ""
+msgstr "Dîmender"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ya xêzikî (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Di vê avakirina CEF de derketina HDR tune ye"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR neçalak e"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF a xala livok berdest nîne"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Moda dîmenderê berdest nîne"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR ya sermasê girtî ye"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Li çarçoveyên HDR tê bendewarkirin"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Derketina gerokê"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Pêşkêşkirina paceyê"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Çarçoveyên vîdyoyê yên windabûyî"
 
 msgid "discarded"
-msgstr ""
+msgstr "hatine avêtin"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Malperekê veke da ku moda çalak bibînî."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Zanyariyên grafîkê tên xwendin…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Malperekê veke da ku zanyariyên grafîkê yên Chromium bibînî."
 
 msgid "Automatic"
-msgstr ""
+msgstr "خۆکار"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Paşberê tercîhkirî"
 
 msgid "Preferences"
 msgstr "Tercîh"
 
 msgid "General"
-msgstr ""
+msgstr "Giştî"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Motorê lêgerînê û daxistin"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Xuyabûn"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Hilpekîn û panelê amûran"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Nihênî"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Dîrok û profîl"
+
+msgid "Ad Blocking"
+msgstr "Astengkirina reklaman"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklam, şopîner, lîsteyên parzûnê û îstîsna"
 
 msgid "Performance"
-msgstr ""
+msgstr "Performans"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Bîr û rêjeya çarçoveyan"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Lezkirina alavê"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Lêdana vîdyoyê"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Kodek û malperên vîdyoyê"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Sepanên Webê"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Destpêkerên sazkirî"
 
 msgid "Search settings"
-msgstr ""
+msgstr "mîhengên lêgerînê"
 
 msgid "No results"
-msgstr ""
+msgstr "Ti encam tune"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Motorê lêgerînê"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Bipirse ka li ku were tomarkirin"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Aksî wê pel di Peldanka Daxistanan de tên tomarkirin."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Hilpekînên estûnî"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Hilpekînan di panelê kêlekê de nîşan bide."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Panelê kêlekê yê hilpekînan nîşan bide"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Pala F9 bike da ku panelê kêlekê yê hilpekînên estûnî biguherînî."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Pêşdîtinên hilpekînê"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Dema mişk li ser hilpekînê be pêşdîtinê nîşan bide."
+
+msgid "Show Reload in Toolbar"
+msgstr "Ji nû ve barkirinê di panelê amûran de nîşan bide"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Ji nû ve barkirinê ji bara navnîşanê bibe bişkojên gerînê."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Dîroka gerînê paqij bike…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Dîroka gerînê were paqijkirin?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Nîşandar û daneyên malperê tên parastin."
 
 msgid "Clear"
-msgstr ""
+msgstr "zelal"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Profîla kevn a Firefox jê bibe…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Dibe ku Firefox jî vê profîlê bikar bîne. Nîşandar, şîfreyên wê û daneyên din winda dibin."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ev profîl herheyî were jêbirin?"
 
 msgid "Delete"
 msgstr "Jê bibe"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Guherîn dema ku gerok ji nû ve dest pê dike derbas dibin."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Hilpekînên neçalak"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Hilpekînên neçalak rawestîne"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Hilpekînên paşxanê vala bike û dema hilbijartî ji nû ve bar bike. Zexta bîrê ya giran dikare hilpekînan zûtir vala bike. Hilpekînên ku medyaya wan, gazî, daxistin an daneyên ne tomarbûyî hene vekirî bihêle."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 deqîqe"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 deqîqe"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 deqîqe"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 deqîqe"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 saet"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Rawestandin piştî"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Van domainan qet rawestîne (bi faqeyan cuda bike)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Bikaranîna bîrê kêm bike"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Heta sê pêvajoyên renderker û veşartoka dîskê ya 64 MiB dixwaze. Rûpelên bêçalak dixe sînorê 30 FPS. Rolandin bi rêjeya nûvekirina dîmenderê dest pê dike û di bin barkirinê de hêdî dibe. Vîdyo rêjeya nûvekirina dîmenderê dişopîne. Pêşdîtinên biçûktir bikar tîne. Dema bîra RAM 2 GiB an kêmtir be bi destpêkê ve çalak e."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Menzîla Dînamîk a Bilind"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Dema di mîhengên sermasê de çalak be li ser dîmenderên Wayland ên guncaw HDR bikar bîne. Ji bo sepandina guherînan gerokê ji nû ve dest pê bike."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ev tercîh ji bo hilpekînên nû derbas dibin."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Parzûnkirina kodekên xwecihî avakirina Chromium ya UFLinux dixwaze. Ev avakirin bijarteyên standard ên kodekên Chromium bikar tîne."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Veqetandina alavê tercîh bike"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Tenê kodekên tercîhkirî"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Destûrê bide hemû kodekan"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Kodekên vîdyoyê"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Ya standard bikar bîne"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Gava destpêkerê jê birî daneyên malperê tên parastin."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Ti sepana webê nehatiye sazkirin"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Destpêkerê jê bibe"
+
+msgid "Could not start the web engine"
+msgstr "Motorê webê nekarî dest pê bike"
 
 msgid "Web Browser"
 msgstr "Geroka Webê"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Panelê kêlekê yê hilpekînan biguherîne"
+
+msgid "Search or enter an address"
+msgstr "Bigere an navnîşanekê binivîse"
 
 msgid "New Tab"
 msgstr "Hilpekîna nû"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Paceya nû"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Pencereya taybet a nû"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Wekî sepana webê saz bike…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Di gerokê de veke"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Barkirinê rawestîne"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Di rûpelê de bigere"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Dîmendera tije"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Hilpekînên paşxanê vala bike…"
 
 msgid "Main Menu"
 msgstr "Menûya sereke"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Dîtina giştî ya hilpekînan"
+
+msgid "Tabs"
+msgstr "Hilpekîn"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Navnîşana nederbasdar"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Hilpekînên paşxanê werin valakirin?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Hilpekîn dema hilbijartî ji nû ve tên barkirin. Guherînên ne tomarbûyî û lêdana medyayê winda dibin."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Hilpekînan vala bike"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Gerîna nihênî"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Ev rûpel nekarî were vekirin"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Daxistinên çalak werin betalkirin?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Heke niha were girtin daxistinên neqediyî disekin."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Daxistinê bidomîne"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Daxistinan betal bike"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Wêne nekarî were kopîkirin"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Ev rûpel nekarî were nîşandan"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Zanyariyên malperê"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertîfîkayê"
 
 msgid "Subject"
-msgstr ""
+msgstr "Mijar"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Derxer"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Derbasdar ji"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Derbasdar heta"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Hejmara Rêzê"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Şopa tiliyan a SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Sertîfîkaya derxer"
 
 msgid "Local File"
-msgstr ""
+msgstr "Pela herêmî"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Çewtiya sertîfîkayê"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Naveroka tevlihev"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Girêdan ewle ye"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Girêdan nehat piştrastkirin"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Girêdan ne ewle ye"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Sertîfîkayê bibîne"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Hatiye rawestandin"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Dîrok û cookie tenê di vê paceyê de tên parastin."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Hilpekînê bigire"
+
+msgid "Reset Zoom"
+msgstr "Mezinahiyê vegerîne"
+
+msgid "Zoom Out"
+msgstr "Biçûk bike"
+
+msgid "Zoom In"
+msgstr "Mezin bike"
+
+msgid "Bookmark Page"
+msgstr "Rûpelê nîşandar bike"
+
+msgid "Previous Match"
+msgstr "Lihevhatina berê"
+
+msgid "Next Match"
+msgstr "Lihevhatina din"
+
+msgid "Close Search"
+msgstr "Lêgerînê bigire"
 
 msgid "Browse the World Wide Web"
 msgstr "Li torê bigere"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

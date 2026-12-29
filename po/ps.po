@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "په وروستي ځل تازه شوی"
+
+msgid "Included with the browser"
+msgstr "له براوزر سره شامل"
+
+msgid "Not downloaded"
+msgstr "ډاونلوډ شوی نه دی"
+
+msgid "Update failed"
+msgstr "تازه کول ناکام شول"
+
+msgid "Remove Subscription"
+msgstr "ګډون لرې کړئ"
+
+msgid "Remove Exception"
+msgstr "استثنا لرې کړئ"
+
+msgid "Protection"
+msgstr "ساتنه"
+
+msgid "Block Ads and Trackers"
+msgstr "اعلانونه او تعقیبونکي بند کړئ"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "په عادي کړکیو، محرمو کړکیو او نصب شویو ویب اپلیکېشنونو پلي کېږي."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "د اعلانونو خالي ځایونه پټ کړئ"
+
+msgid "Excepted in regular settings"
+msgstr "په عادي تنظیماتو کې استثنا شوې"
+
+msgid "Allow ads in this private window"
+msgstr "په دې محرمه کړکۍ کې اعلانونو اجازه ورکړئ"
+
+msgid "Allow ads on this website"
+msgstr "په دې ویب پاڼه کې اعلانونو اجازه ورکړئ"
+
+msgid "Reload Page"
+msgstr "پاڼه بیا بار کړئ"
+
+msgid "Requests blocked on this page"
+msgstr "په دې پاڼه کې بندې شوې غوښتنې"
+
+msgid "Reload open pages after changing filters."
+msgstr "د فلټرونو له بدلون وروسته پرانیستلې پاڼې بیا بار کړئ."
+
+msgid "Website Exceptions"
+msgstr "د ویب پاڼو استثناوې"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "کله چې دا محرمه کړکۍ وتړل شي، نوې استثناوې هېرېږي."
+
+msgid "Add Website"
+msgstr "ویب پاڼه اضافه کړئ"
+
+msgid "Filter Lists"
+msgstr "د فلټرونو لیستونه"
+
+msgid "Update Automatically"
+msgstr "په اتوماتیک ډول تازه کول"
+
+msgid "Check enabled lists every four days."
+msgstr "فعالې لیستونه هرې څلور ورځې وګورئ."
+
+msgid "Update Now"
+msgstr "اوس تازه کړئ"
+
+msgid "Updating filters…"
+msgstr "فلټرونه تازه کېږي…"
+
+msgid "Regional Lists"
+msgstr "سیمه‌ییزې لیستونه"
+
+msgid "Custom Subscriptions"
+msgstr "ځانګړي ګډونونه"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "یوازې د هغو خپرونکو HTTPS لیستونه اضافه کړئ چې باور یې لرئ."
+
+msgid "HTTPS List URL"
+msgstr "د HTTPS لیست URL"
+
+msgid "Custom Rules"
+msgstr "ځانګړي قواعد"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "په هره کرښه کې یوه د شبکې یا د CSS د پټولو قاعده. سکرپټلیټونه ملاتړ نه کېږي."
+
+msgid "Save Rules"
+msgstr "قواعد خوندي کړئ"
+
+msgid "Invalid rule on line"
+msgstr "ناسمه قاعده په دې کرښه"
+
+msgid "Rules saved"
+msgstr "قواعد خوندي شول"
+
 msgid "No entries"
-msgstr ""
+msgstr "هیڅ توکی نشته"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "نښې"
 
 msgid "History"
-msgstr ""
+msgstr "تاریخچه"
 
 msgid "Search"
-msgstr ""
+msgstr "پلټون"
 
 msgid "Remove Bookmark"
 msgstr "نښه لرې کړئ"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "لومړی یوه ویب پاڼه خلاصه کړئ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "د ویب اپلیکېشن په توګه نصب شي؟"
 
 msgid "Name"
 msgstr "نوم"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "نصب کړه"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ویب اپلیکېشن نصب شو"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "لینک خلاص کړئ"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "لینک په نوي ټب کې خلاص کړئ"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "لینک په نوې کړکۍ کې خلاص کړئ"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "لینک په محرمه کړکۍ کې خلاص کړئ"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "تړلی فایل ډاونلوډ کړئ"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "لینک کاپي کړئ"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "انځور په نوي ټب کې خلاص کړئ"
 
 msgid "Save Image"
-msgstr ""
+msgstr "انځور خوندي کړئ"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "انځور کاپي کړئ"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "د انځور پته کاپي کړئ"
 
 msgid "Undo"
-msgstr ""
+msgstr "بېرته واخله"
 
 msgid "Redo"
-msgstr ""
+msgstr "تکرار کړئ"
 
 msgid "Cut"
-msgstr ""
+msgstr "پرې کول"
 
 msgid "Copy"
 msgstr "کاپي کړئ"
 
 msgid "Paste"
-msgstr ""
+msgstr "نښلول"
 
 msgid "Select All"
-msgstr ""
+msgstr "ټول وټاکئ"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ویب وپلټئ"
 
 msgid "Back"
 msgstr "شاته"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "بیا بار کړه"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "نښه زیاته یا لرې کړئ"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ډاونلوډ بشپړ شو"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ډاونلوډ لغوه شو"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ډاونلوډ ناکام شو"
+
+msgid "Save File"
+msgstr "فایل خوندي کړئ"
+
+msgid "Save"
+msgstr "خوندي کړه"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "دا فایل خوندي نه شو"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "دوتنه نه شي پرانیستل کېدای"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "د ډاونلوډ فولډر"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ډاونلوډونه"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "د ډاونلوډونو فولډر خلاص کړئ"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ټول ډاونلوډونه وښایئ"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "درېدلی"
 
 msgid "Access denied"
-msgstr ""
+msgstr "لاسرسی رد شو"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "په ډیسک کې کافي ځای نشته"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "د فایل نوم ډېر اوږد دی"
 
 msgid "File too large"
-msgstr ""
+msgstr "فایل ډېر لوی دی"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "د امنیت لپاره بند شوی"
 
 msgid "Network error"
-msgstr ""
+msgstr "د شبکې تېروتنه"
 
 msgid "Server error"
-msgstr ""
+msgstr "د سرور تېروتنه"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "پاتې"
 
 msgid "Paused"
-msgstr ""
+msgstr "ځنډېدلی"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "نور انتخابونه"
 
 msgid "Retry"
-msgstr ""
+msgstr "بیا هڅه وکړه"
+
+msgid "Resume"
+msgstr "بیا دوام ورکړئ"
+
+msgid "Pause"
+msgstr "ودرول"
+
+msgid "Show in Folder"
+msgstr "په فولډر کې وښایئ"
+
+msgid "Open File"
+msgstr "فایل خلاص کړئ"
+
+msgid "File no longer available"
+msgstr "فایل نور شتون نلري"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "د ډاونلوډ پته کاپي کړئ"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "له تاریخچې لرې کړئ"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "له اصلي پاڼې بیا ډاونلوډ کړئ"
+
+msgid "Today"
+msgstr "نن"
+
+msgid "Yesterday"
+msgstr "پرون"
 
 msgid "No downloads"
-msgstr ""
+msgstr "هیڅ ډاونلوډ نشته"
 
 msgid "All"
-msgstr ""
+msgstr "ټول"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ډاونلوډېږي"
 
 msgid "Completed"
-msgstr ""
+msgstr "بشپړ شوي"
 
 msgid "Failed"
-msgstr ""
+msgstr "ناکام شوي"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ډاونلوډونه وپلټئ"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "هیڅ سمون لرونکی ډاونلوډ نشته"
+
+msgid "Try another search or filter."
+msgstr "بله پلټنه یا فلټر وازمویئ."
+
+msgid "Files you download will appear here."
+msgstr "ډاونلوډ شوي فایلونه به دلته ښکاره شي."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "فولډر نشو خلاصېدای"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ټول ودروه"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ټول دوام ورکړئ"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "بشپړ شوي ډاونلوډونه پاک کړئ"
 
 msgid "Enabled"
-msgstr ""
+msgstr "فعال"
 
 msgid "Software"
-msgstr ""
+msgstr "ساوتری"
 
 msgid "Disabled"
-msgstr ""
+msgstr "نافعال"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "لاسر وړ نه دی"
 
 msgid "Renderer"
-msgstr ""
+msgstr "رینډرر"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "فعال GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "د ګرافیک API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ډرایور"
 
 msgid "Compositing"
-msgstr ""
+msgstr "کامپوزیټینګ"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "رسټرایزېشن"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "د ویډیو ډیکوډینګ"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "د WebGPU متقابل عمل"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "د WebGPU اډاپټر"
 
 msgid "Profile"
-msgstr ""
+msgstr "پروفایل"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "هیڅ ملاتړ شوی کوډیک نه دی راپور شوی"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "د پلیټ‌فارم ډیکوډر"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ناپېژندلی"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "هیڅ فعاله ویډیو نه ده راپور شوې"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "د ساوترۍ د چوکاټ لیږد لپاره پاڼه بیا بار کړئ."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "د لومړي چوکاټ انتظار…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "اوسنی ښودونکی"
 
 msgid "Refresh"
-msgstr ""
+msgstr "تازه کړئ"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "د چوکاټ لیږد"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "براوزر په اتوماتیک ډول DMA-BUF یا BGRA ټاکي."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "د Chromium ګرافیک"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "د ویډیو اوسنی پلی‌کول"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "د ډیکوډر وړتیاوې"
+
+msgid "Native Codec Filtering"
+msgstr "د کوډیکونو اصلي فلټر"
+
+msgid "Available"
+msgstr "شته"
+
+msgid "Unavailable in this Chromium build"
+msgstr "د Chromium په دې جوړښت کې شتون نلري"
 
 msgid "Display"
-msgstr ""
+msgstr "ښودونکی"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · کرښي sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · د CEF دا جوړښت د HDR وتوني نلري"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR نافعال دی"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · اعشاریه‌یي DMA-BUF شتون نلري"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · د ښودنې حالت شتون نلري"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · د ډېسکټاپ HDR بند دی"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · د HDR چوکاټونو انتظار"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "د براوزر وتوني"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "د کړکۍ وړاندې‌کول"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "پرېوتلي د ویډیو چوکاټونه"
 
 msgid "discarded"
-msgstr ""
+msgstr "پرېښودل شوي"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "د فعال حالت لیدلو لپاره یوه ویب پاڼه خلاصه کړئ."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "د ګرافیک معلومات لوستل کېږي…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "د Chromium د ګرافیک معلوماتو لیدلو لپاره یوه ویب پاڼه خلاصه کړئ."
 
 msgid "Automatic"
-msgstr ""
+msgstr "اتوماتیک"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "غوره بېک‌اینډ"
 
 msgid "Preferences"
 msgstr "ترجیحات"
 
 msgid "General"
-msgstr ""
+msgstr "عمومي"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "د لټون انجن او ډاونلوډونه"
 
 msgid "Appearance"
-msgstr ""
+msgstr "بڼه"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ټبونه او د اوزار پټه"
 
 msgid "Privacy"
-msgstr ""
+msgstr "محرمیت"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "تاریخچه او پروفایلونه"
+
+msgid "Ad Blocking"
+msgstr "د اعلانونو بندول"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "اعلانونه، تعقیبونکي، د فلټرونو لیستونه او استثناوې"
 
 msgid "Performance"
-msgstr ""
+msgstr "فعالیت"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "حافظه او د چوکاټ کچه"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "د هارډویر ګړندیتوب"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "د ویډیو پلی‌کول"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "د ویډیو کوډیکونه او ویب پاڼې"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ویب اپلیکېشنونه"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "نصب شوي لانچرونه"
 
 msgid "Search settings"
-msgstr ""
+msgstr "د لټون تنظیمات"
 
 msgid "No results"
-msgstr ""
+msgstr "هیڅ پایلې نشته"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "د لټون انجن"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "وپوښتئ چې چیرې خوندي شي"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "که نه، فایلونه په ډاونلوډونو کې خوندي کېږي."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "عمودي ټبونه"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ټبونه د اړخ‌پټې کې وښایئ."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "د ټبونو اړخ‌پټه وښایئ"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "د عمودي ټبونو د اړخ‌پټې د بدلون لپاره F9 کېکاږئ."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "د ټبونو مخکینۍ لیدنې"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "کله چې موږک پر ټب وي، یوه مخکینۍ لیدنه وښایئ."
+
+msgid "Show Reload in Toolbar"
+msgstr "په اوزار پټه کې د بیا بار تڼۍ وښایئ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "د بیا بار تڼۍ د پتې له پټې څخه د نیویګېشن تڼیو ته ولیږدوئ."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "د کتنې تاریخچه پاکه کړئ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "د کتنې تاریخچه پاکه شي؟"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "نښې او د ویب پاڼې معلومات ساتل کېږي."
 
 msgid "Clear"
-msgstr ""
+msgstr "پاکول"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "زړی Firefox پروفایل لرې کړئ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox هم کېدای شي له دې پروفایل کار واخلي. نښې، پاسورډونه او نور معلومات به یې له لاسه شي."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "دا پروفایل د تل لپاره ړنګ شي؟"
 
 msgid "Delete"
 msgstr "ړنګ کړئ"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "بدلونونه د براوزر له بیا پیل سره پلي کېږي."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "غیرفعال ټبونه"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "غیرفعال ټبونه ځنډوئ"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "د شالید ټبونه خوشې کړئ او کله چې وټاکل شي بیا یې بار کړئ. د حافظې ډېر فشار کېدای شي ټبونه ژر خوشې کړي. هغه ټبونه چې رسنۍ، غږیزې خبرې، ډاونلوډونه یا خوندي‌نشوې لیکنې لري، پرانیستي وساتئ."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 دقیقې"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 دقیقې"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 دقیقې"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 دقیقې"
 
 msgid "1 hour"
-msgstr ""
+msgstr "۱ ساعت"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "د ځنډولو وخت"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "دا ډومینونه هیڅکله مه ځنډوئ (له کامې جلا شوي)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "د حافظې کارونه کم کړئ"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "تر درېيو پورې د رینډرر پروسې او د 64 MiB ډیسک کیش غواړي. غیرفعالې پاڼې تر 30 FPS پورې محدودوي. سکرول د ښودونکي د تازه‌کېدو له کچې پیلېږي او د بار لاندې ورو کېږي. ویډیو د ښودونکي د تازه‌کېدو کچې تعقیبوي. کوچنۍ مخکینۍ لیدنې کاروي. د 2 GiB RAM یا کمې حافظې په صورت کې په ډیفالټ ډول فعالېږي."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "لوړ ډینامیکي حد"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "په ملاتړ کوونکو Wayland ښودونکو کې HDR وکاروئ کله چې د ډېسکټاپ په تنظیماتو کې فعال وي. د بدلونو د پلي‌کولو لپاره براوزر بیا پیل کړئ."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "دا ترجیحات په نوو ټبونو پلي کېږي."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "د کوډیکونو اصلي فلټر د UFLinux Chromium جوړښت غواړي. دا جوړښت د Chromium ډیفالټ کوډیکونه کاروي."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "د هارډویر ډیکوډینګ ته لومړیتوب ورکړئ"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "یوازې غوره‌تللي کوډیکونه"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ټولو کوډیکونو اجازه ورکړئ"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "د ویډیو کوډیکونه"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ډیفالټ وکاروئ"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "د لانچر لرې کول د هغه د ویب پاڼې معلومات ساتي."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "هیڅ ویب اپلیکېشن نصب شوی نه دی"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "لانچر لرې کړئ"
+
+msgid "Could not start the web engine"
+msgstr "د ویب انجن پیل نه شو"
 
 msgid "Web Browser"
 msgstr "ویب براوزر"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "د ټبونو اړخ‌پټه ښکاره یا پټه کړئ"
+
+msgid "Search or enter an address"
+msgstr "ولټوئ یا پته ولیکئ"
 
 msgid "New Tab"
 msgstr "نوې ټب"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "نوې کړکۍ"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "نوې محرمه کړکۍ"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "د ویب اپلیکېشن په توګه نصب کړئ…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "په براوزر کې یې خلاص کړئ"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "بارېدل ودروئ"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "په پاڼه کې ومومه"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "ټوله پرده"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "د شالید ټبونه خوشې کړئ…"
 
 msgid "Main Menu"
 msgstr "اصلي مینو"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "د ټبونو ټولیزه لیدنه"
+
+msgid "Tabs"
+msgstr "ټبونه"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ناسمه پته"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "د شالید ټبونه خوشې شي؟"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "ټبونه به کله چې وټاکل شي بیا بار شي. خوندي‌نشوې بدلونونه او د رسنیو پلور به له منځه ولاړ شي."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ټبونه خوشې کړئ"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "محرمه کتنه"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "دا پاڼه خلاصه نه شو"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "فعال ډاونلوډونه لغوه شي؟"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "که اوس یې وتړئ، پای‌نه‌رسېږي ډاونلوډونه به ودروي."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ډاونلوډ ته دوام ورکړئ"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ډاونلوډونه لغوه کړئ"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "انځور کاپي نه شو"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "دا پاڼه نه شو ښکاره کېدای"
 
 msgid "Site Information"
-msgstr ""
+msgstr "د ویب پاڼې معلومات"
 
 msgid "Certificate"
-msgstr ""
+msgstr "سند"
 
 msgid "Subject"
-msgstr ""
+msgstr "موضوع"
 
 msgid "Issuer"
-msgstr ""
+msgstr "جاری کوونکی"
 
 msgid "Valid From"
-msgstr ""
+msgstr "د اعتبار پیل"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "د اعتبار پای"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "لړیزه شمېره"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "د SHA-256 بصمه"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "د جاری کوونکي سند"
 
 msgid "Local File"
-msgstr ""
+msgstr "محلي فایل"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "د سند تېروتنه"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "مخلوطه منځپانګه"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "نښلون خوندی دی"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "نښلون نه دی تایید شوی"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "نښلون خوندی نه دی"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "سند وګورئ"
 
 msgid "Suspended"
-msgstr ""
+msgstr "ځنډېدلی"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "تاریخچه او کوکیز یوازې په دې کړکۍ کې ساتل کېږي."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ټب بند کړئ"
+
+msgid "Reset Zoom"
+msgstr "اصلي کچې ته ستنېدل"
+
+msgid "Zoom Out"
+msgstr "کوچنی کول"
+
+msgid "Zoom In"
+msgstr "لوی کول"
+
+msgid "Bookmark Page"
+msgstr "پاڼه نښه کړئ"
+
+msgid "Previous Match"
+msgstr "پخوانی سمون"
+
+msgid "Next Match"
+msgstr "بل سمون"
+
+msgid "Close Search"
+msgstr "لټون وتړئ"
 
 msgid "Browse the World Wide Web"
 msgstr "ویب وګرځئ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

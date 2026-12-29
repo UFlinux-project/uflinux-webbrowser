@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Ilisasishwa mara ya mwisho"
+
+msgid "Included with the browser"
+msgstr "Jumoja na kivinjari"
+
+msgid "Not downloaded"
+msgstr "Hakupakuliwa"
+
+msgid "Update failed"
+msgstr "Usasishaji umeshindwa"
+
+msgid "Remove Subscription"
+msgstr "Ondoa Usajili"
+
+msgid "Remove Exception"
+msgstr "Ondoa Ubaguzi"
+
+msgid "Protection"
+msgstr "Ulinzi"
+
+msgid "Block Ads and Trackers"
+msgstr "Zuia Matangazo na Vifuatiliaji"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Hutumika kwenye madirisha ya kawaida, madirisha ya faragha na programu za wavuti zilizosakinishwa."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Ficha Nafasi Tupu za Matangazo"
+
+msgid "Excepted in regular settings"
+msgstr "Imebaguliwa katika mipangilio ya kawaida"
+
+msgid "Allow ads in this private window"
+msgstr "Ruhusu matangazo katika dirisha hili la faragha"
+
+msgid "Allow ads on this website"
+msgstr "Ruhusu matangazo kwenye tovuti hii"
+
+msgid "Reload Page"
+msgstr "Pakia Upya Ukurasa"
+
+msgid "Requests blocked on this page"
+msgstr "Maombi yaliyozuiwa kwenye ukurasa huu"
+
+msgid "Reload open pages after changing filters."
+msgstr "Pakia upya kurasa zilizofunguliwa baada ya kubadilisha vichujio."
+
+msgid "Website Exceptions"
+msgstr "Ubaguzi wa Tovuti"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Ubaguzi mpya unasahaulika dirisha hili la faragha likifungwa."
+
+msgid "Add Website"
+msgstr "Ongeza Tovuti"
+
+msgid "Filter Lists"
+msgstr "Orodha za Vichujio"
+
+msgid "Update Automatically"
+msgstr "Sasisha Kiotomatiki"
+
+msgid "Check enabled lists every four days."
+msgstr "Angalia orodha zilizowashwa kila siku nne."
+
+msgid "Update Now"
+msgstr "Sasisha Sasa"
+
+msgid "Updating filters…"
+msgstr "Inasasisha vichujio…"
+
+msgid "Regional Lists"
+msgstr "Orodha za Kikanda"
+
+msgid "Custom Subscriptions"
+msgstr "Usajili Maalum"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ongeza orodha za HTTPS kutoka kwa wachapishaji unaowaamini pekee."
+
+msgid "HTTPS List URL"
+msgstr "URL ya Orodha ya HTTPS"
+
+msgid "Custom Rules"
+msgstr "Kanuni Maalum"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Kanuni moja ya mtandao au ya kuficha ya CSS kwa kila mstari. Scriptlets hazitumiki."
+
+msgid "Save Rules"
+msgstr "Hifadhi Kanuni"
+
+msgid "Invalid rule on line"
+msgstr "Kanuni batili kwenye mstari"
+
+msgid "Rules saved"
+msgstr "Kanuni zimehifadhiwa"
+
 msgid "No entries"
-msgstr ""
+msgstr "Hakuna ingizo"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Alkama"
 
 msgid "History"
-msgstr ""
+msgstr "Historia"
 
 msgid "Search"
-msgstr ""
+msgstr "Tafuta"
 
 msgid "Remove Bookmark"
 msgstr "Ondoa Alkama"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Kwanza fungua tovuti"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Isakinishwe kama Programu ya Wavuti?"
 
 msgid "Name"
 msgstr "Jina"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Sakinisha"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Programu ya wavuti imesakinishwa"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Fungua Kiungo"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Fungua Kiungo kwenye Kichupo Kipya"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Fungua Kiungo kwenye Dirisha Jipya"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Fungua Kiungo kwenye Dirisha la Faragha"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Pakua Faili Lililounganishwa"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Nakili Kiungo"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Fungua Picha kwenye Kichupo Kipya"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Hifadhi Picha"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Nakili Picha"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Nakili Anwani ya Picha"
 
 msgid "Undo"
-msgstr ""
+msgstr "Tendua"
 
 msgid "Redo"
-msgstr ""
+msgstr "Rudia"
 
 msgid "Cut"
-msgstr ""
+msgstr "Kata"
 
 msgid "Copy"
 msgstr "Nakili"
 
 msgid "Paste"
-msgstr ""
+msgstr "Bandika"
 
 msgid "Select All"
-msgstr ""
+msgstr "Chagua Zote"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Tafuta kwenye Wavuti"
 
 msgid "Back"
 msgstr "Rudi"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Pakia Upya"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Ongeza au Ondoa Alkama"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Upakuaji umekamilika"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Upakuaji umeghairiwa"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Upakuaji umeshindwa"
+
+msgid "Save File"
+msgstr "Hifadhi Faili"
+
+msgid "Save"
+msgstr "Hifadhi"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Haikuwezekana kuhifadhi faili hili"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Haikuwezekana kufungua faili"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Folda ya Upakuaji"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Upakuaji"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Fungua Folda ya Upakuaji"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Onyesha Upakuaji Wote"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Imekatizwa"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Ufikiaji umekataliwa"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Nafasi ya diski haitoshi"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Jina la faili ndefu mno"
 
 msgid "File too large"
-msgstr ""
+msgstr "Faili kubwa mno"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Imezuiwa kwa usalama"
 
 msgid "Network error"
-msgstr ""
+msgstr "Kosa la mtandao"
 
 msgid "Server error"
-msgstr ""
+msgstr "Kosa la seva"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "zimebaki"
 
 msgid "Paused"
-msgstr ""
+msgstr "Imesimamishwa"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Chaguo Zaidi"
 
 msgid "Retry"
-msgstr ""
+msgstr "Jaribu tena"
+
+msgid "Resume"
+msgstr "Endelea"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Show in Folder"
+msgstr "Onyesha kwenye Folda"
+
+msgid "Open File"
+msgstr "Fungua Faili"
+
+msgid "File no longer available"
+msgstr "Faili halipatikani tena"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Nakili Anwani ya Upakuaji"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Ondoa kwenye Historia"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Pakua tena kutoka ukurasa wa asili"
+
+msgid "Today"
+msgstr "Leo"
+
+msgid "Yesterday"
+msgstr "Jana"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Hakuna upakuaji"
 
 msgid "All"
-msgstr ""
+msgstr "Yote"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Inapakua"
 
 msgid "Completed"
-msgstr ""
+msgstr "Yamekamilika"
 
 msgid "Failed"
-msgstr ""
+msgstr "Yameshindwa"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Tafuta kwenye upakuaji"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Hakuna Upakuaji Unaoendana"
+
+msgid "Try another search or filter."
+msgstr "Jaribu utafutaji au kichujio kingine."
+
+msgid "Files you download will appear here."
+msgstr "Faili unazopakua zitaonekana hapa."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Haikuwezekana kufungua folda"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausa Yote"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Endelea Zote"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Futa Upakuaji Uliokamilika"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Imewashwa"
 
 msgid "Software"
-msgstr ""
+msgstr "Programu"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Imezimwa"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Haipatikani"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Kichakataji wa Kuonyesha"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU Hai"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API ya Michoro"
 
 msgid "Driver"
-msgstr ""
+msgstr "Dereva"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Unganisho"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterizesheni"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekodishaji cha Video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Ushirikiano wa WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Kiunganishi cha WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Wasifu"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Hakuna kodhi zinazotumika zilizoripotiwa"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekodi ya Jukwaa"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Haijulikani"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Hakuna video hai iliyoripotiwa"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Pakia upya ili kutumia usafirishaji wa fremu kwa programu."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Inasubiri fremu ya kwanza…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Onyesho la Sasa"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Sasisha"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Usafirishaji wa Fremu"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Kivinjari huchagua DMA-BUF au BGRA kiotomatiki."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Michoro ya Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Uchezaji wa Video wa Sasa"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Uwezo wa Dekodi"
+
+msgid "Native Codec Filtering"
+msgstr "Uchujaji wa Kodhi za Asili"
+
+msgid "Available"
+msgstr "Inapatikana"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Haipatikani katika toleo hili la Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Onyesho"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ya mstari (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Toleo hili la CEF halitoi pato la HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR imezimwa"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF ya desimali haipatikani"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Mpangilio wa onyesho haupatikani"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR ya eneo-kazi imezimwa"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Inasubiri fremu za HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Toleo la Kivinjari"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Uwasilishaji wa Dirisha"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Fremu za Video Zilizotupwa"
 
 msgid "discarded"
-msgstr ""
+msgstr "zilizotupwa"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Fungua tovuti ili kuona hali hai."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Inasoma maelezo ya michoro…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Fungua tovuti ili kuona maelezo ya michoro ya Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Kiotomatiki"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend Unayopendelea"
 
 msgid "Preferences"
 msgstr "Mapendeleo"
 
 msgid "General"
-msgstr ""
+msgstr "Jumla"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Injini ya utafutaji na upakuaji"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Muonekano"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Vichupo na upau wa zana"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Faragha"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historia na wasifu"
+
+msgid "Ad Blocking"
+msgstr "Kuzuia Matangazo"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Matangazo, vifuatiliaji, orodha za vichujio na ubaguzi"
 
 msgid "Performance"
-msgstr ""
+msgstr "Utendaji"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Kumbukumbu na kiwango cha fremu"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Mchapuko wa Hardware"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Uchezaji wa Video"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Kodhi za video na tovuti"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Programu za Wavuti"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Vizinduzi vilivyosakinishwa"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Mipangilio ya utafutaji"
 
 msgid "No results"
-msgstr ""
+msgstr "Hakuna Matokeo"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Injini ya Utafutaji"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Uliza Mahali Pa Kuhifadhi"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Kama sivyo, faili huhifadhiwa kwenye Upakuaji."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Vichupo vya Wima"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Onyesha vichupo kwenye upau wa pembeni."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Onyesha Upau wa Pembeni wa Vichupo"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Bonyeza F9 kubadilisha upau wa pembeni wa vichupo vya wima."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Maonyesho ya Awali ya Vichupo"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Onyesha onyesho la awali unapokwenda juu ya kichupo."
+
+msgid "Show Reload in Toolbar"
+msgstr "Onyesha Pakia Upya kwenye Upau wa Zana"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Hamisha Pakia Upya kutoka upau wa anwani hadi kwenye vitufe vya urambazaji."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Futa Historia ya Uvinjari…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Futa Historia ya Uvinjari?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Alkama na data za tovuti zitahifadhiwa."
 
 msgid "Clear"
-msgstr ""
+msgstr "Futa"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Ondoa Wasifu wa Zamani wa Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Pia Firefox anaweza kutumia wasifu huu. Alkama zake, manenosiri na data nyingine zitapotea."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ufute wasifu huu milele?"
 
 msgid "Delete"
 msgstr "Futa"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Mabadiliko yatatumika kivinjari kinapoanzishwa upya."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Vichupo Visivyoamilika"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Sitisha Vichupo Visivyoamilika"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ondoa vichupo nyuma kumbukumbuni na uvipakie upya vinapochaguliwa. Shinikizo kubwa la kumbukumbu linaweza kuviondoa vichupo mapema. Wacha vichupo wazi vyenye midia, simu, upakuaji au maandishi yasiyohifadhiwa."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "dakika 5"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "dakika 10"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "dakika 15"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "dakika 30"
 
 msgid "1 hour"
-msgstr ""
+msgstr "saa 1"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Sitisha Baada ya"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Usisitishe Vikoa Hivi (tenganisha kwa koma)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Punguza Matumizi ya Kumbukumbu"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Inaomba michakato mitatu ya kichakataji na kachasi ya diski ya 64 MiB. Inapunguza kurasa zilizotulia hadi 30 FPS. Kusogeza huanza kwa kasi ya uonyeshaji upya wa onyesho na hupungua chini ya mzigo. Video inafuata kasi ya uonyeshaji upya. Hutumia maonyesho madogo ya awali. Huwashwa kwa chaguo-msingi ikiwa na RAM ya 2 GiB au chini."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Masafa ya Juu ya Dinamiki"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Tumia HDR kwenye maonyesho ya Wayland yanayoungwa mkono inapowashwa katika mipangilio ya eneo-kazi. Anzisha upya kivinjari ili kutumia mabadiliko."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Mapendeleo haya hutumika kwenye vichupo vipya."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Uchujaji wa kodhi za asili unahitaji toleo la UFLinux la Chromium. Toleo hili hutumia chaguo-msingi za kodhi za Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Pendelea udekodishaji wa hardware"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Kodhi zinazopendelewa pekee"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Ruhusu kodhi zote"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Kodhi za Video"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Tumia Chaguo-msingi"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Ukiondoa kizinduzi, data ya tovuti yake hubaki."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Hakuna programu za wavuti zilizosakinishwa"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Ondoa Kizinduzi"
+
+msgid "Could not start the web engine"
+msgstr "Haikuwezekana kuanzisha injini ya wavuti"
 
 msgid "Web Browser"
 msgstr "Kivinjari cha mtandao"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Onyesha au Ficha Upau wa Pembeni wa Vichupo"
+
+msgid "Search or enter an address"
+msgstr "Tafuta au weka anwani"
 
 msgid "New Tab"
 msgstr "Kichupo kipya"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Dirisha jipya"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Dirisha binafsi jipya"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Sakinisha kama Programu ya Wavuti…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Fungua kwenye Kivinjari"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Acha Upakiaji"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Tafuta kwenye Ukurasa"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Skrini Kamili"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Sitisha Vichupo Nyuma…"
 
 msgid "Main Menu"
 msgstr "Menyu Kuu"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Muhtasari wa Vichupo"
+
+msgid "Tabs"
+msgstr "Vichupo"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Anwani si sahihi"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Vichupo nyuma visitishwe?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Vichupo vitapakia upya unapovichagua. Mabadiliko yasiyohifadhiwa na uchezaji wa midia vitapotea."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Sitisha Vichupo"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Uvinjari wa Faragha"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Haikuwezekana kufungua ukurasa huu"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Ghairi upakuaji unaendelea?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Kufunga sasa kutasimamisha upakuaji usiokamilika."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Endelea Kupakua"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Ghairi Upakuaji"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Haikuwezekana kunakili picha"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Haikuwezekana kuonyesha ukurasa huu"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Maelezo ya Tovuti"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Cheti"
 
 msgid "Subject"
-msgstr ""
+msgstr "Mada"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Mutoa Cheti"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Halali Kuanzia"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Halali Hadi"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Namba ya Mfululizo"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Alama ya Kidole ya SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Cheti cha Mutoa"
 
 msgid "Local File"
-msgstr ""
+msgstr "Faili la Ndani"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Kosa la Cheti"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Maudhui Mchanganyiko"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Muunganisho Salama"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Muunganisho Haiathibitishwa"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Muunganisho Si Salama"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Tazama Cheti"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Imesitishwa"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Historia na vidakuzi huhifadhiwa katika dirisha hili pekee."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Funga Kichupo"
+
+msgid "Reset Zoom"
+msgstr "Rejesha Ukubwa"
+
+msgid "Zoom Out"
+msgstr "Kuza Nje"
+
+msgid "Zoom In"
+msgstr "Kuza Ndani"
+
+msgid "Bookmark Page"
+msgstr "Weka Alkama ya Ukurasa"
+
+msgid "Previous Match"
+msgstr "Mlingano Uliopita"
+
+msgid "Next Match"
+msgstr "Mlingano Uofuato"
+
+msgid "Close Search"
+msgstr "Funga Utafutaji"
 
 msgid "Browse the World Wide Web"
 msgstr "Vinjari wavuti"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

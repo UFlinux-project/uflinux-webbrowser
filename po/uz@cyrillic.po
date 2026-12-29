@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Охирги янгиланиш"
+
+msgid "Included with the browser"
+msgstr "Браузер билан келади"
+
+msgid "Not downloaded"
+msgstr "Юкланмаган"
+
+msgid "Update failed"
+msgstr "Янгиланмади"
+
+msgid "Remove Subscription"
+msgstr "Обунани олиб ташлаш"
+
+msgid "Remove Exception"
+msgstr "Истиснони олиб ташлаш"
+
+msgid "Protection"
+msgstr "Ҳимоя"
+
+msgid "Block Ads and Trackers"
+msgstr "Реклама ва трекерларни блоклаш"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Оддий ойналар, шахсий ойналар ва ўрнатилган веб-иловаларга тегишли."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Бўш реклама жойларини яшириш"
+
+msgid "Excepted in regular settings"
+msgstr "Оддий созламаларда истисно қилинган"
+
+msgid "Allow ads in this private window"
+msgstr "Ушбу шахсий ойнада рекломаларга рухсат бериш"
+
+msgid "Allow ads on this website"
+msgstr "Ушбу сайтда рекломаларга рухсат бериш"
+
+msgid "Reload Page"
+msgstr "Саҳифани қайта юклаш"
+
+msgid "Requests blocked on this page"
+msgstr "Ушбу саҳифада блокланган сўровлар"
+
+msgid "Reload open pages after changing filters."
+msgstr "Филтрларни ўзгартиргач, очиқ саҳифаларни қайта юкланг."
+
+msgid "Website Exceptions"
+msgstr "Сайт истиснолари"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Ушбу шахсий ойна ёпилгач, янги истиснолар унутилади."
+
+msgid "Add Website"
+msgstr "Сайт қўшиш"
+
+msgid "Filter Lists"
+msgstr "Филтр рўйхатлари"
+
+msgid "Update Automatically"
+msgstr "Автоматик янгилаш"
+
+msgid "Check enabled lists every four days."
+msgstr "Ёқилган рўйхатларни тўрт кунда бир текшириб туринг."
+
+msgid "Update Now"
+msgstr "Ҳозир янгилаш"
+
+msgid "Updating filters…"
+msgstr "Филтрлар янгиланмоқда…"
+
+msgid "Regional Lists"
+msgstr "Ҳудудий рўйхатлар"
+
+msgid "Custom Subscriptions"
+msgstr "Ўз обуналарингиз"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Фақат ишончли ноширларнинг HTTPS рўйхатларини қўшинг."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS рўйхатининг URL манзили"
+
+msgid "Custom Rules"
+msgstr "Ўз қоидаларингиз"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Ҳар сатрга битта тармоқ ёки CSS яшириш қоидаси. Скриптлетлар қўллаб-қувватланмайди."
+
+msgid "Save Rules"
+msgstr "Қоидаларни сақлаш"
+
+msgid "Invalid rule on line"
+msgstr "Сатрда нотўғри қоида"
+
+msgid "Rules saved"
+msgstr "Қоидалар сақланди"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ёзувлар йўқ"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Хатчўплар"
 
 msgid "History"
-msgstr ""
+msgstr "Тарих"
 
 msgid "Search"
-msgstr ""
+msgstr "Қидириш"
 
 msgid "Remove Bookmark"
 msgstr "Хатчўпни олиб ташлаш"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Аввал бир сайт очинг"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Веб-илова сифатида ўрнатилсинми?"
 
 msgid "Name"
 msgstr "Номи"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Ўрнатиш"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Веб-илова ўрнатилди"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Ҳаволани очиш"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Ҳаволани янги табда очиш"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Ҳаволани янги ойнада очиш"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Ҳаволани шахсий ойнада очиш"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Боғланган файлни юклаш"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Ҳаволани нусха олиш"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Расмани янги табда очиш"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Расмни сақлаш"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Расмни нусха олиш"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Расм манзилини нусха олиш"
 
 msgid "Undo"
-msgstr ""
+msgstr "Олдинги буйруқни бекор қилиш"
 
 msgid "Redo"
-msgstr ""
+msgstr "Такрорлаш"
 
 msgid "Cut"
-msgstr ""
+msgstr "Кесиш"
 
 msgid "Copy"
 msgstr "Нусха олиш"
 
 msgid "Paste"
-msgstr ""
+msgstr "Қўийш"
 
 msgid "Select All"
-msgstr ""
+msgstr "Барчасини танлаш"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Вебдан қидириш"
 
 msgid "Back"
 msgstr "Орқага"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Қайта юклаш"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Хатчўпни қўшиш ёки олиб ташлаш"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Юклаш якунланди"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Юклаш бекор қилинди"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Юклаш амалга ошмади"
+
+msgid "Save File"
+msgstr "Файлни сақлаш"
+
+msgid "Save"
+msgstr "Сақлаш"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ушбу файлни сақлаб бўлмади"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Файлни очиб бўлмади"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Юклаш папкаси"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Юкланганлар"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Юкланганлар папкасини очиш"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Барча юкланмаларни кўрсатиш"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Узилди"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Кириш рад этилди"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Дискда жой етишмайди"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Файл номи жуда узун"
 
 msgid "File too large"
-msgstr ""
+msgstr "Файл жуда катта"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Хавфсизлик учун блокланди"
 
 msgid "Network error"
-msgstr ""
+msgstr "Тармоқ хатоси"
 
 msgid "Server error"
-msgstr ""
+msgstr "Сервер хатоси"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "қолди"
 
 msgid "Paused"
-msgstr ""
+msgstr "Вақ.тўхтатилди"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Қўшимча параметрлар"
 
 msgid "Retry"
-msgstr ""
+msgstr "Қайта уриниш"
+
+msgid "Resume"
+msgstr "Резюме; қайта бошлаш"
+
+msgid "Pause"
+msgstr "Вақтинча тўхтатиш"
+
+msgid "Show in Folder"
+msgstr "Папкада кўрсатиш"
+
+msgid "Open File"
+msgstr "Файлни очиш"
+
+msgid "File no longer available"
+msgstr "Файл энди мавжуд эмас"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Юклаш манзилини нусха олиш"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Тарихдан олиб ташлаш"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Асл саҳифадан қайта юклаш"
+
+msgid "Today"
+msgstr "Бугун"
+
+msgid "Yesterday"
+msgstr "Кеча"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Юкланмалар йўқ"
 
 msgid "All"
-msgstr ""
+msgstr "Барча"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Юкланмоқда"
 
 msgid "Completed"
-msgstr ""
+msgstr "Якунланди"
 
 msgid "Failed"
-msgstr ""
+msgstr "Амалга ошмади"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Юкланмалардан қидириш"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Мос юкланма топилмади"
+
+msgid "Try another search or filter."
+msgstr "Бошқа қидирув ёки филтрни синаб кўринг."
+
+msgid "Files you download will appear here."
+msgstr "Сиз юклаган файллар шу ерда кўринади."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Папкани очиб бўлмади"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Барчасини to'xtat"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Барчасини давом эттириш"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Якунланган юкланмаларни тозалаш"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ёқилган"
 
 msgid "Software"
-msgstr ""
+msgstr "Дастурий таъминот"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Ўчирилган"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Мавжуд эмас"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Рендерлаш дастури"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Фаол GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "График API"
 
 msgid "Driver"
-msgstr ""
+msgstr "драивер"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Композиция"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Растерлаш"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Видеони декодлаш"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU ўзаро ишлай олиши"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU адаптери"
 
 msgid "Profile"
-msgstr ""
+msgstr "Профил"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Қўллаб-қувватланадиган кодек хабар қилинмади"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Платформа декодери"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Номаълум"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Фаол видео хабар қилинмади"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Кадрларни дастурий усулда узатишдан фойдаланиш учун қайта юкланг."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Биринчи кадр кутилмоқда…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Жорий экран"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Янгилаш"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Кадр узатиш"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Браузер DMA-BUF ёки BGRA усулини автоматик танлайди."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Чромиум графикаси"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Жорий видео ижроси"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Декодер имкониятлари"
+
+msgid "Native Codec Filtering"
+msgstr "Табиий кодек филтрлаш"
+
+msgid "Available"
+msgstr "Мавжуд"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Ушбу Чромиум буилдида мавжуд эмас"
 
 msgid "Display"
-msgstr ""
+msgstr "Дисплей"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Чизиқли sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ушбу CEF буилдида HDR чиқиши йўқ"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ўчирилган"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Сузувчи нуқтали DMA-BUF мавжуд эмас"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Экран режими мавжуд эмас"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Иш столи HDR ўчирилган"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR кадрлари кутилмоқда"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Браузер чиқиши"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Ойнанинг кўрсатилиши"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Ташланган видео кадрлари"
 
 msgid "discarded"
-msgstr ""
+msgstr "ташланган"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Фаол режимни кўриш учун бир сайт очинг."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "График маълумотлар ўқилмоқда…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Чромиум график маълумотларини кўриш учун бир сайт очинг."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Авоматик"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Афзал кўрилган график тизими"
 
 msgid "Preferences"
 msgstr "Афзалликлар"
 
 msgid "General"
-msgstr ""
+msgstr "Умумий"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Қидирув тизими ва юкланмалар"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Ташқи кўриниши"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Таблар ва асбоблар панели"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Махфийлик"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Тарих ва профиллар"
+
+msgid "Ad Blocking"
+msgstr "Реклама блоклагич"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Рекламалар, трекерлар, филтр рўйхатлари ва истиснолар"
 
 msgid "Performance"
-msgstr ""
+msgstr "Ишлаш"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Хотира ва кадр частотаси"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Аппарат тезлаштириш"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Видео ижроси"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Видео кодеклар ва сайтлар"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Веб-иловалар"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Ўрнатилган ишга туширгичлар"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Қидирув созламалари"
 
 msgid "No results"
-msgstr ""
+msgstr "Натижалар топилмади"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Қидирув тизими"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Қаерга сақланишини сўраш"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Акс ҳолда файллар Юкланганлар папкасида сақланади."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Вертикал таблар"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Табларни ён панелда кўрсатиш."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Таб ён панелини кўрсатиш"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Вертикал таб ён панелини ёқиш ёки ўчириш учун Ф9 босинг."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Табдан олдиндан кўринишлар"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Таб устига келганда олдиндан кўринишни кўрсатиш."
+
+msgid "Show Reload in Toolbar"
+msgstr "Асбоблар панелида янгилаш тугмасини кўрсатиш"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Янгилаш тугмасини манзил панелидан навигация тугмаларига кўчиринг."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Кўриш тарихини тозалаш…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Кўриш тарихи тозалансинми?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Хатчўплар ва сайт маълумотлари сақланади."
 
 msgid "Clear"
-msgstr ""
+msgstr "Тозалаш"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Эски Фирефох профилини олиб ташлаш…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Фирефох ҳам ушбу профилдан фойдаланиши мумкин. Унинг хатчўплари, пароллари ва бошқа маълумотлари йўқолади."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ушбу профил бутунлай ўчирилсинми?"
 
 msgid "Delete"
 msgstr "Ўчириш"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Ўзгаришлар браузер қайта ишга тушганда кучга киради."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Нофаол таблар"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Нофаол табларни уйқуга ўтказиш"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Фондаги таблар бўшатилади ва танланганда қайта юкланади. Хотира танқислиги табларни эртароқ бўшатиши мумкин. Медиа, қўнғироқ, юклама ёки сақланмаган киритилган маълумотли табларни очиқ сақланг."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 дақиқа"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 дақиқа"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 дақиқа"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 дақиқа"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 соат"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Шунча вақтдан сўнг уйқуга"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Бу доменлар ҳеч қачон уйқуга ўтмасин (вергул билан ажратилган)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Хотира сарфини камайтириш"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Учтача рендерлаш жараёни ва 64 MiB диск кеши сўрайди. Ҳарекациз саҳифаларни 30 FPS билан чеклайди. Айлантириш экран янгиланиш частотасидан бошланади ва юклама остида секинлашади. Видео экран янгиланиш частотасига бўйсунади. Кичикроқ олдиндан кўринишлардан фойдаланади. 2 GiB ёки камроқ RAM бўлганда стандарт ҳолатда ёқилган."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Юқори динамик диапазон"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Иш столи созламаларида ёқилганда мос келадиган Wayland экранларида HDR ишлатнг. Ўзгаришлар учун браузерни қайта ишга туширинг."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ушбу афзалликлар янги табларга тегишли."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Табиий кодек филтрлаш UFLinux Чромиум буилдини талаб қилади. Бу буилд Чромиум стандарт кодек танловларидан фойдаланади."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Аппарат декодлашга устунлик бериш"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Фақат афзал кўрилган кодеклар"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Барча кодекларга рухсат бериш"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Видео кодеклар"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Стандарт қийматдан фойдаланиш"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Ишга туширгични олиб ташлаш сайт маълумотларини сақлайди."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Ўрнатилган веб-илова йўқ"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Ишга туширгични олиб ташлаш"
+
+msgid "Could not start the web engine"
+msgstr "Веб двигателни ишга тушириб бўлмади"
 
 msgid "Web Browser"
 msgstr "Веб-браузер"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Таб ён панелини ёқиш ёки ўчириш"
+
+msgid "Search or enter an address"
+msgstr "Қидиринг ёки манзил киритинг"
 
 msgid "New Tab"
 msgstr "Янги таб"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Янги ойна"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Янги шахсий ойна"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Веб-илова сифатида ўрнатиш…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Браузерда очиш"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Юклашни тўхтатиш"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Саҳифадан топиш"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Тўлиқ экран"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Фондаги табларни бўшатиш…"
 
 msgid "Main Menu"
 msgstr "Асосий меню"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Табларга умумий қараш"
+
+msgid "Tabs"
+msgstr "Таблар"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Манзил нотўғри"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Фондаги таблар бўшатилсинми?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Таблар танланганда қайта юкланади. Сақланмаган ўзгаришлар ва медиа ижроси йўқолади."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Табларни бўшатиш"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Шахсий кўриш"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Ушбу саҳифани очиб бўлмади"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Фаол юкланмалар бекор қилинсинми?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Ҳозир ёпсангиз, тугалланмаган юкланмалар тўхтайди."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Юклашни давом эттириш"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Юкланмаларни бекор қилиш"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Расмни нусха олиб бўлмади"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Ушбу саҳифани кўрсатиб бўлмади"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Сайт ҳақида маълумот"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Сертификат"
 
 msgid "Subject"
-msgstr ""
+msgstr "Субект"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Берувчи"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Амал қилиш боши"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Амал қилиш охири"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Серия рақами"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 бармоқ изи"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Берувчи сертификати"
 
 msgid "Local File"
-msgstr ""
+msgstr "Маҳаллий файл"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Сертификат хатоси"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Аралаш контент"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Уланиш хавфсиз"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Уланиш текширилмаган"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Уланиш хавфсиз эмас"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Сертификатни кўриш"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Уйқуда"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Тарих ва cоокие-файллар фақат шу ойнада сақланади."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Табни ёпиш"
+
+msgid "Reset Zoom"
+msgstr "Масштабни тиклаш"
+
+msgid "Zoom Out"
+msgstr "Кичрайтириш"
+
+msgid "Zoom In"
+msgstr "Катталаштириш"
+
+msgid "Bookmark Page"
+msgstr "Саҳифага хатчўп қўийш"
+
+msgid "Previous Match"
+msgstr "Олдинги мослик"
+
+msgid "Next Match"
+msgstr "Кеийнги мослик"
+
+msgid "Close Search"
+msgstr "Қидирувни ёпиш"
 
 msgid "Browse the World Wide Web"
 msgstr "Вебда сайр этинг"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

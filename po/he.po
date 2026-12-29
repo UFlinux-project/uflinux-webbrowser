@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
 
+msgid "Last updated"
+msgstr "עודכן לאחרונה"
+
+msgid "Included with the browser"
+msgstr "כלול בדפדפן"
+
+msgid "Not downloaded"
+msgstr "לא הורד"
+
+msgid "Update failed"
+msgstr "העדכון נכשל"
+
+msgid "Remove Subscription"
+msgstr "הסרת מנוי"
+
+msgid "Remove Exception"
+msgstr "הסרת חריג"
+
+msgid "Protection"
+msgstr "הגנה"
+
+msgid "Block Ads and Trackers"
+msgstr "חסימת פרסומות וגורמי מעקב"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "חל על חלונות רגילים, חלונות גלישה פרטית ואפליקציות רשת מותקנות."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "הסתרת מקומות ריקים לפרסומות"
+
+msgid "Excepted in regular settings"
+msgstr "חריג בהגדרות הרגילות"
+
+msgid "Allow ads in this private window"
+msgstr "לאפשר פרסומות בחלון הגלישה הפרטית הזה"
+
+msgid "Allow ads on this website"
+msgstr "לאפשר פרסומות באתר זה"
+
+msgid "Reload Page"
+msgstr "טעינת הדף מחדש"
+
+msgid "Requests blocked on this page"
+msgstr "בקשות שנחסמו בדף זה"
+
+msgid "Reload open pages after changing filters."
+msgstr "לטעון מחדש דפים פתוחים לאחר שינוי המסננים."
+
+msgid "Website Exceptions"
+msgstr "חריגים של אתרים"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "החריגים החדשים נשכרים עם סגירת חלון גלישה פרטית זה."
+
+msgid "Add Website"
+msgstr "הוספת אתר"
+
+msgid "Filter Lists"
+msgstr "רשימות מסננים"
+
+msgid "Update Automatically"
+msgstr "עדכון אוטומטי"
+
+msgid "Check enabled lists every four days."
+msgstr "בדיקת הרשימות הפעילות אחת לארבעה ימים."
+
+msgid "Update Now"
+msgstr "עדכון כעת"
+
+msgid "Updating filters…"
+msgstr "מעדכן מסננים…"
+
+msgid "Regional Lists"
+msgstr "רשימות אזוריות"
+
+msgid "Custom Subscriptions"
+msgstr "מנויים מותאמים אישית"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "יש להוסיף רק רשימות HTTPS ממוציאי לאור מהימנים."
+
+msgid "HTTPS List URL"
+msgstr "כתובת URL של רשימת HTTPS"
+
+msgid "Custom Rules"
+msgstr "כללים מותאמים אישית"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "כלל רשת או כלל הסתרה של CSS אחד בכל שורה. סקריפטים אינם נתמכים."
+
+msgid "Save Rules"
+msgstr "שמירת כללים"
+
+msgid "Invalid rule on line"
+msgstr "כלל לא תקין בשורה"
+
+msgid "Rules saved"
+msgstr "הכללים נשמרו"
+
 msgid "No entries"
-msgstr ""
+msgstr "אין רשומות"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "סימניות"
 
 msgid "History"
-msgstr ""
+msgstr "היסטוריה"
 
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 msgid "Remove Bookmark"
 msgstr "הסרת סימנייה"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "תחילה יש לפתוח אתר"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "להתקין כאפליקציית רשת?"
 
 msgid "Name"
 msgstr "שם"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "התקנה"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "אפליקציית הרשת הותקנה"
 
 msgid "OK"
-msgstr ""
+msgstr "תקין"
 
 msgid "Open Link"
-msgstr ""
+msgstr "פתיחת קישור"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "פתיחת קישור בלשונית חדשה"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "פתיחת קישור בחלון חדש"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "פתיחת קישור בחלון גלישה פרטית"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "הורדת הקובץ המקושר"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "העתקת קישור"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "פתיחת תמונה בלשונית חדשה"
 
 msgid "Save Image"
-msgstr ""
+msgstr "שמירת תמונה"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "העתקת תמונה"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "העתקת כתובת התמונה"
 
 msgid "Undo"
-msgstr ""
+msgstr "ביטול"
 
 msgid "Redo"
-msgstr ""
+msgstr "ביצוע מחדש"
 
 msgid "Cut"
-msgstr ""
+msgstr "גזירה"
 
 msgid "Copy"
 msgstr "העתק"
 
 msgid "Paste"
-msgstr ""
+msgstr "הדבקה"
 
 msgid "Select All"
-msgstr ""
+msgstr "סימון הכול"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "חיפוש ברשת"
 
 msgid "Back"
 msgstr "אחורה"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "טען מחדש"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "הוספת או הסרת סימנייה"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ההורדה הושלמה"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ההורדה בוטלה"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ההורדה נכשלה"
+
+msgid "Save File"
+msgstr "שמירת קובץ"
+
+msgid "Save"
+msgstr "שמירה"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "לא ניתן לשמור את הקובץ הזה"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "לא ניתן לפתוח את הקובץ"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "תיקיית הורדות"
 
 msgid "Downloads"
-msgstr ""
+msgstr "הורדות"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "פתיחת תיקיית ההורדות"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "הצגת כל ההורדות"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "נקטע"
 
 msgid "Access denied"
-msgstr ""
+msgstr "הגישה נדחתה"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "אין מספיק מקום פנוי בדיסק"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "שם הקובץ ארוך מדי"
 
 msgid "File too large"
-msgstr ""
+msgstr "הקובץ גדול מדי"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "נחסם מטעמי אבטחה"
 
 msgid "Network error"
-msgstr ""
+msgstr "שגיאת רשת"
 
 msgid "Server error"
-msgstr ""
+msgstr "שגיאת שרת"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "נותרו"
 
 msgid "Paused"
-msgstr ""
+msgstr "מופסק"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "עוד אפשרויות"
 
 msgid "Retry"
-msgstr ""
+msgstr "ניסיון חוזר"
+
+msgid "Resume"
+msgstr "המשך"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Show in Folder"
+msgstr "הצגה בתיקייה"
+
+msgid "Open File"
+msgstr "פתיחת קובץ"
+
+msgid "File no longer available"
+msgstr "הקובץ אינו זמין עוד"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "העתקת כתובת ההורדה"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "הסרה מההיסטוריה"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "להוריד שוב מהדף המקורי"
+
+msgid "Today"
+msgstr "היום"
+
+msgid "Yesterday"
+msgstr "אתמול"
 
 msgid "No downloads"
-msgstr ""
+msgstr "אין הורדות"
 
 msgid "All"
-msgstr ""
+msgstr "הכל"
 
 msgid "Downloading"
-msgstr ""
+msgstr "מוריד"
 
 msgid "Completed"
-msgstr ""
+msgstr "הושלם"
 
 msgid "Failed"
-msgstr ""
+msgstr "נכשל"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "חיפוש בהורדות"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "אין הורדות תואמות"
+
+msgid "Try another search or filter."
+msgstr "יש לנסות חיפוש או מסנן אחר."
+
+msgid "Files you download will appear here."
+msgstr "הקבצים שתוריד יופיעו כאן."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "לא ניתן לפתוח תיקייה"
 
 msgid "Pause All"
-msgstr ""
+msgstr "עצירה כולה"
 
 msgid "Resume All"
-msgstr ""
+msgstr "המשך הכול"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "ניקוי הורדות שהושלמו"
 
 msgid "Enabled"
-msgstr ""
+msgstr "מופעל"
 
 msgid "Software"
-msgstr ""
+msgstr "תכנה"
 
 msgid "Disabled"
-msgstr ""
+msgstr "מושבת"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "לא זמין"
 
 msgid "Renderer"
-msgstr ""
+msgstr "עיבוד"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU פעיל"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API גרפי"
 
 msgid "Driver"
-msgstr ""
+msgstr "מנהל התקן"
 
 msgid "Compositing"
-msgstr ""
+msgstr "הרכבה"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "רסטורוזציה"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "פענוח וידאו"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "בין-תפעוליות של WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "מתאם WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "פרופיל"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "לא דווח על מקודדים נתמכים"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "מפענח הפלטפורמה"
 
 msgid "Unknown"
-msgstr ""
+msgstr "לא ידוע"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "לא דווח על וידאו פעיל"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "יש לטעון מחדש כדי להשתמש בהעברת פריימים בתוכנה."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "ממתין לפריים הראשון…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "צג נוכחי"
 
 msgid "Refresh"
-msgstr ""
+msgstr "רענון"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "העברת פריימים"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "הדפדפן בוחר אוטומטית ב-DMA-BUF או ב-BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "הגרפיקה של Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "נגינת הווידאו הנוכחית"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "יכולות המפענח"
+
+msgid "Native Codec Filtering"
+msgstr "סינון מקודדים מקורי"
+
+msgid "Available"
+msgstr "זמין"
+
+msgid "Unavailable in this Chromium build"
+msgstr "לא זמין בגרסת Chromium זו"
 
 msgid "Display"
-msgstr ""
+msgstr "צג"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ליניארי (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · גרסת CEF זו ללא פלט HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR מושבת"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF בנקודה צפה אינו זמין"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · מצב התצוגה אינו זמין"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR של שולחן העבודה כבוי"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · ממתין לפריימים של HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "פלט הדפדפן"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "הצגת החלון"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "פריימים של וידאו שהושמטו"
 
 msgid "discarded"
-msgstr ""
+msgstr "הושמטו"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "יש לפתוח אתר כדי לראות את המצב הפעיל."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "קריאת פרטי גרפיקה…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "יש לפתוח אתר כדי לראות את פרטי הגרפיקה של Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "אוטומטי"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "מנוע מועדף"
 
 msgid "Preferences"
 msgstr "העדפות"
 
 msgid "General"
-msgstr ""
+msgstr "כללי"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "מנוע חיפוש והורדות"
 
 msgid "Appearance"
-msgstr ""
+msgstr "מראה"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "לשוניות וסרגל כלים"
 
 msgid "Privacy"
-msgstr ""
+msgstr "פרטיות"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "היסטוריה ופרופילים"
+
+msgid "Ad Blocking"
+msgstr "חסימת פרסומות"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "פרסומות, גורמי מעקב, רשימות מסננים וחריגים"
 
 msgid "Performance"
-msgstr ""
+msgstr "ביצועים"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "זיכרון וקצב פריימים"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "האצת חומרה"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "נגינת וידאו"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "מקודדי וידאו ואתרים"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "אפליקציות רשת"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "מפעילים מותקנים"
 
 msgid "Search settings"
-msgstr ""
+msgstr "חיפוש הגדרות"
 
 msgid "No results"
-msgstr ""
+msgstr "אין תוצאות"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "מנוע חיפוש"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "לשאול היכן לשמור"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "אחרת הקבצים נשמרים בתיקיית ההורדות."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "לשוניות אנכיות"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "הצגת הלשוניות בסרגל צד."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "הצגת סרגל הלשוניות"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "F9 מחליף בין הצגה להסתרה של סרגל הלשוניות האנכי."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "תצוגות מקדימות של לשוניניות"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "הצגת תצוגה מקדימה בעת ריחוף מעל לשונית."
+
+msgid "Show Reload in Toolbar"
+msgstr "הצגת כפתור הטעינה מחדש בסרגל הכלים"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "העברת כפתור הטעינה מחדש משורת הכתובת לכפתורי הניווט."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ניקוי היסטוריית הגלישה…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "לנקות את היסטוריית הגלישה?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "הסימניות ונתוני האתרים יישמרו."
 
 msgid "Clear"
-msgstr ""
+msgstr "ניקוי"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "הסרת פרופיל Firefox ישן…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "ייתכן שגם Firefox משתמש בפרופיל זה. הסימניות, הסיסמאות ושאר הנתונים יאבדו."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "למחוק פרופיל זה לצמיתות?"
 
 msgid "Delete"
 msgstr "מחק"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "השינויים יחולו לאחר הפעלה מחדש של הדפדפן."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "לשוניות לא פעילות"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "השעיית לשונינות לא פעילות"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "הסרת לשונינות רקע מהזיכרון וטעינתן מחדש בעת בחירתן. לחץ זיכרון קריטי עשוי להשעות לשוניניות מוקדם יותר. נא להשאיר פתוחות לשוניניות שפועלות בהן מדיה, שיחות, הורדות או קלט שלא נשמר."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 דקות"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 דקות"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 דקות"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 דקות"
 
 msgid "1 hour"
-msgstr ""
+msgstr "שעה אחת"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "השעיה לאחר"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "אין להשעות את התחומים האלה (מופרדים בפסיק)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "הפחתת צריכת זיכרון"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "דורש עד שלושה תהליכי עיבוד ומטמון דיסק של 64 MiB. מגביל דפים לא פעילים ל-30 FPS. הגלילה מתחילה בקצב רענון הצג ומאטה תחת עומס. הווידאו עוקב אחר קצב רענון הצג. משתמש בתצוגות מקדימות קטנות יותר. מופעל כברירת מחדל במערכת עם 2 GiB זיכרון RAM או פחות."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "טווח דינמי גבוה"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "שימוש ב-HDR בצגי Wayland תואמים כאשר הוא מופעל בהגדרות שולחן העבודה. יש להפעיל מחדש את הדפדפן כדי להחיל את השינויים."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "העדפות אלה חלות על לשונינות חדשות."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "סינון מקודדים מקורי מחייב את גרסת Chromium של UFLinux. גרסה זו משתמשת בבירות המחדל של Chromium למקודדים."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "העדפת פענוח בחומרה"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "רק מקודדים מועדפים"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "לאפשר את כל המקודדים"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "מקודדי וידאו"
 
 msgid "Use Default"
-msgstr ""
+msgstr "שימוש בברירת המחדל"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "הסרת מפעיל שומרת על נתוני האתר שלו."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "אין אפליקציות רשת מותקנות"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "הסרת מפעיל"
+
+msgid "Could not start the web engine"
+msgstr "לא ניתן להפעיל את מנוע הרשת"
 
 msgid "Web Browser"
 msgstr "דפדפן אינטרנט"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "הצגת או הסתרת סרגל הלשוניות"
+
+msgid "Search or enter an address"
+msgstr "חיפוש או הזנת כתובת"
 
 msgid "New Tab"
 msgstr "לשונית חדשה"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "חלון חדש"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "חלון פרטי חדש"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "להתקין כאפליקציית רשת…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "פתיחה בדפדפן"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "עצירת הטעינה"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "חיפוש בדף"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "מסך מלא"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "הסרת לשונינות רקע מהזיכרון…"
 
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "סקירת לשונינות"
+
+msgid "Tabs"
+msgstr "לשוניות"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "כתובת לא תקינה"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "להסיר לשונינות רקע מהזיכרון?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "הלשוניות ייטענו מחדש בעת בחירתן. שינויים שלא נשמרו ונגינת מדיה יאבדו."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "הסרת לשונינות מהזיכרון"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "גלישה פרטית"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "לא ניתן לפתוח דף זה"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "לבטל הורדות פעילות?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "סגירה עכשיו תעצור הורדות שלא הושלמו."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "להמשיך בהורדה"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ביטול הורדות"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "לא ניתן להעתיק את התמונה"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "לא ניתן להציג דף זה"
 
 msgid "Site Information"
-msgstr ""
+msgstr "פרטי האתר"
 
 msgid "Certificate"
-msgstr ""
+msgstr "תעודה"
 
 msgid "Subject"
-msgstr ""
+msgstr "נושא"
 
 msgid "Issuer"
-msgstr ""
+msgstr "מנפיק"
 
 msgid "Valid From"
-msgstr ""
+msgstr "תוקף מ"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "תוקף עד"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "מספר סידורי"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "טביעת אצבע של SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "תעודת המנפיק"
 
 msgid "Local File"
-msgstr ""
+msgstr "קובץ מקומי"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "שגיאת תעודה"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "תוכן מעורב"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "חיבור מאובטח"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "החיבור לא אומת"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "חיבור לא מאובטח"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "הצגת התעודה"
 
 msgid "Suspended"
-msgstr ""
+msgstr "מושהה"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ההיסטוריה והעוגיות נשמרות רק בחלון זה."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "סגירת הלשונית"
+
+msgid "Reset Zoom"
+msgstr "איפוס התקריב"
+
+msgid "Zoom Out"
+msgstr "הקטנת תצוגה"
+
+msgid "Zoom In"
+msgstr "הגדלת תצוגה"
+
+msgid "Bookmark Page"
+msgstr "שמירת הדף כסימנייה"
+
+msgid "Previous Match"
+msgstr "התוצאה הקודמת"
+
+msgid "Next Match"
+msgstr "התוצאה הבאה"
+
+msgid "Close Search"
+msgstr "סגירת החיפוש"
 
 msgid "Browse the World Wide Web"
 msgstr "גלישה באינטרנט"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Síðst dagført"
+
+msgid "Included with the browser"
+msgstr "Fylgir við kaganum"
+
+msgid "Not downloaded"
+msgstr "Ikki niðurtikið"
+
+msgid "Update failed"
+msgstr "Dagføringin miseydnaðist"
+
+msgid "Remove Subscription"
+msgstr "Strika hald"
+
+msgid "Remove Exception"
+msgstr "Strika undantak"
+
+msgid "Protection"
+msgstr "Verja"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokkera lýsingar og sporarar"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Geldur vanligar gluggar, privatgluggar og netforrit, sum eru sett inn."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Fjal tómar pláss fyri lýsingar"
+
+msgid "Excepted in regular settings"
+msgstr "Undantikið í vanligum stillingum"
+
+msgid "Allow ads in this private window"
+msgstr "Loyv lýsingum í hesum privatglugga"
+
+msgid "Allow ads on this website"
+msgstr "Loyv lýsingum á hesum vevstað"
+
+msgid "Reload Page"
+msgstr "Endurhlað síðu"
+
+msgid "Requests blocked on this page"
+msgstr "Fyrispurningar, sum eru blokkaðir á hesari síðu"
+
+msgid "Reload open pages after changing filters."
+msgstr "Endurhla opnaðar síður, eftir at filter eru broytt."
+
+msgid "Website Exceptions"
+msgstr "Undantøk fyri vevstaðir"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Nýggj undantøk verða gloymd, tá hesin privatgluggin verður afturlatin."
+
+msgid "Add Website"
+msgstr "Legg vevstað afturat"
+
+msgid "Filter Lists"
+msgstr "Filterlistar"
+
+msgid "Update Automatically"
+msgstr "Dagfør automatiskt"
+
+msgid "Check enabled lists every four days."
+msgstr "Kanna virknar listar hvønn fjórða hvønn dag."
+
+msgid "Update Now"
+msgstr "Dagfør nú"
+
+msgid "Updating filters…"
+msgstr "Dagfør filter…"
+
+msgid "Regional Lists"
+msgstr "Regionalir listar"
+
+msgid "Custom Subscriptions"
+msgstr "Sjálvvald hald"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Legg bara HTTPS listar afturat frá útgevarum, tú hevur lit á."
+
+msgid "HTTPS List URL"
+msgstr "URL fyri HTTPS lista"
+
+msgid "Custom Rules"
+msgstr "Sjálvvaldar reglur"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Ein regla fyri net ella CSS-fjalving í hvørjari linju. Scriptlet verða ikki stuðlað."
+
+msgid "Save Rules"
+msgstr "Goym reglur"
+
+msgid "Invalid rule on line"
+msgstr "Ogildig regla í linju"
+
+msgid "Rules saved"
+msgstr "Reglur goymdar"
+
 msgid "No entries"
-msgstr ""
+msgstr "Engar skrásetingar"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Bókamerki"
 
 msgid "History"
-msgstr ""
+msgstr "Søga"
 
 msgid "Search"
-msgstr ""
+msgstr "Leita"
 
 msgid "Remove Bookmark"
 msgstr "Strika bókamerki"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Opna ein vevstað fyrst"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Set inn sum netforrit?"
 
 msgid "Name"
 msgstr "Navn"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Seta inn"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Netforrit sett inn"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Opna leinki"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Opna leinki í nýggjum flipa"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Opna leinki í nýggjum glugga"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Opna leinki í privatglugga"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Tak niður tilknýta fíl"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Avrita leinki"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Opna mynd í nýggjum flipa"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Goym mynd"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Avrita mynd"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Avrita adressu fyri mynd"
 
 msgid "Undo"
-msgstr ""
+msgstr "Angra"
 
 msgid "Redo"
-msgstr ""
+msgstr "Ger aftur"
 
 msgid "Cut"
-msgstr ""
+msgstr "Klipp"
 
 msgid "Copy"
 msgstr "Avrita"
 
 msgid "Paste"
-msgstr ""
+msgstr "Líma"
 
 msgid "Select All"
-msgstr ""
+msgstr "Vel alt"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Leita á netinum"
 
 msgid "Back"
 msgstr "Aftur"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Endurhlaða"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Legg afturat ella strika bókamerki"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Niðurtøkan er liðug"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Niðurtøkan varð avlýst"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Niðurtøkan miseydnaðist"
+
+msgid "Save File"
+msgstr "Goym fíl"
+
+msgid "Save"
+msgstr "Goym"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Kundi ikki goyma hesa fíl"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Kundi ikki opna fíl"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Mappi fyri niðurtøkur"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Niðurtøkur"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Lat mappuna fyri niðurtøkur"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Vís allar niðurtøkur"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Brotin"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Atgongd noktað"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Ikki nóg mikið av plássi á diskinum"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Fílarnavnið er ov langt"
 
 msgid "File too large"
-msgstr ""
+msgstr "Fílin er ov stór"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blokkað av trygdarorsøkum"
 
 msgid "Network error"
-msgstr ""
+msgstr "Netvilla"
 
 msgid "Server error"
-msgstr ""
+msgstr "Servurvilla"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "eftir"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pausað"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Fleiri møguleikar"
 
 msgid "Retry"
-msgstr ""
+msgstr "Royna aftur"
+
+msgid "Resume"
+msgstr "Halt fram"
+
+msgid "Pause"
+msgstr "Steðga"
+
+msgid "Show in Folder"
+msgstr "Vís í mappu"
+
+msgid "Open File"
+msgstr "Opna fíl"
+
+msgid "File no longer available"
+msgstr "Fílin er ikki longur tøkur"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Avrita adressu fyri niðurtøku"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Strika úr søguni"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Tak niður aftur frá upprunaligu síðuni"
+
+msgid "Today"
+msgstr "Í dag"
+
+msgid "Yesterday"
+msgstr "Í gjár"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Engar niðurtøkur"
 
 msgid "All"
-msgstr ""
+msgstr "Alt"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Tekur niður"
 
 msgid "Completed"
-msgstr ""
+msgstr "Liðugt"
 
 msgid "Failed"
-msgstr ""
+msgstr "Miseydnaðist"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Leita í niðurtøkum"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Engar niðurtøkur samsvara"
+
+msgid "Try another search or filter."
+msgstr "Royn aðra leitan ella annað filter."
+
+msgid "Files you download will appear here."
+msgstr "Fílur, tú tekur niður, verða vístir her."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Kundi ikki opna mappu"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausa allt"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Halt øllum áfram"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Strika liðugar niðurtøkur"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Virkt"
 
 msgid "Software"
-msgstr ""
+msgstr "Ritbúnaður"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Sløkt"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Ikki tøkt"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderari"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Virkin GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafikk-API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Drivar"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Samanseting"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterisering"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Avkoding av video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Samvirki við WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU adapter"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profíll"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Einki stuðlað codec er boðað frá"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Avkodari á pallinum"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Ókent"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Einki virkið video er boðað frá"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Endurhlað fyri at nýta rammuflying við software."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Bíðar eftir fyrstu rammu…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Núverandi skíggji"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Endurskoða"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Rammuflying"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Kagin velur automatiskt DMA-BUF ella BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafikkur í Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Núverandi videoavspæling"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Evni hjá avkodaranum"
+
+msgid "Native Codec Filtering"
+msgstr "Upprunalig filtrering av codec"
+
+msgid "Available"
+msgstr "Til ræðis"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Ikki tøkt í hesum Chromium build"
 
 msgid "Display"
-msgstr ""
+msgstr "Skíggji"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Lineart sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Hesin CEF build manglar HDR útgang"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR er sløkt"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF við fljótandi kommatali ikki tøkt"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Skíggjaháttur ikki tøkur"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR á skriviborðinum er sløkt"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Bíðar eftir HDR rammum"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Útgangur frá kaganum"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Gluggaframseting"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Video rammur, sum kastaðar verða"
 
 msgid "discarded"
-msgstr ""
+msgstr "kastaðar"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Opna ein vevstað fyri at síggja virkna háttin."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Lesur grafikkupplýsingar…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Opna ein vevstað fyri at síggja grafikkupplýsingar fyri Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatiskt"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend fram um aðrar"
 
 msgid "Preferences"
 msgstr "Stillingar"
 
 msgid "General"
-msgstr ""
+msgstr "Alment"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Leitamaskina og niðurtøkur"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Útsjónd"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Flipur og amboðarstong"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privatliv"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Søga og profilar"
+
+msgid "Ad Blocking"
+msgstr "Blokering av lýsingum"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Lýsingar, sporarar, filterlistar og undantøk"
 
 msgid "Performance"
-msgstr ""
+msgstr "Veitingarmáttur"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Minni og rammufrequens"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Hardware akseleration"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Videoavspæling"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Video codecs og vevstaðir"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Netforrit"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Innsettar startarar"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Leita í stillingum"
 
 msgid "No results"
-msgstr ""
+msgstr "Einki úrslit"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Leitamaskina"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Spyr hvar goymast skal"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Annars verða fílur goymdar í Niðurtøkur."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Lódrættir flipar"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Vís flipar í einari síðustong."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Vís síðustong fyri flipar"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Trýst F9 fyri at vísa ella fjala lódrættu flipasíðustongini."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Forsýn av flipum"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Vís eina forsýn, tá vísarin er yvir einum flipa."
+
+msgid "Show Reload in Toolbar"
+msgstr "Vís Endurhlað í amboðarstongini"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Flyt Endurhlað frá adressustongini til yvirgongdarknøttarnar."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Reinsa ferðasøgu…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Reinsa ferðasøguna?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Bókamerki og dátur fyri vevstaðir verða goymdar."
 
 msgid "Clear"
-msgstr ""
+msgstr "Klart"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Strika gamlan Firefox profil…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox kann eisini nýta hendan profilin. Bókamerki, loyniorð og aðrar dátur fara at glatast."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Strika hendan profilin endaliga?"
 
 msgid "Delete"
 msgstr "Strika"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Broytingar fáa gildi, tá kagin byrjar aftur."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Óvirknir flipar"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Fryst óvirknar flipar"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Avlasta flipar í bakgrunni og endurhla teir, tá teir verða valdir. Almikið minnitrýst kann avlasta flipar fyrr. Lat flipar við media, samrøðum, niðurtøkum ella ógoymdum inntaki vera opnar."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minuttir"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minuttir"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minuttir"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minuttir"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 tími"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Fryst eftir"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Fryst ongantíð hesi øki (aðskild við kommu)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Minka um nýtslu av minni"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Fýrir um í mesta lagi tríggjar rendera prosessar og 64 MiB disk cache. Avmarkar óvirknar síður til 30 FPS. Rullingin byrjar við skíggjanum endurnýggjunartali og broytist niður undir avlastingu. Video fylgir skíggjanum endurnýggjunartali. Nýtir minni forsýnir. Er somu stilling sum standard við 2 GiB av RAM ella minni."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Hátt dynamiskt øki"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Nýt HDR á Wayland skíggjum, sum eru bundin upp í, tá ið tað er sláað til í stillingunum fyri skriviborðið. Endurskriva kagan fyri at seta broytingarnar í gildi."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Hesar fortrekkini gilda fyri nýggjar flipar."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Upprunalig filtrering av codec krevur Chromium buildin frá UFLinux. Hesin build nýtir standard codec valini hjá Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Helst hardware avkoding"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Bara ynskt codec"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Loyv øllum codec"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Video codecs"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Nýt standard"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Startari, sum verður strikað, letur dáturnar um vevstaðin vera."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Engi netforrit eru sett inn"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Strika startara"
+
+msgid "Could not start the web engine"
+msgstr "Kundi ikki starta net motorn"
 
 msgid "Web Browser"
-msgstr "Vefvafri"
+msgstr "Vefvafari"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Vís ella fjal flipasíðustong"
+
+msgid "Search or enter an address"
+msgstr "Leita ella skriva eina adressu"
 
 msgid "New Tab"
 msgstr "Nýggur flipul"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nýggjur gluggi"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nýggjan privatan glugga"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Set inn sum netforrit…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Opna í vafaranum"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Steðga hesa innlesing"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Finn á hesi síðu"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Fullan skíggja"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Avlasta bakgrunnsflipar…"
 
 msgid "Main Menu"
 msgstr "Høvuðsvalmynd"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Flipayvirlit"
+
+msgid "Tabs"
+msgstr "Flipar"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Ogildig adressa"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Avlasta bakgrunnsflipar?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Flipar verða endurlaðnir, tá tú velur teir. Ógoymdar broytingar og media avspæling fara at glatast."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Avlasta flipar"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privat vafing"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Kundi ikki opna hesa síðu"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Avlýs virknar niðurtøkur?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Latar tú aftur nú, steðgar tú óliðugum niðurtøkum."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Halt fram at taka niður"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Avlýs niðurtøkur"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Kundi ikki avrita mynd"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Kundi ikki vísa hesa síðu"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Upplýsingar um stað"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Váttaðing"
 
 msgid "Subject"
-msgstr ""
+msgstr "Evni"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Útgevari"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Gildur frá"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Gildur til"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Serienúmer"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 avtrykk"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Váttaðing hjá útgevara"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lokal fíl"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Villu í váttaðing"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Blandað innihald"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Samband er trygt"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Samband er ikki váttað"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Samband er ikki trygt"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Sígg váttaðing"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Fryst"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Søga og cookies verða goymd bert í hesum glugga."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Lat flipulin aftur"
+
+msgid "Reset Zoom"
+msgstr "Still zoom aftur"
+
+msgid "Zoom Out"
+msgstr "Minka zoom"
+
+msgid "Zoom In"
+msgstr "Øk zoom"
+
+msgid "Bookmark Page"
+msgstr "Bókamerk síðu"
+
+msgid "Previous Match"
+msgstr "Fyrra samsvar"
+
+msgid "Next Match"
+msgstr "Næsta samsvar"
+
+msgid "Close Search"
+msgstr "Lat leiting aftur"
 
 msgid "Browse the World Wide Web"
 msgstr "Ambið um netið"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

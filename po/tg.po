@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=((((n == 0)) || ((n == 1))) ? 0 : 1);\n"
 
+msgid "Last updated"
+msgstr "Охирин навсозӣ"
+
+msgid "Included with the browser"
+msgstr "Бо мураҷъии веб таъмин аст"
+
+msgid "Not downloaded"
+msgstr "Боргирӣ нашудааст"
+
+msgid "Update failed"
+msgstr "Навсозӣ ноком шуд"
+
+msgid "Remove Subscription"
+msgstr "Обуноро хориҷ кардан"
+
+msgid "Remove Exception"
+msgstr "Истисноро хориҷ кардан"
+
+msgid "Protection"
+msgstr "Ҳимоя"
+
+msgid "Block Ads and Trackers"
+msgstr "Рекламаҳо ва пайгирҳоро баста кардан"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Ба тирезаҳои оддӣ, тирезаҳои шахсӣ ва барномаҳои вебӣ насбшуда дахл дорад."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Ҷойҳои холии рекламаро пинҳон кардан"
+
+msgid "Excepted in regular settings"
+msgstr "Дар танзимоти оддӣ истисно шудааст"
+
+msgid "Allow ads in this private window"
+msgstr "Дар ин тирезаи шахсӣ ба рекламаҳо иҷозат додан"
+
+msgid "Allow ads on this website"
+msgstr "Дар ин сомона ба рекламаҳо иҷозат додан"
+
+msgid "Reload Page"
+msgstr "Саҳифаро аз нав боргирӣ кардан"
+
+msgid "Requests blocked on this page"
+msgstr "Дархостҳои басташуда дар ин саҳифа"
+
+msgid "Reload open pages after changing filters."
+msgstr "Пас аз тағйири филтрҳо саҳифаҳои кушодашударо аз нав боргирӣ кунед."
+
+msgid "Website Exceptions"
+msgstr "Истисноҳои сомона"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Ҳангоми пӯшидани ин тирезаи шахсӣ истисноҳои нав фаромӯш мешаванд."
+
+msgid "Add Website"
+msgstr "Илова кардани сомона"
+
+msgid "Filter Lists"
+msgstr "Рӯйхатҳои филтр"
+
+msgid "Update Automatically"
+msgstr "Ба таври худкор навсозӣ кардан"
+
+msgid "Check enabled lists every four days."
+msgstr "Рӯйхатҳои фаъолро ҳар чор рӯз як бор санҷед."
+
+msgid "Update Now"
+msgstr "Ҳозир навсозӣ кардан"
+
+msgid "Updating filters…"
+msgstr "Филтрҳо навсозӣ мешаванд…"
+
+msgid "Regional Lists"
+msgstr "Рӯйхатҳои минтақавӣ"
+
+msgid "Custom Subscriptions"
+msgstr "Обунаҳои шахсӣ"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Танҳо рӯйхатҳои HTTPS-и нашриёронеро илова кунед, ки ба онҳо боварӣ доред."
+
+msgid "HTTPS List URL"
+msgstr "URL-и рӯйхати HTTPS"
+
+msgid "Custom Rules"
+msgstr "Қоидаҳои шахсӣ"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Дар ҳар сатр як қоидаи шабака ё пинҳонкунии CSS. Скриптлетҳо дастгирӣ намешаванд."
+
+msgid "Save Rules"
+msgstr "Қоидаҳоро захира кардан"
+
+msgid "Invalid rule on line"
+msgstr "Қоиди нодуруст дар сатри"
+
+msgid "Rules saved"
+msgstr "Қоидаҳо захира шуданд"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ҳеҷ сабт нест"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Хатчӯбҳо"
 
 msgid "History"
-msgstr ""
+msgstr "Таърихча"
 
 msgid "Search"
-msgstr ""
+msgstr "Ҷустуҷӯ"
 
 msgid "Remove Bookmark"
 msgstr "Тоза кардани хатчӯб"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Аввал як сомонаро кушоед"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Ҳамчун барномаи вебӣ насб шавад?"
 
 msgid "Name"
 msgstr "Ном"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Насб кардан"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Барномаи вебӣ насб шуд"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Пайвандро кушодан"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Пайвандро дар ҷадвали нав кушодан"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Пайвандро дар тирезаи нав кушодан"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Пайвандро дар тирезаи шахсӣ кушодан"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Файли пайвастшударо боргирӣ кардан"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Пайвандро нусхабардорӣ кардан"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Тасвирро дар ҷадвали нав кушодан"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Тасвирро захира кардан"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Тасвирро нусхабардорӣ кардан"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Суроғаи тасвирро нусхабардорӣ кардан"
 
 msgid "Undo"
-msgstr ""
+msgstr "Ботил сохтан"
 
 msgid "Redo"
-msgstr ""
+msgstr "Такрор кардан"
 
 msgid "Cut"
-msgstr ""
+msgstr "Буридан"
 
 msgid "Copy"
 msgstr "Нусха бардоштан"
 
 msgid "Paste"
-msgstr ""
+msgstr "Гузоштан"
 
 msgid "Select All"
-msgstr ""
+msgstr "Ҳамаро интихоб кардан"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Дар веб ҷустуҷӯ кардан"
 
 msgid "Back"
 msgstr "Бозгашт"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Аз нав бор кардан"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Хатчӯбро илова ё хориҷ кардан"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Боргирӣ иҷро шуд"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Боргирӣ бекор карда шуд"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Боргирӣ ноком шуд"
+
+msgid "Save File"
+msgstr "Файлро захира кардан"
+
+msgid "Save"
+msgstr "Захира кардан"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ин файлро захира карда натавонист"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Файлро кушодан имкон надошт"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Папкаи боргириҳо"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Боргириҳо"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Папкаи боргириҳоро кушодан"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Ҳамаи боргириҳоро нишон додан"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Баста шудааст"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Дастрасӣ рад карда шуд"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Дар диск ҷои кофӣ нест"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Номи файл хеле дароз аст"
 
 msgid "File too large"
-msgstr ""
+msgstr "Файл хеле калон аст"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Барои амният баста шуд"
 
 msgid "Network error"
-msgstr ""
+msgstr "Хатои шабака"
 
 msgid "Server error"
-msgstr ""
+msgstr "Хатои сервер"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "боқимонда"
 
 msgid "Paused"
-msgstr ""
+msgstr "Таваққуфшуда"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Интихобҳои бештар"
 
 msgid "Retry"
-msgstr ""
+msgstr "Такрор кардан"
+
+msgid "Resume"
+msgstr "Идома"
+
+msgid "Pause"
+msgstr "Таваққуф"
+
+msgid "Show in Folder"
+msgstr "Дар папка нишон додан"
+
+msgid "Open File"
+msgstr "Файлро кушодан"
+
+msgid "File no longer available"
+msgstr "Файл дигар мавҷуд нест"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Суроғаи боргириро нусхабардорӣ кардан"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Аз таърихча хориҷ кардан"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Аз саҳифаи аслӣ дубора боргирӣ кардан"
+
+msgid "Today"
+msgstr "Имрӯз"
+
+msgid "Yesterday"
+msgstr "Дирӯз"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Ҳеҷ боргирӣ нест"
 
 msgid "All"
-msgstr ""
+msgstr "Ҳама"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Дорад боргирӣ мешавад"
 
 msgid "Completed"
-msgstr ""
+msgstr "Иҷрошуда"
 
 msgid "Failed"
-msgstr ""
+msgstr "Нокомшуда"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Дар боргириҳо ҷустуҷӯ кардан"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Ҳеҷ боргирии мувофиқ нест"
+
+msgid "Try another search or filter."
+msgstr "Ҷустуҷӯ ё филтри дигарро санҷед."
+
+msgid "Files you download will appear here."
+msgstr "Файлоне, ки боргирӣ мекунед, ин ҷо пайдо мешавад."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Фолдер кушода нашуд"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Ҳамаашро боздор"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Идома додани ҳама"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Боргирӣҳои иҷрошударо тоза кардан"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Фаъол"
 
 msgid "Software"
-msgstr ""
+msgstr "Нармафзор"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Хомӯш"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Дастрас нест"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Рендерер"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU-и фаъол"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API-и графикӣ"
 
 msgid "Driver"
-msgstr ""
+msgstr "Драйвер"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Композитсия"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Растеризатсия"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Декодсозии видео"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Мубодилаи WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Адаптери WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Профил"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Ҳеҷ кодекси дастгирӣшуда гузориш нашуд"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Декодери платформа"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Номаълум"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Ҳеҷ видеои фаъол гузориш нашуд"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Барои истифодаи интиқоли фрейми нармафзорӣ саҳифаро аз нав боргирӣ кунед."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Интизори фрейми аввал…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Дисплейи ҷорӣ"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Навсозӣ"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Интиқоли фрейм"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Мураҷъӣ DMA-BUF ё BGRA-ро ба таври худкор интихоб мекунад."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Графикаи Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Паҳшкунии видеоии ҷорӣ"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Имкониятҳои декодер"
+
+msgid "Native Codec Filtering"
+msgstr "Филтркунии кодекҳои маҳаллӣ"
+
+msgid "Available"
+msgstr "Дастрас"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Дар ин сохтмони Chromium мавҷуд нест"
 
 msgid "Display"
-msgstr ""
+msgstr "Дисплей"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB-и хаттӣ (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ин сохтмони CEF баромади HDR надорад"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ғайрифаъол аст"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF-и равоннуқтагӣ мавҷуд нест"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Реҷаи дисплей мавҷуд нест"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR-и мизи корӣ хомӯш аст"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Интизори фреймҳои HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Баромади мураҷъӣ"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Намоиши тиреза"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Фреймҳои видеоии партофташуда"
 
 msgid "discarded"
-msgstr ""
+msgstr "партофташуда"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Барои дидани реҷаи фаъол як сомонаро кушоед."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Хондани маълумоти графикӣ…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Барои дидани маълумоти графикавии Chromium як сомонаро кушоед."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Худкор"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Бакенди дӯстдошта"
 
 msgid "Preferences"
 msgstr "Бартариҳо"
 
 msgid "General"
-msgstr ""
+msgstr "Умумӣ"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Муҳаррики ҷустуҷӯ ва боргириҳо"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Коинот"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Ҷадвалҳо ва навори абзор"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Махфият"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Таърихча ва профилҳо"
+
+msgid "Ad Blocking"
+msgstr "Бастани реклама"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Рекламаҳо, пайгирҳо, рӯйхатҳои филтр ва истисноҳо"
 
 msgid "Performance"
-msgstr ""
+msgstr "Иқтидор"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Ҳофиза ва суръати фрейм"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Суръатбахшии сахтафзор"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Паҳшкунии видео"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Кодекҳои видео ва сомонаҳо"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Барномаҳои вебӣ"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Оғозгариҳои насбшуда"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Ҷустуҷӯи танзимот"
 
 msgid "No results"
-msgstr ""
+msgstr "Натиҷа нест"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Муҳаррики ҷустуҷӯ"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Пурсидан, ки куҷо захира шавад"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Дар ҳолати ғайрифаъол файлҳо дар Боргириҳо захира мешаванд."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Ҷадвалҳои амудӣ"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Ҷадвалҳоро дар навори паҳлӯ нишон диҳед."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Навори паҳлуии ҷадвалҳоро нишон додан"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Барои иваз кардани навори паҳлуии ҷадвалҳои амудӣ F9-ро пахш кунед."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Пешнамоишҳои ҷадвал"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Ҳангоми болои ҷадвал будани курсор пешнамоиш нишон диҳед."
+
+msgid "Show Reload in Toolbar"
+msgstr "Тугмаи «Аз нав боргирӣ»-ро дар навори абзор нишон додан"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Тугмаи «Аз нав боргирӣ»-ро аз навори суроға ба тугмаҳои гардиш гузаронед."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Таърихчаи гардишро тоза кардан…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Таърихчаи гардиш тоза шавад?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Хатчӯбҳо ва додаҳои сомона нигоҳ дошта мешаванд."
 
 msgid "Clear"
-msgstr ""
+msgstr "Тоза кардан"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Профили кӯҳнаи Firefox-ро хориҷ кардан…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ҳам метавонад аз ин профиль истифода барад. Хатчӯбҳо, ниҳонвожаҳо ва додаҳои дигари он аз байн мераванд."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ин профиль ҳамеша нест шавад?"
 
 msgid "Delete"
 msgstr "Нест кардан"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Тағйирот баъд аз аз нав оғоз кардани мураҷъӣ татбиқ мешаванд."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Ҷадвалҳои ғайрифаъол"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Ҷадвалҳои ғайрифаъолро таваққуф кардан"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ҷадвалҳои пасзаминаро аз ҳофиза берун кунед ва ҳангоми интихоб аз нав боргирӣ кунед. Фишори зиёди ҳофиза метавонад ҷадвалҳоро зудтар берун кунад. Ҷадвалҳое, ки расона, тамос, боргирӣ ё матни захиранашуда доранд, кушода монанд."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 дақиқа"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 дақиқа"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 дақиқа"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 дақиқа"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 соат"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Таваққуф пас аз"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Ин доманҳоро ҳеҷ гоҳ таваққуф накунед (бо вергул ҷудо кунед)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Истифодаи ҳофизаро кам кардан"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "То се раванди рендерер ва кэши дискии 64 MiB-ро талаб мекунад. Саҳифаҳои ғайрифаъолро то 30 FPS маҳдуд мекунад. Ҷойивазкунӣ бо суръати навсозии дисплей оғоз шуда, зери бор суст мешавад. Видео суръати навсозии дисплейро пайравӣ мекунад. Пешнамоишҳои хурдтарро истифода мебарад. Дар ҳолати 2 GiB RAM ё камтар ба таври пешфарз фаъол мешавад."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Доираи динамии баланд"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Агар дар танзимоти мизи корӣ фаъол бошад, дар дисплейҳои Wayland-и дастгирӣшуда HDR-ро истифода баред. Барои татбиқи тағйирот мураҷъиро аз нав оғоз кунед."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ин бартариҳо ба ҷадвалҳои нав дахл дорад."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Филтркунии кодекҳои маҳаллӣ сохтмони Chromium-и UFLinux-ро талаб мекунад. Ин сохтмон кодекҳои пешфарзи Chromium-ро истифода мебарад."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Декодсозии сахтафзорро бартарӣ диҳед"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Танҳо кодекҳои дӯстдошта"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Ба ҳамаи кодекҳо иҷозат додан"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Кодекҳои видео"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Истифодаи пешфарзҳо"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Ҳангоми хориҷ кардани оғозгар додаҳои сомонаи он нигоҳ дошта мешавад."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Ҳеҷ барномаи вебӣ насб нашудааст"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Оғозгарро хориҷ кардан"
+
+msgid "Could not start the web engine"
+msgstr "Муҳаррики вебӣ оғоз нашуд"
 
 msgid "Web Browser"
 msgstr "Мураҷъии веб"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Навори паҳлуии ҷадвалҳоро нишон ё пинҳон кардан"
+
+msgid "Search or enter an address"
+msgstr "Ҷустуҷӯ ё суроғаро ворид кардан"
 
 msgid "New Tab"
 msgstr "Варақаи нав"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Равзанаи нав"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Тирезаи нави шахсӣ"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Ҳамчун барномаи вебӣ насб кардан…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Дар мураҷъӣ кушодан"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Боргириро қатъ кардан"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Ҷустуҷӯ дар саҳифа"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Экрани пурра"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Ҷадвалҳои пасзаминаро таваққуф кардан…"
 
 msgid "Main Menu"
 msgstr "Менюи асосӣ"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Умумияти ҷадвалҳо"
+
+msgid "Tabs"
+msgstr "Ҷадвалҳо"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Суроғаи нодуруст"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Ҷадвалҳои пасзамина таваққуф шавад?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Ҳангоми интихоб ҷадвалҳо аз нав боргирӣ мешаванд. Тағйироти захиранашуда ва паҳшкунии расона аз байн меравад."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Ҷадвалҳоро таваққуф кардан"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Гардиши шахсӣ"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Ин саҳифаро кушода натавонист"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Боргирӣҳои фаъол бекор карда шаванд?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Ҳозир пӯшидан боргириҳои тамомнашударо қатъ мекунад."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Боргириро идома додан"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Боргирӣҳоро бекор кардан"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Тасвирро нусхабардорӣ карда натавонист"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Ин саҳифаро нишон дода натавонист"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Маълумоти сомона"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Сертификат"
 
 msgid "Subject"
-msgstr ""
+msgstr "Мавзӯъ"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Содиркунанда"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Эътибор аз"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Эътибор то"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Рақами силсилавӣ"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Нишони ангушти SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Сертификати содиркунанда"
 
 msgid "Local File"
-msgstr ""
+msgstr "Файли маҳаллӣ"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Хатои сертификат"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Мундариҷаи омехта"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Пайвасти бехатар"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Пайваст тасдиқ нашудааст"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Пайвасти бехатар нест"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Сертификатро дидан"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Таваққуфшуда"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Таърихча ва кукиҳо танҳо дар ин тиреза нигоҳ дошта мешаванд."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Пӯшидани варақа"
+
+msgid "Reset Zoom"
+msgstr "Барқарор кардани миқёс"
+
+msgid "Zoom Out"
+msgstr "Хурд кардан"
+
+msgid "Zoom In"
+msgstr "Калон кардан"
+
+msgid "Bookmark Page"
+msgstr "Саҳифаро хатчӯб кардан"
+
+msgid "Previous Match"
+msgstr "Мувофиқати пешина"
+
+msgid "Next Match"
+msgstr "Мувофиқати оянда"
+
+msgid "Close Search"
+msgstr "Ҷустуҷӯро пӯшидан"
 
 msgid "Browse the World Wide Web"
 msgstr "Дар шабака гаштан"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

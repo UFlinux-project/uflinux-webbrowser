@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "နောက်ဆုံးတင်ထားသည်"
+
+msgid "Included with the browser"
+msgstr "ဘရောက်ဇာနှင့်အတူ ပါဝင်သည်"
+
+msgid "Not downloaded"
+msgstr "မဒေါင်းရသေး"
+
+msgid "Update failed"
+msgstr "အပ်ဒိတ်မအောင်မြင်"
+
+msgid "Remove Subscription"
+msgstr "စာရင်းသွင်းမှုကို ဖယ်ရှားရန်"
+
+msgid "Remove Exception"
+msgstr "ချွတ်လွတ်မှုကို ဖယ်ရှားရန်"
+
+msgid "Protection"
+msgstr "ကာကွယ်မှု"
+
+msgid "Block Ads and Trackers"
+msgstr "ကြော်ငြာနှင့် ခြေရာခံများကို ပိတ်ရန်"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ပုံမှန်နှင့် ကိုယ်ရေးဝင်းဒိုးများထဲတွင် တင်ထားသော ဝက်ဘ်အက်ပ်များအတွက်လည်း သက်ရောက်သည်။"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "လွတ်နေသော ကြော်ငြာနေရာများကို ဝှက်ရန်"
+
+msgid "Excepted in regular settings"
+msgstr "ပုံမှန်ဆက်တင်များတွင် ချွတ်လွတ်ထားသည်"
+
+msgid "Allow ads in this private window"
+msgstr "ဤကိုယ်ရေးဝင်းဒိုးတွင် ကြော်ငြာများကို ခွင့်ပြုရန်"
+
+msgid "Allow ads on this website"
+msgstr "ဤဝက်ဘ်ဆိုက်တွင် ကြော်ငြာများကို ခွင့်ပြုရန်"
+
+msgid "Reload Page"
+msgstr "စာမျက်နှာကို ပြန်လည်တင်ရန်"
+
+msgid "Requests blocked on this page"
+msgstr "ဤစာမျက်နှာတွင် ပိတ်ဆို့ထားသော တောင်းဆိုချက်များ"
+
+msgid "Reload open pages after changing filters."
+msgstr "စစ်ထုတ်မှုများ ပြောင်းလဲပြီးပါက ပွင့်နေသောစာမျက်နှာများကို ပြန်တင်မည်။"
+
+msgid "Website Exceptions"
+msgstr "ဝက်ဘ်ဆိုက် ချွတ်လွတ်မှုများ"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ဤကိုယ်ရေးဝင်းဒိုး ပိတ်သွားလျှင် ချွတ်လွတ်မှုအသစ်များကို မမှတ်မိတော့ပါ။"
+
+msgid "Add Website"
+msgstr "ဝက်ဘ်ဆိုက် ထည့်ရန်"
+
+msgid "Filter Lists"
+msgstr "စစ်ထုတ်မှု စာရင်းများ"
+
+msgid "Update Automatically"
+msgstr "အလိုအလျောက် ပြန်တင်ခြင်း"
+
+msgid "Check enabled lists every four days."
+msgstr "တက်ကြွသောစာရင်းများကို လေးရက်တစ်ကြိမ် စစ်ဆေးသည်။"
+
+msgid "Update Now"
+msgstr "ယခု ပြန်တင်ရန်"
+
+msgid "Updating filters…"
+msgstr "စစ်ထုတ်မှုများကို ပြန်တင်နေသည်…"
+
+msgid "Regional Lists"
+msgstr "ဒေသတွင်း စာရင်းများ"
+
+msgid "Custom Subscriptions"
+msgstr "စိတ်ကြိုက် စာရင်းသွင်းမှုများ"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "ယုံကြည်ရသော ထုတ်ဝေသူများ၏ HTTPS စာရင်းများကိုသာ ထည့်ပါ။"
+
+msgid "HTTPS List URL"
+msgstr "HTTPS စာရင်း URL"
+
+msgid "Custom Rules"
+msgstr "စိတ်ကြိုက် စည်းမျဉ်းများ"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "တစ်ကြောင်းလျှင် နက်ဝပ်ခ် သို့မဟုတ် CSS ဝှက်ခြင်း စည်းမျဉ်းတစ်ခု။ စခရစ်ပ့်လက်များကို မပံ့ပိုးပါ။"
+
+msgid "Save Rules"
+msgstr "စည်းမျဉ်းများကို သိမ်းရန်"
+
+msgid "Invalid rule on line"
+msgstr "ကြောင်းထဲတွင် အကျုံးမဝင် စည်းမျဉ်း"
+
+msgid "Rules saved"
+msgstr "စည်းမျဉ်းများကို သိမ်းပြီး"
+
 msgid "No entries"
-msgstr ""
+msgstr "သွင်းထားသည်များ မရှိ"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "စာမှတ်များ"
 
 msgid "History"
-msgstr ""
+msgstr "သမိုင်း"
 
 msgid "Search"
-msgstr ""
+msgstr "ရှာဖွေ"
 
 msgid "Remove Bookmark"
 msgstr "ဘုတ်မတ်ကို ဖယ်ရှားမည်"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ဝက်ဘ်ဆိုက်ကို အရင် ဖွင့်ပါ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "ဝက်ဘ်အက်ပ်အဖြစ် တင်မလား?"
 
 msgid "Name"
 msgstr "အမည်"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ထည့်သွင်းပါ"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ဝက်ဘ်အက်ပ်ကို တင်ပြီး"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "လင့်ခ်ကို ဖွင့်ရန်"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "လင့်ခ်ကို တက်အသစ်တွင် ဖွင့်ရန်"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "လင့်ခ်ကို ဝင်းဒိုးအသစ်တွင် ဖွင့်ရန်"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "လင့်ခ်ကို ကိုယ်ရေးဝင်းဒိုးတွင် ဖွင့်ရန်"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "ချိတ်ဆက်ဖိုင်ကို ဒေါင်းလုဒ်ရန်"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "လင့်ခ်ကို ကူးယူရန်"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "ပုံကို တက်အသစ်တွင် ဖွင့်ရန်"
 
 msgid "Save Image"
-msgstr ""
+msgstr "ပုံကို သိမ်းရန်"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "ပုံကို ကူးယူရန်"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "ပုံလိပ်စာကို ကူးယူရန်"
 
 msgid "Undo"
-msgstr ""
+msgstr "ချေ"
 
 msgid "Redo"
-msgstr ""
+msgstr "ပြန်လည်လုပ်ရန်"
 
 msgid "Cut"
-msgstr ""
+msgstr "ဖြတ်ရန်"
 
 msgid "Copy"
 msgstr "ကူးယူ"
 
 msgid "Paste"
-msgstr ""
+msgstr "ကူးထည့်ရန်"
 
 msgid "Select All"
-msgstr ""
+msgstr "အားလုံး ရွေးရန်"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ဝက်ဘ်တွင် ရှာရန်"
 
 msgid "Back"
 msgstr "နောက်သို့"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "ပြန်လည်တင်သွင်းရန်"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "စာမှတ် ထည့်/ဖယ်ရှားရန်"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်ပြီး"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်ကို ပယ်ဖျက်ပြီး"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ဒေါင်းလုဒ် မအောင်မြင်"
+
+msgid "Save File"
+msgstr "ဖိုင်ကို သိမ်းရန်"
+
+msgid "Save"
+msgstr "သိမ်းဆည်းမည်"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ဤဖိုင်ကို မသိမ်းနိုင်"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ဖိုင်ကို ဖွင့်နိုင်ခြင်း မရှိပါ"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ဒေါင်းလုဒ် ဖိုင်တွဲ"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်များ"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ဒေါင်းလုဒ် ဖိုင်တွဲကို ဖွင့်ရန်"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်အားလုံးကို ပြရန်"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "ခေတ္တရပ်သည်"
 
 msgid "Access denied"
-msgstr ""
+msgstr "ဝင်ရောက်ခွင့် ငြင်းဆိုသည်"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "ဒစ်ခ်နေရာ မလုံလောက်"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ဖိုင်အမည် အလွန်ရှည်"
 
 msgid "File too large"
-msgstr ""
+msgstr "ဖိုင် အလွန်ကြီး"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "လုံခြုံရေးအတွက် ပိတ်ဆို့ထားသည်"
 
 msgid "Network error"
-msgstr ""
+msgstr "နက်ဝပ်ခ် အမှား"
 
 msgid "Server error"
-msgstr ""
+msgstr "ဆာဗာ အမှား"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ကျန်သည်"
 
 msgid "Paused"
-msgstr ""
+msgstr "ခေတ္တရပ်နားတယ်"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "ထပ်သော ရွေးချယ်မှုများ"
 
 msgid "Retry"
-msgstr ""
+msgstr "ပြန်လည်ကြိုးစားမည်"
+
+msgid "Resume"
+msgstr "ဆက်လုပ်မည်"
+
+msgid "Pause"
+msgstr "ခဏနား"
+
+msgid "Show in Folder"
+msgstr "ဖိုင်တွဲထဲတွင် ပြရန်"
+
+msgid "Open File"
+msgstr "ဖိုင်ကို ဖွင့်ရန်"
+
+msgid "File no longer available"
+msgstr "ဖိုင်သည် ယခု မရှိတော့ပါ"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်လိပ်စာကို ကူးယူရန်"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "သမိုင်းမှ ဖယ်ရှားရန်"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "မူလစာမျက်နှာမှ ပြန်ဒေါင်းရန်"
+
+msgid "Today"
+msgstr "ယနေ့"
+
+msgid "Yesterday"
+msgstr "မနေ့က"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ဒေါင်းလုဒ် မရှိ"
 
 msgid "All"
-msgstr ""
+msgstr "အားလုံး"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်တင်နေသည်"
 
 msgid "Completed"
-msgstr ""
+msgstr "ပြီးစီး"
 
 msgid "Failed"
-msgstr ""
+msgstr "မအောင်မြင်"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်များတွင် ရှာရန်"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ကိုက်ညီသော ဒေါင်းလုဒ် မရှိ"
+
+msgid "Try another search or filter."
+msgstr "အခြားရှာဖွေမှု သို့မဟုတ် စစ်ထုတ်မှုကို စမ်းကြည့်ပါ။"
+
+msgid "Files you download will appear here."
+msgstr "သင်ဒေါင်းလုဒ်တင်သော ဖိုင်များသည် ဤနေရာတွင် ပေါ်မည်။"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ဖိုလ်ဒါကို ဖွင့်နိုင်ခြင်း မရှိပါ"
 
 msgid "Pause All"
-msgstr ""
+msgstr "အားလုံးကို ရပ"
 
 msgid "Resume All"
-msgstr ""
+msgstr "အားလုံး ပြန်လည်စတင်"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "ပြီးစီးဒေါင်းလုဒ်များကို ရှင်းလင်းရန်"
 
 msgid "Enabled"
-msgstr ""
+msgstr "ဖွင့်ထားသည်"
 
 msgid "Software"
-msgstr ""
+msgstr "ဆော့ဖ်ဝဲလ်"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ပိတ်ထား"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "အသုံးမပြုနိုင်"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ပြသရေးကိရိယာ"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "တက်ကြွ GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "ဂရပ်ဖစ် API"
 
 msgid "Driver"
-msgstr ""
+msgstr "မောင်းနှင်ပရိုဂရမ်"
 
 msgid "Compositing"
-msgstr ""
+msgstr "ပေါင်းစပ်ပြသခြင်း"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ရပ်စထရာိုင်ဇေးရှင်း"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "ဗီဒီယို ဒီကုဒ်လုပ်ခြင်း"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU ကိုက်ညီမှု"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU အက်ပ်တာ"
 
 msgid "Profile"
-msgstr ""
+msgstr "ပရိုဖိုင်"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "ပံ့ပိုးသော ကုဒက်များ မတင်ပြထား"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "ပလက်ဖောင်း ဒီကုဒ်ဒါ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "မသိ"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "တက်ကြွ ဗီဒီယို မတင်ပြထား"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "ဆော့ဖ်ဝဲ ဘောင်လွှဲခြင်းသို့ ပြောင်းရန် ပြန်တင်ပါ။"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "ပထမဘောင်ကို စောင့်နေသည်…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "လက်ရှိ ဖန်သားပြင်"
 
 msgid "Refresh"
-msgstr ""
+msgstr "ပြန်လည်အသစ်ဖြစ်စေရန်"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "ဘောင် လွှဲပြောင်းခြင်း"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "DMA-BUF သို့မဟုတ် BGRA ကို ဘရောက်ဇာကိုယ်တိုင် ရွေးချယ်မည်။"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium ဂရပ်ဖစ်"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "လက်ရှိ ဗီဒီယို ပြသနေမှု"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "ဒီကုဒ်ဒါ စွမ်းရည်"
+
+msgid "Native Codec Filtering"
+msgstr "မူရင်း ကုဒက် စစ်ထုတ်ခြင်း"
+
+msgid "Available"
+msgstr "ရနိုင်သည်"
+
+msgid "Unavailable in this Chromium build"
+msgstr "ဤ Chromium တည်ဆောက်မှုတွင် မရရှိ"
 
 msgid "Display"
-msgstr ""
+msgstr "ဖန်သားပြင်"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · မျဉ်းဖြောင့် sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ဤ CEF တည်ဆောက်မှုတွင် HDR ထွက်ရှိမှု မရှိ"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ပိတ်ထား"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ဖလိုတင်းပွိုင့် DMA-BUF မရှိ"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ဖန်သားပြင်မုဒ် မရှိ"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · ဒက်စ်ကွပ် HDR ပိတ်ထား"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR ဘောင်များကို စောင့်နေသည်"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ဘရောက်ဇာ ထွက်ရှိမှု"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ဝင်းဒိုး ပြသမှု"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "ပျောက်ဆုံး ဗီဒီယိုဘောင်များ"
 
 msgid "discarded"
-msgstr ""
+msgstr "ချန်ထားသည်"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "တက်ကြွမုဒ်ကို ကြည့်ရန် ဝက်ဘ်ဆိုက်ကို ဖွင့်ပါ။"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ဂရပ်ဖစ်အချက်အလက်ကို ဖတ်နေသည်…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium ဂရပ်ဖစ်အချက်အလက်ကို ကြည့်ရန် ဝက်ဘ်ဆိုက်ကို ဖွင့်ပါ။"
 
 msgid "Automatic"
-msgstr ""
+msgstr "အလိုအလျောက်"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "ဦးစားပေး နောက်ခံအပိုင်း"
 
 msgid "Preferences"
 msgstr "နှစ်သက်-သတ်မှတ်ချက်များ"
 
 msgid "General"
-msgstr ""
+msgstr "ယေဘုယျ"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "ရှာဖွေရေးအင်ဂျင်နှင့် ဒေါင်းလုဒ်များ"
 
 msgid "Appearance"
-msgstr ""
+msgstr "အသွင်အပြင်"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "တက်များနှင့် ကိရိယာတန်း"
 
 msgid "Privacy"
-msgstr ""
+msgstr "ကိုယ်ရေးလုံခြုံရေး"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "သမိုင်းနှင့် ပရိုဖိုင်များ"
+
+msgid "Ad Blocking"
+msgstr "ကြော်ငြာ ပိတ်ဆို့ခြင်း"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ကြော်ငြာများ၊ ခြေရာခံများ၊ စစ်ထုတ်မှုစာရင်းများ၊ ချွတ်လွတ်မှုများ"
 
 msgid "Performance"
-msgstr ""
+msgstr "စွမ်းဆောင်ရည်"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "မှတ်ဉာဏ်နှင့် ဘောင်နှုန်း"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "ဟာ့ဒ်ဝဲ အရှိန်မြှင့်ခြင်း"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "ဗီဒီယို ပြသနေမှု"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "ဗီဒီယိုကုဒက်များနှင့် ဝက်ဘ်ဆိုက်များ"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ဝက်ဘ်အက်ပ်များ"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "တင်ထားသော လွှင့်ထုတ်ကိရိယာများ"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ရှာဖွေမှုသတ်မှတ်ချက်များ"
 
 msgid "No results"
-msgstr ""
+msgstr "ရလဒ်မရှိပါ"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "ရှာဖွေရေးအင်ဂျင်"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "ဘယ်မှာ သိမ်းမလဲ မေးရန်"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "မမေးလျှင် ဖိုင်များကို ဒေါင်းလုဒ်ဖိုင်တွဲတွင် သိမ်းမည်။"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "ဒေါင်လိုက် တက်များ"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "တက်များကို ဘေးဘားတွင် ပြပါ။"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "တက် ဘေးဘားကို ပြရန်"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "F9 ကိုနှိပ်၍ ဒေါင်လိုက် တက်ဘေးဘားကို ဖွင့်/ပိတ်ရန်။"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "တက် ကြိုတင်ပြပုံများ"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "တက်ပေါ်တွင် မောက်စ်တင်လျှင် ကြိုတင်ပြပါ။"
+
+msgid "Show Reload in Toolbar"
+msgstr "ကိရိယာတန်းတွင် ပြန်တင်ကို ပြရန်"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "လိပ်စာတန်းမှ ပြန်တင်ခလုတ်ကို လမ်းညွှန်ခလုတ်များသို့ ပို့ရန်။"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ဘရောက်ဇ်သမိုင်းကို ရှင်းလင်းရန်…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ဘရောက်ဇ်သမိုင်းကို ရှင်းလင်းမလား?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "စာမှတ်များနှင့် ဝက်ဘ်ဆိုက်ဒေတာကို ဆက်ထားမည်။"
 
 msgid "Clear"
-msgstr ""
+msgstr "ကြည်လင်"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Firefox ပရိုဖိုင်အဟောင်းကို ဖယ်ရှားရန်…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox သည် ဤပရိုဖိုင်ကို သုံးနေနိုင်သည်။ ၎င်းထဲမှ စာမှတ်များ၊ စကားဝှက်များနှင့် အခြားဒေတာများ ပျောက်မည်။"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ဤပရိုဖိုင်ကို အပြီးတိုင် ဖျက်မလား?"
 
 msgid "Delete"
 msgstr "ပယ်ဖျက်"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ဘရောက်ဇာကို ပြန်စရင် ပြောင်းလဲမှုများ အကျုံးဝင်မည်။"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "တက်ကြွမှုမရှိသော တက်များ"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "တက်ကြွမှုမရှိသော တက်များကို ခေတ္တရပ်ရန်"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "နောက်ခံတက်များကို ဖျှုတ်ထုတ်ပြီး ရွေးတဲ့အခါ ပြန်တင်မည်။ မှတ်ဉာဏ်အလွန်တင်းမာပါက တက်များ စောစော ဖျှုတ်ထုတ်ခံရနိုင်သည်။ မီဒီယာ၊ ခေါ်ဆိုမှု၊ ဒေါင်းလုဒ် သို့မဟုတ် မသိမ်းရသေးသော ထည့်သွင်းမှုများရှိသည့် တက်များ ပွင့်နေမည်။"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 မိနစ်"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 မိနစ်"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 မိနစ်"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 မိနစ်"
 
 msgid "1 hour"
-msgstr ""
+msgstr "၁ နာရီ"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "ခေတ္တရပ်မည့် အချိန်"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ဤဒိုမိန်းများကို ဘယ်တော့မှ မရပ်ရန် (ကော်မာဖြင့် ခွဲပါ)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "မှတ်ဉာဏ်သုံးမှု လျှော့ချရန်"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "ရန်ဒါ လုပ်ငန်းစဉ် သုံးခုအထိနှင့် 64 MiB ဒစ်ခ်ခက်ရှ် လိုအပ်သည်။ တက်ကြွမှုမရှိသော စာမျက်နှာများကို 30 FPS အထိ ကန့်သတ်သည်။ လှိမ့်တင်ခြင်းသည် ဖန်သားပြင် ပြနှုန်းမှ စပြီး ဝန်သည် တင်းမာလျှင် နှေးမည်။ ဗီဒီယိုသည် ဖန်သားပြင် ပြနှုန်းကို လိုက်နာသည်။ သေးငယ်သော ကြိုတင်ပြပုံများကို သုံးသည်။ RAM 2 GiB သို့မဟုတ် နည်းပါက ပုံသေဖြစ်သည်။"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "မြင့်မားသော ဒိုင်နမစ် အပိုင်းအခြား"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ဒက်စ်ကွပ်ဆက်တင်များတွင် ဖွင့်ထားလျှင် ပံ့ပိုးသော Wayland ဖန်သားပြင်များတွင် HDR ကို သုံးပါ။ ပြောင်းလဲမှုများ အကျုံးဝင်ရန် ဘရောက်ဇာကို ပြန်စပါ။"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ဤဦးစားပေးမှုများသည် တက်အသစ်များအတွက် ဖြစ်သည်။"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "မူရင်း ကုဒက် စစ်ထုတ်ခြင်းအတွက် UFLinux Chromium တည်ဆောက်မှု လိုအပ်သည်။ ဤတည်ဆောက်မှုသည် Chromium ၏ ပုံသေ ကုဒက်ရွေးချယ်မှုကို သုံးသည်။"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ဟာ့ဒ်ဝဲ ဒီကုဒ်လုပ်ခြင်းကို ဦးစားပေးရန်"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "ဦးစားပေး ကုဒက်များသာ"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ကုဒက်အားလုံးကို ခွင့်ပြုရန်"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "ဗီဒီယို ကုဒက်များ"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ပုံသေကို သုံးရန်"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "လွှင့်ထုတ်ကိရိယာကို ဖယ်ရှားလျှင် ဝက်ဘ်ဆိုက်ဒေတာ ဆက်ရှိမည်။"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ဝက်ဘ်အက်ပ် တင်ထားခြင်း မရှိ"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "လွှင့်ထုတ်ကိရိယာကို ဖယ်ရှားရန်"
+
+msgid "Could not start the web engine"
+msgstr "ဝက်ဘ်အင်ဂျင်ကို မစနိုင်"
 
 msgid "Web Browser"
 msgstr "ဝဘ်ဘရောက်ဇာ"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "တက် ဘေးဘားကို ဖွင့်/ပိတ်ရန်"
+
+msgid "Search or enter an address"
+msgstr "ရှာဖွေပါ သို့မဟုတ် လိပ်စာ ရိုက်ပါ"
 
 msgid "New Tab"
 msgstr "တက်အသစ်"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "ဝင်းဒိုးအသစ်"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "ကိုယ်ရေးဝင်းဒိုးအသစ်"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ဝက်ဘ်အက်ပ်အဖြစ် တင်ရန်…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ဘရောက်ဇာတွင် ဖွင့်ရန်"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "တင်နေသည်ကို ရပ်ရန်"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "စာမျက်နှာတွင် ရှာရန်"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "ဖန်သားပြင် အပြည့်"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "နောက်ခံတက်များကို ဖျှုတ်ထုတ်ရန်…"
 
 msgid "Main Menu"
 msgstr "ပင်မမီနူး"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "တက် ပြန်လည်ကြည့်ရှုခြင်း"
+
+msgid "Tabs"
+msgstr "တက်များ"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "လိပ်စာ မှားယွင်းနေသည်"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "နောက်ခံတက်များကို ဖျှုတ်ထုတ်မလား?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "တက်များကို ရွေးတဲ့အခါ ပြန်တင်မည်။ မသိမ်းရသေးသော ပြောင်းလဲမှုများနှင့် ဗီဒီယိုပြသမှု ပျောက်မည်။"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "တက်များကို ဖျှုတ်ထုတ်ရန်"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "ကိုယ်ရေး ဘရောက်ဇင်း"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ဤစာမျက်နှာကို မဖွင့်နိုင်"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "တက်ကြွ ဒေါင်းလုဒ်များကို ပယ်ဖျက်မလား?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ယခု ပိတ်လျှင် မပြီးသေးသော ဒေါင်းလုဒ်များ ရပ်မည်။"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ဒေါင်းလုဒ် ဆက်လုပ်ရန်"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ဒေါင်းလုဒ်များကို ပယ်ဖျက်ရန်"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "ပုံကို မကူးယူနိုင်"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ဤစာမျက်နှာကို မပြနိုင်"
 
 msgid "Site Information"
-msgstr ""
+msgstr "ဆိုက်အချက်အလက်"
 
 msgid "Certificate"
-msgstr ""
+msgstr "လက်မှတ်"
 
 msgid "Subject"
-msgstr ""
+msgstr "အကြောင်းအရာ"
 
 msgid "Issuer"
-msgstr ""
+msgstr "ထုတ်ဝေသူ"
 
 msgid "Valid From"
-msgstr ""
+msgstr "အကျုံးဝင်မှု စတင်"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "အကျုံးဝင်မှု ကုန်"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "စီးရီးနံပါတ်"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 လက်ဗွေ"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "ထုတ်ဝေသူ လက်မှတ်"
 
 msgid "Local File"
-msgstr ""
+msgstr "ဒေသတွင်း ဖိုင်"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "လက်မှတ် အမှား"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "ရောမွှေထားသော အကြောင်းအရာ"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "လုံခြုံသော ချိတ်ဆက်မှု"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "မစစ်ဆေးရသေးသော ချိတ်ဆက်မှု"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "မလုံခြုံသော ချိတ်ဆက်မှု"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "လက်မှတ်ကို ကြည့်ရန်"
 
 msgid "Suspended"
-msgstr ""
+msgstr "ခေတ္တရပ်ထား"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "သမိုင်းနှင့် ကူကီးများကို ဤဝင်းဒိုးတွင်သာ သိမ်းမည်။"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "တက်ကို ပိတ်မည်"
+
+msgid "Reset Zoom"
+msgstr "ဇူးမ် မူလအနေအထား"
+
+msgid "Zoom Out"
+msgstr "ဇူးမ် ထုတ်"
+
+msgid "Zoom In"
+msgstr "ဇူးမ် ဝင်"
+
+msgid "Bookmark Page"
+msgstr "စာမျက်နှာကို စာမှတ်ထည့်ရန်"
+
+msgid "Previous Match"
+msgstr "အရင် ကိုက်ညီမှု"
+
+msgid "Next Match"
+msgstr "နောက် ကိုက်ညီမှု"
+
+msgid "Close Search"
+msgstr "ရှာဖွေမှုကို ပိတ်ရန်"
 
 msgid "Browse the World Wide Web"
 msgstr "ဝက်ဘ်ကို ရှာဖွေပါ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

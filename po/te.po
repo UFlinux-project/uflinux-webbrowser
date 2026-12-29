@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "చివరిగా నవీకరించబడింది"
+
+msgid "Included with the browser"
+msgstr "బ్రౌజర్‌తో ప్యాక్ చేయబడింది"
+
+msgid "Not downloaded"
+msgstr "డౌన్‌లోడ్ కాలేదు"
+
+msgid "Update failed"
+msgstr "నవీకరణ విఫలమైంది"
+
+msgid "Remove Subscription"
+msgstr "సభ్యత్వాన్ని తీసివేయండి"
+
+msgid "Remove Exception"
+msgstr "మినహాయింపును తీసివేయండి"
+
+msgid "Protection"
+msgstr "రక్షణ"
+
+msgid "Block Ads and Trackers"
+msgstr "ప్రకటనలు, ట్రాకర్‌లను అడ్డుకోండి"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "సాధారణ విండోలు, గోప్య విండోలు, సంస్థాపించబడిన వెబ్ అనువర్తనాలకు వర్తిస్తుంది."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ఖాళీ ప్రకటన స్థలాలను దాచండి"
+
+msgid "Excepted in regular settings"
+msgstr "సాధారణ అమరికలలో మినహాయింపు"
+
+msgid "Allow ads in this private window"
+msgstr "ఈ గోప్య విండోలో ప్రకటనలకు అనుమతించండి"
+
+msgid "Allow ads on this website"
+msgstr "ఈ సైట్‌పై ప్రకటనలకు అనుమతించండి"
+
+msgid "Reload Page"
+msgstr "పుటను మళ్ళీలోడ్ చేయండి"
+
+msgid "Requests blocked on this page"
+msgstr "ఈ పుటలో అడ్డుకోబడిన అభ్యర్థనలు"
+
+msgid "Reload open pages after changing filters."
+msgstr "వడపోతలను మార్చిన తర్వాత తెరిచిన పుటలను మళ్ళీలోడ్ చేయండి."
+
+msgid "Website Exceptions"
+msgstr "సైట్ మినహాయింపులు"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ఈ గోప్య విండో మూసివేసినప్పుడు కొత్త మినహాయింపులు మరచిపోబడతాయి."
+
+msgid "Add Website"
+msgstr "సైట్‌ను జోడించండి"
+
+msgid "Filter Lists"
+msgstr "వడపోత జాబితాలు"
+
+msgid "Update Automatically"
+msgstr "స్వయంచాలకంగా నవీకరించండి"
+
+msgid "Check enabled lists every four days."
+msgstr "చురుకు జాబితాలను నాలుగు రోజులకు ఒకసారి పరిశీలించండి."
+
+msgid "Update Now"
+msgstr "ఇప్పుడు నవీకరించండి"
+
+msgid "Updating filters…"
+msgstr "వడపోతలు నవీకరించబడుతున్నాయి…"
+
+msgid "Regional Lists"
+msgstr "ప్రాంతీయ జాబితాలు"
+
+msgid "Custom Subscriptions"
+msgstr "అనుకూల సభ్యత్వాలు"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "మీరు నమ్మే ప్రచురణకర్తల HTTPS జాబితాలను మాత్రమే జోడించండి."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS జాబితా URL"
+
+msgid "Custom Rules"
+msgstr "అనుకూల నియమాలు"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ఒక్కో అడ్డువరుసకు ఒక నెట్‌వర్క్ లేదా CSS దాచే నియమం. స్క్రిప్ట్‌లెట్‌లకు మద్దతు లేదు."
+
+msgid "Save Rules"
+msgstr "నియమాలను సేవ్ చేయండి"
+
+msgid "Invalid rule on line"
+msgstr "ఆ అడ్డువరుసలో చెల్లని నియమం"
+
+msgid "Rules saved"
+msgstr "నియమాలు సేవ్ చేయబడ్డాయి"
+
 msgid "No entries"
-msgstr ""
+msgstr "ఎంట్రీ లేదు"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "బుక్‌మార్క్‌లు"
 
 msgid "History"
-msgstr ""
+msgstr "చరిత్ర"
 
 msgid "Search"
-msgstr ""
+msgstr "శోధించు"
 
 msgid "Remove Bookmark"
 msgstr "పుస్తక గుర్తును తీసివేయండి"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ముందుగా ఒక సైట్‌ను తెరవండి"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "వెబ్ అనువర్తనంగా సంస్థాపించాలా?"
 
 msgid "Name"
 msgstr "పేరు"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "స్థాపించు"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "వెబ్ అనువర్తనం సంస్థాపించబడింది"
 
 msgid "OK"
-msgstr ""
+msgstr "సరే"
 
 msgid "Open Link"
-msgstr ""
+msgstr "లింక్‌ను తెరవండి"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "కొత్త ట్యాబ్‌లో లింక్‌ను తెరవండి"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "కొత్త విండోలో లింక్‌ను తెరవండి"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "గోప్య విండోలో లింక్‌ను తెరవండి"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "లింక్ చేయబడిన ఫైల్‌ను డౌన్‌లోడ్ చేయండి"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "లింక్‌ను కాపీ చేయండి"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "బొమ్మను కొత్త ట్యాబ్‌లో తెరవండి"
 
 msgid "Save Image"
-msgstr ""
+msgstr "బొమ్మను సేవ్ చేయండి"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "బొమ్మను కాపీ చేయండి"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "బొమ్మ చిరునామాను కాపీ చేయండి"
 
 msgid "Undo"
-msgstr ""
+msgstr "రద్దుచేయి"
 
 msgid "Redo"
-msgstr ""
+msgstr "తిరిగి చేయి"
 
 msgid "Cut"
-msgstr ""
+msgstr "కత్తిరించు"
 
 msgid "Copy"
-msgstr "ప్రతి"
+msgstr "కాపీ"
 
 msgid "Paste"
-msgstr ""
+msgstr "అతికించు"
 
 msgid "Select All"
-msgstr ""
+msgstr "అన్నింటినీ ఎంచుకోండి"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "వెబ్‌లో వెతకండి"
 
 msgid "Back"
 msgstr "వెనుకకు"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "రీలోడ్"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "బుక్‌మార్క్‌ను జోడించండి లేదా తీసివేయండి"
 
 msgid "Download complete"
-msgstr ""
+msgstr "డౌన్‌లోడ్ పూర్తయింది"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "డౌన్‌లోడ్ రద్దు చేయబడింది"
 
 msgid "Download failed"
-msgstr ""
+msgstr "డౌన్‌లోడ్ విఫలమైంది"
+
+msgid "Save File"
+msgstr "ఫైల్‌ను సేవ్ చేయండి"
+
+msgid "Save"
+msgstr "సేవ్"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ఈ ఫైల్‌ను సేవ్ చేయలేకపోయాము"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ఫైల్‌ను తెరవడం సాధ్యపడలేదు"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "డౌన్‌లోడ్‌ల ఫోల్డర్"
 
 msgid "Downloads"
-msgstr ""
+msgstr "డౌన్‌లోడ్‌లు"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "డౌన్‌లోడ్‌ల ఫోల్డర్‌ను తెరవండి"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "అన్ని డౌన్‌లోడ్‌లను చూపించు"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "అడ్డుకోబడింది"
 
 msgid "Access denied"
-msgstr ""
+msgstr "ప్రాప్యత నిరాకరించబడింది"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "డిస్క్‌లో తగినంత స్థలం లేదు"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ఫైల్ పేరు చాలా పొడవుగా ఉంది"
 
 msgid "File too large"
-msgstr ""
+msgstr "ఫైల్ చాలా పెద్దది"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "భద్రత కోసం అడ్డుకోబడింది"
 
 msgid "Network error"
-msgstr ""
+msgstr "నెట్‌వర్క్ లోపం"
 
 msgid "Server error"
-msgstr ""
+msgstr "సర్వర్ లోపం"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "మిగిలినది"
 
 msgid "Paused"
-msgstr ""
+msgstr "నిలుపబడింది"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "మరిన్ని ఎంపికలు"
 
 msgid "Retry"
-msgstr ""
+msgstr "మళ్లీ ప్రయత్నించడం"
+
+msgid "Resume"
+msgstr "తిరిగికొనసాగించు"
+
+msgid "Pause"
+msgstr "విరామం"
+
+msgid "Show in Folder"
+msgstr "ఫోల్డర్‌లో చూపించు"
+
+msgid "Open File"
+msgstr "ఫైల్‌ను తెరవండి"
+
+msgid "File no longer available"
+msgstr "ఫైల్ ఇక లేదు"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "డౌన్‌లోడ్ చిరునామాను కాపీ చేయండి"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "చరిత్ర నుండి తీసివేయండి"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "అసలు పుట నుండి మళ్ళీ డౌన్‌లోడ్ చేయండి"
+
+msgid "Today"
+msgstr "నేడు"
+
+msgid "Yesterday"
+msgstr "నిన్న"
 
 msgid "No downloads"
-msgstr ""
+msgstr "డౌన్‌లోడ్‌లు ఏమీ లేవు"
 
 msgid "All"
-msgstr ""
+msgstr "అన్ని"
 
 msgid "Downloading"
-msgstr ""
+msgstr "డౌన్‌లోడ్ అవుతోంది"
 
 msgid "Completed"
-msgstr ""
+msgstr "పూర్తయినవి"
 
 msgid "Failed"
-msgstr ""
+msgstr "విఫలమైనవి"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "డౌన్‌లోడ్‌లలో వెతకండి"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "సరిపోయే డౌన్‌లోడ్‌లు లేవు"
+
+msgid "Try another search or filter."
+msgstr "వేరే శోధన లేదా వడపోతను ప్రయత్నించండి."
+
+msgid "Files you download will appear here."
+msgstr "మీరు డౌన్‌లోడ్ చేసే ఫైల్‌లు ఇక్కడ కనిపిస్తాయి."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ఫోల్డర్‌ను తెరవలేకపోయాము"
 
 msgid "Pause All"
-msgstr ""
+msgstr "అన్నీ నిలిపివేయి"
 
 msgid "Resume All"
-msgstr ""
+msgstr "అన్నీ కొనసాగించండి"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "పూర్తయిన డౌన్‌లోడ్‌లను తొలగించండి"
 
 msgid "Enabled"
-msgstr ""
+msgstr "చేతనపరిచివుంది"
 
 msgid "Software"
-msgstr ""
+msgstr "సాఫ్ట్‌వేర్"
 
 msgid "Disabled"
-msgstr ""
+msgstr "నిష్క్రియం"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "అందుబాటులో లేదు"
 
 msgid "Renderer"
-msgstr ""
+msgstr "రెండరర్"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "చురుకు GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "గ్రాఫిక్స్ API"
 
 msgid "Driver"
-msgstr ""
+msgstr "చోదకం"
 
 msgid "Compositing"
-msgstr ""
+msgstr "కూర్పు"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "రాస్టరీకరణ"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "వీడియో డీకోడింగ్"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU పరస్పర చర్య"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU అడాప్టర్"
 
 msgid "Profile"
-msgstr ""
+msgstr "ప్రొఫైల్"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "మద్దతు ఉన్న కోడెక్ ఏమీ నివేదించబడలేదు"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "ప్లాట్‌ఫారమ్ డీకోడర్"
 
 msgid "Unknown"
-msgstr ""
+msgstr "తెలియని"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "చురుకు వీడియో ఏమీ నివేదించబడలేదు"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "సాఫ్ట్‌వేర్ ఫ్రేమ్ రవాణాను ఉపయోగించడానికి పుటను మళ్ళీలోడ్ చేయండి."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "మొదటి ఫ్రేమ్ కోసం వేచి ఉంది…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "ప్రస్తుత ప్రదర్శన"
 
 msgid "Refresh"
-msgstr ""
+msgstr "రిఫ్రెష్"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "ఫ్రేమ్ రవాణా"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "బ్రౌజర్ DMA-BUF లేదా BGRAను స్వయంచాలకంగా ఎంచుకుంటుంది."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium గ్రాఫిక్స్"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "ప్రస్తుత వీడియో ప్లేబ్యాక్"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "డీకోడర్ సామర్థ్యాలు"
+
+msgid "Native Codec Filtering"
+msgstr "స్థానిక కోడెక్ వడపోత"
+
+msgid "Available"
+msgstr "అందుబాటులో ఉంది"
+
+msgid "Unavailable in this Chromium build"
+msgstr "ఈ Chromium నిర్మాణంలో అందుబాటులో లేదు"
 
 msgid "Display"
-msgstr ""
+msgstr "ప్రదర్శన"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · రేఖీయ sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ఈ CEF నిర్మాణంలో HDR అవుట్‌పుట్ లేదు"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR నిలిపివేయబడింది"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ఫ్లోటింగ్‌పాయింట్ DMA-BUF లేదు"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ప్రదర్శన మోడ్ లేదు"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · డెస్క్‌టాప్ HDR ఆఫ్‌లో ఉంది"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR ఫ్రేమ్‌ల కోసం వేచి ఉంది"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "బ్రౌజర్ అవుట్‌పుట్"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "విండో ప్రజెంటేషన్"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "తప్పించబడిన వీడియో ఫ్రేమ్‌లు"
 
 msgid "discarded"
-msgstr ""
+msgstr "తప్పించబడ్డాయి"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "చురుకు మోడ్‌ను చూడటానికి ఒక సైట్‌ను తెరవండి."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "గ్రాఫిక్స్ సమాచారం చదువుతోంది…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium గ్రాఫిక్స్ సమాచారాన్ని చూడటానికి ఒక సైట్‌ను తెరవండి."
 
 msgid "Automatic"
-msgstr ""
+msgstr "స్వయంచాలకం"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "ఇష్టమైన బ్యాకెండ్"
 
 msgid "Preferences"
 msgstr "అభీష్టాలు"
 
 msgid "General"
-msgstr ""
+msgstr "సాధారణం"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "శోధన యంత్రం, డౌన్‌లోడ్‌లు"
 
 msgid "Appearance"
-msgstr ""
+msgstr "రూపం"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ట్యాబ్‌లు, సాధన పట్టీ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "గోప్యత"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "చరిత్ర, ప్రొఫైల్‌లు"
+
+msgid "Ad Blocking"
+msgstr "ప్రకటన అడ్డుకట్ట"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ప్రకటనలు, ట్రాకర్‌లు, వడపోత జాబితాలు, మినహాయింపులు"
 
 msgid "Performance"
-msgstr ""
+msgstr "పనితీరు"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "మెమొరీ, ఫ్రేమ్ రేటు"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "హార్డ్‌వేర్ వేగవంతం"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "వీడియో ప్లేబ్యాక్"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "వీడియో కోడెక్‌లు, సైట్‌లు"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "వెబ్ అనువర్తనాలు"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "సంస్థాపించబడిన లాంచర్‌లు"
 
 msgid "Search settings"
-msgstr ""
+msgstr "శోధన సెట్టింగ్లు"
 
 msgid "No results"
-msgstr ""
+msgstr "ఫలితాలు లేవు"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "శోధన యంత్రం"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "ఎక్కడ సేవ్ చేయాలో అడగండి"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "కాకపోతే, ఫైల్‌లు డౌన్‌లోడ్‌లలో సేవ్ చేయబడతాయి."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "నిలువు ట్యాబ్‌లు"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ట్యాబ్‌లను పక్క పట్టీలో చూపించు."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "ట్యాబ్ సైడ్‌బార్‌ను చూపించు"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "నిలువు ట్యాబ్ సైడ్‌బార్ కోసం F9 నొక్కండి."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "ట్యాబ్ మునుజూపులు"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "సూచిక ఒక ట్యాబ్‌పై ఉన్నప్పుడు మునుజూపు చూపించు."
+
+msgid "Show Reload in Toolbar"
+msgstr "సాధన పట్టీలో మళ్ళీలోడ్ బటన్‌ను చూపించు"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "మళ్ళీలోడ్‌ను చిరునామా పట్టీ నుండి నావిగేషన్ బటన్‌లకు తరలించండి."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "బ్రౌజింగ్ చరిత్రను తొలగించండి…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "బ్రౌజింగ్ చరిత్రను తొలగించాలా?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "బుక్‌మార్క్‌లు, సైట్ డేటా నిలుస్తాయి."
 
 msgid "Clear"
-msgstr ""
+msgstr "తొలగించు"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "పాత Firefox ప్రొఫైల్‌ను తీసివేయండి…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox కూడా ఈ ప్రొఫైల్‌ను ఉపయోగించవచ్చు. దాని బుక్‌మార్క్‌లు, సంకేతపదాలు, ఇతర డేటా పోతాయి."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ఈ ప్రొఫైల్‌ను శాశ్వతంగా తొలగించాలా?"
 
 msgid "Delete"
 msgstr "తొలగించు"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "బ్రౌజర్ మళ్ళీ ప్రారంభమైనప్పుడు మార్పులు వర్తిస్తాయి."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "నిష్క్రియ ట్యాబ్‌లు"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "నిష్క్రియ ట్యాబ్‌లను తాత్కాలికంగా నిలిపివేయి"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "నేపథ్య ట్యాబ్‌లను తొలగించి, ఎంచుకున్నప్పుడు మళ్ళీలోడ్ చేయండి. తీవ్రమైన మెమొరీ ఒత్తిడి వల్ల ట్యాబ్‌లు త్వరగా తొలగించబడవచ్చు. మీడియా, కాల్స్, డౌన్‌లోడ్‌లు, సేవ్ చేయని పాఠ్యం ఉన్న ట్యాబ్‌లను తెరిచి ఉంచండి."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 నిమిషాలు"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 నిమిషాలు"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 నిమిషాలు"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 నిమిషాలు"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 గంట"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "నిలిపివేసే సమయం"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ఈ డొమైన్‌లను ఎప్పటికీ నిలిపివేయవద్దు (కామాతో వేరు చేయండి)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "మెమొరీ వినియోగాన్ని తగ్గించు"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "మూడు రెండరర్ ప్రాసెస్‌ల వరకు, 64 MiB డిస్క్ క్యాష్ అవసరం. నిష్క్రియ పుటలను 30 FPSకు పరిమితం చేస్తుంది. స్క్రోలింగ్ ప్రదర్శన రిఫ్రెష్ రేటుతో ప్రారంభమై, భారం కింద నెమ్మదిస్తుంది. వీడియో ప్రదర్శన రిఫ్రెష్ రేటును అనుసరిస్తుంది. చిన్న మునుజూపులను ఉపయోగిస్తుంది. 2 GiB RAM లేదా తక్కువ ఉంటే డిఫాల్ట్‌గా ఆన్ అవుతుంది."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "అధిక డైనమిక్ శ్రేణి"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "డెస్క్‌టాప్ అమరికలలో ఎనేబుల్ చేస్తే, మద్దతు ఉన్న Wayland ప్రదర్శనలలో HDR ఉపయోగించండి. మార్పుల కోసం బ్రౌజర్‌ను మళ్ళీ ప్రారంభించండి."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ఈ అభీష్టాలు కొత్త ట్యాబ్‌లకు వర్తిస్తాయి."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "స్థానిక కోడెక్ వడపోతకు UFLinux Chromium నిర్మాణం అవసరం. ఈ నిర్మాణం Chromium డిఫాల్ట్ కోడెక్‌లను ఉపయోగిస్తుంది."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "హార్డ్‌వేర్ డీకోడింగ్‌ను ఇష్టపడు"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "ఇష్టమైన కోడెక్‌లు మాత్రమే"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "అన్ని కోడెక్‌లకు అనుమతించు"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "వీడియో కోడెక్‌లు"
 
 msgid "Use Default"
-msgstr ""
+msgstr "డిఫాల్ట్‌లను ఉపయోగించు"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "లాంచర్‌ను తీసివేసినా దాని సైట్ డేటా ఉంటుంది."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "వెబ్ అనువర్తనాలు ఏమీ సంస్థాపించబడలేదు"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "లాంచర్‌ను తీసివేయండి"
+
+msgid "Could not start the web engine"
+msgstr "వెబ్ ఇంజిన్ ప్రారంభం కాలేదు"
 
 msgid "Web Browser"
 msgstr "వెబ్ బ్రౌజర్"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "ట్యాబ్ సైడ్‌బార్‌ను చూపించు లేదా దాచు"
+
+msgid "Search or enter an address"
+msgstr "వెతకండి లేదా చిరునామాను టైప్ చేయండి"
 
 msgid "New Tab"
 msgstr "కొత్త ట్యాబ్"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "కొత్త విండో"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "కొత్త గోప్య విండో"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "వెబ్ అనువర్తనంగా సంస్థాపించండి…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "బ్రౌజర్‌లో తెరవండి"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "లోడ్‌ను ఆపండి"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "పుటలో వెతకండి"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "పూర్తి స్క్రీన్"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "నేపథ్య ట్యాబ్‌లను తొలగించండి…"
 
 msgid "Main Menu"
 msgstr "ప్రధాన మెనూ"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "ట్యాబ్ అవలోకనం"
+
+msgid "Tabs"
+msgstr "ట్యాబ్‌లు"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "చెల్లని చిరునామా"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "నేపథ్య ట్యాబ్‌లను తొలగించాలా?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "మీరు ఎంచుకున్నప్పుడు ట్యాబ్‌లు మళ్ళీలోడ్ అవుతాయి. సేవ్ చేయని మార్పులు, మీడియా ప్లేబ్యాక్ పోతాయి."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ట్యాబ్‌లను తొలగించండి"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "గోప్య బ్రౌజింగ్"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ఈ పుటను తెరవలేకపోయాము"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "చురుకు డౌన్‌లోడ్‌లను రద్దు చేయాలా?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ఇప్పుడు మూసివేస్తే పూర్తికాని డౌన్‌లోడ్‌లు ఆగిపోతాయి."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "డౌన్‌లోడ్ కొనసాగించండి"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "డౌన్‌లోడ్‌లను రద్దు చేయండి"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "బొమ్మను కాపీ చేయలేకపోయాము"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ఈ పుటను చూపించలేకపోయాము"
 
 msgid "Site Information"
-msgstr ""
+msgstr "సైట్ సమాచారం"
 
 msgid "Certificate"
-msgstr ""
+msgstr "ధృవపత్రం"
 
 msgid "Subject"
-msgstr ""
+msgstr "అంశం"
 
 msgid "Issuer"
-msgstr ""
+msgstr "జారీ చేసినవారు"
 
 msgid "Valid From"
-msgstr ""
+msgstr "చెల్లుబాటు ప్రారంభం"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "చెల్లుబాటు ముగింపు"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "క్రమ సంఖ్య"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 ఫింగర్‌ప్రింట్"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "జారీదారు ధృవపత్రం"
 
 msgid "Local File"
-msgstr ""
+msgstr "స్థానిక ఫైల్"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "ధృవపత్ర లోపం"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "మిశ్రమ కంటెంట్"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "సురక్షిత కనెక్షన్"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "కనెక్షన్ ధృవీకరించబడలేదు"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "సురక్షితం కాని కనెక్షన్"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "ధృవపత్రాన్ని చూడండి"
 
 msgid "Suspended"
-msgstr ""
+msgstr "నిలిపివేయబడింది"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "చరిత్ర, కుకీలు ఈ విండోలో మాత్రమే ఉంటాయి."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ట్యాబ్‌ను మూసివేయండి"
+
+msgid "Reset Zoom"
+msgstr "జూమ్ తిరిగి అమర్చు"
+
+msgid "Zoom Out"
+msgstr "చిన్నదిచేయి"
+
+msgid "Zoom In"
+msgstr "పెద్దదిచేయి"
+
+msgid "Bookmark Page"
+msgstr "పుటను బుక్‌మార్క్ చేయండి"
+
+msgid "Previous Match"
+msgstr "మునుపటి సరిపోలిక"
+
+msgid "Next Match"
+msgstr "తదుపరి సరిపోలిక"
+
+msgid "Close Search"
+msgstr "శోధనను మూసివేయి"
 
 msgid "Browse the World Wide Web"
 msgstr "వెబ్‌ను బ్రౌజ్ చేయండి"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=(0);\n"
 
+msgid "Last updated"
+msgstr "Dènye mizajou"
+
+msgid "Included with the browser"
+msgstr "Enkli ak navigatè a"
+
+msgid "Not downloaded"
+msgstr "Pa telechaje"
+
+msgid "Update failed"
+msgstr "Mizajou a echwe"
+
+msgid "Remove Subscription"
+msgstr "Retire Abònman"
+
+msgid "Remove Exception"
+msgstr "Retire Eksepsyon"
+
+msgid "Protection"
+msgstr "Pwoteksyon"
+
+msgid "Block Ads and Trackers"
+msgstr "Bloke Piblisite ak Trakè"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Li aplike pou fenèt nòmal, fenèt prive, ak aplikasyon web enstale."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Kache Espas Piblisite Vid"
+
+msgid "Excepted in regular settings"
+msgstr "Eksepte nan paramèt nòmal yo"
+
+msgid "Allow ads in this private window"
+msgstr "Pèmèt piblisite nan fenèt prive sa a"
+
+msgid "Allow ads on this website"
+msgstr "Pèmèt piblisite sou sit entènèt sa a"
+
+msgid "Reload Page"
+msgstr "Rechaje Paj la"
+
+msgid "Requests blocked on this page"
+msgstr "Demann ki bloke sou paj sa a"
+
+msgid "Reload open pages after changing filters."
+msgstr "Rechaje paj ouvè yo apre ou fin chanje filtè yo."
+
+msgid "Website Exceptions"
+msgstr "Eksepsyon Sit Entènèt"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Nouvo eksepsyon yo bliye lè fenèt prive sa a fèmen."
+
+msgid "Add Website"
+msgstr "Ajoute Sit Entènèt"
+
+msgid "Filter Lists"
+msgstr "Lis Filtè"
+
+msgid "Update Automatically"
+msgstr "Mete Ajou Otomatikman"
+
+msgid "Check enabled lists every four days."
+msgstr "Tcheke lis aktif yo chak kat jou."
+
+msgid "Update Now"
+msgstr "Mete Ajou Kounye a"
+
+msgid "Updating filters…"
+msgstr "Mizajou filtè yo…"
+
+msgid "Regional Lists"
+msgstr "Lis Rejyonal"
+
+msgid "Custom Subscriptions"
+msgstr "Abònman Pèsonèl"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ajoute sèlman lis HTTPS ki soti lakay editè ou fè konfyans."
+
+msgid "HTTPS List URL"
+msgstr "URL Lis HTTPS"
+
+msgid "Custom Rules"
+msgstr "Règ Pèsonèl"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Yon règ rezo oswa règ kachaj CSS pa liy. Scriptlets pa sipòte."
+
+msgid "Save Rules"
+msgstr "Sove Règ yo"
+
+msgid "Invalid rule on line"
+msgstr "Règ pa valab sou liy"
+
+msgid "Rules saved"
+msgstr "Règ yo sove"
+
 msgid "No entries"
-msgstr ""
+msgstr "Pa gen antre"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Mak Paj"
 
 msgid "History"
-msgstr ""
+msgstr "Istwa"
 
 msgid "Search"
-msgstr ""
+msgstr "Chèche"
 
 msgid "Remove Bookmark"
 msgstr "Retire mak paj"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Ouvri yon sit entènèt anvan"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Enstale kòm Aplikasyon Web?"
 
 msgid "Name"
 msgstr "Non"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Enstale"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplikasyon web la enstale"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Ouvri Lyen an"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Ouvri Lyen nan Nouvo Onglè"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Ouvri Lyen nan Nouvo Fenèt"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Ouvri Lyen nan Fenèt Prive"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Telechaje Fichye Lyenye"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopye Lyen"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Ouvri Imaj nan Nouvo Onglè"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Sove Imaj"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopye Imaj"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopye Adrès Imaj"
 
 msgid "Undo"
-msgstr ""
+msgstr "Anile"
 
 msgid "Redo"
-msgstr ""
+msgstr "Repete"
 
 msgid "Cut"
-msgstr ""
+msgstr "Koupe"
 
 msgid "Copy"
-msgstr "Kopiye"
+msgstr "Kopye"
 
 msgid "Paste"
-msgstr ""
+msgstr "Kole"
 
 msgid "Select All"
-msgstr ""
+msgstr "Chazi Tout"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Chèche sou Entènèt"
 
 msgid "Back"
 msgstr "Retounen"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Rechaje"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Chanje Mak Paj"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Telechajman fini"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Telechajman anile"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Telechajman echwe"
+
+msgid "Save File"
+msgstr "Sove Fichye"
+
+msgid "Save"
+msgstr "Sove"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Pa t kapab sove fichye sa a"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Pa t kapab ouvri fichye a"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Dosye Telechajman"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Telechajman"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Ouvri Dosye Telechajman"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Montre Tout Telechajman"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Entèwonpi"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Aksè refize"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Pa gen ase espas sou disk"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Non fichye twò long"
 
 msgid "File too large"
-msgstr ""
+msgstr "Fichye twò gwo"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Bloke pou sekirite"
 
 msgid "Network error"
-msgstr ""
+msgstr "Erè rezo"
 
 msgid "Server error"
-msgstr ""
+msgstr "Erè sèvè"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "restan"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pozé"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Plis Opsyon"
 
 msgid "Retry"
-msgstr ""
+msgstr "Eseye ankò"
+
+msgid "Resume"
+msgstr "Repran"
+
+msgid "Pause"
+msgstr "Poze"
+
+msgid "Show in Folder"
+msgstr "Montre nan Dosye"
+
+msgid "Open File"
+msgstr "Ouvri Fichye"
+
+msgid "File no longer available"
+msgstr "Fichye a pa disponib ankò"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopye Adrès Telechajman"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Retire nan Istwa"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Telechaje ankò depi paj orijinal la"
+
+msgid "Today"
+msgstr "Jodi a"
+
+msgid "Yesterday"
+msgstr "Yè"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Pa gen telechajman"
 
 msgid "All"
-msgstr ""
+msgstr "Tout"
 
 msgid "Downloading"
-msgstr ""
+msgstr "N ap telechaje"
 
 msgid "Completed"
-msgstr ""
+msgstr "Fini"
 
 msgid "Failed"
-msgstr ""
+msgstr "Echwe"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Chèche telechajman"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Pa Gen Telechajman Korespondan"
+
+msgid "Try another search or filter."
+msgstr "Eseye yon lòt rechèch oswa filtè."
+
+msgid "Files you download will appear here."
+msgstr "Fichye ou telechaje yo ap parèt isit la."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Pa t kapab ouvri dosye a"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Poz Tout"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Repran tout"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Efase Telechajman Fini"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Aktive"
 
 msgid "Software"
-msgstr ""
+msgstr "Lojisyèl"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Dezaktive"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Pa disponib"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Rendèzè"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU Aktif"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API Grafik"
 
 msgid "Driver"
-msgstr ""
+msgstr "Chofè"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Konpozisyon"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastelizasyon"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekodaj Videyo"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Entèoperabilite WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptatè WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Pwofil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Pa gen kodèk sipòte ki rapòte"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekodè platfòm"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Inkonn"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Pa gen videyo aktif ki rapòte"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Rechaje pou itilize transfè imaj lojisyèl."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "N ap tann premye imaj la…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Ekran Aktyèl"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Ranfrèch"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transpò Imaj"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Navigatè a chwazi DMA-BUF oswa BGRA otomatikman."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafik Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Lektir Videyo Aktyèl"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Kapasite Dekodè"
+
+msgid "Native Codec Filtering"
+msgstr "Filtre Kodèk Natif"
+
+msgid "Available"
+msgstr "Disponib"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Pa disponib nan vèsyon Chromium sa a"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekran"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB Lineyè (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Vèsyon CEF sa a pa gen sòti HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR dezaktive"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF pwen k ap flote pa disponib"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Mòd ekran pa disponib"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR Desktop la etenn"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · N ap tann imaj HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Sòti Navigatè"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Prezantasyon Fenèt"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Imaj Videyo ki Pèdi"
 
 msgid "discarded"
-msgstr ""
+msgstr "rejte"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Ouvri yon sit entènèt pou wè mòd aktif la."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "N ap li enfòmasyon grafik…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Ouvri yon sit entènèt pou wè enfòmasyon grafik Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatik"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend Prefere"
 
 msgid "Preferences"
 msgstr "Preferans"
 
 msgid "General"
-msgstr ""
+msgstr "Jeneral"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Motè rechèch ak telechajman"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Aparans"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Onglè ak ba zouti"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Konfidansyalite"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Istwa ak pwofil"
+
+msgid "Ad Blocking"
+msgstr "Blokaj Piblisite"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Piblisite, trakè, lis filtè ak eksepsyon"
 
 msgid "Performance"
-msgstr ""
+msgstr "Pèfòmans"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memwa ak vitès imaj"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Akselerasyon Materyèl"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Lektir Videyo"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Kodèk videyo ak sit entènèt"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplikasyon Web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Lansè enstale"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Chèche paramèt"
 
 msgid "No results"
-msgstr ""
+msgstr "Pa gen rezilta"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Motè Rechèch"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Mande Kote pou Sove"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Sinon, yo sove fichye yo nan Dosye Telechajman."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Onglè Vètikal"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Montre onglè yo nan yon ba bò."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Montre Ba Bò Onglè"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Peze F9 pou chanje ba bò onglè vètikal la."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Apèsi Onglè"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Montre yon apèsi lè sourit la sou yon onglè."
+
+msgid "Show Reload in Toolbar"
+msgstr "Montre Rechaje nan Ba Zouti"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Deplase Rechaje soti nan ba adrès la nan bouton navigasyon yo."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Efase Istwa Navigasyon…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Efase Istwa Navigasyon?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Yo ap kenbe mak paj yo ak done sit entènèt yo."
 
 msgid "Clear"
-msgstr ""
+msgstr "Klè"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Retire Vye Pwofil Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox kapab sèvi ak pwofil sa a tou. Mak paj, modpas, ak lòt done li yo pral pèdi."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Efase pwofil sa a nèt?"
 
 msgid "Delete"
 msgstr "Efase"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Changman yo pran efè lè navigatè a rekòmanse."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Onglè Inaktif"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Sispann Onglè Inaktif"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Dechaje onglè ki nan dèyè yo epi rechaje yo lè ou chwazi yo. Presyon memwa ki grav ka dechaje onglè yo pi bonè. Kenbe onglè ki gen medya, apèl, telechajman oswa done ki pa t sove ouvè."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minit"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minit"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minit"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minit"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 èdtan"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Sispann Apre"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Pa janm sispann domèn sa yo (separe ak vigil)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Redui Itilizasyon Memwa"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Li mande jiska twa pwosesis rannè ak yon kach disk 64 MiB. Li limite paj ki pa aktif yo a 30 FPS. Woule a kòmanse nan vitès rafrechisman ekran an epi li ralanti lè chaj la lou. Videyo a swiv vitès rafrechisman ekran an. Li itilize ti apèsi. Li aktive pa defo lè RAM la 2 GiB oswa mwens."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Plaj Dinamik Wo"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Itilize HDR sou ekran Wayland konpatib lè yo aktive l nan paramèt desktop la. Rekòmanse navigatè a pou aplike chanjman yo."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Preferans sa yo aplike pou nouvo onglè."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Filtre kodèk natif mande vèsyon Chromium UFLinux. Vèsyon sa a itilize chwa kodèk pa defo Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Pito dekodaj materyèl"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Sèlman kodèk prefere"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Pèmèt tout kodèk"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Kodèk Videyo"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Itilize Pa Defo"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Retire yon lansè kenbe done sit entènèt li yo."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Pa gen aplikasyon web enstale"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Retire Lansè"
+
+msgid "Could not start the web engine"
+msgstr "Pa t kapab kòmanse motè web la"
 
 msgid "Web Browser"
 msgstr "Navigatè entènèt"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Chanje Ba Bò Onglè"
+
+msgid "Search or enter an address"
+msgstr "Chèche oswa antre yon adrès"
 
 msgid "New Tab"
 msgstr "Nouvo Onglè"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nouvo fenèt"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nouvo fenèt prive"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Enstale kòm Aplikasyon Web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Ouvri nan Navigatè"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Sispann Chajman"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Jwenn nan Paj"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Ekran Konplè"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Dechaje Onglè ki nan Dèyè…"
 
 msgid "Main Menu"
 msgstr "Meni Prensipal"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Apèsi Jeneral Onglè"
+
+msgid "Tabs"
+msgstr "Onglè"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Adrès la pa valab"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Dechaje onglè ki nan dèyè?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Onglè yo ap rechaje lè ou chwazi yo. Changman ki pa t sove ak lekti medya yo pral pèdi."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Dechaje Onglè"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Navigasyon Prive"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Pa t kapab ouvri paj sa a"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Anile telechajman k ap mache yo?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Fèmen kounye a ap kanpe telechajman ki pa fini yo."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Kontinye Telechaje"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Anile Telechajman"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Pa t kapab kopye imaj la"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Pa t kapab afiche paj sa a"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Enfòmasyon Sit"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sètifika"
 
 msgid "Subject"
-msgstr ""
+msgstr "Sijè"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Emetè"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Valab Depi"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Valab Jiska"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Nimewo seri"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Anprent SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Sètifika Emetè"
 
 msgid "Local File"
-msgstr ""
+msgstr "Fichye Lokal"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Erè Sètifika"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Kontni Melanje"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Koneksyon Sekirize"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Koneksyon pa Verifye"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Koneksyon pa Sekirize"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Gade Sètifika"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Sispann"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Istwa ak bwat kokit yo kenbe sèlman nan fenèt sa a."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Fèmen Onglè"
+
+msgid "Reset Zoom"
+msgstr "Reyinisyalize Zoum"
+
+msgid "Zoom Out"
+msgstr "Redui Zoum"
+
+msgid "Zoom In"
+msgstr "Ogmante Zoum"
+
+msgid "Bookmark Page"
+msgstr "Ajoute Mak Paj"
+
+msgid "Previous Match"
+msgstr "Rezilta Anvan"
+
+msgid "Next Match"
+msgstr "Pwochen Rezilta"
+
+msgid "Close Search"
+msgstr "Fèmen Rechèch"
 
 msgid "Browse the World Wide Web"
 msgstr "Navige sou entènèt la"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

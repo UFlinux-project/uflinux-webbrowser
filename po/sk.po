@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
 
+msgid "Last updated"
+msgstr "Naposledy aktualizované"
+
+msgid "Included with the browser"
+msgstr "Súčasťou prehliadača"
+
+msgid "Not downloaded"
+msgstr "Nestiahnuté"
+
+msgid "Update failed"
+msgstr "Aktualizácia zlyhala"
+
+msgid "Remove Subscription"
+msgstr "Zrušiť odber"
+
+msgid "Remove Exception"
+msgstr "Odstrániť výnimku"
+
+msgid "Protection"
+msgstr "Ochrana"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokovať reklamy a sledujúce prvky"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Platí pre bežné okná, súkromné okná a nainštalované webové aplikácie."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Skryť prázdne reklamné miesta"
+
+msgid "Excepted in regular settings"
+msgstr "Vynechané v bežných predvoľbách"
+
+msgid "Allow ads in this private window"
+msgstr "Povoliť reklamy v tomto súkromnom okne"
+
+msgid "Allow ads on this website"
+msgstr "Povoliť reklamy na tejto webovej stránke"
+
+msgid "Reload Page"
+msgstr "Znova načítať stránku"
+
+msgid "Requests blocked on this page"
+msgstr "Blokované požiadavky na tejto stránke"
+
+msgid "Reload open pages after changing filters."
+msgstr "Po zmene filtrov znovu načítať otvorené stránky."
+
+msgid "Website Exceptions"
+msgstr "Výnimky webových stránok"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Nové výnimky sa zabudnú, keď sa toto súkromné okno zavrie."
+
+msgid "Add Website"
+msgstr "Pridať webovú stránku"
+
+msgid "Filter Lists"
+msgstr "Zoznamy filtrov"
+
+msgid "Update Automatically"
+msgstr "Automatická aktualizácia"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontrolovať povolené zoznamy každé štyri dni."
+
+msgid "Update Now"
+msgstr "Aktualizovať teraz"
+
+msgid "Updating filters…"
+msgstr "Aktualizujú sa filtre…"
+
+msgid "Regional Lists"
+msgstr "Regionálne zoznamy"
+
+msgid "Custom Subscriptions"
+msgstr "Vlastné odbery"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Pridávajte iba zoznamy HTTPS od vydavateľov, ktorým dôverujete."
+
+msgid "HTTPS List URL"
+msgstr "URL zoznamu HTTPS"
+
+msgid "Custom Rules"
+msgstr "Vlastné pravidlá"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Jedno sieťové pravidlo alebo pravidlo skrytia CSS na riadok. Skripty sa nepodporujú."
+
+msgid "Save Rules"
+msgstr "Uložiť pravidlá"
+
+msgid "Invalid rule on line"
+msgstr "Neplatné pravidlo na riadku"
+
+msgid "Rules saved"
+msgstr "Pravidlá uložené"
+
 msgid "No entries"
-msgstr ""
+msgstr "Žiadne položky"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Záložky"
 
 msgid "History"
-msgstr ""
+msgstr "História"
 
 msgid "Search"
-msgstr ""
+msgstr "Hľadať"
 
 msgid "Remove Bookmark"
 msgstr "Odstrániť záložku"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Najprv otvorte webovú stránku"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Inštalovať ako webovú aplikáciu?"
 
 msgid "Name"
 msgstr "Meno"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Inštalovať"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Webová aplikácia nainštalovaná"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Otvoriť odkaz"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Otvoriť odkaz na novej karte"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Otvoriť odkaz v novom okne"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Otvoriť odkaz v súkromnom okne"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Stiahnuť prepojený súbor"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopírovať odkaz"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Otvoriť obrázok na novej karte"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Uložiť obrázok"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopírovať obrázok"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopírovať adresu obrázka"
 
 msgid "Undo"
-msgstr ""
+msgstr "Vrátiť späť"
 
 msgid "Redo"
-msgstr ""
+msgstr "Vykonať znova"
 
 msgid "Cut"
-msgstr ""
+msgstr "Vystrihnúť"
 
 msgid "Copy"
 msgstr "Kopírovať"
 
 msgid "Paste"
-msgstr ""
+msgstr "Prilepiť"
 
 msgid "Select All"
-msgstr ""
+msgstr "Vybrať všetko"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Hľadať na webe"
 
 msgid "Back"
 msgstr "Späť"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Znova načítať"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Pridať alebo odstrániť záložku"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Sťahovanie dokončené"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Sťahovanie zrušené"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Sťahovanie zlyhalo"
+
+msgid "Save File"
+msgstr "Uložiť súbor"
+
+msgid "Save"
+msgstr "Uložiť"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Tento súbor sa nepodarilo uložiť"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Nepodarilo sa otvoriť súbor"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Priečinok sťahovania"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Sťahovania"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Otvoriť priečinok sťahovania"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Zobraziť všetky sťahovania"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Prerušené"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Pristúpenie zamietnuté"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Nedostatok miesta na disku"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Názov súboru je príliš dlhý"
 
 msgid "File too large"
-msgstr ""
+msgstr "Súbor je príliš veľký"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blokované z bezpečnostných dôvodov"
 
 msgid "Network error"
-msgstr ""
+msgstr "Chyba siete"
 
 msgid "Server error"
-msgstr ""
+msgstr "Chyba servera"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ostáva"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pozastavená"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Ďalšie voľby"
 
 msgid "Retry"
-msgstr ""
+msgstr "Skúsiť znova"
+
+msgid "Resume"
+msgstr "Pokračovať"
+
+msgid "Pause"
+msgstr "Pozastaviť"
+
+msgid "Show in Folder"
+msgstr "Zobraziť v priečinku"
+
+msgid "Open File"
+msgstr "Otvoriť súbor"
+
+msgid "File no longer available"
+msgstr "Súbor už nie je dostupný"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopírovať adresu sťahovania"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Odstrániť z histórie"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Stiahnuť znova z pôvodnej stránky"
+
+msgid "Today"
+msgstr "Dnes"
+
+msgid "Yesterday"
+msgstr "Včera"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Žiadne sťahovania"
 
 msgid "All"
-msgstr ""
+msgstr "Všetko"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Sťahuje sa"
 
 msgid "Completed"
-msgstr ""
+msgstr "Dokončené"
 
 msgid "Failed"
-msgstr ""
+msgstr "Zlyhalo"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Hľadať v sťahovaniach"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Žiadne zodpovedajúce sťahovania"
+
+msgid "Try another search or filter."
+msgstr "Skúste iné hľadanie alebo iný filter."
+
+msgid "Files you download will appear here."
+msgstr "Súbory, ktoré stiahnete, sa objavia tu."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Priečinok sa nepodarilo otvoriť"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pauza všetko"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Obnoviť všetko"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Vymazať dokončené sťahovania"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Povolené"
 
 msgid "Software"
-msgstr ""
+msgstr "Softvér"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Vypnuté"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nedostupné"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Vykresľovač"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktívny GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafické API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Ovládač"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozícia"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastrovanie"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekódovanie videa"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interoperabilita WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptér WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Neohlásili sa žiadne podporované kodeky"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekodér platformy"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Neznámy"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Neohlásilo sa žiadne aktívne video"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Pre prenos obrázkov softvérom stránku znovu načítajte."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Čaká sa na prvý obrázok…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Aktuálny displej"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Obnoviť"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Prenos obrázkov"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Prehliadač automaticky volí DMA-BUF alebo BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafika Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Prehrávané video"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Schopnosti dekodéra"
+
+msgid "Native Codec Filtering"
+msgstr "Natívne filtrovanie kodekov"
+
+msgid "Available"
+msgstr "Dostupné"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nedostupné v tomto zostavení Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Displej"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · lineárny sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Toto zostavenie CEF nemá výstup HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR vypnuté"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF s pohyblivou rádovou čiarkou nie je dostupný"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Režim displeja nie je dostupný"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR na ploche je vypnuté"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Čaká sa na obrázky HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Výstup prehliadača"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Zobrazovanie okna"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Zahodené snímky videa"
 
 msgid "discarded"
-msgstr ""
+msgstr "zahodených"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Ak chcete vidieť aktívny režim, otvorte webovú stránku."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Čítajú sa informácie o grafike…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Ak chcete vidieť informácie o grafike Chromium, otvorte webovú stránku."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automaticky"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Uprednostňovaný backend"
 
 msgid "Preferences"
 msgstr "Predvoľby"
 
 msgid "General"
-msgstr ""
+msgstr "Všeobecné"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Vyhľadávač a sťahovania"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Vzhľad"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Karty a panel nástrojov"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Súkromie"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "História a profily"
+
+msgid "Ad Blocking"
+msgstr "Blokovanie reklám"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklamy, sledujúce prvky, zoznamy filtrov a výnimky"
 
 msgid "Performance"
-msgstr ""
+msgstr "Výkon"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Pamäť a snímková frekvencia"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Hardvérové zrýchlenie"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Prehrávanie videa"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Kodeky videa a webové stránky"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Webové aplikácie"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Nainštalované spúšťače"
 
 msgid "Search settings"
-msgstr ""
+msgstr "hľadať nastavenie"
 
 msgid "No results"
-msgstr ""
+msgstr "Žiadne výsledky"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Vyhľadávač"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Opýtať sa, kam uložiť"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Inak sa súbory uložia do priečinka Sťahovania."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Zvislé karty"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Zobraziť karty v bočnom paneli."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Zobraziť bočný panel kariet"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Stlačením F9 zobrazíte alebo skryjete zvislý bočný panel kariet."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Náhľady kariet"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Pri prejdení ukazovateľom nad kartou zobraziť náhľad."
+
+msgid "Show Reload in Toolbar"
+msgstr "Zobraziť tlačidlo Znova načítať v paneli nástrojov"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Presunúť Znova načítať z adresového riadka medzi navigačné tlačidlá."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Vymazať históriu prehliadania…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Vymazať históriu prehliadania?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Záložky a údaje webových stránok zostanú zachované."
 
 msgid "Clear"
-msgstr ""
+msgstr "Vymazať"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Odstrániť starý profil Firefoxu…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox môže tiež používať tento profil. Jeho záložky, heslá a ďalšie údaje sa stratia."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Trvalo odstrániť tento profil?"
 
 msgid "Delete"
 msgstr "Odstrániť"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Zmeny sa prejavia po reštartovaní prehliadača."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Nečinné karty"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Uspať nečinné karty"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Uvoľní karty na pozadí a po výbere ich znova načítaj. Kritický tlak na pamäť môže karty uvoľniť skôr. Nechajte otvorené karty s médiami, hovormi, sťahovaniami alebo neuloženými vstupmi."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minút"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minút"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minút"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minút"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 hodina"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Uspať po"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Nikdy neuspať tieto domény (oddelené čiarkami)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Znížiť využitie pamäte"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Vyžaduje až tri procesy vykresľovania a 64 MiB medzipamäť na disku. Obmedzuje nečinné stránky na 30 FPS. Posúvanie začína pri obnovovacej frekvencii displeja a pri záťaži spomaľuje. Video sleduje obnovovaciu frekvenciu displeja. Používa menšie náhľady. Zapnuté východiskovo pri 2 GiB pamäte alebo menej."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Vysoký dynamický rozsah"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Použiť HDR na kompatibilných displejoch Wayland, keď je zapnuté v nastaveniach plochy. Aby sa zmeny uplatnili, prehliadač reštartujte."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Tieto predvoľby platia pre nové karty."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Natívne filtrovanie kodekov vyžaduje zostavenie Chromium pre UFLinux. Toto zostavenie používa východiskový výber kodekov Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Uprednostniť dekódovanie hardvérom"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Iba uprednostňované kodeky"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Povoliť všetky kodeky"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Kodeky videa"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Použiť východiskové"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Po odstránení spúšťača sa údaje webovej stránky zachovajú."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Žiadne nainštalované webové aplikácie"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Odstrániť spúšťač"
+
+msgid "Could not start the web engine"
+msgstr "Webový mechanizmus sa nepodarilo spustiť"
 
 msgid "Web Browser"
 msgstr "Webový prehliadač"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Prepnúť bočný panel kariet"
+
+msgid "Search or enter an address"
+msgstr "Hľadať alebo zadať adresu"
 
 msgid "New Tab"
 msgstr "Nová karta"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nové okno"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nové súkromné okno"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Inštalovať ako webovú aplikáciu…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Otvoriť v prehliadači"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Zastaviť načítanie"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Nájsť na stránke"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Celá obrazovka"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Uvoľniť karty na pozadí…"
 
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Prehľad kariet"
+
+msgid "Tabs"
+msgstr "Karty"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Neplatná adresa"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Uvoľniť karty na pozadí?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Karty sa znovu načítajú po výbere. Neuložené zmeny a prehrávanie médií sa stratia."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Uvoľniť karty"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Súkromné prehliadanie"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Túto stránku sa nepodarilo otvoriť"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Zrušiť aktívne sťahovania?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Ak teraz zavriete, nedokončené sťahovania sa zastavia."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Pokračovať v sťahovaní"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Zrušiť sťahovania"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Obrázok sa nepodarilo skopírovať"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Túto stránku sa nepodarilo zobraziť"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Informácie o stránke"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certifikát"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subjekt"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Vydavateľ"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Platnosť od"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Platnosť do"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Sériové číslo"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Odtlačok SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certifikát vydavateľa"
 
 msgid "Local File"
-msgstr ""
+msgstr "Miestny súbor"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Chyba certifikátu"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Zmiešaný obsah"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Pripojenie je zabezpečené"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Pripojenie nie je overené"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Pripojenie nie je zabezpečené"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Zobraziť certifikát"
 
 msgid "Suspended"
-msgstr ""
+msgstr "V spánku"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "História a cookies sa uchovávajú iba v tomto okne."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Zavrieť kartu"
+
+msgid "Reset Zoom"
+msgstr "Vynulovať priblíženie"
+
+msgid "Zoom Out"
+msgstr "Oddialiť"
+
+msgid "Zoom In"
+msgstr "Priblížiť"
+
+msgid "Bookmark Page"
+msgstr "Pridať stránku medzi záložky"
+
+msgid "Previous Match"
+msgstr "Predchádzajúca zhoda"
+
+msgid "Next Match"
+msgstr "Ďalšia zhoda"
+
+msgid "Close Search"
+msgstr "Zavrieť hľadanie"
 
 msgid "Browse the World Wide Web"
 msgstr "Prehliadať web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

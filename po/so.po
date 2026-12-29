@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Markii ugu dambeysay la cusboonaysiiyay"
+
+msgid "Included with the browser"
+msgstr "Browser-ka la socda"
+
+msgid "Not downloaded"
+msgstr "Lama soo dejin"
+
+msgid "Update failed"
+msgstr "Cusboonaysiintu way fashilantay"
+
+msgid "Remove Subscription"
+msgstr "Ka saar Isdiiwaangelinta"
+
+msgid "Remove Exception"
+msgstr "Ka saar Istisnaaha"
+
+msgid "Protection"
+msgstr "Ilaalin"
+
+msgid "Block Ads and Trackers"
+msgstr "Xannib xayeysiinta iyo raadraacyada"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Waxay khuseysaa daaqadaha caadiga ah, kuwa gaarka ah iyo barnaamijyada webka ee la rakibay."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Qari meelaha xayeysiinta ee madhan"
+
+msgid "Excepted in regular settings"
+msgstr "Laga reebay dejinta caadiga ah"
+
+msgid "Allow ads in this private window"
+msgstr "Xayeysiinta u ogolow daaqaddan gaarka ah"
+
+msgid "Allow ads on this website"
+msgstr "Xayeysiinta u ogolow mareeggan"
+
+msgid "Reload Page"
+msgstr "Bogga dib u soo dejiso"
+
+msgid "Requests blocked on this page"
+msgstr "Codsiyada lagu xannibay boggan"
+
+msgid "Reload open pages after changing filters."
+msgstr "Bogagga furan dib u soo dejiso ka dib markaad shaandhada bedesho."
+
+msgid "Website Exceptions"
+msgstr "Istisnaayaasha Mareegta"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Istisnaayaasha cusub waa la illoobaa markii daaqaddan gaarka ah la xiro."
+
+msgid "Add Website"
+msgstr "Ku dar Mareeg"
+
+msgid "Filter Lists"
+msgstr "Liistada Shaandhada"
+
+msgid "Update Automatically"
+msgstr "Si Otomaatig ah U Cusbooneysii"
+
+msgid "Check enabled lists every four days."
+msgstr "Baar liistada firfircoon afartii maalmoodba mar."
+
+msgid "Update Now"
+msgstr "Hadda Cusbooneysii"
+
+msgid "Updating filters…"
+msgstr "Shaandhada waa la cusboonaysiinayaa…"
+
+msgid "Regional Lists"
+msgstr "Liistada Goboleedka"
+
+msgid "Custom Subscriptions"
+msgstr "Isdiiwaangelino Gaar ah"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ku dar oo keliya liistada HTTPS ee daabacayaasha aad aaminsan tahay."
+
+msgid "HTTPS List URL"
+msgstr "URL-ka Liistada HTTPS"
+
+msgid "Custom Rules"
+msgstr "Xeerar Gaar ah"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Sadar kiiba xeer hal shabakad ama mid qarin CSS ah. Scriptlets lama taageero."
+
+msgid "Save Rules"
+msgstr "Kaydi Xeerarka"
+
+msgid "Invalid rule on line"
+msgstr "Xeer aan sax ahayn oo ku yaal sadar"
+
+msgid "Rules saved"
+msgstr "Xeerarka waa la kaydiyay"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ma jiro qoraal"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Calaamadaha"
 
 msgid "History"
-msgstr ""
+msgstr "Taariikhda"
 
 msgid "Search"
-msgstr ""
+msgstr "Raadi"
 
 msgid "Remove Bookmark"
 msgstr "Ka saar Calaamadda"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Marka hore fur mareeg"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Ka rakib Barnaamij Web ah?"
 
 msgid "Name"
 msgstr "Magac"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Rakib"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Barnaamijka webka waa la rakibay"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Fur isku-xirka"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Fur isku-xirka tab cusub"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Fur isku-xirka daaqad cusub"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Fur isku-xirka daaqad gaar ah"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Soo deji faylka isku-xiran"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Nuqul isku-xirka"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Fur sawirka tab cusub"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Kaydi Sawirka"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Nuqul sawirka"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Nuqul ciwaanka sawirka"
 
 msgid "Undo"
-msgstr ""
+msgstr "Tirtir"
 
 msgid "Redo"
-msgstr ""
+msgstr "Dib u samee"
 
 msgid "Cut"
-msgstr ""
+msgstr "Gooyo"
 
 msgid "Copy"
 msgstr "Nuqul"
 
 msgid "Paste"
-msgstr ""
+msgstr "Ku dhaji"
 
 msgid "Select All"
-msgstr ""
+msgstr "Dooro dhammaan"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Ka raadi Webka"
 
 msgid "Back"
 msgstr "Gadaal"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Dib u soo dejiso"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Ku dar ama ka saar Calaamadda"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Soo dejintu waa dhammatay"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Soo dejintu waa la joojiyay"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Soo dejintu way fashilantay"
+
+msgid "Save File"
+msgstr "Kaydi Faylka"
+
+msgid "Save"
+msgstr "Kaydi"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Faylkan lama kaydin karin"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Faylka lama furi karin"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Galka Soo dejinta"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Soo dejinta"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Fur Galka Soo dejinta"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Muuji Dhammaan Soo dejinta"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "La gooyay"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Galitaanka waa la diiday"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Boos ku filan diskiga kuma jiro"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Magaca faylka waa aad u dheer yahay"
 
 msgid "File too large"
-msgstr ""
+msgstr "Faylka waa aad u weyn yahay"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Ammaan awgiis waa la xannibay"
 
 msgid "Network error"
-msgstr ""
+msgstr "Khalad shabakad"
 
 msgid "Server error"
-msgstr ""
+msgstr "Khalad server"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ka hartay"
 
 msgid "Paused"
-msgstr ""
+msgstr "Waa la hakaday"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Doorasho dheeraad ah"
 
 msgid "Retry"
-msgstr ""
+msgstr "Mar kale isku day"
+
+msgid "Resume"
+msgstr "Sii wad"
+
+msgid "Pause"
+msgstr "Joogsii"
+
+msgid "Show in Folder"
+msgstr "Ku muuji galka"
+
+msgid "Open File"
+msgstr "Fur Faylka"
+
+msgid "File no longer available"
+msgstr "Faylku mar dambe ma jiro"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Nuqul ciwaanka soo dejinta"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Ka saar Taariikhda"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Mar kale ka soo deji bogga asalka ah"
+
+msgid "Today"
+msgstr "Maanta"
+
+msgid "Yesterday"
+msgstr "Shalay"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Ma jiro soo dejin"
 
 msgid "All"
-msgstr ""
+msgstr "Dhammaan"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Waa la soo dejinayaa"
 
 msgid "Completed"
-msgstr ""
+msgstr "Dhammaaday"
 
 msgid "Failed"
-msgstr ""
+msgstr "Fashilmay"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Ka raadi soo dejinta"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Ma jiro soo dejin iswaafaqsan"
+
+msgid "Try another search or filter."
+msgstr "Isku day raadin kale ama shaandho kale."
+
+msgid "Files you download will appear here."
+msgstr "Faylasha aad soo dejiso halkan ayay ka soo muuqan doonaan."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Folder-ka lama furin karin"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Hakayso Dhammaan"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Sii Wad Dhammaantood"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Tirtir soo dejintii dhammaaday"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Waa furan"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Damisan"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Aan la heli karin"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Soo-saare"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU-ga Firfircoon"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API-ga Garaafikada"
 
 msgid "Driver"
-msgstr ""
+msgstr "Darawal"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Isku-darka"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastareynta"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Koodh-furista Fiidiyowga"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Isku-dhafka WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Aaladda Isku-xirka WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profile-ka"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Lama soo warramin koodheyaal la taageero"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Koodh-furaha madal"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Lama garanayo"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Lama soo warramin fiidiyow firfircoon"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Dib u soo dejiso si loo isticmaalo gudbinta frame-ka ee software-ka."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Waa la sugayaa frame-ka koowaad…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Shaashadda Hadda"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Dib u cusboonaysii"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Gudbinta Frame-ka"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Browser-ka ayaa si otomaatig ah u doorta DMA-BUF ama BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Garaafikada Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Fiidiyowga Hadda la Ciyaarayo"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Awoodaha Koodh-furaha"
+
+msgid "Native Codec Filtering"
+msgstr "Shaandhaynta Koodheyaasha Asalka ah"
+
+msgid "Available"
+msgstr "La heli karo"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Lama heli karo dhismahan Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Shaashadda"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB Toosan (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Dhismahan CEF ma laha HDR kasoo baxa"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR waa la damiyay"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF floating-point lama heli karo"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Heerka shaashadda lama heli karo"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR-ka desktop-ka waa la damiyay"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Waxaa la sugayaa frame-yada HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Kasoobaxa Browser-ka"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Bandhigga Daaqadda"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Frame-yada Fiidiyowga la Tuuray"
 
 msgid "discarded"
-msgstr ""
+msgstr "la tuuray"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Fur mareeg si aad u aragto heerka firfircoon."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Macluumaadka garaafikada waa la akhrinayaa…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Fur mareeg si aad u aragto macluumaadka garaafikada ee Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Otomaatig"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Bakendka La Doortay"
 
 msgid "Preferences"
 msgstr "Doorbidyada"
 
 msgid "General"
-msgstr ""
+msgstr "Guud"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Mishiinka raadinta iyo soo dejinta"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Muuqaalka"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Tab-yada iyo baarka qalabka"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Qarsoodi"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Taariikhda iyo profile-yada"
+
+msgid "Ad Blocking"
+msgstr "Xannibaadda Xayeysiinta"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Xayeysiinta, raadraacyada, liistada shaandhada iyo istisnaayaasha"
 
 msgid "Performance"
-msgstr ""
+msgstr "Waxqabadka"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Xusuusta iyo heerka frame-ka"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Dardargelinta Qalabka"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Ciyaarista Fiidiyowga"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Koodheyaasha fiidiyowga iyo mareegaha"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Barnaamijyada Webka"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Bilaariyeyaasha la rakibay"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Dejinta raadinta"
 
 msgid "No results"
-msgstr ""
+msgstr "Natiijooyin la'aan"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Mishiinka Raadinta"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Weydii Meesha La Kaydinayo"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Haddii kale faylasha wax lagu kaydiyaa Soo dejinta."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Tab-yada Toosan"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Tab-yada ku muuji baarka dhinaca."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Muuji Baarka Dhinaca ee Tab-yada"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Riix F9 si aad u bedesho baarka dhinaca ee tab-yada toosan."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Horudhaca Tab-yada"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Muuji horudhac markii jiirka la saaro tab."
+
+msgid "Show Reload in Toolbar"
+msgstr "Muuji badhanka Dib u soo dejiso baarka qalabka"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Ka rar badhanka Dib u soo dejiso baarka ciwaanka oo u guuri badhannada hagista."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Tirtir Taariikhda Baadhitaanka…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Ma tirtiraysaa Taariikhda Baadhitaanka?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Calaamadaha iyo xogta mareegta way sii ahaanayaan."
 
 msgid "Clear"
-msgstr ""
+msgstr "Tirtir"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Ka saar Profile-ga Hore ee Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox sidoo kale wuxuu isticmaali karaa profile-kan. Calaamadahiisa, erayada sirta ah iyo xogta kale waa la waayi doonaa."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Si joogto ah u tirtir profile-kan?"
 
 msgid "Delete"
 msgstr "Tirtir"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Bedeladu waxay dhaqan galaan marka browser-ka dib loo bilaabo."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Tab-yada Aan Firfircoonayn"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Nasii tab-yada aan firfircoonayn"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ka saar tab-yada dambe xusuusta, oo markii la doorto dib u soo deji. Cadaadis weyn oo xusuusta ah waxay tab-yada hore u saari kartaa. Ha xirin tab-yada leh warbaahin, wicitaan, soo dejin ama qoraal aan la kaydin."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 daqiiqo"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 daqiiqo"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 daqiiqo"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 daqiiqo"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 saac"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Nasinta Ka Dib"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Waligaa ha nasin domain-yadan (koma ku kala qaybi)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Dhim isticmaalka xusuusta"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Waxay codsanaysaa ilaa saddex hawleed oo soo-saare ah iyo kayd diskiga 64 MiB ah. Bogagga aan firfircoonayn waxay ku xaddiddaa 30 FPS. Dhaqdhaqaaqa baabtu wuxuu ka bilaabmaa xawaaraha cusboonaysiinta shaashadda wuuna hoos u dhacaa culeyska hoostiisa. Fiidiyowgu wuxuu raacaa xawaaraha cusboonaysiinta shaashadda. Waxay isticmaashaa horudhacyo yar yar. Si caadi ah ayay u shidantahay haddii RAM-ku yahay 2 GiB ama ka yar."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Baaxad Dinamiik Sare"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Ku isticmaal HDR shaashadaha Wayland ee taageera markii lagu shiday dejinta desktop-ka. Dib u bilaab browser-ka si bedelada loo dabaqo."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Doorbidyadan waxay khuseeyaan tab-yada cusub."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Shaandhaynta koodheyaasha asalka ah waxay u baahan tahay dhismaha Chromium ee UFLinux. Dhismahan wuxuu isticmaalaa koodheyaasha caadiga ah ee Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Doorow koodh-furista qalabka"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Koodheyaasha la doortay oo keliya"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "U ogolow koodheyaasha oo dhan"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Koodheyaasha Fiidiyowga"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Isticmaal Kuwa Caadiga ah"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Bilaariye ka saariddiisu waxay haysaa xogta mareegtiisa."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Ma jiro barnaamij web oo la rakibay"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Ka saar Bilaariyaha"
+
+msgid "Could not start the web engine"
+msgstr "Engine-ka webka lama bilaabi karin"
 
 msgid "Web Browser"
 msgstr "Browser-ka Webka"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Muuji ama qari baarka dhinaca ee tab-yada"
+
+msgid "Search or enter an address"
+msgstr "Raadi ama qor ciwaan"
 
 msgid "New Tab"
 msgstr "Tab cusub"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Daaqad cusub"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Daaqad gaar ah oo cusub"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Ka rakib Barnaamij Web ah…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Ka fur Browser-ka"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Jooji Rarista"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Ka raadi bogga gudihiis"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Shaashad Buuxda"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Ka saar tab-yada dambe xusuusta…"
 
 msgid "Main Menu"
 msgstr "Menu-ga Ugu Muhiimsan"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Dulmar Tab-yada"
+
+msgid "Tabs"
+msgstr "Tab-yada"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Ciwaan aan sax ahayn"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Ka saar tab-yada dambe xusuusta?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Tab-yada dib ayaa loo soo dejin doonaa markii aad doorato. Bedelada aan la kaydin iyo ciyaarista warbaahinta waa la waayi doonaa."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Ka saar tab-yada xusuusta"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Baadhitaan Gaar ah"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Boggan lama furi karin"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Jooji soo dejinta socota?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Hadda xiriddiisu waxay joojin doontaa soo dejinta aan dhammeyn."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Soo dejinta Sii Wad"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Jooji Soo dejinta"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Sawirka lama nuqulin karin"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Boggan lama tusi karin"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Macluumaadka Mareegta"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Shahaadada"
 
 msgid "Subject"
-msgstr ""
+msgstr "Mowduuca"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Bixiyaha"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Ansax ah laga bilaabo"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Ansax ah ilaa"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Lambarka taxanaha"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Faraha-furaha SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Shahaadada Bixiyaha"
 
 msgid "Local File"
-msgstr ""
+msgstr "Fayl Maxalli ah"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Khalad Shahaado"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Nuxur Isku dhafan"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Isku-xirku waa ammaan"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Isku-xirka lama xaqiijin"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Isku-xirku ammaan ma aha"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Fiiri Shahaadada"
 
 msgid "Suspended"
-msgstr ""
+msgstr "La hakiyay"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Taariikhda iyo kukiyaasha waxaa lagu hayaa daaqaddan oo kaliya."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Xir Tab-ka"
+
+msgid "Reset Zoom"
+msgstr "Soo celi cabbirka"
+
+msgid "Zoom Out"
+msgstr "Yaree"
+
+msgid "Zoom In"
+msgstr "Weynee"
+
+msgid "Bookmark Page"
+msgstr "Calaamadee Bogga"
+
+msgid "Previous Match"
+msgstr "Iswaafikii Hore"
+
+msgid "Next Match"
+msgstr "Iswaafika Xiga"
+
+msgid "Close Search"
+msgstr "Xir Raadinta"
 
 msgid "Browse the World Wide Web"
 msgstr "Fiiri shabakadda"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

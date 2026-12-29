@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "མཐའ་མའི་གསར་བསྒྱུར།"
+
+msgid "Included with the browser"
+msgstr "འཚོལ་ཆས་དང་མཉམ་དུ་ཚུད་ཡོད།"
+
+msgid "Not downloaded"
+msgstr "ཕབ་འཇུག་མ་བྱས་པ"
+
+msgid "Update failed"
+msgstr "གསར་བསྒྱུར་མ་ཐུབ།"
+
+msgid "Remove Subscription"
+msgstr "ཐོ་འགོད་འདོར་བ"
+
+msgid "Remove Exception"
+msgstr "ཁྱད་ཐོག་འདོར་བ"
+
+msgid "Protection"
+msgstr "སྲུང་སྐྱོབ།"
+
+msgid "Block Ads and Trackers"
+msgstr "གསལ་བསྒྲགས་དང་རྗེས་ལེན་ཆས་བཀག"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "སྤྱི་ཡོངས་ཀྱི་སྒེའུ་ཁུང་དང་མི་སྒེར་སྒེའུ་ཁུང་། སྒྲིག་ཟིན་པའི་ཝེབ་ཉེར་སྤྱོད་བཅས་སུ་ཁྱབ།"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "གསལ་བསྒྲགས་ཀྱི་སྟོང་ས་ཡིབ་པ"
+
+msgid "Excepted in regular settings"
+msgstr "ཉེར་སྒྲིག་ཀླད་དུ་ཁྱད་ཐོག་དུ་བཞག་ཡོད།"
+
+msgid "Allow ads in this private window"
+msgstr "སྒེའུ་ཁུང་མི་སྒེར་འདིའི་ནང་གསལ་བསྒྲགས་ཆོག་པར་བྱེད།"
+
+msgid "Allow ads on this website"
+msgstr "དྲ་ཚིགས་འདིར་གསལ་བསྒྲགས་ཆོག་པར་བྱེད།"
+
+msgid "Reload Page"
+msgstr "དྲ་ངོས་ངེར་བསྐྱར་འཇུག"
+
+msgid "Requests blocked on this page"
+msgstr "དྲ་ངོས་འདིར་བཀག་པའི་ཞུ་བ"
+
+msgid "Reload open pages after changing filters."
+msgstr "ཆ་འཛིན་བརྗེ་རྗེས་ཁ་ཕྱེ་བའི་དྲ་ངོས་རྣམས་ངེར་བསྐྱར་འཇུག་བྱེད།"
+
+msgid "Website Exceptions"
+msgstr "དྲ་ཚིགས་ཀྱི་ཁྱད་ཐོག"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "སྒེའུ་ཁུང་མི་སྒེར་འདི་བསྡམས་ཚེ་ཁྱད་ཐོག་གསར་པ་དྲན་མེད་དུ་འགྲོ།"
+
+msgid "Add Website"
+msgstr "དྲ་ཚིགས་ཁ་སྣོན།"
+
+msgid "Filter Lists"
+msgstr "ཆ་འཛིན་གྱི་ཐོ"
+
+msgid "Update Automatically"
+msgstr "རང་འགུལ་གྱིས་གསར་བསྒྱུར།"
+
+msgid "Check enabled lists every four days."
+msgstr "རྒྱུན་ལྡན་ཐོ་རྣམས་ཉིན་བཞི་རེར་ཞིབ་བཤེར་གནང་།"
+
+msgid "Update Now"
+msgstr "ཨ་ལྟ་གསར་བསྒྱུར།"
+
+msgid "Updating filters…"
+msgstr "ཆ་འཛིན་གསར་བསྒྱུར་བཞིན་པ…"
+
+msgid "Regional Lists"
+msgstr "ས་ཁུལ་གྱི་ཐོ"
+
+msgid "Custom Subscriptions"
+msgstr "རང་བཟོས་ཐོ་འགོད"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "ཁྱེད་ཀྱི་ཡིད་ཆེས་ཡོད་པའི་དཔེ་སྐྲུན་པའི HTTPS ཐོ་ཁོ་ན་ཁ་སྣོན་གནང་།"
+
+msgid "HTTPS List URL"
+msgstr "HTTPS ཐོའི URL"
+
+msgid "Custom Rules"
+msgstr "རང་བཟོས་སྒྲིག་ལམ།"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ཐིག་རེར་དྲ་རྒྱའི་སྒྲིག་ལམ་ཡང་ན་CSS ཡིབ་སྒྲིག་རེ། སིཀྲིཔ་ཊ་ལེཊ་རྒྱབ་སྐྱོར་མེད།"
+
+msgid "Save Rules"
+msgstr "སྒྲིག་ལམ་ཉར་ཚགས།"
+
+msgid "Invalid rule on line"
+msgstr "སྒྲིག་ལམ་ནོར་འཁྲུལ། ཐིག"
+
+msgid "Rules saved"
+msgstr "སྒྲིག་ལམ་ཉར་ཚགས་བྱས་ཟིན།"
+
 msgid "No entries"
-msgstr ""
+msgstr "ཐོ་གང་ཡང་མེད།"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "དེབ་རྟགས།"
 
 msgid "History"
-msgstr ""
+msgstr "ལོ་རྒྱུས།"
 
 msgid "Search"
-msgstr ""
+msgstr "འཚོལ་བཤེར"
 
 msgid "Remove Bookmark"
 msgstr "དེབ་རྟགས་འདོར་བ"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "དང་པོ་དྲ་ཚིགས་ཤིག་ཕྱེ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "ཝེབ་ཉེར་སྤྱོད་དུ་སྒྲིག་སྦྱོར་བྱེད་དམ?"
 
 msgid "Name"
 msgstr "མིང"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "སྒྲིག་སྦྱོར།"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ཝེབ་ཉེར་སྤྱོད་སྒྲིག་ཟིན།"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "མཐུད་ལམ་ཕྱེ"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "སྟེགས་ངོས་གསར་པར་མཐུད་ལམ་ཕྱེ"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "སྒེའུ་ཁུང་གསར་པར་མཐུད་ལམ་ཕྱེ"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "མི་སྒེར་སྒེའུ་ཁུང་དུ་མཐུད་ལམ་ཕྱེ"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "མཐུད་ལམ་ཡོད་པའི་ཡིག་ཆ་ཕབ་འཇུག"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "མཐུད་ལམ་འདྲ་བཤུ"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "པར་རིས་སྟེགས་ངོས་གསར་པར་ཕྱེ"
 
 msgid "Save Image"
-msgstr ""
+msgstr "པར་རིས་ཉར་ཚགས"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "པར་རིས་འདྲ་བཤུ"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "པར་རིས་ཀྱི་ཁ་བྱང་འདྲ་བཤུ"
 
 msgid "Undo"
-msgstr ""
+msgstr "ཕྱིར་འགྱུར་བཤེར་དགོས།"
 
 msgid "Redo"
-msgstr ""
+msgstr "ཡང་བསྐྱར་ལས་པ"
 
 msgid "Cut"
-msgstr ""
+msgstr "གཅོད།"
 
 msgid "Copy"
 msgstr "འདྲ་བཤུ།"
 
 msgid "Paste"
-msgstr ""
+msgstr "སྦྱར།"
 
 msgid "Select All"
-msgstr ""
+msgstr "ཚང་མ་འདེམས།"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ཝེབ་འཚོལ་བཤེར།"
 
 msgid "Back"
 msgstr "ཕྱིར་"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "ངེར་བསྐྱར་འཇུག"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "དེབ་རྟགས་ཁ་ཕྱེ་བསྡམ།"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ཕབ་འཇུག་ལེགས་གྲུབ།"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ཕབ་འཇུག་རྩིས་མེད་བཏང་།"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ཕབ་འཇུག་མ་ཐུབ།"
+
+msgid "Save File"
+msgstr "ཡིག་ཆ་ཉར་ཚགས"
+
+msgid "Save"
+msgstr "ཉར་ཚགས"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ཡིག་ཆ་འདི་ཉར་ཚགས་མ་ཐུབ།"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ཡིག་ཆ་ཕྱེ་མ་ཐུབ།"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ཕབ་འཇུག་ཡིག་སྣོད།"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ཕབ་འཇུག་"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ཕབ་འཇུག་ཡིག་སྣོད་ཕྱེ"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ཕབ་འཇུག་ཚང་མ་མངོན་པར་བྱེད།"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "བར་ཆད་བྱུང་།"
 
 msgid "Access denied"
-msgstr ""
+msgstr "འཛུལ་ཆོག་མེད།"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "སྡེར་བའི་ས་ཆ་འདང་གི་མེད།"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ཡིག་ཆའི་མིང་ཧ་ཅང་རིང་།"
 
 msgid "File too large"
-msgstr ""
+msgstr "ཡིག་ཆ་ཧ་ཅང་ཆེ།"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "བདེ་འཇགས་ཆེད་དུ་བཀག"
 
 msgid "Network error"
-msgstr ""
+msgstr "དྲ་རྒྱའི་ནོར་འཁྲུལ།"
 
 msgid "Server error"
-msgstr ""
+msgstr "སར་ཝར་ནོར་འཁྲུལ།"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ལུས་པ"
 
 msgid "Paused"
-msgstr ""
+msgstr "བཀག་འདུག"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "བདམ་ཆ་མང་པོ།"
 
 msgid "Retry"
-msgstr ""
+msgstr "ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས"
+
+msgid "Resume"
+msgstr "མུ་མཐུད།"
+
+msgid "Pause"
+msgstr "མཚམས་འཇོག"
+
+msgid "Show in Folder"
+msgstr "ཡིག་སྣོད་ནང་མངོན།"
+
+msgid "Open File"
+msgstr "ཡིག་ཆ་ཕྱེ"
+
+msgid "File no longer available"
+msgstr "ཡིག་ཆ་སྤྱོད་ཐུབ་མེད་དུ་སོང་།"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ཕབ་འཇུག་ཁ་བྱང་འདྲ་བཤུ"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ལོ་རྒྱུས་ནས་འདོར།"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "མགོ་རྩའི་དྲ་ངོས་ནས་ཡང་བསྐྱར་ཕབ་འཇུག"
+
+msgid "Today"
+msgstr "སེམས་ཉིན།"
+
+msgid "Yesterday"
+msgstr "ཁ་སང་།"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ཕབ་འཇུག་མེད།"
 
 msgid "All"
-msgstr ""
+msgstr "ཚང་མ།"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ཕབ་འཇུག་བཞིན་པ"
 
 msgid "Completed"
-msgstr ""
+msgstr "ལེགས་གྲུབ།"
 
 msgid "Failed"
-msgstr ""
+msgstr "མ་ཐུབ།"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ཕབ་འཇུག་འཚོལ་བཤེར།"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "མཚུངས་པའི་ཕབ་འཇུག་མེད།"
+
+msgid "Try another search or filter."
+msgstr "འཚོལ་བཤེར་ཡང་ན་ཆ་འཛིན་གཞན་ཞིག་ཚོད་ལྟ་གནང་།"
+
+msgid "Files you download will appear here."
+msgstr "ཁྱེད་ཀྱིས་ཕབ་འཇུག་པའི་ཡིག་ཆ་འདིར་མངོན།"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ཡིག་སྣོད་ཁ་འབྱེད་མ་ཐུབ།"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ཡོད་ཚད་བཀག"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ཀུན་སྐྱར་འགོ"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "ལེགས་གྲུབ་ཕབ་འཇུག་གཙང་སེལ།"
 
 msgid "Enabled"
-msgstr ""
+msgstr "རྒྱུན་ལྡན་དུ་བཏང་ཡོད།"
 
 msgid "Software"
-msgstr ""
+msgstr "མཉེན་ཆས"
 
 msgid "Disabled"
-msgstr ""
+msgstr "མི་སྤྱོད་པ"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "སྤྱོད་ཐུབ་མེད"
 
 msgid "Renderer"
-msgstr ""
+msgstr "རེན་ཨར་པ།"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "སྤྱོད་བཞིན་པའི GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "པར་རིས API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ཚོད་འདེད་ཆས།"
 
 msgid "Compositing"
-msgstr ""
+msgstr "ཆ་སྡེབ"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ཐིག་གྲངས་བཟོ"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "བརྙན་ཟློས་ཨང་འགྲོལ"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU མཉམ་སྤྱོད"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU སྦྲེལ་ཆས།"
 
 msgid "Profile"
-msgstr ""
+msgstr "མི་སྒེར་ཆ་ཚང་།"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "རྒྱབ་སྐྱོར་ཡོད་པའི་ཨང་ཆས་ཀྱི་སྙན་སེང་མེད།"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "སྟེགས་བུའི་ཨང་འགྲོལ་ཆས།"
 
 msgid "Unknown"
-msgstr ""
+msgstr "མི་ཤེས།"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "སྤྱོད་བཞིན་པའི་བརྙན་ཟློས་ཀྱི་སྙན་སེང་མེད།"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "མཉེན་ཆས་རིས་ཆ་སྐྱེལ་འདྲེན་བེད་སྤྱོད་པར་ངེར་བསྐྱར་འཇུག་གནང་།"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "དང་པོའི་རིས་ཆ་ལ་བསྒུག་བཞིན་པ…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "མིག་སྔའི་མངོན་འཆར།"
 
 msgid "Refresh"
-msgstr ""
+msgstr "གསར་སྒྱུར"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "རིས་ཆ་སྐྱེལ་འདྲེན།"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "འཚོལ་ཆས་ཀྱིས་DMA-BUF ཡང་ན་BGRA རང་འགུལ་གྱིས་འདེམས།"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium པར་རིས།"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "མིག་སྔའི་བརྙན་ཟློས་གཏོང་བ"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "ཨང་འགྲོལ་ཆས་ཀྱི་ནུས་པ།"
+
+msgid "Native Codec Filtering"
+msgstr "རང་ཐོག་ཨང་ཆས་ཆ་འཛིན།"
+
+msgid "Available"
+msgstr "ཉར་ཆོག"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Chromium བཟོ་སྐྲུན་འདིར་སྤྱོད་ཐུབ་མེད།"
 
 msgid "Display"
-msgstr ""
+msgstr "མངོན་འཆར"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ཐིག་ཐད (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · CEF བཟོ་སྐྲུན་འདིར HDR ཕྱིར་འདོན་མེད།"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR མི་སྤྱོད་པ"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · འཕུར་ཚེག་ཅན་གྱི DMA-BUF སྤྱོད་ཐུབ་མེད།"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · མངོན་འཆར་རྣམ་པ་སྤྱོད་ཐུབ་མེད།"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · ཌེ་ཀིའི HDR བཀག་འདུག"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR རིས་ཆ་ལ་བསྒུག་བཞིན་པ"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "འཚོལ་ཆས་ཕྱིར་འདོན།"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "སྒེའུ་ཁུང་སྟོན་སྟངས།"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "ཤོར་བའི་བརྙན་ཟློས་རིས་ཆ"
 
 msgid "discarded"
-msgstr ""
+msgstr "ཕྱིར་བཏང་།"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ལས་འགུལ་གྱི་རྣམ་པ་མཐོང་ཆེད་དྲ་ཚིགས་ཤིག་ཕྱེ།"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "པར་རིས་ཆ་འཕྲིན་ཀློག་བཞིན་པ…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium པར་རིས་ཆ་འཕྲིན་མཐོང་ཆེད་དྲ་ཚིགས་ཤིག་ཕྱེ།"
 
 msgid "Automatic"
-msgstr ""
+msgstr "རང་བཞིན"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "འདེམས་གཞིའི་རྒྱབ་ཆས།"
 
 msgid "Preferences"
 msgstr "སྔོན་ཆད་གཏན་འཁེལ།"
 
 msgid "General"
-msgstr ""
+msgstr "སྤྱི་ཡོངས"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "འཚོལ་བཤེར་སྒུལ་ཆས་དང་ཕབ་འཇུག"
 
 msgid "Appearance"
-msgstr ""
+msgstr "ཆོར་བ།"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "སྟེགས་ངོས་དང་ལག་ཆའི་ཐིག"
 
 msgid "Privacy"
-msgstr ""
+msgstr "གསང་དབང་།"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ལོ་རྒྱུས་དང་མི་སྒེར་ཆ་ཚང་།"
+
+msgid "Ad Blocking"
+msgstr "གསལ་བསྒྲགས་བཀག་པ"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "གསལ་བསྒྲགས་དང་རྗེས་ལེན་ཆས། ཆ་འཛིན་ཐོ། ཁྱད་ཐོག་བཅས།"
 
 msgid "Performance"
-msgstr ""
+msgstr "ནུས་ཚད"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "ནེམོ་རི་དང་རིས་ཆའི་མྱུར་ཚད།"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "ནང་ཆས་མགྱོགས་སྤེལ།"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "བརྙན་ཟློས་གཏོང་བ"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "བརྙན་ཟློས་ཨང་ཆས་དང་དྲ་ཚིགས།"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ཝེབ་ཉེར་སྤྱོད།"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "སྒྲིག་ཟིན་འགོ་འཛུགས་ཆས།"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ཉེར་སྒྲིག་འཚོལ་བཤེར"
 
 msgid "No results"
-msgstr ""
+msgstr "མཇུག་འབྲས་མེད།"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "འཚོལ་བཤེར་སྒུལ་ཆས།"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "ཉར་ས་འདྲི་བ"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "དེ་མིན་ན་ཡིག་ཆ་ཕབ་འཇུག་ཡིག་སྣོད་དུ་ཉར་ཚགས་བྱེད།"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "གུང་ཐད་སྟེགས་ངོས།"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ཟུར་ངོས་ནང་སྟེགས་ངོས་མངོན་པར་བྱེད།"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "སྟེགས་ངོས་ཟུར་ངོས་མངོན།"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "གུང་ཐད་སྟེགས་ངོས་ཟུར་ངོས་ཁ་ཕྱེ་བསྡམ་བྱེད་པར F9 མནན།"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "སྟེགས་ངོས་སྔོན་ལྟ།"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "སྟེགས་ངོས་སྟེང་བྱི་རུ་འཆར་ན་སྔོན་ལྟ་མངོན།"
+
+msgid "Show Reload in Toolbar"
+msgstr "ལག་ཆའི་ཐིག་ཏུ་ངེར་བསྐྱར་འཇུག་མངོན།"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "ངེར་བསྐྱར་འཇུག་མཐེབ་གནོན་ཁ་བྱང་ཐིག་ནས་འགྲུལ་བཞུད་མཐེབ་གནོན་དུ་སྤོ།"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ལྟ་བཤེར་ལོ་རྒྱུས་གཙང་སེལ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ལྟ་བཤེར་ལོ་རྒྱུས་གཙང་སེལ་ནམ?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "དེབ་རྟགས་དང་དྲ་ཚིགས་གཞི་གྲངས་ཉར་ཚགས་བྱེད།"
 
 msgid "Clear"
-msgstr ""
+msgstr "ཀླད་ཀོར།"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "རྙིང་པའི་Firefox མི་སྒེར་ཆ་ཚང་འདོར་བ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ཡིས་མི་སྒེར་ཆ་ཚང་འདི་བེད་སྤྱོད་ཀྱང་ཐུབ། ཁྱེད་ཀྱི་དེབ་རྟགས་དང་གསང་ཚིག གཞན་པའི་གཞི་གྲངས་བཅས་ཤོར་ངེས།"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "མི་སྒེར་ཆ་ཚང་འདི་ཕྱིར་མི་ལྡོག་པར་སུབ་པར་བྱེད་དམ?"
 
 msgid "Delete"
 msgstr "སུབ།"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "འཚོལ་ཆས་སླར་འགོ་འཛུགས་སྐབས་བསྒྱུར་བཅོས་ཀྱི་ནུས་པ་འབྱུང་།"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "མི་སྤྱོད་པའི་སྟེགས་ངོས།"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "མི་སྤྱོད་པའི་སྟེགས་ངོས་འགག་པ"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "རྒྱབ་ལྗོངས་ཀྱི་སྟེགས་ངོས་ཕྱིར་འཐེན་ཞིང་འདེམས་སྐབས་ངེར་བསྐྱར་འཇུག་གནང་། ནེམོ་རིའི་ཁག་ཐེབས་ཆེན་པོས་སྟེགས་ངོས་སྔོན་ལ་ཕྱིར་འཐེན་ཐུབ། བརྙན་ཉན་ཆས་དང་ཁ་པར། ཕབ་འཇུག ཡང་ན་མ་ཉར་པའི་འཇུག་འབྲས་ཡོད་པའི་སྟེགས་ངོས་ཁ་ཕྱེ་ནས་བཞག"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "སྐར་མ ༥"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "སྐར་མ ༡༠"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "སྐར་མ ༡༥"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "སྐར་མ ༣༠"
 
 msgid "1 hour"
-msgstr ""
+msgstr "ཆུ་ཚོད་ ༡"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "འདིའི་རྗེས་འགག་པ"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ཌོ་མེན་འདི་དག་ག་དུས་ཡང་མི་འགག (། ཡིས་དབྱེ་བ)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "ནེམོ་རིའི་སྤྱོད་ཚད་ཆུང་དུ་གཏོང་།"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "རེན་ཨར་པའི་བརྒྱུད་རིམ་གསུམ་གྱི་མཐའ་མདའ་དང 64 MiB ཀྱི་སྡེར་ཚབ་ཉར་ཞུ་བ་བཏང་། བར་སྐབས་ཀྱི་དྲ་ངོས་ 30 FPS ལ་ཚད་བཀག འཁོར་འགུལ་ནི་མངོན་འཆར་མྱུར་ཚད་ནས་འགོ་འཛུགས་ཤིང་ཁག་ཁུར་ཆེ་ན་མྱུར་ཚད་འབབ། བརྙན་ཟློས་ཀྱིས་མངོན་འཆར་མྱུར་ཚད་མཐུན། ཆུང་བའི་སྔོན་ལྟ་བེད་སྤྱོད། ནེམོ་རི 2 GiB ཡང་ན་དེ་ལས་ཉུང་ན་མིག་སྔའི་རྒྱུན་ལྡན་དུ་སྤྱོད་ཆོག"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "མཐོ་བའི་འགུལ་རྒྱ་ཁྱོན།"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ཌེ་ཀིའི་ཉེར་སྒྲིག་ནང་སྤྱོད་ཆོག་པར་བཏང་ན་མཐུན་སྙོམས་ཡོད་པའི་Wayland མངོན་འཆར་སྟེང HDR བེད་སྤྱོད་གནང་། བསྒྱུར་བཅོས་ཉེར་བསྟར་ཐོག་འབབ་པར་འཚོལ་ཆས་སླར་འགོ་འཛུགས་གནང་།"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "གཏན་འཁེལ་འདི་དག་སྟེགས་ངོས་གསར་པར་ཁྱབ།"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "རང་ཐོག་ཨང་ཆས་ཆ་འཛིན་ལ་UFLinux Chromium བཟོ་སྐྲུན་དགོས། བཟོ་སྐྲུན་འདིས་Chromium ཡི་མིག་སྔའི་ཨང་ཆས་འདེམས་གཞི་བེད་སྤྱོད།"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ནང་ཆས་ཨང་འགྲོལ་ལ་གོ་རིམ་སྤྲོད།"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "འདེམས་གཞིའི་ཨང་ཆས་ཁོ་ན"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ཨང་ཆས་ཚང་མ་ཆོག་པར་བྱེད།"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "བརྙན་ཟློས་ཨང་ཆས།"
 
 msgid "Use Default"
-msgstr ""
+msgstr "མིག་སྔ་བེད་སྤྱོད།"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "འགོ་འཛུགས་ཆས་འདོར་ཀྱང་དྲ་ཚིགས་གཞི་གྲངས་ལུས།"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ཝེབ་ཉེར་སྤྱོད་གང་ཡང་མེད།"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "འགོ་འཛུགས་ཆས་འདོར་བ"
+
+msgid "Could not start the web engine"
+msgstr "ཝེབ་སྒུལ་ཆས་འགོ་འཛུགས་མ་ཐུབ།"
 
 msgid "Web Browser"
 msgstr "ཝེབ་འཚོལ་ཆས"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "སྟེགས་ངོས་ཟུར་ངོས་ཁ་ཕྱེ་བསྡམ།"
+
+msgid "Search or enter an address"
+msgstr "འཚོལ་བཤེར་གནང་། ཡང་ན་ཁ་བྱང་འཇུག"
 
 msgid "New Tab"
 msgstr "སྟེགས་ངོས་གསར་པ"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "སྒེའུ་ཁུང་གསར་པ"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "མི་སྒེར་སྒེའུ་ཁུང་གསར་པ"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ཝེབ་ཉེར་སྤྱོད་དུ་སྒྲིག་སྦྱོར་གནང་…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "འཚོལ་ཆས་ནང་ཕྱེ"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "འཇུག་པ་མཚམས་འཇོག"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "དྲ་ངོས་ནང་འཚོལ།"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "འཆར་ངོས་ཧྲིལ་པོ།"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "རྒྱབ་ལྗོངས་ཀྱི་སྟེགས་ངོས་ཕྱིར་འཐེན…"
 
 msgid "Main Menu"
 msgstr "གཙོ་དཀར་ཆག"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "སྟེགས་ངོས་ཡོངས་བསྡུས།"
+
+msgid "Tabs"
+msgstr "སྟེགས་ངོས།"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ཁ་བྱང་ནོར་བ"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "རྒྱབ་ལྗོངས་ཀྱི་སྟེགས་ངོས་ཕྱིར་འཐེན་བྱེད་དམ?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "སྟེགས་ངོས་འདེམས་སྐབས་ངེར་བསྐྱར་འཇུག་བྱེད། མ་ཉར་པའི་བསྒྱུར་བཅོས་དང་བརྙན་ཉན་ཆས་གཏོང་བཞིན་པ་ཤོར་ངེས།"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "སྟེགས་ངོས་ཕྱིར་འཐེན།"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "མི་སྒེར་ལྟ་བཤེར།"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "དྲ་ངོས་འདི་ཕྱེ་མ་ཐུབ།"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "སྤྱོད་བཞིན་པའི་ཕབ་འཇུག་རྩིས་མེད་གཏོང་ངམ?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ཨ་ལྟ་བསྡམས་ན་མ་རྫོགས་པའི་ཕབ་འཇུག་རྣམས་འགག"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ཕབ་འཇུག་མུ་མཐུད།"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ཕབ་འཇུག་རྩིས་མེད་གཏོང་།"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "པར་རིས་འདྲ་བཤུ་མ་ཐུབ།"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "དྲ་ངོས་འདི་མངོན་མ་ཐུབ།"
 
 msgid "Site Information"
-msgstr ""
+msgstr "དྲ་ཚིགས་ཆ་འཕྲིན།"
 
 msgid "Certificate"
-msgstr ""
+msgstr "དྷྲིལ་བཤེར་འཛིན་ཡིག"
 
 msgid "Subject"
-msgstr ""
+msgstr "བརྗོད་བྱ།"
 
 msgid "Issuer"
-msgstr ""
+msgstr "འདོན་མཁན།"
 
 msgid "Valid From"
-msgstr ""
+msgstr "ནུས་པའི་འགོ་ཚེས།"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "ནུས་པའི་མཇུག་ཚེས།"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "རིམ་ཨང་"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 མཛུབ་རྗེས།"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "འདོན་མཁན་གྱི་དྷྲིལ་བཤེར་འཛིན་ཡིག"
 
 msgid "Local File"
-msgstr ""
+msgstr "ས་གནས་ཡིག་ཆ"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "དྷྲིལ་བཤེར་འཛིན་ཡིག་ནོར་འཁྲུལ།"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "འདྲེས་མའི་ནང་དོན།"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "སྦྲེལ་མཐུད་བདེ་འཇགས"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "སྦྲེལ་མཐུད་ཞིབ་དཔོག་མ་བྱུང་།"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "སྦྲེལ་མཐུད་བདེ་འཇགས་མིན།"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "དྷྲིལ་བཤེར་འཛིན་ཡིག་ལྟ་བ"
 
 msgid "Suspended"
-msgstr ""
+msgstr "འགག་ཡོད།"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ལོ་རྒྱུས་དང་ཀུ་ཀི་སྒེའུ་ཁུང་འདིའི་ནང་ཁོ་ནར་ཉར་ཚགས་བྱེད།"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "སྟེགས་ངོས་བཙོག"
+
+msgid "Reset Zoom"
+msgstr "ཆེ་ཚད་སོར་ཆུད།"
+
+msgid "Zoom Out"
+msgstr "ཆེ་ཚད་ཆུང་དུ་གཏོང་།"
+
+msgid "Zoom In"
+msgstr "ཆེ་ཚད་ཆེ་རུ་གཏོང་།"
+
+msgid "Bookmark Page"
+msgstr "དྲ་ངོས་ལ་དེབ་རྟགས་འཇོག"
+
+msgid "Previous Match"
+msgstr "སྔོན་མའི་མཚུངས་ཆ"
+
+msgid "Next Match"
+msgstr "རྗེས་མའི་མཚུངས་ཆ"
+
+msgid "Close Search"
+msgstr "འཚོལ་བཤེར་བསྡམས།"
 
 msgid "Browse the World Wide Web"
 msgstr "དྲ་བ་ལྟ་བཤེར་བྱོས"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "ಕೊನೆಯ ನವೀಕರಣ"
+
+msgid "Included with the browser"
+msgstr "ಬ್ರೌಸರ್‌ನೊಂದಿಗೆ ಸೇರಿದೆ"
+
+msgid "Not downloaded"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗಿಲ್ಲ"
+
+msgid "Update failed"
+msgstr "ನವೀಕರಣ ವಿಫಲವಾಗಿದೆ"
+
+msgid "Remove Subscription"
+msgstr "ಚಂದಾವನ್ನು ತೆಗೆದುಹಾಕಿ"
+
+msgid "Remove Exception"
+msgstr "ವಿನಾಯಿತಿಯನ್ನು ತೆಗೆದುಹಾಕಿ"
+
+msgid "Protection"
+msgstr "ರಕ್ಷಣೆ"
+
+msgid "Block Ads and Trackers"
+msgstr "ಜಾಹೀರಾತು ಮತ್ತು ಟ್ರ್ಯಾಕರ್‌ಗಳನ್ನು ತಡೆಯಿರಿ"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ಸಾಮಾನ್ಯ ಕಿಟಕಿಗಳು, ಗೌಪ್ಯ ಕಿಟಕಿಗಳು ಮತ್ತು ಸ್ಥಾಪಿಸಲಾದ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ಖಾಲಿ ಜಾಹೀರಾತು ಜಾಗಗಳನ್ನು ಮರೆಮಾಡಿ"
+
+msgid "Excepted in regular settings"
+msgstr "ಸಾಮಾನ್ಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ವಿನಾಯಿತಿ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ"
+
+msgid "Allow ads in this private window"
+msgstr "ಈ ಗೌಪ್ಯ ಕಿಟಕಿಯಲ್ಲಿ ಜಾಹೀರಾತಿಗೆ ಅನುಮತಿ ನೀಡಿ"
+
+msgid "Allow ads on this website"
+msgstr "ಈ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಜಾಹೀರಾತಿಗೆ ಅನುಮತಿ ನೀಡಿ"
+
+msgid "Reload Page"
+msgstr "ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ"
+
+msgid "Requests blocked on this page"
+msgstr "ಈ ಪುಟದಲ್ಲಿ ತಡೆಯಲಾದ ವಿನಂತಿಗಳು"
+
+msgid "Reload open pages after changing filters."
+msgstr "ಫಿಲ್ಟರ್ ಬದಲಾಯಿಸಿದ ನಂತರ ತೆರೆದ ಪುಟಗಳನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ."
+
+msgid "Website Exceptions"
+msgstr "ವೆಬ್‌ಸೈಟ್ ವಿನಾಯಿತಿಗಳು"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ಈ ಗೌಪ್ಯ ಕಿಟಕಿ ಮುಚ್ಚಿದಾಗ ಹೊಸ ವಿನಾಯಿತಿಗಳು ನೆನಪಿನಲ್ಲಿ ಉಳಿಯುವುದಿಲ್ಲ."
+
+msgid "Add Website"
+msgstr "ವೆಬ್‌ಸೈಟ್ ಸೇರಿಸಿ"
+
+msgid "Filter Lists"
+msgstr "ಫಿಲ್ಟರ್ ಪಟ್ಟಿಗಳು"
+
+msgid "Update Automatically"
+msgstr "ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸಿ"
+
+msgid "Check enabled lists every four days."
+msgstr "ಸಕ್ರಿಯಗೊಳಿಸಿದ ಪಟ್ಟಿಗಳನ್ನು ನಾಲ್ಕು ದಿನಗಳಿಗೊಮ್ಮೆ ಪರಿಶೀಲಿಸುತ್ತದೆ."
+
+msgid "Update Now"
+msgstr "ಈಗ ನವೀಕರಿಸಿ"
+
+msgid "Updating filters…"
+msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Regional Lists"
+msgstr "ಪ್ರಾದೇಶಿಕ ಪಟ್ಟಿಗಳು"
+
+msgid "Custom Subscriptions"
+msgstr "ಸ್ವಂತ ಚಂದಾಗಳು"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "ನಂಬಬಹುದಾದ ಪ್ರಕಾಶಕರ HTTPS ಪಟ್ಟಿಗಳನ್ನು ಮಾತ್ರ ಸೇರಿಸಿ."
+
+msgid "HTTPS List URL"
+msgstr "ಪಟ್ಟಿಯ HTTPS URL"
+
+msgid "Custom Rules"
+msgstr "ಸ್ವಂತ ನಿಯಮಗಳು"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ಒಂದೊಂದು ಸಾಲಿಗೆ ಒಂದು ಜಾಲ ಅಥವಾ CSS ಮರೆಮಾಚುವಿಕೆಯ ನಿಯಮ. ಸ್ಕ್ರಿಪ್ಲೆಟ್‌ಗಳಿಗೆ ಬೆಂಬಲವಿಲ್ಲ."
+
+msgid "Save Rules"
+msgstr "ನಿಯಮಗಳನ್ನು ಉಳಿಸಿ"
+
+msgid "Invalid rule on line"
+msgstr "ಅಮಾನ್ಯ ನಿಯಮ, ಸಾಲು"
+
+msgid "Rules saved"
+msgstr "ನಿಯಮಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ"
+
 msgid "No entries"
-msgstr ""
+msgstr "ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು"
 
 msgid "History"
-msgstr ""
+msgstr "ಇತಿಹಾಸ"
 
 msgid "Search"
-msgstr ""
+msgstr "ಹುಡುಕು"
 
 msgid "Remove Bookmark"
 msgstr "ಬುಕ್‌ಮಾರ್ಕ್ ತೆಗೆದು ಹಾಕಿ"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ಮೊದಲು ಒಂದು ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ನಂತೆ ಸ್ಥಾಪಿಸಬೇಕೇ?"
 
 msgid "Name"
 msgstr "ಹೆಸರು"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ಅನುಸ್ಥಾಪಿಸು"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್ ಸ್ಥಾಪಿಸಲಾಗಿದೆ"
 
 msgid "OK"
-msgstr ""
+msgstr "ಸರಿ"
 
 msgid "Open Link"
-msgstr ""
+msgstr "ಲಿಂಕ್ ತೆರೆಯಿರಿ"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "ಲಿಂಕ್ ಅನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "ಲಿಂಕ್ ಅನ್ನು ಹೊಸ ಕಿಟಕಿಯಲ್ಲಿ ತೆರೆಯಿರಿ"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "ಲಿಂಕ್ ಅನ್ನು ಗೌಪ್ಯ ಕಿಟಕಿಯಲ್ಲಿ ತೆರೆಯಿರಿ"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "ಲಿಂಕ್ ಆಗಿರುವ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "ಲಿಂಕ್ ನಕಲಿಸಿ"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "ಚಿತ್ರವನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ"
 
 msgid "Save Image"
-msgstr ""
+msgstr "ಚಿತ್ರವನ್ನು ಉಳಿಸಿ"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "ಚಿತ್ರವನ್ನು ನಕಲಿಸಿ"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "ಚಿತ್ರದ ವಿಳಾಸವನ್ನು ನಕಲಿಸಿ"
 
 msgid "Undo"
-msgstr ""
+msgstr "ರದ್ದುಮಾಡು"
 
 msgid "Redo"
-msgstr ""
+msgstr "ಮತ್ತೆ ಮಾಡಿ"
 
 msgid "Cut"
-msgstr ""
+msgstr "ಕತ್ತರಿಸಿ"
 
 msgid "Copy"
 msgstr "ನಕಲಿಸಿ"
 
 msgid "Paste"
-msgstr ""
+msgstr "ಅಂಟಿಸಿ"
 
 msgid "Select All"
-msgstr ""
+msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ವೆಬ್‌ನಲ್ಲಿ ಹುಡುಕಿ"
 
 msgid "Back"
 msgstr "ಹಿಂದಕ್ಕೆ"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "ಮರುಲೋಡ್ ಮಾಡು"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "ಬುಕ್‌ಮಾರ್ಕ್ ಸೇರಿಸಿ/ತೆಗೆದುಹಾಕಿ"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣಗೊಂಡಿದೆ"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ"
+
+msgid "Save File"
+msgstr "ಫೈಲ್ ಉಳಿಸಿ"
+
+msgid "Save"
+msgstr "ಉಳಿಸು"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ಈ ಫೈಲ್ ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ಫೈಲ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ಫೋಲ್ಡರ್"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ಡೌನ್ಲೋಡ್‌ಗಳು"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್‌ಗಳ ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ಎಲ್ಲಾ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ತೋರಿಸಿ"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "ಅಡಚಣೆ ಉಂಟಾಗಿದೆ"
 
 msgid "Access denied"
-msgstr ""
+msgstr "ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ಫೈಲ್ ಹೆಸರು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ"
 
 msgid "File too large"
-msgstr ""
+msgstr "ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "ಭದ್ರತೆಗಾಗಿ ತಡೆಯಲಾಗಿದೆ"
 
 msgid "Network error"
-msgstr ""
+msgstr "ಜಾಲ ದೋಷ"
 
 msgid "Server error"
-msgstr ""
+msgstr "ಸರ್ವರ್ ದೋಷ"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ಉಳಿದಿದೆ"
 
 msgid "Paused"
-msgstr ""
+msgstr "ತಾತ್ಕಾಲಿಕ ಸ್ಥಗಿತಗೊಂಡಿದೆ"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "ಮತ್ತಷ್ಟು ಆಯ್ಕೆಗಳು"
 
 msgid "Retry"
-msgstr ""
+msgstr "ಮರುಪ್ರಯತ್ನ"
+
+msgid "Resume"
+msgstr "ಮರಳಿ ಆರಂಭಿಸು"
+
+msgid "Pause"
+msgstr "ವಿರಾಮ"
+
+msgid "Show in Folder"
+msgstr "ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ತೋರಿಸಿ"
+
+msgid "Open File"
+msgstr "ಫೈಲ್ ತೆರೆಯಿರಿ"
+
+msgid "File no longer available"
+msgstr "ಫೈಲ್ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ವಿಳಾಸವನ್ನು ನಕಲಿಸಿ"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ಇತಿಹಾಸದಿಂದ ತೆಗೆದುಹಾಕಿ"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "ಮೂಲ ಪುಟದಿಂದ ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+
+msgid "Today"
+msgstr "ಇಂದು"
+
+msgid "Yesterday"
+msgstr "ನಿನ್ನೆ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ಯಾವುದೇ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಲ್ಲ"
 
 msgid "All"
-msgstr ""
+msgstr "ಎಲ್ಲಾ"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ"
 
 msgid "Completed"
-msgstr ""
+msgstr "ಪೂರ್ಣಗೊಂಡಿದೆ"
 
 msgid "Failed"
-msgstr ""
+msgstr "ವಿಫಲವಾಗಿದೆ"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್‌ಗಳಲ್ಲಿ ಹುಡುಕಿ"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ಹೊಂದಾಣಿಕೆಯ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಲ್ಲ"
+
+msgid "Try another search or filter."
+msgstr "ಬೇರೆ ಹುಡುಕಾಟ ಅಥವಾ ಫಿಲ್ಟರ್ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Files you download will appear here."
+msgstr "ನೀವು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಫೈಲ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ಫೋಲ್ಡರ್ ಅನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ಎಲ್ಲವನ್ನೂ ವ"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ಎಲ್ಲವನ್ನೂ ಮುಂದುವರಿಸಿ"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "ಪೂರ್ಣಗೊಂಡ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
 msgid "Enabled"
-msgstr ""
+msgstr "ಸಕ್ರಿಯಗೊಂಡ"
 
 msgid "Software"
-msgstr ""
+msgstr "ತಂತ್ರಾಂಶ"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ನಿಷ್ಕ್ರಿಯ"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "ಲಭ್ಯವಿಲ್ಲ"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ರೆಂಡರರ್"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "ಸಕ್ರಿಯ GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "ಗ್ರಾಫಿಕ್ಸ್ API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ಚಾಲಕ"
 
 msgid "Compositing"
-msgstr ""
+msgstr "ಕಾಂಪಾಸಿಟಿಂಗ್"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ರಾಸ್ಟರೈಜೇಷನ್"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "ವಿಡಿಯೋ ಡಿಕೋಡಿಂಗ್"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU ಪರಸ್ಪರ ಕಾರ್ಯಾಚರಣೆ"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU ಅಡಾಪ್ಟರ್"
 
 msgid "Profile"
-msgstr ""
+msgstr "ಪ್ರೊಫೈಲ್"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "ಬೆಂಬಲಿತ ಕೋಡೆಕ್‌ಗಳ ಬಗ್ಗೆ ವರದಿಯಾಗಿಲ್ಲ"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "ವೇದಿಕೆಯ ಡಿಕೋಡರ್"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ಗೊತ್ತಿರದ"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "ಸಕ್ರಿಯ ವಿಡಿಯೋದ ಬಗ್ಗೆ ವರದಿಯಾಗಿಲ್ಲ"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "ಫ್ರೇಮ್‌ಗಳನ್ನು ಸಾಫ್ಟ್‌ವೇರ್ ಮೂಲಕ ಕಳುಹಿಸಲು ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "ಮೊದಲ ಫ್ರೇಮ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "ಪ್ರಸ್ತುತ ಪರದೆ"
 
 msgid "Refresh"
-msgstr ""
+msgstr "ರಿಫ್ರೆಶ್"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "ಫ್ರೇಮ್ ಸಾಗಣೆ"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "ಬ್ರೌಸರ್ DMA-BUF ಅಥವಾ BGRA ಅನ್ನು ತಾನೇ ಆಯ್ಕೆಮಾಡುತ್ತದೆ."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium ಗ್ರಾಫಿಕ್ಸ್"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "ಪ್ರಸ್ತುತ ವಿಡಿಯೋ ಪ್ಲೇ‌ಬ್ಯಾಕ್"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "ಡಿಕೋಡರ್ ಸಾಮರ್ಥ್ಯಗಳು"
+
+msgid "Native Codec Filtering"
+msgstr "ಸ್ಥಾನೀಯ ಕೋಡೆಕ್ ಫಿಲ್ಟರಿಂಗ್"
+
+msgid "Available"
+msgstr "ಲಭ್ಯ"
+
+msgid "Unavailable in this Chromium build"
+msgstr "ಈ Chromium ನಿರ್ಮಾಣದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ"
 
 msgid "Display"
-msgstr ""
+msgstr "ಪ್ರದರ್ಶಕ"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · ರೇಖೀಯ sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ಈ CEF ನಿರ್ಮಾಣದಲ್ಲಿ HDR ಔಟ್‌ಪುಟ್ ಇಲ್ಲ"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ಫ್ಲೋಟಿಂಗ್-ಪಾಯಿಂಟ್ DMA-BUF ಲಭ್ಯವಿಲ್ಲ"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ಪರದೆ ರೀತಿ ಲಭ್ಯವಿಲ್ಲ"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · ಡೆಸ್ಕ್‌ಟಾಪ್ HDR ಆಫ್ ಆಗಿದೆ"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR ಫ್ರೇಮ್‌ಗಳಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ಬ್ರೌಸರ್ ಔಟ್‌ಪುಟ್"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ಕಿಟಕಿ ಪ್ರಸ್ತುತಿ"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "ಕಳೆದುಹೋದ ವಿಡಿಯೋ ಫ್ರೇಮ್‌ಗಳು"
 
 msgid "discarded"
-msgstr ""
+msgstr "ತ್ಯಜಿಸಲಾಗಿದೆ"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ಸಕ್ರಿಯ ರೀತಿ ನೋಡಲು ಒಂದು ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ಗ್ರಾಫಿಕ್ಸ್ ಮಾಹಿತಿಯನ್ನು ಓದುತ್ತಿದೆ…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium ಗ್ರಾಫಿಕ್ಸ್ ಮಾಹಿತಿ ನೋಡಲು ಒಂದು ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಿರಿ."
 
 msgid "Automatic"
-msgstr ""
+msgstr "ಸ್ವಯಂಚಾಲಿತ"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "ಆದ್ಯತೆಯ ಬ್ಯಾಕೆಂಡ್"
 
 msgid "Preferences"
 msgstr "ಆದ್ಯತೆಗಳು"
 
 msgid "General"
-msgstr ""
+msgstr "ಸಾಮಾನ್ಯ"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "ಹುಡುಕಾಣ ಎಂಜಿನ್ ಮತ್ತು ಡೌನ್‌ಲೋಡ್‌ಗಳು"
 
 msgid "Appearance"
-msgstr ""
+msgstr "ಸ್ವರೂಪ"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್‌ಗಳು ಮತ್ತು ಸಾಧನ ಪಟ್ಟಿ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "ಗೌಪ್ಯತೆ"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ಇತಿಹಾಸ ಮತ್ತು ಪ್ರೊಫೈಲ್‌ಗಳು"
+
+msgid "Ad Blocking"
+msgstr "ಜಾಹೀರಾತು ತಡೆಗೋಡೆ"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ಜಾಹೀರಾತುಗಳು, ಟ್ರ್ಯಾಕರ್‌ಗಳು, ಫಿಲ್ಟರ್ ಪಟ್ಟಿಗಳು ಮತ್ತು ವಿನಾಯಿತಿಗಳು"
 
 msgid "Performance"
-msgstr ""
+msgstr "ಕಾರ್ಯಕ್ಷಮತೆ"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "ಮೆಮೊರಿ ಮತ್ತು ಫ್ರೇಮ್ ದರ"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "ಹಾರ್ಡ್‌ವೇರ್ ವೇಗವರ್ಧನೆ"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "ವಿಡಿಯೋ ಪ್ಲೇ‌ಬ್ಯಾಕ್"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "ವಿಡಿಯೋ ಕೋಡೆಕ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್‌ಗಳು"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "ಸ್ಥಾಪಿಸಲಾದ ಲಾಂಚರ್‌ಗಳು"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ಹುಡುಕಾಟ ಸೆಟ್ಟಿಂಗ್ಗಳು"
 
 msgid "No results"
-msgstr ""
+msgstr "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "ಹುಡುಕಾಣ ಎಂಜಿನ್"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "ಎಲ್ಲಿ ಉಳಿಸಬೇಕೆಂದು ಕೇಳಿ"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "ಇಲ್ಲದಿದ್ದರೆ ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "ಲಂಬ ಟ್ಯಾಬ್‌ಗಳು"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ಟ್ಯಾಬ್‌ಗಳನ್ನು ಬದಿ ಪಟ್ಟಿಯಲ್ಲಿ ತೋರಿಸಿ."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್‌ಗಳ ಬದಿ ಪಟ್ಟಿ ತೋರಿಸಿ"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "ಲಂಬ ಟ್ಯಾಬ್‌ಗಳ ಬದಿ ಪಟ್ಟಿ ಬದಲಾಯಿಸಲು F9 ಒತ್ತಿರಿ."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್ ಮುನ್ನೋಟಗಳು"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "ಟ್ಯಾಬ್ ಮೇಲೆ ಕರ್ಸರ್ ಇಡುವಾಗ ಮುನ್ನೋಟ ತೋರಿಸಿ."
+
+msgid "Show Reload in Toolbar"
+msgstr "ಸಾಧನ ಪಟ್ಟಿಯಲ್ಲಿ ಮರುಲೋಡ್ ಬಟನ್ ತೋರಿಸಿ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "ಮರುಲೋಡ್ ಬಟನ್ ಅನ್ನು ವಿಳಾಸ ಪಟ್ಟಿಯಿಂದ ಸಂಚಾರಣ ಬಟನ್‌ಗಳಿಗೆ ಸ್ಥಳಾಂತರಿಸಿ."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "ಬ್ರೌಸಿಂಗ್ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಿ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "ಬ್ರೌಸಿಂಗ್ ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಬೇಕೇ?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್ ದತ್ತಾಂಶ ಉಳಿಯುತ್ತದೆ."
 
 msgid "Clear"
-msgstr ""
+msgstr "ಸ್ಪಷ್ಟ"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "ಹಳೆಯ Firefox ಪ್ರೊಫೈಲ್ ತೆಗೆದುಹಾಕಿ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ಕೂಡ ಈ ಪ್ರೊಫೈಲ್ ಬಳಸಬಹುದು. ಅದರ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು, ಗುಪ್ತಪದಗಳು ಮತ್ತು ಇತರ ದತ್ತಾಂಶ ಕಳೆದುಹೋಗುತ್ತವೆ."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ಈ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ?"
 
 msgid "Delete"
 msgstr "ಅಳಿಸಿ"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ಬ್ರೌಸರ್ ಮರುಪ್ರಾರಂಭಿಸಿದಾಗ ಬದಲಾವಣೆಗಳು ಜಾರಿಗೆ ಬರುತ್ತವೆ."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "ನಿಷ್ಕ್ರಿಯ ಟ್ಯಾಬ್‌ಗಳು"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "ನಿಷ್ಕ್ರಿಯ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಅಮಾನತುಗೊಳಿಸಿ"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "ಹಿನ್ನೆಲೆ ಟ್ಯಾಬ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ, ಆಯ್ಕೆಮಾಡಿದಾಗ ಮರುಲೋಡ್ ಮಾಡಿ. ಮೆಮೊರಿ ಒತ್ತಡ ಹೆಚ್ಚಾದರೆ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಬೇಗ ತೆರವುಗೊಳಿಸಬಹುದು. ಮಾಧ್ಯಮ, ಕರೆ, ಡೌನ್‌ಲೋಡ್ ಅಥವಾ ಉಳಿಸದ ಬರವಣಿಗೆ ಇರುವ ಟ್ಯಾಬ್‌ಗಳನ್ನು ತೆರೆದೇ ಇಡಿ."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 ನಿಮಿಷ"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 ನಿಮಿಷ"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 ನಿಮಿಷ"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 ನಿಮಿಷ"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 ಗಂಟೆ"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "ಅಮಾನತುಗೊಳಿಸಬೇಕಾದ ಸಮಯ"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ಈ ಡೊಮೇನ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಅಮಾನತುಗೊಳಿಸಬೇಡಿ (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "ಮೆಮೊರಿ ಬಳಕೆ ಕಡಿಮೆ ಮಾಡಿ"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "ಮೂರು ರೆಂಡೆರರ್ ಪ್ರಕ್ರಿಯೆಗಳವರೆಗೆ ಮತ್ತು 64 MiB ಡಿಸ್ಕ್ ಕ್ಯಾಶ್ ಬೇಕಾಗುತ್ತದೆ. ನಿಷ್ಕ್ರಿಯ ಪುಟಗಳನ್ನು 30 FPS ಗೆ ಮಿತಿಗೊಳಿಸುತ್ತದೆ. ಸ್ಕ್ರೋಲ್ ಪರದೆಯ ನವೀಕರಣ ದರದಿಂದ ಪ್ರಾರಂಭವಾಗಿ, ಭಾರವಿದ್ದಾಗ ನಿಧಾನವಾಗುತ್ತದೆ. ವಿಡಿಯೋ ಪರದೆಯ ನವೀಕರಣ ದರವನ್ನೇ ಅನುಸರಿಸುತ್ತದೆ. ಚಿಕ್ಕ ಮುನ್ನೋಟಗಳನ್ನು ಬಳಸುತ್ತದೆ. RAM 2 GiB ಅಥವಾ ಕಡಿಮೆ ಇದ್ದರೆ ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ಹೆಚ್ಚಿನ ಡೈನಾಮಿಕ್ ವ್ಯಾಪ್ತಿ"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ಡೆಸ್ಕ್‌ಟಾಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಹೊಂದಾಣಿಕೆಯ Wayland ಪರದೆಗಳಲ್ಲಿ HDR ಬಳಸಿ. ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಲು ಬ್ರೌಸರ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ಈ ಆದ್ಯತೆಗಳು ಹೊಸ ಟ್ಯಾಬ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತವೆ."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "ಸ್ಥಾನೀಯ ಕೋಡೆಕ್ ಫಿಲ್ಟರಿಂಗ್‌ಗೆ UFLinux Chromium ನಿರ್ಮಾಣ ಬೇಕು. ಈ ನಿರ್ಮಾಣವು Chromium ನ ಡೀಫಾಲ್ಟ್ ಕೋಡೆಕ್ ಆಯ್ಕೆಗಳನ್ನು ಬಳಸುತ್ತದೆ."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ಹಾರ್ಡ್‌ವೇರ್ ಡಿಕೋಡಿಂಗ್‌ಗೆ ಆದ್ಯತೆ ನೀಡಿ"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "ಆದ್ಯತೆಯ ಕೋಡೆಕ್‌ಗಳು ಮಾತ್ರ"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ಎಲ್ಲಾ ಕೋಡೆಕ್‌ಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿ"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "ವಿಡಿಯೋ ಕೋಡೆಕ್‌ಗಳು"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ಡೀಫಾಲ್ಟ್ ಬಳಸಿ"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "ಲಾಂಚರ್ ತೆಗೆದರೂ ಅದರ ವೆಬ್‌ಸೈಟ್ ದತ್ತಾಂಶ ಉಳಿಯುತ್ತದೆ."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ಯಾವುದೇ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್ ಸ್ಥಾಪಿಸಿಲ್ಲ"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "ಲಾಂಚರ್ ತೆಗೆದುಹಾಕಿ"
+
+msgid "Could not start the web engine"
+msgstr "ವೆಬ್ ಎಂಜಿನ್ ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ"
 
 msgid "Web Browser"
 msgstr "ವೆಬ್ ಬ್ರೌಸರ್"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "ಟ್ಯಾಬ್‌ಗಳ ಬದಿ ಪಟ್ಟಿ ಬದಲಾಯಿಸಿ"
+
+msgid "Search or enter an address"
+msgstr "ಹುಡುಕಿ ಅಥವಾ ವಿಳಾಸ ನಮೂದಿಸಿ"
 
 msgid "New Tab"
 msgstr "ಹೊಸ ಟ್ಯಾಬ್"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "ಹೊಸ ಕಿಟಕಿ"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "ಹೊಸ ಖಾಸಗಿ ಕಿಟಕಿ"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ನಂತೆ ಸ್ಥಾಪಿಸಿ…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "ಲೋಡ್ ನಿಲ್ಲಿಸಿ"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "ಪುಟದಲ್ಲಿ ಹುಡುಕಿ"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "ಪೂರ್ಣ ಪರದೆ"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "ಹಿನ್ನೆಲೆ ಟ್ಯಾಬ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ…"
 
 msgid "Main Menu"
 msgstr "ಮುಖ್ಯ ಮೆನು"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್‌ಗಳ ಅವಲೋಕನ"
+
+msgid "Tabs"
+msgstr "ಟ್ಯಾಬ್‌ಗಳು"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ಅಮಾನ್ಯ ವಿಳಾಸ"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "ಹಿನ್ನೆಲೆ ಟ್ಯಾಬ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೇ?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "ಟ್ಯಾಬ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿದಾಗ ಅವು ಮರುಲೋಡ್ ಆಗುತ್ತವೆ. ಉಳಿಸದ ಬದಲಾವಣೆಗಳು ಮತ್ತು ಮಾಧ್ಯಮ ಪ್ಲೇ‌ಬ್ಯಾಕ್ ಕಳೆದುಹೋಗುತ್ತದೆ."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "ಗೌಪ್ಯ ಬ್ರೌಸಿಂಗ್"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ಈ ಪುಟ ತೆರೆಯಲಾಗಲಿಲ್ಲ"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "ಸಕ್ರಿಯ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ರದ್ದುಗೊಳಿಸಬೇಕೇ?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ಈಗ ಮುಚ್ಚಿದರೆ ಪೂರ್ಣಗೊಳ್ಳದ ಡೌನ್‌ಲೋಡ್‌ಗಳು ನಿಲ್ಲುತ್ತವೆ."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್ ಮುಂದುವರಿಸಿ"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ರದ್ದುಗೊಳಿಸಿ"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "ಚಿತ್ರವನ್ನು ನಕಲಿಸಲಾಗಲಿಲ್ಲ"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ಈ ಪುಟ ತೋರಿಸಲಾಗಲಿಲ್ಲ"
 
 msgid "Site Information"
-msgstr ""
+msgstr "ವೆಬ್‌ಸೈಟ್ ಮಾಹಿತಿ"
 
 msgid "Certificate"
-msgstr ""
+msgstr "ಪ್ರಮಾಣಪತ್ರ"
 
 msgid "Subject"
-msgstr ""
+msgstr "ವಿಷಯ"
 
 msgid "Issuer"
-msgstr ""
+msgstr "ನೀವಿದವರು"
 
 msgid "Valid From"
-msgstr ""
+msgstr "ಈ ದಿನದಿಂದ ಮಾನ್ಯ"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "ಈ ದಿನದವರೆಗೆ ಮಾನ್ಯ"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "ಅನುಕ್ರಮ ಸಂಖ್ಯೆ"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 ಫಿಂಗರ್‌ಪ್ರಿಂಟ್"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "ನೀವಿದವರ ಪ್ರಮಾಣಪತ್ರ"
 
 msgid "Local File"
-msgstr ""
+msgstr "ಸ್ಥಾನೀಯ ಫೈಲ್"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "ಪ್ರಮಾಣಪತ್ರ ದೋಷ"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "ಮಿಶ್ರ ವಿಷಯ"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "ಸಂಪರ್ಕ ಸುರಕ್ಷಿತ"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿಲ್ಲ"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "ಸಂಪರ್ಕ ಸುರಕ್ಷಿತವಿಲ್ಲ"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "ಪ್ರಮಾಣಪತ್ರ ನೋಡಿ"
 
 msgid "Suspended"
-msgstr ""
+msgstr "ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ಇತಿಹಾಸ ಮತ್ತು ಕುಕೀ‌ಗಳನ್ನು ಈ ಕಿಟಕಿಯಲ್ಲಿ ಮಾತ್ರ ಇಡಲಾಗುತ್ತದೆ."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ಟ್ಯಾಬ್ ಮುಚ್ಚಿ"
+
+msgid "Reset Zoom"
+msgstr "ಜೂಮ್ ಮರುಹೊಂದಿಸಿ"
+
+msgid "Zoom Out"
+msgstr "ಚಿಕ್ಕದಾಗಿಸಿ"
+
+msgid "Zoom In"
+msgstr "ದೊಡ್ಡದಾಗಿಸಿ"
+
+msgid "Bookmark Page"
+msgstr "ಪುಟವನ್ನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ"
+
+msgid "Previous Match"
+msgstr "ಹಿಂದಿನ ಹೊಂದಾಣಿಕೆ"
+
+msgid "Next Match"
+msgstr "ಮುಂದಿನ ಹೊಂದಾಣಿಕೆ"
+
+msgid "Close Search"
+msgstr "ಹುಡುಕಾಟ ಮುಚ್ಚಿ"
 
 msgid "Browse the World Wide Web"
 msgstr "ವೆಬ್‌ನಲ್ಲಿ ಬ್ರೌಸ್ ಮಾಡಿ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Senast uppdaterad"
+
+msgid "Included with the browser"
+msgstr "Ingår i webbläsaren"
+
+msgid "Not downloaded"
+msgstr "Inte nedladdad"
+
+msgid "Update failed"
+msgstr "Uppdateringen misslyckades"
+
+msgid "Remove Subscription"
+msgstr "Ta bort prenumeration"
+
+msgid "Remove Exception"
+msgstr "Ta bort undantag"
+
+msgid "Protection"
+msgstr "Skydd"
+
+msgid "Block Ads and Trackers"
+msgstr "Blockera annonser och spårare"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Gäller vanliga fönster, privata fönster och installerade webbappar."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Dölj tomma annonsytor"
+
+msgid "Excepted in regular settings"
+msgstr "Undantaget i de vanliga inställningarna"
+
+msgid "Allow ads in this private window"
+msgstr "Tillåt annonser i detta privata fönster"
+
+msgid "Allow ads on this website"
+msgstr "Tillåt annonser på den här webbplatsen"
+
+msgid "Reload Page"
+msgstr "Ladda om sidan"
+
+msgid "Requests blocked on this page"
+msgstr "Begäranden blockerade på den här sidan"
+
+msgid "Reload open pages after changing filters."
+msgstr "Ladda om öppna sidor efter att filter har ändrats."
+
+msgid "Website Exceptions"
+msgstr "Webbplatsundantag"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Nya undantag glöms när det här privata fönstret stängs."
+
+msgid "Add Website"
+msgstr "Lägg till webbplats"
+
+msgid "Filter Lists"
+msgstr "Filterlistor"
+
+msgid "Update Automatically"
+msgstr "Uppdatera automatiskt"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontrollera aktiverade listor var fjärde dag."
+
+msgid "Update Now"
+msgstr "Uppdatera nu"
+
+msgid "Updating filters…"
+msgstr "Uppdaterar filter…"
+
+msgid "Regional Lists"
+msgstr "Regionala listor"
+
+msgid "Custom Subscriptions"
+msgstr "Egna prenumerationer"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Lägg bara till HTTPS-listor från utgivare du litar på."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS-listans URL"
+
+msgid "Custom Rules"
+msgstr "Egna regler"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Nätverks- eller CSS-regler för att dölja, en per rad. Scriptlets stöds inte."
+
+msgid "Save Rules"
+msgstr "Spara regler"
+
+msgid "Invalid rule on line"
+msgstr "Ogiltig regel på rad"
+
+msgid "Rules saved"
+msgstr "Regler sparade"
+
 msgid "No entries"
-msgstr ""
+msgstr "Inga poster"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Bokmärken"
 
 msgid "History"
-msgstr ""
+msgstr "Historik"
 
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 msgid "Remove Bookmark"
 msgstr "Ta bort bokmärke"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Öppna en webbplats först"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Installera som webbapp?"
 
 msgid "Name"
 msgstr "Namn"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Installera"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Webbapp installerad"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Öppna länk"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Öppna länk i ny flik"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Öppna länk i nytt fönster"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Öppna länk i privat fönster"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Ladda ner länkad fil"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopiera länk"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Öppna bild i ny flik"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Spara bild"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopiera bild"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopiera bildadress"
 
 msgid "Undo"
-msgstr ""
+msgstr "Ångra"
 
 msgid "Redo"
-msgstr ""
+msgstr "Gör om"
 
 msgid "Cut"
-msgstr ""
+msgstr "Klipp ut"
 
 msgid "Copy"
 msgstr "Kopiera"
 
 msgid "Paste"
-msgstr ""
+msgstr "Klistra in"
 
 msgid "Select All"
-msgstr ""
+msgstr "Markera allt"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Sök på webben"
 
 msgid "Back"
 msgstr "Bakåt"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Ladda om"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Lägg till eller ta bort bokmärke"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Nedladdning slutförd"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Nedladdning avbruten"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Nedladdningen misslyckades"
+
+msgid "Save File"
+msgstr "Spara fil"
+
+msgid "Save"
+msgstr "Spara"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Den här filen kunde inte sparas"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Kunde inte öppna filen"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Nedladdningsmapp"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Nedladdningar"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Öppna nedladdningsmappen"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Visa alla nedladdningar"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Avbruten"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Åtkomst nekad"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Inte tillräckligt med diskutrymme"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Filnamnet är för långt"
 
 msgid "File too large"
-msgstr ""
+msgstr "Filen är för stor"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blockerad av säkerhetsskäl"
 
 msgid "Network error"
-msgstr ""
+msgstr "Nätverksfel"
 
 msgid "Server error"
-msgstr ""
+msgstr "Serverfel"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "kvar"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pausad"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Fler alternativ"
 
 msgid "Retry"
-msgstr ""
+msgstr "Försök igen"
+
+msgid "Resume"
+msgstr "Fortsätt"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Show in Folder"
+msgstr "Visa i mapp"
+
+msgid "Open File"
+msgstr "Öppna fil"
+
+msgid "File no longer available"
+msgstr "Filen finns inte längre"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopiera nedladdningsadress"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Ta bort från historik"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Ladda ner igen från den ursprungliga sidan"
+
+msgid "Today"
+msgstr "I dag"
+
+msgid "Yesterday"
+msgstr "I går"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Inga nedladdningar"
 
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Laddar ner"
 
 msgid "Completed"
-msgstr ""
+msgstr "Slutförd"
 
 msgid "Failed"
-msgstr ""
+msgstr "Misslyckades"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Sök nedladdningar"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Inga matchande nedladdningar"
+
+msgid "Try another search or filter."
+msgstr "Prova en annan sökning eller ett annat filter."
+
+msgid "Files you download will appear here."
+msgstr "Filer du laddar ner visas här."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Kunde inte öppna mapp"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausa Allt"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Återupptag alla"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Rensa slutförda nedladdningar"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Aktiverad"
 
 msgid "Software"
-msgstr ""
+msgstr "Mjukvara"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Inaktiverad"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Ej tillgänglig"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderare"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktiv GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafik-API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Drivrutin"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Sammanslagning"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterisering"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Videavkodning"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU-samverkan"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU-adapter"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Inga codecs som stöds rapporterades"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Plattformsavkodare"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Okänd"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Ingen aktiv video rapporterades"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ladda om för att använda bildöverföring i mjukvara."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Väntar på den första bilden…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Aktuell skärm"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Uppdatera"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Bildöverföring"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Webbläsaren väljer DMA-BUF eller BGRA automatiskt."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium-grafik"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Aktiv videouppspelning"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Avkodarens kapacitet"
+
+msgid "Native Codec Filtering"
+msgstr "Inbyggd codecfiltrering"
+
+msgid "Available"
+msgstr "Tillgänglig"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Inte tillgänglig i detta Chromium-bygge"
 
 msgid "Display"
-msgstr ""
+msgstr "Skärm"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Linjär sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Detta CEF-bygge saknar HDR-utmatning"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR inaktiverat"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF med flyttal inte tillgängligt"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Skärmläge inte tillgängligt"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR på skrivbordet är avstängt"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Väntar på HDR-bilder"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Webbläsarens utmatning"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Fönsterpresentation"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Tappade videobilder"
 
 msgid "discarded"
-msgstr ""
+msgstr "kasserad"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Öppna en webbplats för att se det aktiva läget."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Läser grafikinformation…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Öppna en webbplats för att se Chromium-grafikinformation."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatiskt"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Föredragen backend"
 
 msgid "Preferences"
 msgstr "Inställningar"
 
 msgid "General"
-msgstr ""
+msgstr "Allmänt"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Sökmotor och nedladdningar"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Utseende"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Flikar och verktygsfält"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Sekretess"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historik och profiler"
+
+msgid "Ad Blocking"
+msgstr "Annonsblockering"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Annonser, spårare, filterlistor och undantag"
 
 msgid "Performance"
-msgstr ""
+msgstr "Prestanda"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Minne och bildfrekvens"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Hårdvaruacceleration"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Videouppspelning"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Videocodecs och webbplatser"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Webbappar"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Installerade startprogram"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Sök inställningar"
 
 msgid "No results"
-msgstr ""
+msgstr "Inga resultat"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Sökmotor"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Fråga var filer ska sparas"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Annars sparas filer i Hämtade filer."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Lodräta flikar"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Visa flikar i en sidopanel."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Visa flikpanel"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Tryck på F9 för att visa eller dölja den lodräta flikpanelen."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Flikförhandsvisningar"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Visa en förhandsvisning när muspekaren hålls över en flik."
+
+msgid "Show Reload in Toolbar"
+msgstr "Visa Ladda om i verktygsfältet"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Flytta Ladda om från adressfältet till navigeringsknapparna."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Rensa surfhistorik…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Rensa surfhistorik?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Bokmärken och webbplatsdata behålls."
 
 msgid "Clear"
-msgstr ""
+msgstr "Rensa"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Ta bort gammal Firefox-profil…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox kan också använda den här profilen. Dess bokmärken, lösenord och andra data förloras."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ta bort den här profilen permanent?"
 
 msgid "Delete"
 msgstr "Ta bort"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Ändringar träder i kraft när webbläsaren startas om."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Inaktiva flikar"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Sätt inaktiva flikar i viloläge"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ladda ur bakgrundsflikar och ladda om dem när de väljs. Vid starkt minnetryck kan flikar laddas ur tidigare. Håll flikar med media, samtal, nedladdningar eller osparad inmatning öppna."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minuter"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minuter"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minuter"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minuter"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 timme"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "I viloläge efter"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Sätt aldrig dessa domäner i viloläge (avdelade med kommatecken)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Minska minnesanvändning"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Be om högst tre renderingsprocesser och en diskcache på 64 MiB. Begränsar inaktiva sidor till 30 FPS. Rullning börjar med skärmens uppdateringsfrekvens och saktar ner vid belastning. Video följer skärmens uppdateringsfrekvens. Använder mindre förhandsvisningar. Akt som standard vid 2 GiB minne eller mindre."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Högt dynamiskt omfång"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Använd HDR på kompatibla Wayland-skärmar när det är aktiverat i skrivbordsinställningarna. Starta om webbläsaren för att tillämpa ändringarna."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "De här inställningarna gäller för nya flikar."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Inbyggd codecfiltrering kräver UFLinux Chromium-bygget. Det här bygget använder Chromiums standardval av codecs."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Föredra hårdvaruavkodning"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Bara föredragna codecs"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Tillåt alla codecs"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Videocodecs"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Använd standard"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "När ett startprogram tas bort behålls dess webbplatsdata."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Inga webbappar installerade"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Ta bort startprogram"
+
+msgid "Could not start the web engine"
+msgstr "Webbmotorn kunde inte startas"
 
 msgid "Web Browser"
-msgstr "Webbbläsare"
+msgstr "Webbläsare"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Visa eller dölj flikpanel"
+
+msgid "Search or enter an address"
+msgstr "Sök eller ange en adress"
 
 msgid "New Tab"
 msgstr "Ny flik"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nytt fönster"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nytt privat fönster"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Installera som webbapp…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Öppna i webbläsare"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Stoppa inladdning"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Sök på sidan"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Helskärm"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Ladda ur bakgrundsflikar…"
 
 msgid "Main Menu"
 msgstr "Huvudmeny"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Fliköversikt"
+
+msgid "Tabs"
+msgstr "Flikar"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Ogiltig adress"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Ladda ur bakgrundsflikar?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Flikar laddas om när du väljer dem. Osparade ändringar och medieuppspelning förloras."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Ladda ur flikar"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privat surfning"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Den här sidan kunde inte öppnas"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Avbryt aktiva nedladdningar?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Om du stänger nu stoppas pågående nedladdningar."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Fortsätt hämta"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Avbryt nedladdningar"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Bilden kunde inte kopieras"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Den här sidan kunde inte visas"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Webbplatsinformation"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certifikat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Ämne"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Utfärdare"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Giltig från"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Giltig till"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Serienummer"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256-fingeravtryck"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Utfädarcertifikat"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lokal fil"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "CERTIFIKATFEL"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Blandat innehåll"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Anslutning säker"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Anslutning inte verifierad"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Anslutning inte säker"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Visa certifikat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "I viloläge"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Historik och kakor behålls bara i det här fönstret."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Stäng flik"
+
+msgid "Reset Zoom"
+msgstr "Återställ zoom"
+
+msgid "Zoom Out"
+msgstr "Zooma ut"
+
+msgid "Zoom In"
+msgstr "Zooma in"
+
+msgid "Bookmark Page"
+msgstr "Bokmärk sidan"
+
+msgid "Previous Match"
+msgstr "Föregående träff"
+
+msgid "Next Match"
+msgstr "Nästa träff"
+
+msgid "Close Search"
+msgstr "Stäng sök"
 
 msgid "Browse the World Wide Web"
 msgstr "Surfa på webben"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

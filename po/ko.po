@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "마지막 업데이트"
+
+msgid "Included with the browser"
+msgstr "브라우저에 포함됨"
+
+msgid "Not downloaded"
+msgstr "다운로드되지 않음"
+
+msgid "Update failed"
+msgstr "업데이트 실패"
+
+msgid "Remove Subscription"
+msgstr "구독 삭제"
+
+msgid "Remove Exception"
+msgstr "예외 삭제"
+
+msgid "Protection"
+msgstr "보호"
+
+msgid "Block Ads and Trackers"
+msgstr "광고 및 트래커 차단"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "일반 창, 시크릿 창, 설치된 웹 앱에 적용됩니다."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "빈 광고 영역 숨기기"
+
+msgid "Excepted in regular settings"
+msgstr "일반 설정에서 예외로 지정됨"
+
+msgid "Allow ads in this private window"
+msgstr "이 시크릿 창에서 광고 허용"
+
+msgid "Allow ads on this website"
+msgstr "이 웹사이트에서 광고 허용"
+
+msgid "Reload Page"
+msgstr "페이지 새로고침"
+
+msgid "Requests blocked on this page"
+msgstr "이 페이지에서 차단된 요청"
+
+msgid "Reload open pages after changing filters."
+msgstr "필터를 변경한 후 열려 있는 페이지를 새로고침합니다."
+
+msgid "Website Exceptions"
+msgstr "웹사이트 예외"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "새로 추가한 예외는 이 시크릿 창을 닫으면 사라집니다."
+
+msgid "Add Website"
+msgstr "웹사이트 추가"
+
+msgid "Filter Lists"
+msgstr "필터 목록"
+
+msgid "Update Automatically"
+msgstr "자동 업데이트"
+
+msgid "Check enabled lists every four days."
+msgstr "사용 설정된 목록을 4일마다 확인합니다."
+
+msgid "Update Now"
+msgstr "지금 업데이트"
+
+msgid "Updating filters…"
+msgstr "필터 업데이트 중…"
+
+msgid "Regional Lists"
+msgstr "지역별 목록"
+
+msgid "Custom Subscriptions"
+msgstr "사용자 지정 구독"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "신뢰할 수 있는 게시자의 HTTPS 목록만 추가하세요."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS 목록 URL"
+
+msgid "Custom Rules"
+msgstr "사용자 지정 규칙"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "한 줄에 하나의 네트워크 또는 CSS 숨김 규칙을 입력하세요. 스크립릿은 지원되지 않습니다."
+
+msgid "Save Rules"
+msgstr "규칙 저장"
+
+msgid "Invalid rule on line"
+msgstr "올바르지 않은 규칙, 행"
+
+msgid "Rules saved"
+msgstr "규칙을 저장했습니다"
+
 msgid "No entries"
-msgstr ""
+msgstr "항목 없음"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "즐겨찾기"
 
 msgid "History"
-msgstr ""
+msgstr "방문 기록"
 
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 msgid "Remove Bookmark"
 msgstr "즐겨찾기 제거"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "먼저 웹사이트를 여세요"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "웹 앱으로 설치할까요?"
 
 msgid "Name"
 msgstr "이름"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "설치"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "웹 앱 설치됨"
 
 msgid "OK"
-msgstr ""
+msgstr "확인"
 
 msgid "Open Link"
-msgstr ""
+msgstr "링크 열기"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "새 탭에서 링크 열기"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "새 창에서 링크 열기"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "시크릿 창에서 링크 열기"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "링크된 파일 다운로드"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "링크 복사"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "새 탭에서 이미지 열기"
 
 msgid "Save Image"
-msgstr ""
+msgstr "이미지 저장"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "이미지 복사"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "이미지 주소 복사"
 
 msgid "Undo"
-msgstr ""
+msgstr "입력 취소"
 
 msgid "Redo"
-msgstr ""
+msgstr "다시 실행"
 
 msgid "Cut"
-msgstr ""
+msgstr "잘라내기"
 
 msgid "Copy"
 msgstr "복사"
 
 msgid "Paste"
-msgstr ""
+msgstr "붙여넣기"
 
 msgid "Select All"
-msgstr ""
+msgstr "모두 선택"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "웹 검색"
 
 msgid "Back"
 msgstr "뒤로"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "다시 불러오기"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "즐겨찾기 추가/삭제"
 
 msgid "Download complete"
-msgstr ""
+msgstr "다운로드 완료"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "다운로드 취소됨"
 
 msgid "Download failed"
-msgstr ""
+msgstr "다운로드 실패"
+
+msgid "Save File"
+msgstr "파일 저장"
+
+msgid "Save"
+msgstr "저장"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "이 파일을 저장할 수 없습니다"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "파일을 열 수 없습니다"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "다운로드 폴더"
 
 msgid "Downloads"
-msgstr ""
+msgstr "다운로드"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "다운로드 폴더 열기"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "모든 다운로드 보기"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "중단됨"
 
 msgid "Access denied"
-msgstr ""
+msgstr "접근 거부됨"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "디스크 공간 부족"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "파일 이름이 너무 깁니다"
 
 msgid "File too large"
-msgstr ""
+msgstr "파일이 너무 큽니다"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "안전상의 이유로 차단됨"
 
 msgid "Network error"
-msgstr ""
+msgstr "네트워크 오류"
 
 msgid "Server error"
-msgstr ""
+msgstr "서버 오류"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "남음"
 
 msgid "Paused"
-msgstr ""
+msgstr "일시 정지"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "추가 옵션"
 
 msgid "Retry"
-msgstr ""
+msgstr "다시 시도"
+
+msgid "Resume"
+msgstr "다시 시작"
+
+msgid "Pause"
+msgstr "일시 중지"
+
+msgid "Show in Folder"
+msgstr "폴더에 표시"
+
+msgid "Open File"
+msgstr "파일 열기"
+
+msgid "File no longer available"
+msgstr "파일을 더 이상 사용할 수 없습니다"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "다운로드 주소 복사"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "방문 기록에서 삭제"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "원본 페이지에서 다시 다운로드"
+
+msgid "Today"
+msgstr "오늘"
+
+msgid "Yesterday"
+msgstr "어제"
 
 msgid "No downloads"
-msgstr ""
+msgstr "다운로드 없음"
 
 msgid "All"
-msgstr ""
+msgstr "전체"
 
 msgid "Downloading"
-msgstr ""
+msgstr "다운로드 중"
 
 msgid "Completed"
-msgstr ""
+msgstr "완료"
 
 msgid "Failed"
-msgstr ""
+msgstr "실패"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "다운로드 검색"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "일치하는 다운로드 없음"
+
+msgid "Try another search or filter."
+msgstr "다른 검색어나 필터로 시도해 보세요."
+
+msgid "Files you download will appear here."
+msgstr "다운로드한 파일이 여기에 표시됩니다."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "폴더를 열 수 없습니다"
 
 msgid "Pause All"
-msgstr ""
+msgstr "전체 일시 중지"
 
 msgid "Resume All"
-msgstr ""
+msgstr "모두 재개"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "완료된 다운로드 지우기"
 
 msgid "Enabled"
-msgstr ""
+msgstr "활성화됨"
 
 msgid "Software"
-msgstr ""
+msgstr "소프트웨어"
 
 msgid "Disabled"
-msgstr ""
+msgstr "사용 안 함"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "사용할 수 없음"
 
 msgid "Renderer"
-msgstr ""
+msgstr "렌더러"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "사용 중인 GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "그래픽 API"
 
 msgid "Driver"
-msgstr ""
+msgstr "드라이버"
 
 msgid "Compositing"
-msgstr ""
+msgstr "합성"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "래스터화"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "비디오 디코딩"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU 상호 운용성"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU 어댑터"
 
 msgid "Profile"
-msgstr ""
+msgstr "프로필"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "지원되는 코덱이 보고되지 않았습니다"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "플랫폼 디코더"
 
 msgid "Unknown"
-msgstr ""
+msgstr "알 수 없음"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "활성 비디오가 보고되지 않았습니다"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "소프트웨어 프레임 전달을 사용하려면 새로고침하세요."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "첫 프레임 대기 중…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "현재 디스플레이"
 
 msgid "Refresh"
-msgstr ""
+msgstr "새로고침"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "프레임 전달"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "브라우저가 DMA-BUF 또는 BGRA를 자동으로 선택합니다."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium 그래픽"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "현재 비디오 재생"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "디코더 기능"
+
+msgid "Native Codec Filtering"
+msgstr "시스템 코덱 필터링"
+
+msgid "Available"
+msgstr "사용 가능"
+
+msgid "Unavailable in this Chromium build"
+msgstr "이 Chromium 빌드에서는 사용할 수 없음"
 
 msgid "Display"
-msgstr ""
+msgstr "디스플레이"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · 선형 sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · 이 CEF 빌드에는 HDR 출력이 없음"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR 사용 안 함"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · 부동소수점 DMA-BUF 사용 불가"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · 디스플레이 모드 사용 불가"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · 데스크톱 HDR이 꺼져 있음"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR 프레임 대기 중"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "브라우저 출력"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "창 표시"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "손실된 비디오 프레임"
 
 msgid "discarded"
-msgstr ""
+msgstr "버려짐"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "활성 모드를 보려면 웹사이트를 여세요."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "그래픽 정보 읽는 중…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium 그래픽 정보를 보려면 웹사이트를 여세요."
 
 msgid "Automatic"
-msgstr ""
+msgstr "자동"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "선호 백엔드"
 
 msgid "Preferences"
 msgstr "기본 설정"
 
 msgid "General"
-msgstr ""
+msgstr "일반"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "검색엔진 및 다운로드"
 
 msgid "Appearance"
-msgstr ""
+msgstr "모양"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "탭 및 도구모음"
 
 msgid "Privacy"
-msgstr ""
+msgstr "개인정보 보호"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "방문 기록 및 프로필"
+
+msgid "Ad Blocking"
+msgstr "광고 차단"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "광고, 트래커, 필터 목록, 예외"
 
 msgid "Performance"
-msgstr ""
+msgstr "성능"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "메모리 및 프레임 속도"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "하드웨어 가속"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "비디오 재생"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "비디오 코덱 및 웹사이트"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "웹 앱"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "설치된 실행 아이콘"
 
 msgid "Search settings"
-msgstr ""
+msgstr "설정 검색"
 
 msgid "No results"
-msgstr ""
+msgstr "결과 없음"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "검색엔진"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "저장 위치 확인"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "그렇지 않으면 파일은 다운로드 폴더에 저장됩니다."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "세로 탭"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "사이드바에 탭을 표시합니다."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "탭 사이드바 표시"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "F9를 눌러 세로 탭 사이드바를 전환하세요."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "탭 미리보기"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "탭 위에 마우스를 올리면 미리보기를 표시합니다."
+
+msgid "Show Reload in Toolbar"
+msgstr "도구모음에 새로고침 표시"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "새로고침을 주소창에서 이동 버튼으로 옮깁니다."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "방문 기록 삭제…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "방문 기록을 삭제할까요?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "즐겨찾기와 웹사이트 데이터는 유지됩니다."
 
 msgid "Clear"
-msgstr ""
+msgstr "선명"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "이전 Firefox 프로필 삭제…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox도 이 프로필을 사용할 수 있습니다. 즐겨찾기, 비밀번호 및 다른 데이터가 사라집니다."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "이 프로필을 영구적으로 삭제할까요?"
 
 msgid "Delete"
 msgstr "삭제"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "브라우저를 다시 시작하면 변경사항이 적용됩니다."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "비활성 탭"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "비활성 탭 대기 상태로"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "배경 탭을 언로드하고 선택하면 다시 불러옵니다. 메모리가 부족하면 탭이 더 일찍 언로드될 수 있습니다. 미디어, 통화, 다운로드가 진행 중이거나 저장되지 않은 입력이 있는 탭은 열어 두세요."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5분"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10분"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15분"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30분"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1시간"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "대기 상태 전환까지"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "대기 상태로 전환하지 않을 도메인(쉼표로 구분)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "메모리 사용량 줄이기"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "렌더러 프로세스를 최대 3개, 디스크 캐시를 64 MiB로 줄입니다. 비활성 페이지는 30 FPS로 제한합니다. 스크롤은 디스플레이 주사율로 시작하지만 부하가 걸리면 느려집니다. 비디오는 디스플레이 주사율을 따릅니다. 미리보기를 더 작게 표시합니다. RAM이 2 GiB 이하이면 기본적으로 켜집니다."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "하이 다이내믹 레인지"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "데스크톱 설정에서 켠 경우 호환되는 Wayland 디스플레이에서 HDR을 사용합니다. 변경사항을 적용하려면 브라우저를 다시 시작하세요."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "이 기본 설정은 새 탭에 적용됩니다."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "시스템 코덱 필터링에는 UFLinux Chromium 빌드가 필요합니다. 이 빌드는 Chromium의 기본 코덱 선택을 사용합니다."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "하드웨어 디코딩 우선"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "선호 코덱만"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "모든 코덱 허용"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "비디오 코덱"
 
 msgid "Use Default"
-msgstr ""
+msgstr "기본값 사용"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "실행 아이콘을 제거해도 웹사이트 데이터는 유지됩니다."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "설치된 웹 앱 없음"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "실행 아이콘 제거"
+
+msgid "Could not start the web engine"
+msgstr "웹 엔진을 시작할 수 없습니다"
 
 msgid "Web Browser"
 msgstr "웹 브라우저"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "탭 사이드바 전환"
+
+msgid "Search or enter an address"
+msgstr "검색어나 주소 입력"
 
 msgid "New Tab"
 msgstr "새 탭"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "새 창"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "새 시크릿 창"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "웹 앱으로 설치…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "브라우저에서 열기"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "불러오기 중지"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "페이지에서 찾기"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "전체 화면"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "배경 탭 언로드…"
 
 msgid "Main Menu"
 msgstr "주 메뉴"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "탭 개요"
+
+msgid "Tabs"
+msgstr "탭"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "주소가 잘못되었습니다"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "배경 탭을 언로드할까요?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "탭을 선택하면 다시 불러옵니다. 저장하지 않은 변경사항과 미디어 재생은 사라집니다."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "탭 언로드"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "시크릿 모드"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "이 페이지를 열 수 없습니다"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "진행 중인 다운로드를 취소할까요?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "지금 닫으면 끝나지 않은 다운로드가 중지됩니다."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "다운로드 계속"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "다운로드 취소"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "이미지를 복사할 수 없습니다"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "이 페이지를 표시할 수 없습니다"
 
 msgid "Site Information"
-msgstr ""
+msgstr "사이트 정보"
 
 msgid "Certificate"
-msgstr ""
+msgstr "인증서"
 
 msgid "Subject"
-msgstr ""
+msgstr "제목"
 
 msgid "Issuer"
-msgstr ""
+msgstr "발급자"
 
 msgid "Valid From"
-msgstr ""
+msgstr "유효 시작"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "유효 만료"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "시리얼넘버"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 지문"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "발급자 인증서"
 
 msgid "Local File"
-msgstr ""
+msgstr "로컬 파일"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "인증서 오류"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "혼합 콘텐츠"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "연결 안전"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "연결 확인되지 않음"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "연결 안전하지 않음"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "인증서 보기"
 
 msgid "Suspended"
-msgstr ""
+msgstr "대기 중"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "방문 기록과 쿠키는 이 창에서만 유지됩니다."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "탭 닫기"
+
+msgid "Reset Zoom"
+msgstr "확대 배율 재설정"
+
+msgid "Zoom Out"
+msgstr "축소"
+
+msgid "Zoom In"
+msgstr "확대"
+
+msgid "Bookmark Page"
+msgstr "페이지 즐겨찾기 추가"
+
+msgid "Previous Match"
+msgstr "이전 일치 항목"
+
+msgid "Next Match"
+msgstr "다음 일치 항목"
+
+msgid "Close Search"
+msgstr "검색 닫기"
 
 msgid "Browse the World Wide Web"
 msgstr "웹 탐색"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

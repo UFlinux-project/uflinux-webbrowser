@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Lasta ĝisdatigo"
+
+msgid "Included with the browser"
+msgstr "Inkludita en la retumilo"
+
+msgid "Not downloaded"
+msgstr "Ne elŝutita"
+
+msgid "Update failed"
+msgstr "Ĝisdatigo malsukcesis"
+
+msgid "Remove Subscription"
+msgstr "Forigi Abonon"
+
+msgid "Remove Exception"
+msgstr "Forigi Escepton"
+
+msgid "Protection"
+msgstr "Protekto"
+
+msgid "Block Ads and Trackers"
+msgstr "Bloki Reklamojn kaj Spurilojn"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Validas por normalaj fenestroj, privataj fenestroj kaj instalitaj retprogresoj."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Kaŝi Malplenajn Reklamo-Lokojn"
+
+msgid "Excepted in regular settings"
+msgstr "Esceptita en la kutimaj agordoj"
+
+msgid "Allow ads in this private window"
+msgstr "Permesi reklamojn en ĉi tiu privata fenestro"
+
+msgid "Allow ads on this website"
+msgstr "Permesi reklamojn en ĉi tiu retejo"
+
+msgid "Reload Page"
+msgstr "Reŝargi la Pagon"
+
+msgid "Requests blocked on this page"
+msgstr "Petoj blokitaj en ĉi tiu paĝo"
+
+msgid "Reload open pages after changing filters."
+msgstr "Reŝargi malfermitajn paĝojn post ŝanĝo de filtriloj."
+
+msgid "Website Exceptions"
+msgstr "Retejaj Esceptoj"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Novaj esceptoj estas forgesitaj kiam ĉi tiu privata fenestro fermiĝas."
+
+msgid "Add Website"
+msgstr "Aldoni Retejon"
+
+msgid "Filter Lists"
+msgstr "Filtrilaj Listoj"
+
+msgid "Update Automatically"
+msgstr "Ĝisdatigi Aŭtomate"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontroli la ŝaltitajn listojn ĉiun kvaran tagon."
+
+msgid "Update Now"
+msgstr "Ĝisdatigi Nune"
+
+msgid "Updating filters…"
+msgstr "Ĝisdatiĝas filtriloj…"
+
+msgid "Regional Lists"
+msgstr "Regionaj Listoj"
+
+msgid "Custom Subscriptions"
+msgstr "Propraj Abonoj"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Aldonu HTTPS-listojn nur de eldonistoj, kiujn vi fidas."
+
+msgid "HTTPS List URL"
+msgstr "URL de HTTPS-Listo"
+
+msgid "Custom Rules"
+msgstr "Propraj Reguloj"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Unu reta aŭ CSS-kaŝa regulo po linio. Skriptetoj ne estas subtenataj."
+
+msgid "Save Rules"
+msgstr "Konservi Regulojn"
+
+msgid "Invalid rule on line"
+msgstr "Nevalida regulo en linio"
+
+msgid "Rules saved"
+msgstr "Reguloj konservitaj"
+
 msgid "No entries"
-msgstr ""
+msgstr "Neniuj eroj"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Legosignoj"
 
 msgid "History"
-msgstr ""
+msgstr "Historio"
 
 msgid "Search"
-msgstr ""
+msgstr "Serĉo"
 
 msgid "Remove Bookmark"
 msgstr "Forigi legosignon"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Unue malfermu retejon"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Ĉu instali kiel Retprogrozon?"
 
 msgid "Name"
 msgstr "Nomo"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Instali"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Retprogrozo instalita"
 
 msgid "OK"
-msgstr ""
+msgstr "Bone"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Malfermi Ligilon"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Malfermi Ligilon en Nova Langeto"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Malfermi Ligilon en Nova Fenestro"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Malfermi Ligilon en Privata Fenestro"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Elŝuti Ligitan Dosieron"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopii la Ligilon"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Malfermi Bildon en Nova Langeto"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Konservi Bildon"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopii Bildon"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopii Adreson de Bildo"
 
 msgid "Undo"
-msgstr ""
+msgstr "Malfari"
 
 msgid "Redo"
-msgstr ""
+msgstr "Refari"
 
 msgid "Cut"
-msgstr ""
+msgstr "Eltondi"
 
 msgid "Copy"
 msgstr "Kopii"
 
 msgid "Paste"
-msgstr ""
+msgstr "Alglui"
 
 msgid "Select All"
-msgstr ""
+msgstr "Elekti Ĉion"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Serĉi en la Reto"
 
 msgid "Back"
 msgstr "Reen"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Reŝargi"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Ŝanĝi Legosignon"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Elŝuto finita"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Elŝuto nuligita"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Elŝuto malsukcesis"
+
+msgid "Save File"
+msgstr "Konservi Dosieron"
+
+msgid "Save"
+msgstr "Konservi"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Ne eblis konservi ĉi tiun dosieron"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Ne eblis malfermi dosieron"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Dosierujo de Elŝutoj"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Elŝutoj"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Malfermi Dosierujon de Elŝutoj"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Montri Ĉiujn Elŝutojn"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Interrompite"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Aliro rifuzita"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Nesufiĉa diska spaco"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Dosiernomo tro longa"
 
 msgid "File too large"
-msgstr ""
+msgstr "Dosiero tro granda"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blokita pro sekureco"
 
 msgid "Network error"
-msgstr ""
+msgstr "Reta eraro"
 
 msgid "Server error"
-msgstr ""
+msgstr "Servila eraro"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "restas"
 
 msgid "Paused"
-msgstr ""
+msgstr "Paŭzigita"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Pli da Opcioj"
 
 msgid "Retry"
-msgstr ""
+msgstr "Reprovu"
+
+msgid "Resume"
+msgstr "Daŭrigi"
+
+msgid "Pause"
+msgstr "Paŭzigi"
+
+msgid "Show in Folder"
+msgstr "Montri en Dosierujo"
+
+msgid "Open File"
+msgstr "Malfermi Dosieron"
+
+msgid "File no longer available"
+msgstr "La dosiero ne plu haveblas"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopii Adreson de Elŝuto"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Forigi el Historio"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Elŝuti denove de la origina paĝo"
+
+msgid "Today"
+msgstr "Hodiaŭ"
+
+msgid "Yesterday"
+msgstr "Hieraŭ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Neniuj elŝutoj"
 
 msgid "All"
-msgstr ""
+msgstr "Ĉiuj"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Elŝutante"
 
 msgid "Completed"
-msgstr ""
+msgstr "Finita"
 
 msgid "Failed"
-msgstr ""
+msgstr "Malsukcesis"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Serĉi elŝutojn"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Neniuj Kongruaj Elŝutoj"
+
+msgid "Try another search or filter."
+msgstr "Provu alian serĉon aŭ filtrilon."
+
+msgid "Files you download will appear here."
+msgstr "Viaj elŝutitaj dosieroj aperos ĉi tie."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Ne eblis malfermi dosierujon"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pauzi ĉion"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Daŭrigi Ĉiujn"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Forigi Finitajn Elŝutojn"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ŝaltita"
 
 msgid "Software"
-msgstr ""
+msgstr "Programaro"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Malŝaltita"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nedisponebla"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Bildigilo"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktiva GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafika API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Pelilo"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kunmetado"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastrumado"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Videa Malkodado"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interkuneblo kun WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU-Adaptilo"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profilo"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Neniuj subtenataj kodekoj raportitaj"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platforma malkodilo"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nekonata"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Neniu aktiva video raportita"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Reŝargu por uzi programaran kadrotrenson."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Atendas la unuan kadron…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Nuna Ekrano"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Renovi"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Kadrotrenso"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "La retumilo aŭtomate elektas DMA-BUF aŭ BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafiko de Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Nuna videa ludado"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Kapabloj de malkodiloj"
+
+msgid "Native Codec Filtering"
+msgstr "Denaska kodeka filtrado"
+
+msgid "Available"
+msgstr "Disponebla"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nedeuzebla en ĉi tiu kompilaĵo de Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekrano"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Lineara sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ĉi tiu kompilaĵo de CEF malhavas HDR-eliron"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR malŝaltita"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Gluskama DMA-BUF nedeuzebla"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Ekrana reĝimo nedeuzebla"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Labortabla HDR estas malŝaltita"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Atendas HDR-kadrojn"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Eligo de la Retumilo"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Fenestra Prezento"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Faligitaj Videa Kadroj"
 
 msgid "discarded"
-msgstr ""
+msgstr "forĵetita"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Malfermu retejon por vidi la aktivan reĝimon."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Legante grafikan informon…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Malfermu retejon por vidi grafikan informon de Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Aŭtomate"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Preferata Fonsistemo"
 
 msgid "Preferences"
 msgstr "Agordoj"
 
 msgid "General"
-msgstr ""
+msgstr "Ĝenerale"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Serĉilo kaj elŝutoj"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Aspekto"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Langetoj kaj ilobreto"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privateco"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historio kaj profiloj"
+
+msgid "Ad Blocking"
+msgstr "Reklama Blokado"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklamoj, spuriloj, filtrilaj listoj kaj esceptoj"
 
 msgid "Performance"
-msgstr ""
+msgstr "Rendimenta"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memoro kaj kadrofrequenteco"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Aparatura Akcelado"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Videa Ludado"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Videaj kodekoj kaj retejoj"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Retprogrozoj"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Instalitaj lanĉiloj"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Serĉagordoj"
 
 msgid "No results"
-msgstr ""
+msgstr "Neniu rezulto"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Serĉilo"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Demandi Kien Konservi"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Alie dosieroj estas konservitaj en Elŝutoj."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Vertikalaj Langetoj"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Montri langetojn en flankbreto."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Montri Flankbreton de Langetoj"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Premu F9 por ŝalti la vertikalan flankbreton de langetoj."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Antaŭrigardoj de Langetoj"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Montri antaŭrigardon kiam la muso pasas super langeto."
+
+msgid "Show Reload in Toolbar"
+msgstr "Montri Reŝargon en la Ilobreto"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Movu la reŝargan butonon de la adresa breto al la navigaj butonoj."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Viumi Retuman Historion…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Ĉu viumi retuman historion?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Legosignoj kaj datumoj de retejoj estas konservotaj."
 
 msgid "Clear"
-msgstr ""
+msgstr "Klara"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Forigi Malnovan Profilon de Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Eble Firefox ankaŭ uzas ĉi tiun profilon. Viaj legosignoj, pasvortoj kaj aliaj datumoj perdiĝos."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ĉu por sempre forigi ĉi tiun profilon?"
 
 msgid "Delete"
 msgstr "Forigi"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Ŝanĝoj efektiviĝas kiam la retumilo rekomenciĝas."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Neaktivaj Langetoj"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Paŭzigi Neaktivajn Langetojn"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Malŝarĝi fono-langetojn kaj reŝargi ilin elektite. Kritika memora premo povas malŝarĝi langetojn pli frue. Tenitu langetojn kun plurmediaĵoj, vokoj, elŝutoj aŭ nekonservita enigo malfermitaj."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minutoj"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minutoj"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minutoj"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minutoj"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 horo"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Paŭzigi Post"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Neniam Paŭzigi Ĉi Tiujn Domajnojn (komo-disigitaj)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Malpliigi Memoran Uzon"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Petas ĝis tri bildigajn procezojn kaj 64 MiB-an diskajn kaŝmemoron. Limigas senaktivajn paĝojn al 30 FPS. Rulumado komenciĝas je la freŝiga frekvenco de la ekrano kaj malrapidiĝas sub ŝarĝo. Video sekvas la freŝigan frekvencon de la ekrano. Uzas pli malgrandajn antaŭrigardojn. Ŝaltita defaŭlte je 2 GiB da memoro aŭ malpli."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Alta Dinamika Gamo"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Uzu HDR sur kongruaj Wayland-ekranoj kiam ŝaltita en la labortablaj agordoj. Rekomencu la retumilon por apliki ŝanĝojn."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Ĉi tiuj preferoj validas por novaj langetoj."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Denaska kodeka filtrado postulas la Chromium-kompilaĵon de UFLinux. Ĉi tiu kompilaĵo uzas la defaŭltajn kodekajn elektojn de Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Preferi aparaturan malkodadon"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Nur preferataj kodekoj"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Permesi ĉiujn kodekojn"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Videaj Kodekoj"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Uzi Defaŭltan"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Forigi lanĉilon konservas ĝiajn retejajn datumojn."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Neniuj retprogrozoj instalitaj"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Forigi Lanĉilon"
+
+msgid "Could not start the web engine"
+msgstr "Ne eblis startigi la retilinon"
 
 msgid "Web Browser"
 msgstr "Retumilo"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Ŝalti Flankbreton de Langetoj"
+
+msgid "Search or enter an address"
+msgstr "Serĉu aŭ tajpu adreson"
 
 msgid "New Tab"
 msgstr "Nova langeto"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nova fenestro"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nova privata fenestro"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Instali kiel Retprogrozon…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Malfermi en Retumilo"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Ĉesigi Ŝargadon"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Serĉi en la Paĝo"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Plena Ekrano"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Malŝarĝi Fono-Langetojn…"
 
 msgid "Main Menu"
 msgstr "Ĉefa menuo"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Superrigardo de Langetoj"
+
+msgid "Tabs"
+msgstr "Langetoj"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Nevalida adreso"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Ĉu malŝarĝi fono-langetojn?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Langetoj reŝargiĝos kiam vi elektos ilin. Nekonservitaj ŝanĝoj kaj plurmedia ludado perdiĝos."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Malŝarĝi Langetojn"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privata Retumado"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Ne eblis malfermi ĉi tiun paĝon"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Ĉu nuligi aktivajn elŝutojn?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Fermi nun haltigos nefinitajn elŝutojn."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Daŭrigi Elŝutadon"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Nuligi Elŝutojn"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Ne eblis kopii la bildon"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Ne eblis montri ĉi tiun paĝon"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Informoj pri la Retejo"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Atestilo"
 
 msgid "Subject"
-msgstr ""
+msgstr "Temo"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Eldoninto"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Valida De"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Valida Ĝis"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Seria numero"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256-Fingrospuro"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Atestilo de la Eldoninto"
 
 msgid "Local File"
-msgstr ""
+msgstr "Loka Dosiero"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Atestila Eraro"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Miksita Enhavo"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Konekto Sekura"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Konekto Ne Konfirmita"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Konekto Neseura"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Vidi Atestilon"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Paŭzigita"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Historio kaj kuketoj estas konservitaj nur en ĉi tiu fenestro."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Fermi langeton"
+
+msgid "Reset Zoom"
+msgstr "Restarigi Zomon"
+
+msgid "Zoom Out"
+msgstr "Malzomi"
+
+msgid "Zoom In"
+msgstr "Zomi"
+
+msgid "Bookmark Page"
+msgstr "Legosigni la Paĝon"
+
+msgid "Previous Match"
+msgstr "Antaŭa Trafo"
+
+msgid "Next Match"
+msgstr "Sekva Trafo"
+
+msgid "Close Search"
+msgstr "Fermi Serĉon"
 
 msgid "Browse the World Wide Web"
 msgstr "Foliumu la reton"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

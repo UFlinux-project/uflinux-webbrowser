@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "የመጨረሻዎቹ ዝማኔዎች"
+
+msgid "Included with the browser"
+msgstr "ከአሳሽ ጋር የተካተተ"
+
+msgid "Not downloaded"
+msgstr "አልወረደም"
+
+msgid "Update failed"
+msgstr "ዝማኔው አልተሳካም"
+
+msgid "Remove Subscription"
+msgstr "የቤንነት ማጥፊያውን አስወግድ"
+
+msgid "Remove Exception"
+msgstr "የተለየ ሁኔታውን አስወግድ"
+
+msgid "Protection"
+msgstr "ጥበቃ"
+
+msgid "Block Ads and Trackers"
+msgstr "ማስታወቂያዎችንና ተከታታዮችን ዝጋ"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ለመደበኛ መስኮቶች፣ ለግል መስኮቶችና ለተጫኑ የድር መተግበሪያዎች ይሠራል።"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ባዶ የማስታወቂያ ቦታዎችን ደብቅ"
+
+msgid "Excepted in regular settings"
+msgstr "በመደበኛ ቅንብሮች ውስጥ ተለይቷል"
+
+msgid "Allow ads in this private window"
+msgstr "በዚህ ግል መስኮት ውስጥ ማስታወቂያዎችን ፍቀድ"
+
+msgid "Allow ads on this website"
+msgstr "በዚህ ድረ-ገጽ ላይ ማስታወቂያዎችን ፍቀድ"
+
+msgid "Reload Page"
+msgstr "ገጹን እንደገና ጫን"
+
+msgid "Requests blocked on this page"
+msgstr "በዚህ ገጽ ላይ የተከለከሉ ጥያቄዎች"
+
+msgid "Reload open pages after changing filters."
+msgstr "ማጣሪያዎችን ከቀየሩ በኋላ ክፍት ገጾችን እንደገና ይጭናል።"
+
+msgid "Website Exceptions"
+msgstr "የድረ-ገጽ ልዩ ሁኔታዎች"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ይህ ግል መስኮት ሲዘጋ አዳዲስ ልዩ ሁኔታዎች ይረሳሉ።"
+
+msgid "Add Website"
+msgstr "ድረ-ገጽ ጨምር"
+
+msgid "Filter Lists"
+msgstr "የማጣሪያ ዝርዝሮች"
+
+msgid "Update Automatically"
+msgstr "በራስ-ሰር ያዘምኑ"
+
+msgid "Check enabled lists every four days."
+msgstr "የተኩላቸውን ዝርዝሮች በየአራት ቀኑ ይፈትሹ።"
+
+msgid "Update Now"
+msgstr "አሁን ያዘምኑ"
+
+msgid "Updating filters…"
+msgstr "ማጣሪያዎች እያዘመኑ ነው…"
+
+msgid "Regional Lists"
+msgstr "የአካባቢ ዝርዝሮች"
+
+msgid "Custom Subscriptions"
+msgstr "የራስ ቤንነቶች"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "የሚተማመኑባቸውን አሳባጪዎች የHTTPS ዝርዝሮች ብቻ ይጨምሩ።"
+
+msgid "HTTPS List URL"
+msgstr "የHTTPS ዝርዝር URL"
+
+msgid "Custom Rules"
+msgstr "የራስ ሕጎች"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "በየመስመሩ አንድ የጣቢያ ወይም የCSS መደበቂያ ሕግ። ስክሪፕትሌቶች አይደገፉም።"
+
+msgid "Save Rules"
+msgstr "ሕጎችን አስቀምጥ"
+
+msgid "Invalid rule on line"
+msgstr "ልክ ያልሆነ ሕግ በመስመር"
+
+msgid "Rules saved"
+msgstr "ሕጎች ተቀምጠዋል"
+
 msgid "No entries"
-msgstr ""
+msgstr "ምንም ዕቃዎች የሉም"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "ዕልባቶች"
 
 msgid "History"
-msgstr ""
+msgstr "ታሪክ"
 
 msgid "Search"
-msgstr ""
+msgstr "ፍለግ"
 
 msgid "Remove Bookmark"
 msgstr "ዕልባት አስወግድ"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "በመጀመሪያ ድረ-ገጽ ይክፈቱ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "እንደ ድረ-መተግበሪያ ይጫን?"
 
 msgid "Name"
 msgstr "ስም"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ጫን"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "የድረ መተግበሪያው ተጭኗል"
 
 msgid "OK"
-msgstr ""
+msgstr "እሺ"
 
 msgid "Open Link"
-msgstr ""
+msgstr "አገናኙን ክፈት"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "አገናኙን በአዲስ ሰሌዳ ክፈት"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "አገናኙን በአዲስ መስኮት ክፈት"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "አገናኙን በግል መስኮት ክፈት"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "የተገናኘውን ፋይል አውርድ"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "አገናኙን ቅዳ"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "ምስሉን በአዲስ ሰሌዳ ክፈት"
 
 msgid "Save Image"
-msgstr ""
+msgstr "ምስሉን አስቀምጥ"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "ምስሉን ቅዳ"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "የምስሉን አድራሻ ቅዳ"
 
 msgid "Undo"
-msgstr ""
+msgstr "መልሶ ሰርዝ"
 
 msgid "Redo"
-msgstr ""
+msgstr "ድገም"
 
 msgid "Cut"
-msgstr ""
+msgstr "ቁረጥ"
 
 msgid "Copy"
 msgstr "ቅዳ"
 
 msgid "Paste"
-msgstr ""
+msgstr "አካትት"
 
 msgid "Select All"
-msgstr ""
+msgstr "ሁሉም ይምረጡ"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "በድረ ላይ ፈልግ"
 
 msgid "Back"
 msgstr "ወደ ኋላ"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "እንደገና ጫን"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "ዕልባት አብራ/ደብቅ"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ማውረዱ ተጠናቋል"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ማውረዱ ተሰርዟል"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ማውረዱ አልተሳካም"
+
+msgid "Save File"
+msgstr "ፋይሉን አስቀምጥ"
+
+msgid "Save"
+msgstr "ማስቀመጥ"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ይህን ፋይል ማስቀመጥ አልተቻለም"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ፋይልን መክፈት አልተቻለም"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "የማውረጃ ፎልደር"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ማውረዶች"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "የማውረጃ ፎልደሩን ክፈት"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ሁሉንም ማውረዶች አሳይ"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "ተቋረጠ"
 
 msgid "Access denied"
-msgstr ""
+msgstr "መዳረሻ ተከልክሏል"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "በቂ የዲስክ ቦታ የለም"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "የፋይሉ ስም በጣም ረጅም ነው"
 
 msgid "File too large"
-msgstr ""
+msgstr "ፋይሉ በጣም ትልቅ ነው"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "ለደህንነቱ ሲባል ተከልክሏል"
 
 msgid "Network error"
-msgstr ""
+msgstr "የጣቢያ ስህተት"
 
 msgid "Server error"
-msgstr ""
+msgstr "የአገልጋይ ስህተት"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ቀርቷል"
 
 msgid "Paused"
-msgstr ""
+msgstr "ተቆመ"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "ተጨማሪ አማራጮች"
 
 msgid "Retry"
-msgstr ""
+msgstr "እንደገና ሞክር"
+
+msgid "Resume"
+msgstr "ቀጥል"
+
+msgid "Pause"
+msgstr "አቆም"
+
+msgid "Show in Folder"
+msgstr "በፎልደር ውስጥ አሳይ"
+
+msgid "Open File"
+msgstr "ፋይሉን ክፈት"
+
+msgid "File no longer available"
+msgstr "ፋይሉ እንደገና አይገኝም"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "የማውረጃውን አድራሻ ቅዳ"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ከታሪኩ አስወግድ"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "ከዋናው ገጽ ዳግም ያውርዱ"
+
+msgid "Today"
+msgstr "ዛሬ"
+
+msgid "Yesterday"
+msgstr "ትናንት"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ምንም ማውረዶች የሉም"
 
 msgid "All"
-msgstr ""
+msgstr "ሁሉም"
 
 msgid "Downloading"
-msgstr ""
+msgstr "በማውረድ ላይ"
 
 msgid "Completed"
-msgstr ""
+msgstr "ተጠናቋል"
 
 msgid "Failed"
-msgstr ""
+msgstr "አልተሳካም"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ማውረዶችን ፈልግ"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "የሚዛመድ ማውረድ የለም"
+
+msgid "Try another search or filter."
+msgstr "ሌላ ፍለጋ ወይም ማጣሪያ ይሞክሩ።"
+
+msgid "Files you download will appear here."
+msgstr "የወረዷቸው ፋይሎች እዚህ ይታያሉ።"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ፎልደርን ማከፍት አልተቻለም"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ሁሉንም አቆም"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ሁሉንም ቀጥል"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "የተጠናቀቁ ማውረዶችን አጽዳ"
 
 msgid "Enabled"
-msgstr ""
+msgstr "ከነቃ"
 
 msgid "Software"
-msgstr ""
+msgstr "ሶፍትዌር"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ተሰናክሏል"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "የማይገኝ"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ሬንደር"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "ንቁ GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "የግራፊክስ ኤፒአይ"
 
 msgid "Driver"
-msgstr ""
+msgstr "ድራይቨር"
 
 msgid "Compositing"
-msgstr ""
+msgstr "ኮምፖዚቲንግ"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ራስተራይዚንግ"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "የቪዲዮ ዲኮዲንግ"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "የWebGPU መተሳሰር"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "የWebGPU አዳፕተር"
 
 msgid "Profile"
-msgstr ""
+msgstr "መገለጫ"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "የደገፉ ኮዴኮች አልተዘገቡም"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "የመድረኛ መተርጎሚያ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ያልታወቀ"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "ንቁ ቪዲዮ አልተዘገበም"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "በሶፍትዌር የፍሬም ማስተላፊያው ለመጠቀም እንደገና ይጭኑ።"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "የመጀመሪያው ፍሬም እየተጠባበቀ ነው…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "የአሁኑ ማሳያ"
 
 msgid "Refresh"
-msgstr ""
+msgstr "እንደገና አዘምን"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "የፍሬም ማስተላለፊያ"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "አሳሹ DMA-BUF ወይም BGRA በራስ-ሰር ይመርጣል።"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "የChromium ግራፊክስ"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "የአሁኑ የቪዲዮ አጫወት"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "የመተርጎሚያዎች ችሎታዎች"
+
+msgid "Native Codec Filtering"
+msgstr "ተፈጥሯዊ የኮዴክ ማጣራት"
+
+msgid "Available"
+msgstr "ይገኛል"
+
+msgid "Unavailable in this Chromium build"
+msgstr "በዚህ የChromium ግንባታ ውስጥ አይገኝም"
 
 msgid "Display"
-msgstr ""
+msgstr "ማሳያ"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · መስመራዊ sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ይህ የCEF ግንባታ የHDR ውጤት የለውም"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ተሰናክሏል"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · የአራፍ ነጥብ DMA-BUF የለም"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · የማሳያ ሁነታ የለም"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · የስገብጣብ HDR ጥግ ነው"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · የHDR ፍሬሞች እየተጠባበቁ ነው"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "የአሳሽ ውጤት"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "የመስኮት ማቅረብ"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "የተወገዱ የቪዲዮ ፍሬሞች"
 
 msgid "discarded"
-msgstr ""
+msgstr "ተወግዷል"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ንቁውን ሁነታ ለማየት ድረ-ገጽ ይክፈቱ።"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "የግራፊክስ መረጃ በማንበብ ላይ…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "የChromium የግራፊክስ መረጃ ለማየት ድረ-ገጽ ይክፈቱ።"
 
 msgid "Automatic"
-msgstr ""
+msgstr "ራስ-ሰር"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "የሚመረጥ የኋላ ክፍል"
 
 msgid "Preferences"
 msgstr "ምርጫዎች"
 
 msgid "General"
-msgstr ""
+msgstr "አጠቃላይ"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "ፍለጋ እና ማውረዶች"
 
 msgid "Appearance"
-msgstr ""
+msgstr "ገጽታ"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ሰሌዳዎች እና የመሣሪያ ሰሌዳ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "ግላዊነት"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ታሪክ እና መገለጫዎች"
+
+msgid "Ad Blocking"
+msgstr "ማስታወቂያ መከልከል"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ማስታወቂያዎች፣ ተከታታዮች፣ የማጣሪያ ዝርዝሮች እና ልዩ ሁኔታዎች"
 
 msgid "Performance"
-msgstr ""
+msgstr "አፈጻጸም"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "የአስታዎሽና የፍሬም ፍጥነት"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "የሃርድዌር ማፋጠን"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "የቪዲዮ አጫወት"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "የቪዲዮ ኮዴኮች እና ድረ-ገጾች"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "የድረ መተግበሪያዎች"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "የተጫኑ አስኳኪዎች"
 
 msgid "Search settings"
-msgstr ""
+msgstr "የፍለጋ ቅንብሮች"
 
 msgid "No results"
-msgstr ""
+msgstr "ውጤት የለም"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "የፍለጋ ሞተር"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "የት እንደሚቀመጥ ይጠይቁ"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "ካልሆነ ፋይሎች በማውረዶች ውስጥ ይቀመጣሉ።"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "ቁመት ሰሌዳዎች"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ሰሌዳዎችን በጎን-ሳጥን ውስጥ አሳይ"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "የሰሌዳ ጎን-ሳጥን አሳይ"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "የቁመት ሰሌዳ ጎን-ሳጥኑን ለማብራት ወይም ለማጥፋት F9 ይጫኑ።"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "የሰሌዳ ቅድመ እይታዎች"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "ሰሌዳ ላይ አመልካች ሲያልፍ ቅድመ እይታ አሳይ"
+
+msgid "Show Reload in Toolbar"
+msgstr "እንደገና ጫኑን በመሣሪያ ሰሌዳው ላይ አሳይ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "እንደገና ጫኑን ከአድራሻ ባራ ወደ አሰሳ ቁልፎች ያዛውሩ።"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "የአሠሳር ታሪክ አጽዳ…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "የአሠሳር ታሪክ ይጸዳ?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ዕልባቶች እና የድረ-ገጽ መረጃዎች ይጠበቃሉ።"
 
 msgid "Clear"
-msgstr ""
+msgstr "አጽዳ"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "የቆየውን የFirefox መገለጫ አስወግድ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ይህን መገለጫ ሊጠቀም ይችላል። ዕልባቶችዎ፣ የየብቻ ቃላትዎ እና ሌሎች መረጃዎች ይጠፋሉ።"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ይህ መገለጫ ለዘላለም ይሰረዝ?"
 
 msgid "Delete"
 msgstr "አጥፋ"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ለውጦቹ አሳሹ ሲነሳ ተግባራዊ ይሆናሉ።"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "ያልነቁ ሰሌዳዎች"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "ያልነቁ ሰሌዳዎችን ሰርዝ"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "የጀርባ ሰሌዳዎችን ያውርዱ እና ሲመረጡ ዳግም ይጭኗቸው። ከፍተኛ የአስታዎሽ ጫና ሰሌዳዎችን በፊት ሊያወርድ ይችላል። ሚዲያ፣ ጥሪ፣ ማውረድ ወይም ያልተቀመጠ ግብዓት ያላቸውን ሰሌዳዎች ክፍት ያቆዩ።"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 ደቂቃ"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 ደቂቃ"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 ደቂቃ"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 ደቂቃ"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 ሰዓት"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "ከዚህ በኋላ ሰርዝ"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "እነዚህን ዶሜይኖች በፍጹም አትሰርዝ (በኔታ የተለያዩ)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "የአስታዎሽ አጠቃቀምን ቀንስ"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "እስከ ሦስት ሬንደሮችና የ64 MiB የባለቤት ካሽ ይጠይቃል። ንቁ ያልሆኑ ገጾችን በ30 FPS ይገድባል። ማንሸራተት በማሳያው ፍጥነት ይጀምራል እና ጫና ሲከብድ ይቀንሳል። ቪዲዮ የማሳያውን ፍጥነት ይከተላል። ትናንሽ ቅድመ እይታዎችን ይጠቀማል። በ2 GiB አስታዎሽ ወይም ከዚያ በታች በነባሪ ይከፈታል።"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ከፍተኛ ዳይናሚክ ክልል"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "በስርዓት ቅንብሮች ውስጥ ሲከፈት በተስማሚ Wayland ማሳያዎች ላይ HDR ይጠቀሙ። ለውጦቹ ሊተገበሩ አሳሹን ዳግም ያስጀምሩ።"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "እነዚህ ምርጫዎች ለአዳዲስ ሰሌዳዎች ይሠራሉ።"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "ተፈጥሯዊ የኮዴክ ማጣራት የUFLinuxን የChromium ግንባታ ይጠይቃል። ይህ ግንባታ የChromiumን የነባሪ የኮዴክ ምርጫዎች ይጠቀማል።"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "የሃርድዌር ዲኮዲንግን መርጥ"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "የሚመረጡ ኮዴኮች ብቻ"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ሁሉንም ኮዴኮች ፍቀድ"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "የቪዲዮ ኮዴኮች"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ነባሪውን ተጠቀም"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "አስኳኪውን ሲያስወግዱ የድረ-ገጽ መረጃው ይቆያል።"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ምንም የድረ መተግበሪያ አልተጫነም"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "አስኳኪውን አስወግድ"
+
+msgid "Could not start the web engine"
+msgstr "የድረ ሞተሩን ማስጀመር አልተቻለም"
 
 msgid "Web Browser"
 msgstr "የድር ብራውዘር"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "የሰሌዳ ጎን-ሳጥን አብራ/አጥፋ"
+
+msgid "Search or enter an address"
+msgstr "ይፈልጉ ወይም አድራሻ ያስገቡ"
 
 msgid "New Tab"
 msgstr "አዲስ ሰሌዳ"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "አዲስ መስኮት"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "አዲስ የግል መስኮት"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "እንደ ድረ-መተግበሪያ ይጫን…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "በአሳሽ ውስጥ ክፈት"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "መጫን አቁም"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "በገጹ ላይ ፈልግ"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "ሙሉ ማሳያ"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "የጀርባ ሰሌዳዎችን አውርድ…"
 
 msgid "Main Menu"
 msgstr "ዋና ምናሌ"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "የሰሌዳዎች አጠቃላይ እይታ"
+
+msgid "Tabs"
+msgstr "ሰሌዳዎች"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ልክ ያልሆነ አድራሻ"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "የጀርባ ሰሌዳዎች ያድኑ?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "ሰሌዳዎች ሲመረጡ ዳግም ይጫናሉ። ያልተቀመጡ ለውጦችና የሚጫወቱ ሚዲያዎች ይጠፋሉ።"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ሰሌዳዎችን አውርድ"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "የግል አሠሳር"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ይህ ገጽ መክፈት አልተቻለም"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "ንቁ ማውረዶች ይሰረዙ?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "አሁን ከዘጉ ያልተጠናቀቁ ማውረዶች ይቆማሉ።"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ማውረዱን ይቀጥሉ"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ማውረዶችን ሰርዝ"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "ምስሉ መቅዳት አልተቻለም"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ይህ ገጽ ማሳየት አልተቻለም"
 
 msgid "Site Information"
-msgstr ""
+msgstr "የጣቢያ መረጃ"
 
 msgid "Certificate"
-msgstr ""
+msgstr "ሰርተፊኬት"
 
 msgid "Subject"
-msgstr ""
+msgstr "አጪ"
 
 msgid "Issuer"
-msgstr ""
+msgstr "አወጣጥ"
 
 msgid "Valid From"
-msgstr ""
+msgstr "የሚከፈትበት ቀን"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "የሚያልቅበት ቀን"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "ተከታታይ ቁጥር"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "የSHA-256 አሻራ"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "የአወጣጭ ሰርተፊኬት"
 
 msgid "Local File"
-msgstr ""
+msgstr "የአካባቢ ፋይል"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "የሰርተፊኬት ስህተት"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "ቅይጥ ይዘት"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "የተጠነከረ ግንኙነት"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "ያልተረጋገጠ ግንኙነት"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "ያልተጠነከረ ግንኙነት"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "ሰርተፊኬቱን ይመልከቱ"
 
 msgid "Suspended"
-msgstr ""
+msgstr "ተሰንጥቋል"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ታሪክና ኩኪዎች በዚህ መስኮት ውስጥ ብቻ ይቀመጣሉ።"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ሰሌዳ ዘጋ"
+
+msgid "Reset Zoom"
+msgstr "አጉላውን ዳግም አስጀምር"
+
+msgid "Zoom Out"
+msgstr "አሳንስ"
+
+msgid "Zoom In"
+msgstr "አጉላ"
+
+msgid "Bookmark Page"
+msgstr "ገጹን ዕልባት አድርግ"
+
+msgid "Previous Match"
+msgstr "ያለፈው ተመሳሳይ"
+
+msgid "Next Match"
+msgstr "ቀጣይ ተመሳሳይ"
+
+msgid "Close Search"
+msgstr "ፍለጋውን ዘጋ"
 
 msgid "Browse the World Wide Web"
 msgstr "ድረ-ገጾችን ይቃኙ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

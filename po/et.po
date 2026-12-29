@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Viimati uuendatud"
+
+msgid "Included with the browser"
+msgstr "Kaasa arvatud brauseris"
+
+msgid "Not downloaded"
+msgstr "Pole alla laaditud"
+
+msgid "Update failed"
+msgstr "Uendamine nurjus"
+
+msgid "Remove Subscription"
+msgstr "Eemalda tellimus"
+
+msgid "Remove Exception"
+msgstr "Eemalda erand"
+
+msgid "Protection"
+msgstr "Kaitse"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokeeri reklaamid ja jälgijad"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Kehtib tavakendes, privaatsetes akendes ja paigaldatud veebirakendustele."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Peida tühjad reklaamikohad"
+
+msgid "Excepted in regular settings"
+msgstr "Välistatud tavaseadetes"
+
+msgid "Allow ads in this private window"
+msgstr "Luba reklaamid selles privaataknas"
+
+msgid "Allow ads on this website"
+msgstr "Luba reklaamid sellel veebilehel"
+
+msgid "Reload Page"
+msgstr "Laadi leht uuesti"
+
+msgid "Requests blocked on this page"
+msgstr "Sellel lehel blokeeritud päringud"
+
+msgid "Reload open pages after changing filters."
+msgstr "Peale filtrite muutmist laadi avatud lehed uuesti."
+
+msgid "Website Exceptions"
+msgstr "Veebilehtede erandid"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Uued erandid unustatakse, kui see privaataken sulgub."
+
+msgid "Add Website"
+msgstr "Lisa veebileht"
+
+msgid "Filter Lists"
+msgstr "Filtrite nimekirjad"
+
+msgid "Update Automatically"
+msgstr "Automaatne uuendamine"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontrolli lubatud nimekirju iga nelja päeva tagant."
+
+msgid "Update Now"
+msgstr "Uuenda kohe"
+
+msgid "Updating filters…"
+msgstr "Filtrite uuendamine…"
+
+msgid "Regional Lists"
+msgstr "Piirkondlikud nimekirjad"
+
+msgid "Custom Subscriptions"
+msgstr "Kohalikud tellimused"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Lisa ainult HTTPS-nimekirju usaldatavatelt väljaandjatelt."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS-nimekirja URL"
+
+msgid "Custom Rules"
+msgstr "Kohalikud reeglid"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Üks võrgu- või CSS-i peitmise reegel reale. Skriptid pole toetatud."
+
+msgid "Save Rules"
+msgstr "Salvesta reeglid"
+
+msgid "Invalid rule on line"
+msgstr "Vigane reegel real"
+
+msgid "Rules saved"
+msgstr "Reeglid salvestatud"
+
 msgid "No entries"
-msgstr ""
+msgstr "Kirjeid pole"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Järjehoidjad"
 
 msgid "History"
-msgstr ""
+msgstr "Ajalugu"
 
 msgid "Search"
-msgstr ""
+msgstr "Otsi"
 
 msgid "Remove Bookmark"
 msgstr "Eemalda järjehoidja"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Kõigepealt ava veebileht"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Paigalda veebirakendusena?"
 
 msgid "Name"
 msgstr "Nimi"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Paigalda"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Veebirakendus paigaldatud"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Ava link"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Ava link uues kaardis"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Ava link uues aknas"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Ava link privaataknas"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Laadi seotud fail alla"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopeeri link"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Ava pilt uues kaardis"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Salvesta pilt"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopeeri pilt"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopeeri pildi aadress"
 
 msgid "Undo"
-msgstr ""
+msgstr "Võta tagasi"
 
 msgid "Redo"
-msgstr ""
+msgstr "Tee uuesti"
 
 msgid "Cut"
-msgstr ""
+msgstr "Lõika"
 
 msgid "Copy"
 msgstr "Kopeeri"
 
 msgid "Paste"
-msgstr ""
+msgstr "Kleebista"
 
 msgid "Select All"
-msgstr ""
+msgstr "Vali kõik"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Otsi veebist"
 
 msgid "Back"
 msgstr "Tagasi"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Laadi uuesti"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Lisa või eemalda järjehoidja"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Allalaadimine lõpetatud"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Allalaadimine tühistatud"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Allalaadimine nurjus"
+
+msgid "Save File"
+msgstr "Salvesta fail"
+
+msgid "Save"
+msgstr "Salvesta"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Seda faili ei õnnestunud salvestada"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Faili ei õnnestunud avada"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Allalaadimiste kaust"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Allalaadimised"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Ava allalaadimiste kaust"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Kuva kõik allalaadimised"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Katkestatud"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Ligipääs keelatud"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Pole piisavalt kettaruumi"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Failinimi on liiga pikk"
 
 msgid "File too large"
-msgstr ""
+msgstr "Fail on liiga suur"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blokeeritud turvalisuse pärast"
 
 msgid "Network error"
-msgstr ""
+msgstr "Võrgutõrge"
 
 msgid "Server error"
-msgstr ""
+msgstr "Serveritõrge"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "jäänud"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pausitud"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Rohkem valikuid"
 
 msgid "Retry"
-msgstr ""
+msgstr "Proovi uuesti"
+
+msgid "Resume"
+msgstr "Jätka"
+
+msgid "Pause"
+msgstr "Paus"
+
+msgid "Show in Folder"
+msgstr "Kuva kaustas"
+
+msgid "Open File"
+msgstr "Ava fail"
+
+msgid "File no longer available"
+msgstr "Fail pole enam saadaval"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopeeri allalaadimise aadress"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Eemalda ajaloost"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Laadi uuesti algselt lehelt"
+
+msgid "Today"
+msgstr "Täna"
+
+msgid "Yesterday"
+msgstr "Eile"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Allalaadimised puuduvad"
 
 msgid "All"
-msgstr ""
+msgstr "Kõik"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Allalaadimine"
 
 msgid "Completed"
-msgstr ""
+msgstr "Lõpetatud"
 
 msgid "Failed"
-msgstr ""
+msgstr "Nurjus"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Otsi allalaadimistest"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Sobivaid allalaadimisi pole"
+
+msgid "Try another search or filter."
+msgstr "Proovi muud otsingut või filtrit."
+
+msgid "Files you download will appear here."
+msgstr "Laaditavad failid ilmuvad siia."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Kausta ei õnnestunud avada"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Kõik pausida"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Jätka kõiki"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Kustuta lõpetatud allalaadimised"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Lubatud"
 
 msgid "Software"
-msgstr ""
+msgstr "Tarkvara"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Keelatud"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Pole saadaval"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderder"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktiivne GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Graafika API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Draiver"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompositsioon"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterdamine"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Video dekodeerimine"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU koostöö"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU adapter"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profiil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Toetatud koodekeid ei teatatud"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platvormi dekodeerija"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tundmatu"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Aktiivset videot ei teatatud"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Laadi uuesti, et kasutada piltide edastust tarkvaraga."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Esimse pildi ootamine…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Prune ekraan"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Värskenda"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Piltide edastus"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Brauser valib automaatselt DMA-BUF või BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromiumi graafika"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Praegune videoesitus"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Dekodeerija võimekused"
+
+msgid "Native Codec Filtering"
+msgstr "Looduslik koodekite filtreerimine"
+
+msgid "Available"
+msgstr "Kättesaadav"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Pole saadaval selles Chromiumi ehitises"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekraan"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · lineaarne sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Selles CEFi ehitises puudub HDR-väljund"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR on keelatud"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ujukoma DMA-BUF pole saadaval"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Ekraanirežiim pole saadaval"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · töölaua HDR on välja lülitatud"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR-piltide ootamine"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Brauseri väljund"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Akna esitlus"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Kärbitud videokaadrid"
 
 msgid "discarded"
-msgstr ""
+msgstr "kärbitud"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Ava veebileht, et näha aktiivset režiimi."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Graafikateabe lugemine…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Ava veebileht, et näha Chromiumi graafikateavet."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automaatne"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Eelistatud taustsüsteem"
 
 msgid "Preferences"
 msgstr "Eelistused"
 
 msgid "General"
-msgstr ""
+msgstr "Üldine"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Otsingumootor ja allalaadimised"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Välimus"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Kaardid ja tööriistariba"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privaatsus"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Ajalugu ja profiilid"
+
+msgid "Ad Blocking"
+msgstr "Reklaamide blokeerimine"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklaamid, jälgijad, filtrite nimekirjad ja erandid"
 
 msgid "Performance"
-msgstr ""
+msgstr "Töökiirus"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Mälu ja kaadrisagedus"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Riistvaraline kiirendus"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Videoesitus"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Videokoodekid ja veebilehed"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Veebirakendused"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Paigaldatud käivitajad"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Otsi seadeid"
 
 msgid "No results"
-msgstr ""
+msgstr "Tulemused puuduvad"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Otsingumootor"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Küsi, kuhu salvestada"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Muu juhul salvestatakse failid kausta Allalaadimised."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Vertikaalsed kaardid"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Kuva kaardid külgribal."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Kuva kaartide külgriba"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Vajuta F9, et kuvada või peita vertikaalne kaartide külgriba."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Kaartide eelvaated"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Kuva eelvaadet, kui kursor on kaardi kohal."
+
+msgid "Show Reload in Toolbar"
+msgstr "Kuva „Laadi uuesti” tööriistaribal"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Liiguta „Laadi uuesti” aadressiribalt navigeerimisnuppude juurde."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Tühjenda sirvimisajalugu…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Tühjendada sirvimisajalugu?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Järjehoidjad ja veebilehtede andmed säilivad."
 
 msgid "Clear"
-msgstr ""
+msgstr "Puhasta"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Eemalda vana Firefox'i profiil…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Võib-olla kasutab ka Firefox seda profiili. Selle järjehoidjad, paroolid ja muud andmed kaovad."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Eemaldada see profiil lõplikult?"
 
 msgid "Delete"
 msgstr "Kustuta"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Muudatused jõustuvad brauseri uuesti käivitamisel."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Mitteaktiivsed kaardid"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Uinuta mitteaktiivsed kaardid"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Vabasta taustakaardid ja laadi need valimisel uuesti. Kriitiline mälurõhk võib kaarte vabastada ka varem. Hoia avatuna kaardid meedia, kõnede, allalaadimiste või salvestamata sisestusega."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minutit"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minutit"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minutit"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minutit"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 tund"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Uinuta pärast"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Ära uinuta neid domeene kunagi (eraldatud komadega)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Vähenda mälukasutust"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Nõuab kuni kolm renderdusprotsessi ja 64 MiB kettavahemälu. Piirab mitteaktiivsed lehed 30 kaadri/s juurde. Kergitamine algab ekraani värskendussagedusega ja aeglustub koormusel. Video järgib ekraani värskendussagedust. Kasutab väiksemaid eelvaateid. Vaikimisi lubatud 2 GiB mäluga või vähemaga."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Kõrge dünaamiline ulatus"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Kasuta HDR-i ühilduvatel Waylandi ekraanidel, kui see on töölaua seadetes lubatud. Muudatuste rakendamiseks käivita brauser uuesti."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Need eelistused kehtivad uutele kaartidele."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Looduslik koodekite filtreerimine nõuab UFLinuxi Chromiumi ehitist. See ehitus kasutab Chromiumi vaikimisi koodekivalikut."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Eelista riistvaralist dekodeerimist"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Ainult eelistatud koodekid"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Luba kõik koodekid"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Videokoodekid"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Kasuta vaikimisi"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Käivitaja eemaldamine säilitab selle veebilehe andmed."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Veebirakendused pole paigaldatud"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Eemalda käivitaja"
+
+msgid "Could not start the web engine"
+msgstr "Veebimootorit ei õnnestunud käivitada"
 
 msgid "Web Browser"
 msgstr "Veebibrauser"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Lülita kaartide külgriba ümber"
+
+msgid "Search or enter an address"
+msgstr "Otsi või sisesta aadress"
 
 msgid "New Tab"
 msgstr "Uus kaart"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Uus aken"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Uus privaatne aken"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Paigalda veebirakendusena…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Ava brauseris"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Peata laadimine"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Otsi lehelt"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Täisekraan"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Vabasta taustakaardid…"
 
 msgid "Main Menu"
 msgstr "Peamenüü"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Kaartide ülevaade"
+
+msgid "Tabs"
+msgstr "Kaardid"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Kehtetu aadress"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Vabastada taustakaardid?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Kaardid laaditakse valimisel uuesti. Salvestamata muudatused ja meediaesitus kaovad."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Vabasta kaardid"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Privaatne sirvimine"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Seda lehte ei õnnestunud avada"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Tühistada aktiivsed allalaadimised?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Sulgemisel katkestatud pooleliolevad allalaadimised."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Jätka allalaadimist"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Tühista allalaadimised"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Pilti ei õnnestunud kopeerida"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Seda lehte ei õnnestunud kuvada"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Teave saidi kohta"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertifikaat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subjekt"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Väljaandja"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Kehtib alates"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Kehtib kuni"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Seerianumber"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 sõrmejälg"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Väljaandja sertifikaat"
 
 msgid "Local File"
-msgstr ""
+msgstr "Kohalik fail"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Sertifikaadiviga"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Segatud sisu"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Ühendus on turvaline"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Ühendust ei kontrollitud"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Ühendus pole turvaline"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Kuva sertifikaat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Uinub"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Ajalugu ja küpsised säilivad ainult selles aknas."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Sulge kaart"
+
+msgid "Reset Zoom"
+msgstr "Lähtesta suendus"
+
+msgid "Zoom Out"
+msgstr "Vähenda"
+
+msgid "Zoom In"
+msgstr "Suurenda"
+
+msgid "Bookmark Page"
+msgstr "Lisa leht järjehoidjatesse"
+
+msgid "Previous Match"
+msgstr "Eelmine vaste"
+
+msgid "Next Match"
+msgstr "Järgmine vaste"
+
+msgid "Close Search"
+msgstr "Sulge otsing"
 
 msgid "Browse the World Wide Web"
 msgstr "Sirvi veebi"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

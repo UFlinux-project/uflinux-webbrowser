@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "دواین نوێکردنەوە"
+
+msgid "Included with the browser"
+msgstr "لەگەڵ گەڕۆکەکەدا دێت"
+
+msgid "Not downloaded"
+msgstr "نەداگیراوە"
+
+msgid "Update failed"
+msgstr "نوێکردنەوە سەرکەوتوو نەبوو"
+
+msgid "Remove Subscription"
+msgstr "بەشدارییەکە بسڕەوە"
+
+msgid "Remove Exception"
+msgstr "پەراوێزەکە بسڕەوە"
+
+msgid "Protection"
+msgstr "پاراستن"
+
+msgid "Block Ads and Trackers"
+msgstr "ڕێگری لە ڕیکلام و شوێنکەوتەرەکان بکە"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "لەسەر پەنجەرە ئاساییەکان، پەنجەرە تایبەتییەکان و ئەپە وێبە دامەزراوەکان جێبەجێ دەبێت."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "شوێنە بەتاڵەکانی ڕیکلام بشارەوە"
+
+msgid "Excepted in regular settings"
+msgstr "لە ڕێکخستنە ئاساییەکاندا پەراوێزی بۆ دراوە"
+
+msgid "Allow ads in this private window"
+msgstr "لەم پەنجەرە تایبەتییەدا ڕێگە بە ڕیکلام بدە"
+
+msgid "Allow ads on this website"
+msgstr "لەم ماڵپەڕەدا ڕێگە بە ڕیکلام بدە"
+
+msgid "Reload Page"
+msgstr "پەڕەکە دووبارە بار بکەرەوە"
+
+msgid "Requests blocked on this page"
+msgstr "داواکارییە بەربەستکراوەکان لەم پەڕەیەدا"
+
+msgid "Reload open pages after changing filters."
+msgstr "دوای گۆڕینی فلتەرەکان، پەڕە کراوەکان دووبارە بار دەکرێنەوە."
+
+msgid "Website Exceptions"
+msgstr "پەراوێزەکانی ماڵپەڕ"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "کاتێک ئەم پەنجەرە تایبەتییە دادەخرێت، پەراوێزە نوێیەکان لەبیر دەکرێن."
+
+msgid "Add Website"
+msgstr "ماڵپەڕ زیاد بکە"
+
+msgid "Filter Lists"
+msgstr "لیستەکانی فلتەر"
+
+msgid "Update Automatically"
+msgstr "خۆکارانە نوێی بکەرەوە"
+
+msgid "Check enabled lists every four days."
+msgstr "لیستە چالاکەکان هەموو چوار ڕۆژ جارێک پشکنین بکە."
+
+msgid "Update Now"
+msgstr "ئێستا نوێی بکەرەوە"
+
+msgid "Updating filters…"
+msgstr "فلتەرەکان نوێ دەکرێنەوە…"
+
+msgid "Regional Lists"
+msgstr "لیستە ناوچەییەکان"
+
+msgid "Custom Subscriptions"
+msgstr "بەشدارییە تایبەتەکان"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "تەنها لیستی HTTPS لەو بڵاوکەرەوەیانە زیاد بکە کە متمانەت پێیانە."
+
+msgid "HTTPS List URL"
+msgstr "URL ی لیستی HTTPS"
+
+msgid "Custom Rules"
+msgstr "ڕێسا تایبەتەکان"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "لە هەر دێڕێکدا ڕێسای شاردنەوەی تۆڕ یان CSS. سکریپتلێت پشتگیری ناکرێت."
+
+msgid "Save Rules"
+msgstr "ڕێساکان پاشەکەوت بکە"
+
+msgid "Invalid rule on line"
+msgstr "ڕێسای نادروست لە دێڕی"
+
+msgid "Rules saved"
+msgstr "ڕێساکان پاشەکەوت کران"
+
 msgid "No entries"
-msgstr ""
+msgstr "هیچ تۆمارێک نییە"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "نیشانکراوەکان"
 
 msgid "History"
-msgstr ""
+msgstr "مێژوو"
 
 msgid "Search"
-msgstr ""
+msgstr "گەڕان"
 
 msgid "Remove Bookmark"
 msgstr "نیشانکراو بسڕەوە"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "سەرەتا ماڵپەڕێک بکەرەوە"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "وەک ئەپی وێب دابمەزرێنیت؟"
 
 msgid "Name"
 msgstr "ناو"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "دامەزراندن"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ئەپی وێب دامەزرا"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "بەستەرەکە بکەرەوە"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "بەستەرەکە لە تابێکی نوێدا بکەرەوە"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "بەستەرەکە لە پەنجەرەیەکی نوێدا بکەرەوە"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "بەستەرەکە لە پەنجەرەیەکی تایبەتیدا بکەرەوە"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "پەڕگە بەستراوەکە دابگرە"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "بەستەرەکە لەبەربگرەوە"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "وێنەکە لە تابێکی نوێدا بکەرەوە"
 
 msgid "Save Image"
-msgstr ""
+msgstr "وێنەکە پاشەکەوت بکە"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "وێنەکە لەبەربگرەوە"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "ناونیشانی وێنە لەبەربگرەوە"
 
 msgid "Undo"
-msgstr ""
+msgstr "گەڕانەوە"
 
 msgid "Redo"
-msgstr ""
+msgstr "دووبارەکردنەوە"
 
 msgid "Cut"
-msgstr ""
+msgstr "بڕین"
 
 msgid "Copy"
 msgstr "لەبەرگرتنەوە"
 
 msgid "Paste"
-msgstr ""
+msgstr "لکاندن"
 
 msgid "Select All"
-msgstr ""
+msgstr "هەمووی هەڵبژێرە"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "لە ئینتەرنێتدا بگەڕێ"
 
 msgid "Back"
 msgstr "بڕۆدواوە"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "دووبارە بارکردنەوە"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "نیشانکراو زیاد بکە یان بیسڕەوە"
 
 msgid "Download complete"
-msgstr ""
+msgstr "داگرتن تەواو بوو"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "داگرتن هەڵوەشایەوە"
 
 msgid "Download failed"
-msgstr ""
+msgstr "داگرتن سەرکەوتوو نەبوو"
+
+msgid "Save File"
+msgstr "پەڕگەکە پاشەکەوت بکە"
+
+msgid "Save"
+msgstr "پاشەکەوتکردن"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "نەتوانرا ئەم پەڕگەیە پاشەکەوت بکرێت"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "نەتوانرا پەڕگە بکرێتەوە"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "فۆڵدەری داگرتن"
 
 msgid "Downloads"
-msgstr ""
+msgstr "داگرتنەکان"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "فۆڵدەری داگرتن بکەرەوە"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "هەموو داگرتنەکان پیشان بدە"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "پچڕیوە"
 
 msgid "Access denied"
-msgstr ""
+msgstr "دەستڕاگەیشتن ڕەتکرایەوە"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "بۆشایی دیسک بەس نییە"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ناوی پەڕگە زۆر درێژە"
 
 msgid "File too large"
-msgstr ""
+msgstr "پەڕگەکە زۆر گەورەیە"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "بۆ پاراستن بەربەست کرا"
 
 msgid "Network error"
-msgstr ""
+msgstr "هەڵەی تۆڕ"
 
 msgid "Server error"
-msgstr ""
+msgstr "هەڵەی ڕاژە"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ماوە"
 
 msgid "Paused"
-msgstr ""
+msgstr "ڕاگیرا"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "هەڵبژاردەی زیاتر"
 
 msgid "Retry"
-msgstr ""
+msgstr "هەوڵ بدەرەوە"
+
+msgid "Resume"
+msgstr "بەردەوامبوونەوە"
+
+msgid "Pause"
+msgstr "وەستان"
+
+msgid "Show in Folder"
+msgstr "لە فۆڵدەر پیشان بدە"
+
+msgid "Open File"
+msgstr "پەڕگەکە بکەرەوە"
+
+msgid "File no longer available"
+msgstr "پەڕگەکە چیتر بەردەست نییە"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ناونیشانی داگرتن لەبەربگرەوە"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "لە مێژوو بسڕەوە"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "دووبارە لە ڕەسەن پەڕەکەوە دایبگرە"
+
+msgid "Today"
+msgstr "ئەمڕۆ"
+
+msgid "Yesterday"
+msgstr "دوێنێ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "هیچ داگرتنێک نییە"
 
 msgid "All"
-msgstr ""
+msgstr "هەمووی"
 
 msgid "Downloading"
-msgstr ""
+msgstr "داگرتن بەردەوامە"
 
 msgid "Completed"
-msgstr ""
+msgstr "تەواو بوو"
 
 msgid "Failed"
-msgstr ""
+msgstr "سەرکەوتوو نەبوو"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "گەڕان لە داگرتنەکان"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "هیچ داگرتنێکی هاوتا نییە"
+
+msgid "Try another search or filter."
+msgstr "گەڕانێکی تر یان فلتەرێکی تر تاقی بکەرەوە."
+
+msgid "Files you download will appear here."
+msgstr "ئەو پەڕگانەی دای دەگریت لێرە دەردەکەون."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "نەتوانرا فۆلدەرەکە بکرێتەوە"
 
 msgid "Pause All"
-msgstr ""
+msgstr "هەمووی وەستێنە"
 
 msgid "Resume All"
-msgstr ""
+msgstr "بەردەوامبوونی هەموو"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "داگرتنە تەواوبووەکان پاک بکەرەوە"
 
 msgid "Enabled"
-msgstr ""
+msgstr "چالاككراوە"
 
 msgid "Software"
-msgstr ""
+msgstr "نەرمەکاڵا"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ناچالاککراوە"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "بەردەست نییە"
 
 msgid "Renderer"
-msgstr ""
+msgstr "ڕەندەرەر"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU ی چالاک"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API ی گرافیک"
 
 msgid "Driver"
-msgstr ""
+msgstr "وەگەڕخەر"
 
 msgid "Compositing"
-msgstr ""
+msgstr "پێکهێنان"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ڕاستەرکردن"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "کۆدکردنەوەی ڤیدیۆ"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "گونجاوی لەگەڵ WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "ئەدەپتەری WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "پڕۆفایل"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "هیچ کۆدێکی پشتگیریکراو نەراگەیەنراوە"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "دیکۆدەری پلاتفۆرم"
 
 msgid "Unknown"
-msgstr ""
+msgstr "نەزانراو"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "هیچ ڤیدیۆیەکی چالاک نەراگەیەنراوە"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "دووبارە باری بکەرەوە بۆ بەکارهێنانی گواستنەوەی فرەیم بە نەرمەکاڵا."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "چاوەڕوانی یەکەم فرەیم…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "پیشاندانی ئێستا"
 
 msgid "Refresh"
-msgstr ""
+msgstr "نوێکردنەوە"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "گواستنەوەی فرەیم"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "گەڕۆک بە خۆکارانە DMA-BUF یان BGRA هەڵدەبژێرێت."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "گرافیکی Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "لێدانی ڤیدیۆی ئێستا"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "تواناکانی دیکۆدەر"
+
+msgid "Native Codec Filtering"
+msgstr "فلتەری کۆدێکی ڕەسەن"
+
+msgid "Available"
+msgstr "بەردەست"
+
+msgid "Unavailable in this Chromium build"
+msgstr "لەم وەشانەی Chromium دا بەردەست نییە"
 
 msgid "Display"
-msgstr ""
+msgstr "پیشاندان"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB ی هێڵی (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ئەم وەشانەی CEF دەرچوونی HDR ی نییە"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ناچالاکە"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF ی خاڵی جوڵاو بەردەست نییە"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · دۆخی پیشاندان بەردەست نییە"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR ی ڕوومێز داخراوە"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · چاوەڕوانی فرەیمەکانی HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "دەرچوونی گەڕۆک"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "پیشاندانی پەنجەرە"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "فرەیمەکانی ڤیدیۆی فڕێدراو"
 
 msgid "discarded"
-msgstr ""
+msgstr "فڕێدراوە"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ماڵپەڕێک بکەرەوە بۆ بینینی دۆخی چالاک."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "زانیاری گرافیک دەخوێندرێتەوە…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "ماڵپەڕێک بکەرەوە بۆ بینینی زانیاری گرافیکی Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "خۆکارانە"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "باکئەندی دڵخواز"
 
 msgid "Preferences"
 msgstr "حەزەکان"
 
 msgid "General"
-msgstr ""
+msgstr "گشتی"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "بزوێنەری گەڕان و داگرتنەکان"
 
 msgid "Appearance"
-msgstr ""
+msgstr "شێواز"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "تابەکان و شریتی ئامراز"
 
 msgid "Privacy"
-msgstr ""
+msgstr "پاراستنی کەسی"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "مێژوو و پڕۆفایلەکان"
+
+msgid "Ad Blocking"
+msgstr "بەربەستکردنی ڕیکلام"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ڕیکلام، شوێنکەوتەر، لیستەکانی فلتەر و پەراوێزەکان"
 
 msgid "Performance"
-msgstr ""
+msgstr "کارایی"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "بیرگە و خێرایی فرەیم"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "خێرایی ڕەقەکاڵا"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "لێدانی ڤیدیۆ"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "کۆدێکەکانی ڤیدیۆ و ماڵپەڕەکان"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ئەپە وێبەکان"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "لۆنچەرە دامەزراوەکان"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ڕێکخستنەکانی گەڕان"
 
 msgid "No results"
-msgstr ""
+msgstr "هیچ ئەنجامێک نییە"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "بزوێنەری گەڕان"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "بپرسە لە کوێ پاشەکەوت بکرێت"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "ئەگەر نا، پەڕگەکان لە فۆڵدەری داگرتنەکاندا پاشەکەوت دەبن."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "تابە ستوونییەکان"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "تابەکان لە شریتێکی لاتەنیشتدا پیشان بدە."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "شریتی لاتەنیشتی تاب پیشان بدە"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "F9 دابگرە بۆ کردنەوە و داخستنی شریتی لاتەنیشتی تابە ستوونییەکان."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "پێشبینینی تابەکان"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "کاتێک ماوس لەسەر تابێک ڕادەگریت، پێشبینینێک پیشان بدە."
+
+msgid "Show Reload in Toolbar"
+msgstr "دوگمەی دووبارە بارکردنەوە لە شریتی ئامراز پیشان بدە"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "دوگمەی دووبارە بارکردنەوە لە شریتی ناونیشان بۆ دوگمەکانی گەڕان بجوڵێنە."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "سڕینەوەی مێژووی گەڕان…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "مێژووی گەڕان بسڕدرێتەوە؟"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "نیشانکراوەکان و زانیاری ماڵپەڕەکان دەمێننەوە."
 
 msgid "Clear"
-msgstr ""
+msgstr "پاککردنەوە"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "پڕۆفایلە کۆنەکەی Firefox بسڕەوە…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "لەوانەیە Firefox ـش ئەم پڕۆفایلە بەکاربهێنێت. نیشانکراوەکان، وشەنهێنییەکان و زانیارییەکانی تر دەچن."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "ئەم پڕۆفایلە هەمیشەیی بسڕدرێتەوە؟"
 
 msgid "Delete"
 msgstr "سڕینەوە"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "گۆڕانکارییەکان دوای دووبارە کردنەوەی گەڕۆک کارا دەبن."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "تابە ناچالاکەکان"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "تابە ناچالاکەکان هەڵواسە"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "تابەکانی پاشبنەما بەتاڵ بکەرەوە و کاتێک هەڵیبژێردرێن دووبارە باری بکەرەوە. فشاری بەزی بیرگە لەوانەیە زوو تابەکان بەتاڵ بکات. ئەو تابانەی میدیا، پەیوەندی، داگرتن یان دەقی پاشەکەوتنەکراویان هەیە کراوە بهێڵەوە."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "٥ خولەک"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "١٠ خولەک"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "١٥ خولەک"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "٣٠ خولەک"
 
 msgid "1 hour"
-msgstr ""
+msgstr "١ کاتژمێر"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "هەڵواسین دوای"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "ئەم دۆمەینانە هەرگیز مەهەڵاسێنە (بە کۆما جیاکراوە)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "کەمکردنەوەی بەکارهێنانی بیرگە"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "تا سێ پرۆسێسی ڕەندەرەر و کاشی دیسکی 64 MiB داوا دەکات. پەڕە ناچالاکەکان لەسەر 30 FPS سنووردار دەکات. گەڕان بە خێرایی نوێکردنەوەی شاشە دەست پێدەکات و لە ژێر باردا هێواش دەبێتەوە. ڤیدیۆ خێرایی نوێکردنەوەی شاشە بەدوادا دێت. پێشبینینی بچووکتر بەکاردەهێنێت. لە بیرگەی 2 GiB یان کەمتر بە بنەڕەت چالاکە."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "مەودای دایەنامیکی بەرز"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "کاتێک لە ڕێکخستنەکانی ڕوومێزدا چالاک کرابێت، HDR لەسەر شاشە گونجاوەکانی Wayland بەکاربهێنە. دوای دووبارە کردنەوەی گەڕۆک گۆڕانکارییەکان کارا دەبن."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ئەم حەزەکان لەسەر تابە نوێیەکان جێبەجێ دەبن."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "فلتەری کۆدێکی ڕەسەن وەشانی UFLinux Chromium ی دەوێت. ئەم وەشانە هەڵبژاردنە بنەڕەتییەکانی Chromium بۆ کۆدێک بەکاردەهێنێت."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "دیکۆدی ڕەقەکاڵای پێشتر بەکاربهێنە"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "تەنها کۆدێکە دڵخوازەکان"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ڕێگە بە هەموو کۆدێکەکان بدە"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "کۆدێکەکانی ڤیدیۆ"
 
 msgid "Use Default"
-msgstr ""
+msgstr "بنەڕەتی بەکاربهێنە"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "سڕینەوەی لۆنچەر زانیاری ماڵپەڕەکەی دەپارێزێت."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "هیچ ئەپێکی وێب دامەزراو نییە"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "لۆنچەرەکە بسڕەوە"
+
+msgid "Could not start the web engine"
+msgstr "نەتوانرا بزوێنەری وێب دەست پێبکات"
 
 msgid "Web Browser"
 msgstr "گەڕۆکی وێب"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "شریتی لاتەنیشتی تاب بکەرەوە یان دابخە"
+
+msgid "Search or enter an address"
+msgstr "بگەڕێ یان ناونیشانێک بنووسە"
 
 msgid "New Tab"
 msgstr "تابی نوێ"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "پەنجەرەی نوێ"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "پەنجەرەی تایبەتی نوێ"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "وەک ئەپی وێب دابمەزرێنە…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "لە گەڕۆکدا بیکەرەوە"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "بارکردن ڕابگرە"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "گەڕان لە پەڕەکەدا"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "پڕ شاشە"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "تابەکانی پاشبنەما بەتاڵ بکەرەوە…"
 
 msgid "Main Menu"
 msgstr "مێنیوی سەرەکی"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "پێشاندانی گشتیی تابەکان"
+
+msgid "Tabs"
+msgstr "تابەکان"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ناونیشانی نادروست"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "تابەکانی پاشبنەما بەتاڵ بکرێنەوە؟"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "تابەکان کاتێک هەڵبژێردرێن دووبارە بار دەکرێنەوە. گۆڕانکارییە پاشەکەوتنەکراوەکان و لێدانی میدیا دەچن."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "تابەکان بەتاڵ بکەرەوە"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "گەڕانی تایبەتی"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "نەتوانرا ئەم پەڕەیە بکرێتەوە"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "داگرتنە چالاکەکان هەڵبوەشێنرێنەوە؟"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ئێستا بیخەیتە دواوە، داگرتنە ناتەواوەکان دەوەستن."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "داگرتن بەردەوام بێت"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "داگرتنەکان هەڵبوەشێنەوە"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "نەتوانرا وێنەکە لەبەر بگیرێتەوە"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "نەتوانرا ئەم پەڕەیە پیشان بدرێت"
 
 msgid "Site Information"
-msgstr ""
+msgstr "زانیاری ماڵپەڕ"
 
 msgid "Certificate"
-msgstr ""
+msgstr "بڕوانامە"
 
 msgid "Subject"
-msgstr ""
+msgstr "بابەت"
 
 msgid "Issuer"
-msgstr ""
+msgstr "دەروەستیدەر"
 
 msgid "Valid From"
-msgstr ""
+msgstr "بەروو لە"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "بەروو تا"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "ژمارەی زنجیرەیی"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "شۆپی پەنجەی SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "بڕوانامەی دەروەستیدەر"
 
 msgid "Local File"
-msgstr ""
+msgstr "پەڕگەی ناوخۆیی"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "هەڵەی بڕوانامە"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "ناوەڕۆکی تێکەڵ"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "پەیوەندی پارێزراوە"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "پەیوەندی پشتڕاست نەکراوەتەوە"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "پەیوەندی پارێزراو نییە"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "بڕوانامەکە پیشان بدە"
 
 msgid "Suspended"
-msgstr ""
+msgstr "هەڵواسراوە"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "مێژوو و کووکیز تەنها لەم پەنجەرەیەدا هەڵدەگیرێن."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "تاب دابخە"
+
+msgid "Reset Zoom"
+msgstr "ڕێکخستنەوەی زووم"
+
+msgid "Zoom Out"
+msgstr "زووم بچووک بکەوە"
+
+msgid "Zoom In"
+msgstr "زووم گەورە بکەوە"
+
+msgid "Bookmark Page"
+msgstr "پەڕەکە نیشان بکە"
+
+msgid "Previous Match"
+msgstr "هاوتای پێشوو"
+
+msgid "Next Match"
+msgstr "هاوتای داهاتوو"
+
+msgid "Close Search"
+msgstr "گەڕان دابخە"
 
 msgid "Browse the World Wide Web"
 msgstr "گەڕان لە ئینتەرنێت"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

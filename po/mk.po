@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
 
+msgid "Last updated"
+msgstr "Последно освежено"
+
+msgid "Included with the browser"
+msgstr "Вклучено во прелистувачот"
+
+msgid "Not downloaded"
+msgstr "Не е преземено"
+
+msgid "Update failed"
+msgstr "Ажурирањето не успеа"
+
+msgid "Remove Subscription"
+msgstr "Отстрани претплата"
+
+msgid "Remove Exception"
+msgstr "Отстрани исклучок"
+
+msgid "Protection"
+msgstr "Заштита"
+
+msgid "Block Ads and Trackers"
+msgstr "Блокирај реклами и тракери"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Важи за обичните прозорци, приватните прозорци и инсталираните веб апликации."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Сокриј ги празните рекламни места"
+
+msgid "Excepted in regular settings"
+msgstr "Исклучено во обичните поставувања"
+
+msgid "Allow ads in this private window"
+msgstr "Дозволи реклами во овој приватен прозорец"
+
+msgid "Allow ads on this website"
+msgstr "Дозволи реклами на оваа веб страница"
+
+msgid "Reload Page"
+msgstr "Повново вчитај ја страницата"
+
+msgid "Requests blocked on this page"
+msgstr "Блокирани барања на оваа страница"
+
+msgid "Reload open pages after changing filters."
+msgstr "Повново вчитај ги отворените страници по промена на филтрите."
+
+msgid "Website Exceptions"
+msgstr "Исклучоци за веб страници"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Новите исклучоци се заборави кога ќе се затвори овој приватен прозорец."
+
+msgid "Add Website"
+msgstr "Додај веб страница"
+
+msgid "Filter Lists"
+msgstr "Списоци со филтри"
+
+msgid "Update Automatically"
+msgstr "Автоматско ажурирање"
+
+msgid "Check enabled lists every four days."
+msgstr "Провери ги овозможените списоци на секој четврти ден."
+
+msgid "Update Now"
+msgstr "Ажурирај сега"
+
+msgid "Updating filters…"
+msgstr "Се ажурираат филтрите…"
+
+msgid "Regional Lists"
+msgstr "Регионални списоци"
+
+msgid "Custom Subscriptions"
+msgstr "Лични претплати"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Додавајте само HTTPS списоци од издавачи на кои им верувате."
+
+msgid "HTTPS List URL"
+msgstr "URL на HTTPS список"
+
+msgid "Custom Rules"
+msgstr "Лични правила"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Едно мрежно или CSS правило за сокривање по ред. Скриптите не се поддржани."
+
+msgid "Save Rules"
+msgstr "Зачувај ги правилата"
+
+msgid "Invalid rule on line"
+msgstr "Неважечко правило во ред"
+
+msgid "Rules saved"
+msgstr "Правилата се зачувани"
+
 msgid "No entries"
-msgstr ""
+msgstr "Нема записи"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Обележувачи"
 
 msgid "History"
-msgstr ""
+msgstr "Историја"
 
 msgid "Search"
-msgstr ""
+msgstr "Пребарување"
 
 msgid "Remove Bookmark"
 msgstr "Отстрани обележувач"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Прво отворете веб страница"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Да се инсталира како веб апликација?"
 
 msgid "Name"
 msgstr "Име"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Инсталирај"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Веб апликацијата е инсталирана"
 
 msgid "OK"
-msgstr ""
+msgstr "Во ред"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Отвори ја врската"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Отвори ја врската во ново јазиче"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Отвори ја врската во нов прозорец"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Отвори ја врската во приватен прозорец"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Преземи ја поврзаната датотека"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Копирај ја врската"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Отвори ја сликата во ново јазиче"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Зачувај ја сликата"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Копирај ја сликата"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Копирај ја адресата на сликата"
 
 msgid "Undo"
-msgstr ""
+msgstr "Врати"
 
 msgid "Redo"
-msgstr ""
+msgstr "Повтори"
 
 msgid "Cut"
-msgstr ""
+msgstr "Исечи"
 
 msgid "Copy"
 msgstr "Копирај"
 
 msgid "Paste"
-msgstr ""
+msgstr "Залепи"
 
 msgid "Select All"
-msgstr ""
+msgstr "Избери сè"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Барај на веб"
 
 msgid "Back"
 msgstr "Назад"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Поново полнење"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Додај или отстрани обележувач"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Преземањето е завршено"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Преземањето е откажано"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Преземањето не успеа"
+
+msgid "Save File"
+msgstr "Зачувај ја датотеката"
+
+msgid "Save"
+msgstr "Зачувај"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Не може да се зачува оваа датотека"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Не може да се отвори датотека"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Папка со преземања"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Преземања"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Отвори ја папката со преземања"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Прикажи ги сите преземања"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Прекинато"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Пристапот е одбиен"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Нема доволно место на дискот"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Името на датотеката е предолго"
 
 msgid "File too large"
-msgstr ""
+msgstr "Датотеката е преголема"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Блокирано од безбедносни причини"
 
 msgid "Network error"
-msgstr ""
+msgstr "Мрежна грешка"
 
 msgid "Server error"
-msgstr ""
+msgstr "Грешка на серверот"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "преостанува"
 
 msgid "Paused"
-msgstr ""
+msgstr "Паузирано"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Повеќе можности"
 
 msgid "Retry"
-msgstr ""
+msgstr "Обиди се повторно"
+
+msgid "Resume"
+msgstr "Настави"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Show in Folder"
+msgstr "Прикажи во папка"
+
+msgid "Open File"
+msgstr "Отвори ја датотеката"
+
+msgid "File no longer available"
+msgstr "Датотеката повеќе не е достапна"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Копирај ја адресата на преземањето"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Отстрани од историјата"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Преземи повторно од изворната страница"
+
+msgid "Today"
+msgstr "Денес"
+
+msgid "Yesterday"
+msgstr "Вчера"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Нема преземања"
 
 msgid "All"
-msgstr ""
+msgstr "Сите"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Се презема"
 
 msgid "Completed"
-msgstr ""
+msgstr "Завршено"
 
 msgid "Failed"
-msgstr ""
+msgstr "Не успеа"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Барај преземања"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Нема совпаднати преземања"
+
+msgid "Try another search or filter."
+msgstr "Обидете се со друго барање или друг филтер."
+
+msgid "Files you download will appear here."
+msgstr "Датотеките што ќе ги преземете се појавуваат тука."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Не може да се отвори папката"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Паузирај сè"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Продолжи сите"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Исчисти ги завршените преземања"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Овозможено"
 
 msgid "Software"
-msgstr ""
+msgstr "Софтвер"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Оневозможено"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Недостапно"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Рендерер"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Активен GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Графички API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Драјвер"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Составување"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Растеризација"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Декодирање на видео"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Меѓудејство со WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU адаптер"
 
 msgid "Profile"
-msgstr ""
+msgstr "Профил"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Нема пријавени поддржани кодеци"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Декодер на платформата"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Непознато"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Нема пријавено активно видео"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Повново вчитајте за пренос на слики со софтвер."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Се чека првата слика…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Тековен екран"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Освежи"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Пренос на слики"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Прелистувачот автоматски избира DMA-BUF или BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Графика на Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Тековно пуштање на видео"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Можности на декодерот"
+
+msgid "Native Codec Filtering"
+msgstr "Изворно филтрирање на кодеци"
+
+msgid "Available"
+msgstr "Достапен"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Недостапно во ова издание на Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Екран"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · линеарен sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Ова издание на CEF нема HDR излез"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR е исклучен"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF со подвижна запирка не е достапен"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Режим на екранот не е достапен"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR на работната површина е исклучен"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Се чекаат HDR слики"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Излез на прелистувачот"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Прикажување на прозорецот"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Фрлени кадри на видеото"
 
 msgid "discarded"
-msgstr ""
+msgstr "фрлени"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Отворете веб страница за да го видите активниот режим."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Се читаат податоците за графиката…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Отворете веб страница за да ги видите податоците за графиката на Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Автоматски"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Посакуван позадински програм"
 
 msgid "Preferences"
 msgstr "Поставки"
 
 msgid "General"
-msgstr ""
+msgstr "Општо"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Барач и преземања"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Изглед"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Јазичиња и алатна лента"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Приватност"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Историја и профили"
+
+msgid "Ad Blocking"
+msgstr "Блокирање на реклами"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Реклами, тракери, списоци со филтри и исклучоци"
 
 msgid "Performance"
-msgstr ""
+msgstr "Перформанси"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Меморија и број на кадри"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Хардверско забрзување"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Пуштање на видео"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Видео кодеци и веб страници"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Веб апликации"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Инсталирани пуштачи"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Пребарување поставки"
 
 msgid "No results"
-msgstr ""
+msgstr "Нема резултати"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Барач"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Прашај каде да се зачува"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Инаку датотеките се чуваат во Преземања."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Усправни јазичиња"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Прикажи ги јазичињата во странична лента."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Прикажи ја страничната лента со јазичиња"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Притиснете F9 за да ја прикажете или скриете усправната лента со јазичиња."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Прегледи на јазичињата"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Прикажи преглед кога покажувачот е над јазиче."
+
+msgid "Show Reload in Toolbar"
+msgstr "Прикажи го «Повново вчитај» во алатната лента"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Премести го «Повново вчитај» од адресната лента во копчињата за движење."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Исчисти ја историјата на прелистување…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Да се исчисти историјата на прелистување?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Обележувачите и податоците на веб страните ќе бидат зачувани."
 
 msgid "Clear"
-msgstr ""
+msgstr "Исчисти"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Отстрани го стариот профил на Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "И Firefox може да го користи овој профил. Неговите обележувачи, лозинки и други податоци ќе бидат изгубени."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Трајно да се отстрани овој профил?"
 
 msgid "Delete"
 msgstr "Избриши"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Промените стапуваат на сила при повторното стартување на прелистувачот."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Неактивни јазичиња"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Заспивај ги неактивните јазичиња"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Испразни ги јазичињата во позадина и повново вчитај ги при избор. Критичниот притисок на меморија може да ги испразни порано. Држете ги отворени јазичињата со медиуми, повици, преземања или незачуван внес."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 минути"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 минути"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 минути"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 минути"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 час"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Заспивај по"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Никогаш не заспивај ги овие домени (разделени со запирки)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Намали ја употребата на меморија"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Побарува до три процеси на исцртување и 64 МиБ кеш на диск. Ги ограничува неактивните страници на 30 кадри во секунда. Лизгањето почнува со брзина на освежување на екранот и забавува под оптоварување. Видеото ја следи брзината на освежување на екранот. Користи помали прегледи. Овозможено основно при 2 ГиБ меморија или помалку."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Висок динамички опсег"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Користи HDR на складни Wayland екрани кога е овозможено во поставувањата на работната површина. Повново стартувајте го прелистувачот за да примените промени."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Овие поставувања важат за новите јазичиња."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Изворното филтрирање на кодеци го бара изданието на Chromium за UFLinux. Ова издание ги користи основните избори на кодеци на Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Поволно декодирање со хардвер"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Само посакувани кодеци"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Дозволи ги сите кодеци"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Видео кодеци"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Користи го основното"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Отстранувањето на пуштач ги задржува податоците на веб страната."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Нема инсталирани веб апликации"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Отстрани го пуштачот"
+
+msgid "Could not start the web engine"
+msgstr "Веб моторот не може да се стартува"
 
 msgid "Web Browser"
 msgstr "Веб-прегледувач"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Прикажи или сокриј ја лентата со јазичиња"
+
+msgid "Search or enter an address"
+msgstr "Барај или внеси адреса"
 
 msgid "New Tab"
 msgstr "Ново јазиче"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Нов прозорец"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Нов приватен прозорец"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Инсталирај како веб апликација…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Отвори во прелистувач"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Запри вчитување"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Барај на страницата"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Цел екран"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Испразни ги јазичињата во позадина…"
 
 msgid "Main Menu"
 msgstr "Главен мени"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Преглед на јазичињата"
+
+msgid "Tabs"
+msgstr "Јазичиња"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Неважечка адреса"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Да се испразнат јазичињата во позадина?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Јазичињата ќе се повново вчитаат кога ќе ги изберете. Незачуваните промени и пуштањето медиуми ќе се изгубат."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Испразни ги јазичињата"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Приватно прелистување"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Оваа страница не може да се отвори"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Да се откажат активните преземања?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Ако сега затворите, незавршените преземања ќе застанат."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Продолжи со преземање"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Откажи ги преземањата"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Сликата не може да се копира"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Оваа страница не може да се прикаже"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Податоци за страницата"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Сертификат"
 
 msgid "Subject"
-msgstr ""
+msgstr "Субјект"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Издавач"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Валиден од"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Валиден до"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Сериски број"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Отпечаток SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Сертификат на издавачот"
 
 msgid "Local File"
-msgstr ""
+msgstr "Локална датотека"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Грешка во сертификатот"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Мешана содржина"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Безбедна врска"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Непроверена врска"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Небезбедна врска"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Прикажи го сертификатот"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Заспано"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Историјата и колачињата се чуваат само во овој прозорец."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Затвори јазиче"
+
+msgid "Reset Zoom"
+msgstr "Врати го зумот"
+
+msgid "Zoom Out"
+msgstr "Намали"
+
+msgid "Zoom In"
+msgstr "Зголеми"
+
+msgid "Bookmark Page"
+msgstr "Додај ја страницата во обележувачите"
+
+msgid "Previous Match"
+msgstr "Претходно совпаѓање"
+
+msgid "Next Match"
+msgstr "Следно совпаѓање"
+
+msgid "Close Search"
+msgstr "Затвори го барањето"
 
 msgid "Browse the World Wide Web"
 msgstr "Прелистај на веб"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

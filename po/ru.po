@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "Last updated"
+msgstr "Последнее обновление"
+
+msgid "Included with the browser"
+msgstr "Входит в состав браузера"
+
+msgid "Not downloaded"
+msgstr "Не загружено"
+
+msgid "Update failed"
+msgstr "Не удалось обновить"
+
+msgid "Remove Subscription"
+msgstr "Удалить подписку"
+
+msgid "Remove Exception"
+msgstr "Удалить исключение"
+
+msgid "Protection"
+msgstr "Защита"
+
+msgid "Block Ads and Trackers"
+msgstr "Блокировать рекламу и трекеры"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Действует для обычных окон, приватных окон и установленных веб-приложений."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Скрывать пустые рекламные места"
+
+msgid "Excepted in regular settings"
+msgstr "Исключение в обычных параметрах"
+
+msgid "Allow ads in this private window"
+msgstr "Разрешить рекламу в этом приватном окне"
+
+msgid "Allow ads on this website"
+msgstr "Разрешить рекламу на этом сайте"
+
+msgid "Reload Page"
+msgstr "Перезагрузить страницу"
+
+msgid "Requests blocked on this page"
+msgstr "Запросы, заблокированные на этой странице"
+
+msgid "Reload open pages after changing filters."
+msgstr "Перезагрузить открытые страницы после изменения фильтров."
+
+msgid "Website Exceptions"
+msgstr "Исключения сайтов"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Новые исключения забываются при закрытии этого приватного окна."
+
+msgid "Add Website"
+msgstr "Добавить сайт"
+
+msgid "Filter Lists"
+msgstr "Списки фильтров"
+
+msgid "Update Automatically"
+msgstr "Автоматическое обновление"
+
+msgid "Check enabled lists every four days."
+msgstr "Проверять включённые списки каждые четыре дня."
+
+msgid "Update Now"
+msgstr "Обновить сейчас"
+
+msgid "Updating filters…"
+msgstr "Обновление фильтров…"
+
+msgid "Regional Lists"
+msgstr "Региональные списки"
+
+msgid "Custom Subscriptions"
+msgstr "Личные подписки"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Добавляйте только HTTPS-списки от издателей, которым вы доверяете."
+
+msgid "HTTPS List URL"
+msgstr "URL HTTPS-списка"
+
+msgid "Custom Rules"
+msgstr "Личные правила"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "По одному сетевому правилу или правилу сокрытия CSS на строку. Скриплеты не поддерживаются."
+
+msgid "Save Rules"
+msgstr "Сохранить правила"
+
+msgid "Invalid rule on line"
+msgstr "Недопустимое правило в строке"
+
+msgid "Rules saved"
+msgstr "Правила сохранены"
+
 msgid "No entries"
-msgstr ""
+msgstr "Нет записей"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Закладки"
 
 msgid "History"
-msgstr ""
+msgstr "История"
 
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 msgid "Remove Bookmark"
 msgstr "Удалить закладку"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Сначала откройте сайт"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Установить как веб-приложение?"
 
 msgid "Name"
 msgstr "Имя"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "Установить"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Веб-приложение установлено"
 
 msgid "OK"
-msgstr ""
+msgstr "ОК"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Открыть ссылку"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Открыть ссылку в новой вкладке"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Открыть ссылку в новом окне"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Открыть ссылку в приватном окне"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Загрузить связанный файл"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Копировать ссылку"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Открыть изображение в новой вкладке"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Сохранить изображение"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Копировать изображение"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Копировать адрес изображения"
 
 msgid "Undo"
-msgstr ""
+msgstr "Отменить"
 
 msgid "Redo"
-msgstr ""
+msgstr "Повторить"
 
 msgid "Cut"
-msgstr ""
+msgstr "Вырезать"
 
 msgid "Copy"
 msgstr "Копировать"
 
 msgid "Paste"
-msgstr ""
+msgstr "Вставить"
 
 msgid "Select All"
-msgstr ""
+msgstr "Выделить всё"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Искать в интернете"
 
 msgid "Back"
 msgstr "Назад"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "Перезагрузить"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Добавить или удалить закладку"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Загрузка завершена"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Загрузка отменена"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Сбой загрузки"
+
+msgid "Save File"
+msgstr "Сохранить файл"
+
+msgid "Save"
+msgstr "Сохранить"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Не удалось сохранить этот файл"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Не удалось открыть файл"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Папка загрузок"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Загрузки"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Открыть папку загрузок"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Показать все загрузки"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Прервано"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Доступ запрещён"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Недостаточно места на диске"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Слишком длинное имя файла"
 
 msgid "File too large"
-msgstr ""
+msgstr "Слишком большой файл"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Заблокировано из соображений безопасности"
 
 msgid "Network error"
-msgstr ""
+msgstr "Ошибка сети"
 
 msgid "Server error"
-msgstr ""
+msgstr "Ошибка сервера"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "осталось"
 
 msgid "Paused"
-msgstr ""
+msgstr "Приостановлено"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Другие параметры"
 
 msgid "Retry"
-msgstr ""
+msgstr "Повторить"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Pause"
+msgstr "Приостановить"
+
+msgid "Show in Folder"
+msgstr "Показать в папке"
+
+msgid "Open File"
+msgstr "Открыть файл"
+
+msgid "File no longer available"
+msgstr "Файл больше недоступен"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Копировать адрес загрузки"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Удалить из истории"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Загрузить заново с исходной страницы"
+
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Yesterday"
+msgstr "Вчера"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Нет загрузок"
 
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Загрузка"
 
 msgid "Completed"
-msgstr ""
+msgstr "Завершено"
 
 msgid "Failed"
-msgstr ""
+msgstr "Сбой"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Поиск в загрузках"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Нет подходящих загрузок"
+
+msgid "Try another search or filter."
+msgstr "Попробуйте другой запрос или фильтр."
+
+msgid "Files you download will appear here."
+msgstr "Загружаемые файлы появятся здесь."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Не удалось открыть папку"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Приостановить все"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Продолжить все"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Очистить завершённые загрузки"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Включено"
 
 msgid "Software"
-msgstr ""
+msgstr "Программы"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Отключено"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Недоступно"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Рендер"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Активный GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Графический API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Драйвер"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Композиция"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Растеризация"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Декодирование видео"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Взаимодействие с WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Адаптер WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Профиль"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Поддерживаемые кодеки не сообщаются"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Декодер платформы"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Неизвестно"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Активное видео не сообщается"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Перезагрузите, чтобы передавать изображения программно."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Ожидание первого кадра…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Текущий дисплей"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Обновление"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Передача изображений"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Браузер автоматически выбирает DMA-BUF или BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Графика Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Текущее воспроизведение видео"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Возможности декодера"
+
+msgid "Native Codec Filtering"
+msgstr "Собственная фильтрация кодеков"
+
+msgid "Available"
+msgstr "Свободно"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Недоступно в этой сборке Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Дисплей"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · линейный sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Эта сборка CEF не имеет вывода HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR отключён"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF с плавающей запятой недоступен"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Режим дисплея недоступен"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR на рабочем столе выключен"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Ожидание кадров HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Вывод браузера"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Представление окна"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Отброшенные кадры видео"
 
 msgid "discarded"
-msgstr ""
+msgstr "отброшено"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Откройте сайт, чтобы увидеть активный режим."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Чтение сведений о графике…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Откройте сайт, чтобы увидеть сведения о графике Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Автоматически"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Предпочитаемый бэкенд"
 
 msgid "Preferences"
 msgstr "Настройки"
 
 msgid "General"
-msgstr ""
+msgstr "Общие"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Поисковая система и загрузки"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Внешний вид"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Вкладки и панель инструментов"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Конфиденциальность"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "История и профили"
+
+msgid "Ad Blocking"
+msgstr "Блокировка рекламы"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Реклама, трекеры, списки фильтров и исключения"
 
 msgid "Performance"
-msgstr ""
+msgstr "Производительность"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Память и частота кадров"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Аппаратное ускорение"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Воспроизведение видео"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Видеокодеки и сайты"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Веб-приложения"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Установленные запускатели"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Поиск настроек"
 
 msgid "No results"
-msgstr ""
+msgstr "Нет результатов"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Поисковая система"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Спрашивать, куда сохранять"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Иначе файлы сохраняются в «Загрузки»."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Вертикальные вкладки"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Показывать вкладки на боковой панели."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Показывать боковую панель вкладок"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Нажмите F9, чтобы показать или скрыть вертикальную панель вкладок."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Миниатюры вкладок"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Показывать миниатюру при наведении на вкладку."
+
+msgid "Show Reload in Toolbar"
+msgstr "Показывать «Перезагрузить» на панели инструментов"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Переместить «Перезагрузить» из адресной строки в кнопки навигации."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Очистить историю просмотров…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Очистить историю просмотров?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Закладки и данные сайтов будут сохранены."
 
 msgid "Clear"
-msgstr ""
+msgstr "Очистить"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Удалить старый профиль Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox также может использовать этот профиль. Его закладки, пароли и другие данные будут потеряны."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Навсегда удалить этот профиль?"
 
 msgid "Delete"
 msgstr "Удалить"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Изменения вступят в силу после перезапуска браузера."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Неактивные вкладки"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Засыплять неактивные вкладки"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Выгружать вкладки в фоне и перезагружать их при выборе. Критическое давление памяти может выгружать вкладки раньше. Держите открытыми вкладки с медиа, звонками, загрузками или несохранённым вводом."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 минут"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 минут"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 минут"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 минут"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 час"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Засыплять через"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Никогда не засыплять эти домены (через запятую)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Снизить потребление памяти"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Запрашивает до трёх процессов отрисовки и 64 МиБ дискового кэша. Ограничивает неактивные страницы до 30 к/с. Прокрутка начинается с частотой обновления дисплея и замедляется под нагрузкой. Видео следует частоте обновления дисплея. Использует миниатюры меньшего размера. Включается по умолчанию при 2 ГиБ памяти или меньше."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Высокий динамический диапазон"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Использовать HDR на совместимых дисплеях Wayland, если это включено в параметрах рабочего стола. Перезапустите браузер, чтобы применить изменения."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Эти параметры действуют для новых вкладок."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Собственная фильтрация кодеков требует сборки Chromium для UFLinux. Эта сборка использует выбор кодеков по умолчанию Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Предпочитать аппаратное декодирование"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Только предпочитаемые кодеки"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Разрешить все кодеки"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Видеокодеки"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Использовать значения по умолчанию"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "При удалении запускателя данные сайта сохраняются."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Веб-приложения не установлены"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Удалить запускатель"
+
+msgid "Could not start the web engine"
+msgstr "Не удалось запустить веб-движок"
 
 msgid "Web Browser"
 msgstr "Веб-браузер"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Показать или скрыть панель вкладок"
+
+msgid "Search or enter an address"
+msgstr "Поиск или ввод адреса"
 
 msgid "New Tab"
 msgstr "Создать вкладку"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Новое окно"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Новое приватное окно"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Установить как веб-приложение…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Открыть в браузере"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Остановить загрузку"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Найти на странице"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Полноэкранный режим"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Выгрузить фоновые вкладки…"
 
 msgid "Main Menu"
 msgstr "Главное меню"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Обзор вкладок"
+
+msgid "Tabs"
+msgstr "Вкладки"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Недопустимый адрес"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Выгрузить фоновые вкладки?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Вкладки будут перезагружены при выборе. Несохранённые изменения и воспроизведение медиа будут потеряны."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Выгрузить вкладки"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Приватный режим"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Не удалось открыть эту страницу"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Отменить активные загрузки?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Если закрыть сейчас, незавершённые загрузки прервутся."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Продолжить загрузку"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Отменить загрузки"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Не удалось скопировать изображение"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Не удалось отобразить эту страницу"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Сведения о сайте"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Сертификат"
 
 msgid "Subject"
-msgstr ""
+msgstr "Субъект"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Издатель"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Действителен с"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Действителен по"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Серийный номер"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Отпечаток SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Сертификат издателя"
 
 msgid "Local File"
-msgstr ""
+msgstr "Локальный файл"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Ошибка сертификата"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Смешанное содержимое"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Соединение защищено"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Соединение не проверено"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Соединение не защищено"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Показать сертификат"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Спит"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "История и файлы cookie хранятся только в этом окне."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Закрыть вкладку"
+
+msgid "Reset Zoom"
+msgstr "Сбросить масштаб"
+
+msgid "Zoom Out"
+msgstr "Уменьшить"
+
+msgid "Zoom In"
+msgstr "Увеличить"
+
+msgid "Bookmark Page"
+msgstr "Добавить страницу в закладки"
+
+msgid "Previous Match"
+msgstr "Предыдущее совпадение"
+
+msgid "Next Match"
+msgstr "Следующее совпадение"
+
+msgid "Close Search"
+msgstr "Закрыть поиск"
 
 msgid "Browse the World Wide Web"
 msgstr "Обзор интернета"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

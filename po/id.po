@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "Terakhir diperbarui"
+
+msgid "Included with the browser"
+msgstr "Sudah termasuk dalam peramban"
+
+msgid "Not downloaded"
+msgstr "Tidak diunduh"
+
+msgid "Update failed"
+msgstr "Pembaruan gagal"
+
+msgid "Remove Subscription"
+msgstr "Hapus Langganan"
+
+msgid "Remove Exception"
+msgstr "Hapus Pengecualian"
+
+msgid "Protection"
+msgstr "Perlindungan"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokir Iklan dan Pelacak"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Berlaku untuk jendela biasa, jendela privat, dan aplikasi web yang terpasang."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Sembunyikan Ruang Iklan Kosong"
+
+msgid "Excepted in regular settings"
+msgstr "Dikecualikan pada pengaturan biasa"
+
+msgid "Allow ads in this private window"
+msgstr "Izinkan iklan di jendela privat ini"
+
+msgid "Allow ads on this website"
+msgstr "Izinkan iklan di situs web ini"
+
+msgid "Reload Page"
+msgstr "Muat Ulang Halaman"
+
+msgid "Requests blocked on this page"
+msgstr "Permintaan yang diblokir di halaman ini"
+
+msgid "Reload open pages after changing filters."
+msgstr "Muat ulang halaman yang terbuka setelah mengubah filter."
+
+msgid "Website Exceptions"
+msgstr "Pengecualian Situs Web"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Pengecualian baru akan dilupakan saat jendela privat ini ditutup."
+
+msgid "Add Website"
+msgstr "Tambah Situs Web"
+
+msgid "Filter Lists"
+msgstr "Daftar Filter"
+
+msgid "Update Automatically"
+msgstr "Perbarui Otomatis"
+
+msgid "Check enabled lists every four days."
+msgstr "Periksa daftar yang aktif setiap empat hari."
+
+msgid "Update Now"
+msgstr "Perbarui Sekarang"
+
+msgid "Updating filters…"
+msgstr "Memperbarui filter…"
+
+msgid "Regional Lists"
+msgstr "Daftar Regional"
+
+msgid "Custom Subscriptions"
+msgstr "Langganan Sendiri"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Tambahkan hanya daftar HTTPS dari penerbit yang Anda percaya."
+
+msgid "HTTPS List URL"
+msgstr "URL Daftar HTTPS"
+
+msgid "Custom Rules"
+msgstr "Aturan Sendiri"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Satu aturan jaringan atau penyembunyian CSS per baris. Skriplet tidak didukung."
+
+msgid "Save Rules"
+msgstr "Simpan Aturan"
+
+msgid "Invalid rule on line"
+msgstr "Aturan tidak valid pada baris"
+
+msgid "Rules saved"
+msgstr "Aturan disimpan"
+
 msgid "No entries"
-msgstr ""
+msgstr "Tidak ada entri"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Markah"
 
 msgid "History"
-msgstr ""
+msgstr "Riwayat"
 
 msgid "Search"
-msgstr ""
+msgstr "Cari"
 
 msgid "Remove Bookmark"
 msgstr "Hapus Markah"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Buka sebuah situs web terlebih dahulu"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Pasang sebagai Aplikasi Web?"
 
 msgid "Name"
 msgstr "Nama"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Pasang"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplikasi web terpasang"
 
 msgid "OK"
-msgstr ""
+msgstr "Oke"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Buka Tautan"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Buka Tautan di Tab Baru"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Buka Tautan di Jendela Baru"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Buka Tautan di Jendela Privat"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Unduh Berkas Tertaut"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Salin Tautan"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Buka Gambar di Tab Baru"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Simpan Gambar"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Salin Gambar"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Salin Alamat Gambar"
 
 msgid "Undo"
-msgstr ""
+msgstr "Urungkan"
 
 msgid "Redo"
-msgstr ""
+msgstr "Ulangi"
 
 msgid "Cut"
-msgstr ""
+msgstr "Potong"
 
 msgid "Copy"
 msgstr "Salin"
 
 msgid "Paste"
-msgstr ""
+msgstr "Tempel"
 
 msgid "Select All"
-msgstr ""
+msgstr "Pilih Semua"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Cari di Web"
 
 msgid "Back"
 msgstr "Kembali"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Muat Ulang"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Alihkan Markah"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Unduhan selesai"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Unduhan dibatalkan"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Unduhan gagal"
+
+msgid "Save File"
+msgstr "Simpan Berkas"
+
+msgid "Save"
+msgstr "Simpan"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Tidak dapat menyimpan berkas ini"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Tidak dapat membuka berkas"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Folder Unduhan"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Unduhan"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Buka Folder Unduhan"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Tampilkan Semua Unduhan"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Terhenti"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Akses ditolak"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Ruang disk tidak cukup"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Nama berkas terlalu panjang"
 
 msgid "File too large"
-msgstr ""
+msgstr "Berkas terlalu besar"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Diblokir demi keamanan"
 
 msgid "Network error"
-msgstr ""
+msgstr "Kesalahan jaringan"
 
 msgid "Server error"
-msgstr ""
+msgstr "Kesalahan server"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "tersisa"
 
 msgid "Paused"
-msgstr ""
+msgstr "Ditahan"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Opsi Lainnya"
 
 msgid "Retry"
-msgstr ""
+msgstr "Coba lagi"
+
+msgid "Resume"
+msgstr "Lanjutkan"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Show in Folder"
+msgstr "Tampilkan di Folder"
+
+msgid "Open File"
+msgstr "Buka Berkas"
+
+msgid "File no longer available"
+msgstr "Berkas tidak lagi tersedia"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Salin Alamat Unduhan"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Hapus dari Riwayat"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Unduh ulang dari halaman asli"
+
+msgid "Today"
+msgstr "Hari ini"
+
+msgid "Yesterday"
+msgstr "Kemarin"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Tidak ada unduhan"
 
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Mengunduh"
 
 msgid "Completed"
-msgstr ""
+msgstr "Selesai"
 
 msgid "Failed"
-msgstr ""
+msgstr "Gagal"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Cari unduhan"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Tidak Ada Unduhan yang Cocok"
+
+msgid "Try another search or filter."
+msgstr "Coba kata kunci atau filter lain."
+
+msgid "Files you download will appear here."
+msgstr "Berkas yang Anda unduh akan muncul di sini."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Tidak dapat membuka folder"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Hentikan Semua"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Lanjutkan Semua"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Bersihkan Unduhan Selesai"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Diaktifkan"
 
 msgid "Software"
-msgstr ""
+msgstr "Perangkat Lunak"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Nonaktif"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Tidak tersedia"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Perender"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU Aktif"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API Grafis"
 
 msgid "Driver"
-msgstr ""
+msgstr "Penggerak"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompositing"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterisasi"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekoding Video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interoperabilitas WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptor WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Codec yang didukung tidak dilaporkan"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekoder platform"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tidak diketahui"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Tidak ada video aktif yang dilaporkan"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Muat ulang untuk menggunakan transfer bingkai perangkat lunak."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Menunggu bingkai pertama…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Layar Saat Ini"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Segarkan"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transpor Bingkai"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Peramban memilih DMA-BUF atau BGRA secara otomatis."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafik Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Pemutaran Video Saat Ini"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Kemampuan Dekoder"
+
+msgid "Native Codec Filtering"
+msgstr "Penyaringan Codec Native"
+
+msgid "Available"
+msgstr "Tersedia"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Tidak tersedia di build Chromium ini"
 
 msgid "Display"
-msgstr ""
+msgstr "Layar"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB Linier (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Build CEF ini tidak punya keluaran HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR nonaktif"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF titik mengambang tidak tersedia"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Mode tampilan tidak tersedia"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR desktop tidak aktif"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Menunggu bingkai HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Keluaran Peramban"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Presentasi Jendela"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Bingkai Video Terbuang"
 
 msgid "discarded"
-msgstr ""
+msgstr "dibuang"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Buka sebuah situs web untuk melihat mode aktif."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Membaca informasi grafis…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Buka sebuah situs web untuk melihat informasi grafis Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatis"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend Pilihan"
 
 msgid "Preferences"
 msgstr "Preferensi"
 
 msgid "General"
-msgstr ""
+msgstr "Umum"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Mesin pencari dan unduhan"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Penampilan"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Tab dan bilah alat"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privasi"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Riwayat dan profil"
+
+msgid "Ad Blocking"
+msgstr "Pemblokiran Iklan"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Iklan, pelacak, daftar filter, dan pengecualian"
 
 msgid "Performance"
-msgstr ""
+msgstr "Performa"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memori dan kecepatan bingkai"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Akselerasi Perangkat Keras"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Pemutaran Video"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Codec video dan situs web"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplikasi Web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Peluncur yang terpasang"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Cari pengaturan"
 
 msgid "No results"
-msgstr ""
+msgstr "Tidak Ada Hasil"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Mesin Pencari"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Tanya Lokasi Penyimpanan"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Jika tidak, berkas disimpan di Folder Unduhan."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Tab Vertikal"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Tampilkan tab di bilah sisi."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Tampilkan Bilah Sisi Tab"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Tekan F9 untuk mengalihkan bilah sisi tab vertikal."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Pratinjau Tab"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Tampilkan pratinjau saat kursor berada di atas tab."
+
+msgid "Show Reload in Toolbar"
+msgstr "Tampilkan Muat Ulang di Bilah Alat"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Pindahkan Muat Ulang dari bilah alamat ke tombol navigasi."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Bersihkan Riwayat Jelajah…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Bersihkan Riwayat Jelajah?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Markah dan data situs web akan tetap disimpan."
 
 msgid "Clear"
-msgstr ""
+msgstr "Bersihkan"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Hapus Profil Firefox Lama…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox mungkin juga memakai profil ini. Markah, sandi, dan data lainnya akan hilang."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Hapus profil ini secara permanen?"
 
 msgid "Delete"
 msgstr "Hapus"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Perubahan berlaku setelah peramban dimulai ulang."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Tab Tidak Aktif"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Suspensi Tab Tidak Aktif"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Lepas tab latar belakang dan muat ulang saat dipilih. Tekanan memori yang kritis dapat melepas tab lebih cepat. Biarkan tab dengan media, panggilan, unduhan, atau isian yang belum tersimpan tetap terbuka."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 menit"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 menit"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 menit"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 menit"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 jam"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Suspensi Setelah"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Jangan Mensuspensi Domain Ini (dipisahkan koma)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Kurangi Penggunaan Memori"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Meminta hingga tiga proses perender dan cache disk 64 MiB. Membatasi halaman idle hingga 30 FPS. Gulir dimulai pada laju penyegaran layar dan melambat saat beban tinggi. Video mengikuti laju penyegaran layar. Menggunakan pratinjau yang lebih kecil. Aktif secara bawaan pada RAM 2 GiB atau kurang."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Rentang Dinamis Tinggi"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Gunakan HDR pada layar Wayland yang kompatibel saat diaktifkan di pengaturan desktop. Mulai ulang peramban untuk menerapkan perubahan."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Preferensi ini berlaku untuk tab baru."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Penyaringan codec native membutuhkan build Chromium UFLinux. Build ini memakai pilihan codec bawaan Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Utamakan dekode perangkat keras"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Hanya codec yang diutamakan"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Izinkan semua codec"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Codec Video"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Gunakan Bawaan"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Menghapus peluncur akan tetap menyimpan data situs webnya."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Tidak ada aplikasi web terpasang"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Hapus Peluncur"
+
+msgid "Could not start the web engine"
+msgstr "Tidak dapat memulai mesin web"
 
 msgid "Web Browser"
 msgstr "Peramban Web"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Alihkan Bilah Sisi Tab"
+
+msgid "Search or enter an address"
+msgstr "Cari atau ketik alamat"
 
 msgid "New Tab"
 msgstr "Tab Baru"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Jendela baru"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Jendela pribadi baru"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Pasang sebagai Aplikasi Web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Buka di Peramban"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Hentikan Pemuatan"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Cari di Halaman"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Layar Penuh"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Lepas Tab Latar Belakang…"
 
 msgid "Main Menu"
 msgstr "Menu Utama"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Ringkasan Tab"
+
+msgid "Tabs"
+msgstr "Tab"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Alamat tidak valid"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Lepas tab latar belakang?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Tab akan dimuat ulang saat Anda memilihnya. Perubahan yang belum disimpan dan pemutaran media akan hilang."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Lepas Tab"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Jelajah Privat"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Tidak dapat membuka halaman ini"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Batalkan unduhan yang sedang berjalan?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Menutup sekarang akan menghentikan unduhan yang belum selesai."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Lanjutkan Mengunduh"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Batalkan Unduhan"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Tidak dapat menyalin gambar"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Tidak dapat menampilkan halaman ini"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Informasi Situs"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertifikat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subjek"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Penerbit"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Berlaku Sejak"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Berlaku Hingga"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Nomor Seri"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Sidik Jari SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Sertifikat Penerbit"
 
 msgid "Local File"
-msgstr ""
+msgstr "Berkas Lokal"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Kesalahan Sertifikat"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Konten Campuran"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Koneksi Aman"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Koneksi Belum Diverifikasi"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Koneksi Tidak Aman"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Lihat Sertifikat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Disuspensi"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Riwayat dan kuki hanya disimpan di jendela ini."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Tutup Tab"
+
+msgid "Reset Zoom"
+msgstr "Setel Ulang Zum"
+
+msgid "Zoom Out"
+msgstr "Perkecil Zum"
+
+msgid "Zoom In"
+msgstr "Perbesar Zum"
+
+msgid "Bookmark Page"
+msgstr "Markahi Halaman"
+
+msgid "Previous Match"
+msgstr "Hasil Sebelumnya"
+
+msgid "Next Match"
+msgstr "Hasil Berikutnya"
+
+msgid "Close Search"
+msgstr "Tutup Pencarian"
 
 msgid "Browse the World Wide Web"
 msgstr "Jelajahi web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "Fanavaozana farany"
+
+msgid "Included with the browser"
+msgstr "Anisan'ny mpitety tranokala"
+
+msgid "Not downloaded"
+msgstr "Tsy mbola nampidina"
+
+msgid "Update failed"
+msgstr "Tsy nahomby ny fanavaozana"
+
+msgid "Remove Subscription"
+msgstr "Esory ny fisoratana anarana"
+
+msgid "Remove Exception"
+msgstr "Esory ny alalana manokana"
+
+msgid "Protection"
+msgstr "Fiarovana"
+
+msgid "Block Ads and Trackers"
+msgstr "Ampararo ny dokam-barotra sy ny mpararaka"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Miasa amin'ny varavarankely tsotra, varavarankely miafina ary rindran'asa aterineto voadetraho."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Afeno ny toerana dokam-barotra banga"
+
+msgid "Excepted in regular settings"
+msgstr "Misy alalana manokana ao amin'ny safidy tsotra"
+
+msgid "Allow ads in this private window"
+msgstr "Alefaso ny dokam-barotra amin'ity varavarankely miafina ity"
+
+msgid "Allow ads on this website"
+msgstr "Alefaso ny dokam-barotra amin'ity tranokala ity"
+
+msgid "Reload Page"
+msgstr "Ampidino indray ny pejy"
+
+msgid "Requests blocked on this page"
+msgstr "Fangatahana voarara amin'ity pejy ity"
+
+msgid "Reload open pages after changing filters."
+msgstr "Ampidino indray ny pejy misokatra rehefa ovaina ny filitra."
+
+msgid "Website Exceptions"
+msgstr "Alalana manokana ny tranokala"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Hadino ny alalana manokana vaovao rehefa vatona ity varavarankely miafina ity."
+
+msgid "Add Website"
+msgstr "Ampidiro ny tranokala"
+
+msgid "Filter Lists"
+msgstr "Lisitry ny filitra"
+
+msgid "Update Automatically"
+msgstr "Havaozina ho azy"
+
+msgid "Check enabled lists every four days."
+msgstr "Ho jereina isan'andro efatra ny lisitra efa nampandehanina."
+
+msgid "Update Now"
+msgstr "Havaozina izao"
+
+msgid "Updating filters…"
+msgstr "Manavao ny filitra…"
+
+msgid "Regional Lists"
+msgstr "Lisitry ny faritra"
+
+msgid "Custom Subscriptions"
+msgstr "Fisoratana anarana manokana"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ampidiro ny lisitra HTTPS avy amin'ny mpamokatra itokisana ihany."
+
+msgid "HTTPS List URL"
+msgstr "URL HTTPS ny lisitra"
+
+msgid "Custom Rules"
+msgstr "Fitsipika manokana"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Fitsipika aterineto na miofina CSS iray isam-pizaha. Tsy manohana ny scriptlet."
+
+msgid "Save Rules"
+msgstr "Tehirizo ny fitsipika"
+
+msgid "Invalid rule on line"
+msgstr "Fitsipika tsy mety, amin'ny pizaha"
+
+msgid "Rules saved"
+msgstr "Voatahiry ny fitsipika"
+
 msgid "No entries"
-msgstr ""
+msgstr "Tsy misy firaketana"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Marika pejy"
 
 msgid "History"
-msgstr ""
+msgstr "Tantara"
 
 msgid "Search"
-msgstr ""
+msgstr "Karohy"
 
 msgid "Remove Bookmark"
 msgstr "Esory ny marika pejy"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Sokafy aloha ny tranokala iray"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Apetraho ho rindran'asa aterineto?"
 
 msgid "Name"
 msgstr "Anarana"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Apetraho"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Voadetraho ny rindran'asa aterineto"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Sokafy ny rohy"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Sokafy amin'ny ongolika vaovao ny rohy"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Sokafy amin'ny varavarankely vaovao ny rohy"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Sokafy amin'ny varavarankely miafina ny rohy"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Ampidino ny rakitra mifandray"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Dikao ny rohy"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Sokafy amin'ny ongolika vaovao ny sary"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Tehirizo ny sary"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Dikao ny sary"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Dikao ny adiresin'ny sary"
 
 msgid "Undo"
-msgstr ""
+msgstr "Afovoa"
 
 msgid "Redo"
-msgstr ""
+msgstr "Avereno"
 
 msgid "Cut"
-msgstr ""
+msgstr "Tapaho"
 
 msgid "Copy"
 msgstr "Kapoka"
 
 msgid "Paste"
-msgstr ""
+msgstr "Afangaro"
 
 msgid "Select All"
-msgstr ""
+msgstr "Safidio rehetra"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Karohy amin'ny aterineto"
 
 msgid "Back"
 msgstr "Miverina"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Ampidino indray"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Ovay ny marika pejy"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Vita ny fampidinana"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Najanona ny fampidinana"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Tsy nahomby ny fampidinana"
+
+msgid "Save File"
+msgstr "Tehirizo ny rakitra"
+
+msgid "Save"
+msgstr "Tehirizo"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Tsy afaka nihazona ity rakitra ity"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Tsy afaka nisokatra ny rakitra"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Lahatahirin'ny fampidinana"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Fampidinana"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Sokafy ny lahatahirin'ny fampidinana"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Aseho ny fampidinana rehetra"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Nosakanina"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Tsy nahazoana fidirana"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Tsy ampy ny toerana an-diska"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Sarova loatra ny anaran'ny rakitra"
 
 msgid "File too large"
-msgstr ""
+msgstr "Lehibe loatra ny rakitra"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Voarara noho ny fahasalamana"
 
 msgid "Network error"
-msgstr ""
+msgstr "Fahadisoana aterineto"
 
 msgid "Server error"
-msgstr ""
+msgstr "Fahadisoana sebao"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "mbola sisa"
 
 msgid "Paused"
-msgstr ""
+msgstr "Nijanona"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Safidy fanampiny"
 
 msgid "Retry"
-msgstr ""
+msgstr "Andramo indray"
+
+msgid "Resume"
+msgstr "Hanohy"
+
+msgid "Pause"
+msgstr "Miato"
+
+msgid "Show in Folder"
+msgstr "Aseho amin'ny lahatahiry"
+
+msgid "Open File"
+msgstr "Sokafy ny rakitra"
+
+msgid "File no longer available"
+msgstr "Tsy misy intsony ny rakitra"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Dikao ny adiresin'ny fampidinana"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Esory amin'ny tantara"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Ampidino indray avy amin'ny pejy voalohany"
+
+msgid "Today"
+msgstr "Androany"
+
+msgid "Yesterday"
+msgstr "Omaly"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Tsy misy fampidinana"
 
 msgid "All"
-msgstr ""
+msgstr "Rehetra"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Mampidina"
 
 msgid "Completed"
-msgstr ""
+msgstr "Vita"
 
 msgid "Failed"
-msgstr ""
+msgstr "Tsy nahomby"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Karohy ny fampidinana"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Tsy misy fampidinana mifanaraka"
+
+msgid "Try another search or filter."
+msgstr "Andramo fikarohana na filitra hafa."
+
+msgid "Files you download will appear here."
+msgstr "Ho aseho eto ny rakitra ampidirinao."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Tsy afaka nisokatra ny lahatahiry"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Ajanona avokoa"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Tohizo daholo"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Fafao ny fampidinana vita"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Efa nampandehanina"
 
 msgid "Software"
-msgstr ""
+msgstr "Rindran'asa"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Nesorina"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Tsy misy"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Mpanao render"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU miasa amin'izao"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API grafika"
 
 msgid "Driver"
-msgstr ""
+msgstr "Mpamily"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Fangonana sary"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Fanaovana rastera"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Famakiana vidio"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Firaisana asa amin'ny WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptera WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Mombamomba"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Tsy nisy codek tohanana nolazaina"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Mpamakiana amin'ny sehatra"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Tsy fantatra"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Tsy nisy vidio miasa nolazaina"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Ampidino indray ny pejy mba hanefana ny sary amin'ny alalan'ny rindran'asa."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Miandry ny sary voalohany…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Efamiratra ampiasaina"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Havaozina"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Fampitondrana ny sary"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Mandray ny DMA-BUF na BGRA ho azy ny mpitety."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafika Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Fampisehoana vidio amin'izao"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Fahaizan'ny mpamakiana"
+
+msgid "Native Codec Filtering"
+msgstr "Filsana ny codek voajanahary"
+
+msgid "Available"
+msgstr "Misy"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Tsy misy amin'ity fananganana Chromium ity"
 
 msgid "Display"
-msgstr ""
+msgstr "Fampisehoana"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB mitsivalana (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Tsy misy famoahana HDR amin'ity fananganana CEF ity"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · Nesorina ny HDR"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Tsy misy DMA-BUF sandry miofandra"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Tsy azo ny fomba fampisehoana"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Nesorina ny HDR amin'ny efamiratra"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Miandry ny sary HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Famoahana amin'ny mpitety"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Fampisehoana ny varavarankely"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Sary vidio very"
 
 msgid "discarded"
-msgstr ""
+msgstr "nalatsaka"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Sokafy ny tranokala iray haseho ny fomba miasa amin'izao."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Mamaky ny fampahalalana grafika…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Sokafy ny tranokala iray haseho ny fampahalalana grafika Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Ho azy"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend ankafintohinana"
 
 msgid "Preferences"
 msgstr "Safidy"
 
 msgid "General"
-msgstr ""
+msgstr "Iray sokajy"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Injin'ny fikarohana sy fampidinana"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Bika"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Ongolika sy bara fitaovana"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Fiainana manokana"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Tantara sy mombamomba"
+
+msgid "Ad Blocking"
+msgstr "Fampamaranana dokam-barotra"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Dokam-barotra, mpararaka, lisitry ny filitra sy alalana manokana"
 
 msgid "Performance"
-msgstr ""
+msgstr "Fahombiazana"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Fahatsiarovana sy habetsahan'ny sary"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Fanafaingana ara-hardvara"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Fampisehoana vidio"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Codek vidio sy tranokala"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Rindran'asa aterineto"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Mpamela voadetraho"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Fandrindrana fikarohana"
 
 msgid "No results"
-msgstr ""
+msgstr "Tsy misy valiny"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Injin'ny fikarohana"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Fanontania ny toerana hitehirizana"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Raha tsy izany dia voatahiry ao amin'ny Fampidinana ny rakitra."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Ongolika mitsangana"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Aseho amin'ny bara anilany ny ongolika."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Aseho ny bara anilan'ny ongolika"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Tsindrio F9 mba hanovana ny bara anilan'ny ongolika mitsangana."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Topimaso ny ongolika"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Aseho ny topimaso rehefa mikisaka eo ambony ongolika."
+
+msgid "Show Reload in Toolbar"
+msgstr "Aseho amin'ny bara fitaovana ny bokotra fanavaozana pejy"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Afindra avy amin'ny bara adiresy ho amin'ny bokotra fitetezana ny fanavaozana pejy."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Fafao ny tantaran'ny fitetezana…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Fafao ny tantaran'ny fitetezana?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Ho voatahiry ny marika pejy sy ny angona amin'ny tranokala."
 
 msgid "Clear"
-msgstr ""
+msgstr "Mazava"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Esory ny mombamomba Firefox taloha…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Mety mampiasa ity mombamomba ity koa ny Firefox. Ho very ny marika pejy, tenimiafina ary angona hafa."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Fafao maharitra mandrakizay ity mombamomba ity?"
 
 msgid "Delete"
 msgstr "Fafao"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Handeha ny fanoviana rehefa averina sokafana ny mpitety."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Ongolika tsy miasa"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Ajanony ny ongolika tsy miasa"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Esory ny ongolika ao ambadika ary ampidino indray ny safidinao. Mety faingana kokoa ny fanalana azy ireo rehefa miazatra ny fahatsiarovana. Aoka misokatra ny ongolika misy media, antso, fampidinana na soratra tsy mbola voatahiry."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "minitra 5"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "minitra 10"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "minitra 15"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "minitra 30"
 
 msgid "1 hour"
-msgstr ""
+msgstr "ora 1"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Ajanony rehefa"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Aza mampiato ireto domaine ireto (sarabana amin'ny koma)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Hampihena ny fampiasana fahatsiarovana"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Mila asa-mpanao render hatramin'ny telo sy cache an-diska 64 MiB. Voafetra amin'ny 30 FPS ny pejy tsy miasa. Manomboka amin'ny habetsahan'ny fanavaozana efamiratra ny scrollary ary mihamlatsa rehefa mavesatra. Manaraka ny habetsahan'ny fanavaozana efamiratra ny vidio. Mampiasa topimaso kely kokoa. Nampandehanina ho ara-dalàna raha 2 GiB na latsaka ny RAM."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Elabeleana dinamika avo"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Ampiasao ny HDR amin'ny efamiratra Wayland mifanarona rehefa nampandehanina amin'ny safidin'ny sehatra. Avereno sokafana ny mpitety mba hanapakehana ny fanoviana."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Mampihatra amin'ny ongolika vaovao ireto safidy ireto."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Mila ny fananganana Chromium an'ny UFLinux ny filsana ny codek voajanahary. Mampiasa ny safidy codek ara-dalàna an'ny Chromium ity fananganana ity."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Ankafintohinana ny famakiana ara-hardvara"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Ny codek ankafintohinana ihany"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Avela ny codek rehetra"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Codek vidio"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Ampiasao ny ara-dalàna"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Voatahiry ny angona amin'ny tranokala rehefa esory ny mpamela."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Tsy misy rindran'asa aterineto voadetraho"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Esory ny mpamela"
+
+msgid "Could not start the web engine"
+msgstr "Tsy afaka nanomboka ny injin'ny aterineto"
 
 msgid "Web Browser"
 msgstr "Mpitety tranokala"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Ovay ny bara anilan'ny ongolika"
+
+msgid "Search or enter an address"
+msgstr "Karohy na ampidiro ny adiresy"
 
 msgid "New Tab"
 msgstr "Ongolika vaovao"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Varavarankely vaovao"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Varavarankely miafina vaovao"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Apetraho ho rindran'asa aterineto…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Sokafy amin'ny mpitety"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Ajanony ny fampidirana"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Karohy ao anaty pejy"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Fenitra ny efamiratra"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Esory ny ongolika ao ambadika…"
 
 msgid "Main Menu"
 msgstr "Menio lehibe"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Fijerena ny ongolika rehetra"
+
+msgid "Tabs"
+msgstr "Ongolika"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Tsy mety ny adiresy"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Esory ny ongolika ao ambadika?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Ampidino indray ny ongolika rehefa safidinao. Ho very ny fanoviana tsy mbola voatahiry sy ny fampisehoana media."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Esory ny ongolika"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Fitetezana miafina"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Tsy afaka nisokatra ity pejy ity"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Ajanonina ny fampidinana miasa?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Raha vatonana izao dia hijanona ny fampidinana tsy mbola vita."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Tohizo ny fampidinana"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Ajanony ny fampidinana"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Tsy afaka naka ny sary"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Tsy afaka nampiseho ity pejy ity"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Fampahalalana momba ny tranokala"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certificat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Lohahevitra"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Mpamoaka"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Metra manomboka"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Metra hatramin'ny"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Laharana andiany"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Dian-tanana SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certificat an'ny mpamoaka"
 
 msgid "Local File"
-msgstr ""
+msgstr "Rakitra any an-toerana"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Fahadisoana amin'ny certificat"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Votoaty mifangaro"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Azo antoka ny fifandraisana"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Tsy voamarina ny fifandraisana"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Tsy azo antoka ny fifandraisana"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Jereo ny certificat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Nijanona"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Ao anaty varavarankely ity ihany no itahirizana ny tantara sy ny cookie."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Akatony ny ongolika"
+
+msgid "Reset Zoom"
+msgstr "Avereno ny habe"
+
+msgid "Zoom Out"
+msgstr "Ampiheno"
+
+msgid "Zoom In"
+msgstr "Ampitombo"
+
+msgid "Bookmark Page"
+msgstr "Ampidiro amin'ny marika pejy"
+
+msgid "Previous Match"
+msgstr "Mifanaraka teo aloha"
+
+msgid "Next Match"
+msgstr "Mifanaraka manaraka"
+
+msgid "Close Search"
+msgstr "Akatony ny fikarohana"
 
 msgid "Browse the World Wide Web"
 msgstr "Mitahiry ny aterineto"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Laas opgedateer"
+
+msgid "Included with the browser"
+msgstr "Ingesluit by die blaaier"
+
+msgid "Not downloaded"
+msgstr "Nie afgelaai nie"
+
+msgid "Update failed"
+msgstr "Opdatering het misluk"
+
+msgid "Remove Subscription"
+msgstr "Verwyder inskrywing"
+
+msgid "Remove Exception"
+msgstr "Verwyder uitsondering"
+
+msgid "Protection"
+msgstr "Beskerming"
+
+msgid "Block Ads and Trackers"
+msgstr "Blokkeer advertensies en naspoorders"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Is van toepassing op gewone vensters, private vensters en geïnstalleerde webtoepassings."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Versteek leë advertensieruimtes"
+
+msgid "Excepted in regular settings"
+msgstr "Uitgesonder in die gewone voorkeure"
+
+msgid "Allow ads in this private window"
+msgstr "Laat advertensies in hierdie private venster toe"
+
+msgid "Allow ads on this website"
+msgstr "Laat advertensies op hierdie webwerf toe"
+
+msgid "Reload Page"
+msgstr "Herlaai bladsy"
+
+msgid "Requests blocked on this page"
+msgstr "Versoeke op hierdie bladsy geblokkeer"
+
+msgid "Reload open pages after changing filters."
+msgstr "Herlaai oop bladsye nadat filters verander is."
+
+msgid "Website Exceptions"
+msgstr "Webwerf-uitsonderings"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Nuwe uitsonderings word vergeet wanneer hierdie private venster gesluit word."
+
+msgid "Add Website"
+msgstr "Voeg webwerf by"
+
+msgid "Filter Lists"
+msgstr "Filterlyste"
+
+msgid "Update Automatically"
+msgstr "Outomatiese opdatering"
+
+msgid "Check enabled lists every four days."
+msgstr "Kontroleer geaktiveerde lyste elke vier dae."
+
+msgid "Update Now"
+msgstr "Dateer nou op"
+
+msgid "Updating filters…"
+msgstr "Verfris filters…"
+
+msgid "Regional Lists"
+msgstr "Streeklyste"
+
+msgid "Custom Subscriptions"
+msgstr "Eie inskrywings"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Voeg slegs HTTPS-lyste by van uitgewers wat jy vertrou."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS-lys-URL"
+
+msgid "Custom Rules"
+msgstr "Eie reëls"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Een netwerk- of CSS-versteekreël per reël. Skripieces word nie ondersteun nie."
+
+msgid "Save Rules"
+msgstr "Berg reëls"
+
+msgid "Invalid rule on line"
+msgstr "Ongeldige reël op reël"
+
+msgid "Rules saved"
+msgstr "Reëls gestoor"
+
 msgid "No entries"
-msgstr ""
+msgstr "Geen inskrywings nie"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Boekmerke"
 
 msgid "History"
-msgstr ""
+msgstr "Geskiedenis"
 
 msgid "Search"
-msgstr ""
+msgstr "Soek"
 
 msgid "Remove Bookmark"
 msgstr "Verwyder boekmerk"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Maak eers ’n webwerf oop"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Installeer as webtoepassing?"
 
 msgid "Name"
 msgstr "Naam"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Installeer"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Webtoepassing geïnstalleer"
 
 msgid "OK"
-msgstr ""
+msgstr "Goed"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Maak skakel oop"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Maak skakel in nuwe oortjie oop"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Maak skakel in nuwe venster oop"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Maak skakel in private venster oop"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Laai gekoppelde lêer af"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopieer skakel"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Maak prent in nuwe oortjie oop"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Berg prent"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopieer prent"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopieer prentadres"
 
 msgid "Undo"
-msgstr ""
+msgstr "Ontdoen"
 
 msgid "Redo"
-msgstr ""
+msgstr "Herstel"
 
 msgid "Cut"
-msgstr ""
+msgstr "Knip"
 
 msgid "Copy"
 msgstr "Kopieer"
 
 msgid "Paste"
-msgstr ""
+msgstr "Plak"
 
 msgid "Select All"
-msgstr ""
+msgstr "Kies alles"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Soek op die web"
 
 msgid "Back"
 msgstr "Terug"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Herlaai"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Skakel boekmerk om"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Aflaai voltooi"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Aflaai gekanselleer"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Aflaai het misluk"
+
+msgid "Save File"
+msgstr "Berg lêer"
+
+msgid "Save"
+msgstr "Stoor"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Hierdie lêer kon nie gestoor word nie"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Kon nie lêer oopmaak nie"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Aflaaigids"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Aflaaiings"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Maak aflaaigids oop"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Wys alle aflaaie"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Onderbreek"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Toegang geweier"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Te min skyfruimte"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Lêernaam te lank"
 
 msgid "File too large"
-msgstr ""
+msgstr "Lêer te groot"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Geblokkeer vir veiligheid"
 
 msgid "Network error"
-msgstr ""
+msgstr "Netwerkfout"
 
 msgid "Server error"
-msgstr ""
+msgstr "Bedienerfout"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "oor"
 
 msgid "Paused"
-msgstr ""
+msgstr "Wagtend"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Meer keuses"
 
 msgid "Retry"
-msgstr ""
+msgstr "Probeer weer"
+
+msgid "Resume"
+msgstr "Hervat"
+
+msgid "Pause"
+msgstr "Pouseer"
+
+msgid "Show in Folder"
+msgstr "Wys in gids"
+
+msgid "Open File"
+msgstr "Maak lêer oop"
+
+msgid "File no longer available"
+msgstr "Lêer is nie meer beskikbaar nie"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopieer aflaaiadres"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Verwyder uit geskiedenis"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Laai weer af vanaf die oorspronklike bladsy"
+
+msgid "Today"
+msgstr "Vandag"
+
+msgid "Yesterday"
+msgstr "Gister"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Geen aflaaie nie"
 
 msgid "All"
-msgstr ""
+msgstr "Almal"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Laai af"
 
 msgid "Completed"
-msgstr ""
+msgstr "Voltooi"
 
 msgid "Failed"
-msgstr ""
+msgstr "Misluk"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Soek aflaaie"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Geen ooreenstemmende aflaaie nie"
+
+msgid "Try another search or filter."
+msgstr "Probeer ’n ander soektog of filter."
+
+msgid "Files you download will appear here."
+msgstr "Lêers wat jy aflaai, sal hier verskyn."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Kon nie die gids oopmaak nie"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Alles pouseer"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Hervat alles"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Vee voltooide aflaaie uit"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Geaktiveer"
 
 msgid "Software"
-msgstr ""
+msgstr "Sagteware"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Gedeaktiveer"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Nie beskikbaar"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderer"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktiewe GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafika-API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Aandrywer"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Samestelling"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterisering"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Videodekodering"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU-bewerkbaarheid"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU-adapter"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profiel"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Geen ondersteunde codecs gerapporteer nie"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platformdekoder"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Onbekend"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Geen aktiewe video gerapporteer nie"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Herlaai om prentoordrag deur sagteware te gebruik."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Wag vir die eerste prent…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Huidige skerm"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Verfris"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Prentoordrag"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Die blaaier kies outomaties DMA-BUF of BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium-grafika"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Huidige videoterugspeeling"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Dekodervermoëns"
+
+msgid "Native Codec Filtering"
+msgstr "Inheemse codec-filtering"
+
+msgid "Available"
+msgstr "Beskikbaar"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Nie beskikbaar in hierdie Chromium-bou nie"
 
 msgid "Display"
-msgstr ""
+msgstr "Skerm"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Lineêre sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Hierdie CEF-bou het nie HDR-uitvoer nie"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR gedeaktiveer"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Dryfltallige DMA-BUF nie beskikbaar nie"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Skermmodus nie beskikbaar nie"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR op die werfskerm is af"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Wag vir HDR-prente"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Blaaier-uitvoer"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Venster-aanbieding"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Verworpane videobeelde"
 
 msgid "discarded"
-msgstr ""
+msgstr "verwerp"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Maak ’n webwerf oop om die aktiewe modus te sien."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Lees grafikainligting…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Maak ’n webwerf oop om Chromium-grafikainligting te sien."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Outomaties"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Voorkeur-bekant"
 
 msgid "Preferences"
 msgstr "Voorkeure"
 
 msgid "General"
-msgstr ""
+msgstr "Algemeen"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Soekenjin en aflaaie"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Uiters"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Oortjies en nutsbalk"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privaatheid"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Geskiedenis en profiele"
+
+msgid "Ad Blocking"
+msgstr "Advertensieblokkering"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Advertensies, naspoorders, filterlyste en uitsonderings"
 
 msgid "Performance"
-msgstr ""
+msgstr "Prestasie"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Geheue en raamtempo"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Hardverspeletting"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Videoterugspeeling"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Videocodecs en webwerwe"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Webtoepassings"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Geïnstalleerde startprogramme"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Soek instellings"
 
 msgid "No results"
-msgstr ""
+msgstr "Geen resultate nie"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Soekenjin"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Vra waar om te stoor"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Andersins word lêers in Aflaaie gestoor."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Vertikale oortjies"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Wys oortjies in ’n kantbalk."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Wys oortjiekantbalk"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Druk F9 om die vertikale oortjiekantbalk te wys of te versteek."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Oortjievoorskoue"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Wys ’n voorskou wanneer die wyser bo-oor ’n oortjie beweeg."
+
+msgid "Show Reload in Toolbar"
+msgstr "Wys Herlaai in die nutsbalk"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Skuif Herlaai van die adresbalk na die navigasiekoppies."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Vee blaai-geskiedenis uit…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Vee blaai-geskiedenis uit?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Boekmerke en webwerfdata sal behou word."
 
 msgid "Clear"
-msgstr ""
+msgstr "Vee uit"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Verwyder ou Firefox-profiel…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox gebruik dalk ook hierdie profiel. Sy boekmerke, wagwoorde en ander data sal verlore gaan."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Verwyder hierdie profiel permanent?"
 
 msgid "Delete"
 msgstr "Skrap"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Veranderinge tree in werking wanneer die blaaier herbegin."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Onaktiewe oortjies"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Laat onaktiewe oortjies rus"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ontlaai agtergrondoortjies en herlaai hulle wanneer hulle gekies word. Kritieke geheuedruk kan oortjies vroeër ontlaai. Hou oortjies met media, oproepe, aflaaie of ongestoorde invoer oop."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minute"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minute"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minute"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minute"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 uur"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Laat rus na"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Laat hierdie domeine nooit rus nie (deur kommas geskei)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Verminder geheuegebruik"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Versoek tot drie weergaweprosesse en ’n skyfkas van 64 MiB. Beperk onaktiewe bladsye tot 30 FPS. Rool begin teen die skerm se verfristempo en word stadiger onder las. Video volg die skerm se verfristempo. Gebruik kleiner voorskoue. Standaard geaktiveer by 2 GiB geheue of minder."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Hoë dinamiese omvang"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Gebruik HDR op versoenbare Wayland-skerme wanneer dit in die werfskerminstellings geaktiveer is. Herbegin die blaaier om veranderinge toe te pas."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Hierdie voorkeure is van toepassing op nuwe oortjies."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Inheemse codec-filtering vereis die UFLinux Chromium-bou. Hierdie bou gebruik Chromium se standaard codec-keuses."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Verkies hardversdekodering"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Slegs voorkeur-codecs"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Laat alle codecs toe"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Videocodecs"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Gebruik standaard"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Deur ’n startprogramma te verwyder, bly sy webwerfdata behoue."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Geen webtoepassings geïnstalleer nie"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Verwyder startprogramma"
+
+msgid "Could not start the web engine"
+msgstr "Die web-enjin kon nie begin word nie"
 
 msgid "Web Browser"
 msgstr "Webblaaier"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Skakel oortjiekantbalk om"
+
+msgid "Search or enter an address"
+msgstr "Soek of voer ’n adres in"
 
 msgid "New Tab"
 msgstr "Nuwe oortjie"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Nuwe venster"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Nuwe privaatvenster"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Installeer as webtoepassing…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Maak in blaaier oop"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Stop laai"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Soek in bladsy"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Volskerm"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Ontlaai agtergrondoortjies…"
 
 msgid "Main Menu"
 msgstr "Hoofkieslys"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Oortjie-oorsig"
+
+msgid "Tabs"
+msgstr "Oortjies"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Ongeldige adres"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Ontlaai agtergrondoortjies?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Oortjies sal herlaai word wanneer jy hulle kies. Ongestoorde veranderinge en mediaspeling sal verlore gaan."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Ontlaai oortjies"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Private blaai"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Hierdie bladsy kon nie oopgemaak word nie"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Kanselleer aktiewe aflaaie?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Deur nou te sluit, word onvoltooide aflaaie gestop."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Gaan voort met aflaai"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Kanselleer aflaaie"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Die prent kon nie gekopieer word nie"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Hierdie bladsy kon nie gewys word nie"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Werfinligting"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertifikaat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Onderwerp"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Uitreiker"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Geldig vanaf"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Geldig tot"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Serienommer"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256-vingerafdruk"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Uitreiker-sertifikaat"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lokale lêer"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Sertifikaatfout"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Gemengde inhoud"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Verbinding is veilig"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Verbinding is nie geverifieer nie"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Verbinding is nie veilig nie"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Bekyk sertifikaat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Sluimer"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Geskiedenis en koekies word net in hierdie venster gehou."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Sluit oortjie"
+
+msgid "Reset Zoom"
+msgstr "Stel zoem terug"
+
+msgid "Zoom Out"
+msgstr "Zoem uit"
+
+msgid "Zoom In"
+msgstr "Zoem in"
+
+msgid "Bookmark Page"
+msgstr "Voeg bladsy by boekmerke"
+
+msgid "Previous Match"
+msgstr "Vorige treffing"
+
+msgid "Next Match"
+msgstr "Volgende treffing"
+
+msgid "Close Search"
+msgstr "Sluit soektog"
 
 msgid "Browse the World Wide Web"
 msgstr "Blaai die web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

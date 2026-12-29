@@ -864,16 +864,3 @@ msgstr "Zavřít hledání"
 
 msgid "Show Reload in Toolbar"
 msgstr "Zobrazit tlačítko pro opětovné načtení na nástrojové liště"
-
-#~ msgid ""
-#~ "Requests up to three renderer processes and a 64 MiB disk cache. Limits "
-#~ "pages to 30 FPS, or 60 FPS during interaction and for 750 ms afterwards. "
-#~ "Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-#~ msgstr ""
-#~ "Vyžádá nejvýše tři vykreslovací procesy a 64 MiB diskové mezipaměti. "
-#~ "Omezí stránky na 30 snímků za sekundu. Během interakce a 750 ms po ní "
-#~ "zvýší limit na 60 snímků za sekundu. Použije menší náhledy. Ve výchozím "
-#~ "nastavení je tato volba zapnutá při 2 GiB RAM nebo méně."
-
-#~ msgid "Preferred codecs for new tabs"
-#~ msgstr "Upřednostňované kodeky pro nové karty"

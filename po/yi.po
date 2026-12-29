@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "לעצטע דערהיינטיקונג"
+
+msgid "Included with the browser"
+msgstr "אָנגעשלאָסן מיטן בלעטערער"
+
+msgid "Not downloaded"
+msgstr "נישט אַראָפּגעלאָדן"
+
+msgid "Update failed"
+msgstr "דערהיינטיקונג איז נישט געלונגען"
+
+msgid "Remove Subscription"
+msgstr "אַראָפּנעמען דעם אָבאָנימענט"
+
+msgid "Remove Exception"
+msgstr "אַראָפּנעמען דעם אויסנאם"
+
+msgid "Protection"
+msgstr "שוץ"
+
+msgid "Block Ads and Trackers"
+msgstr "בלאָקירן רעקלאַמעס און טראַקערס"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "גילט פֿאַר נאָרמאַלע פֿענצטער, פּריוואַטע פֿענצטער און אינגעשטעלטע וועב־אַפּס."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "באַהאַלטן ליידיקע רעקלאַמע־פּלאַצן"
+
+msgid "Excepted in regular settings"
+msgstr "אויסגענומען אין רעגולערע שטעלונגען"
+
+msgid "Allow ads in this private window"
+msgstr "ערלויבן רעקלאַמעס אין דעם פּריוואַטן פֿענצטער"
+
+msgid "Allow ads on this website"
+msgstr "ערלויבן רעקלאַמעס אויף דעם וועבזייַטל"
+
+msgid "Reload Page"
+msgstr "נאָך לאָדן דעם זייַטל"
+
+msgid "Requests blocked on this page"
+msgstr "אָנגעפרעגן בלאָקירט אויף דעם זייַטל"
+
+msgid "Reload open pages after changing filters."
+msgstr "לאָדט די אָפֿענע זייַטלעך נאָך נאָכן ענדערן די פֿילטערס."
+
+msgid "Website Exceptions"
+msgstr "וועבזייַטל אויסנאמען"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "נײַע אויסנאמען ווערן פֿאַרגעסן ווען דאָס פּריוואַטע פֿענצטער שײַלט זיך אויס."
+
+msgid "Add Website"
+msgstr "צוגעבן אַ וועבזייַטל"
+
+msgid "Filter Lists"
+msgstr "פֿילטער־ליסטעס"
+
+msgid "Update Automatically"
+msgstr "אויטאָמאַטיש דערהיינטיקן"
+
+msgid "Check enabled lists every four days."
+msgstr "קאָנטראָלירט די אַקטיווע ליסטעס יעדע פֿיר טעג."
+
+msgid "Update Now"
+msgstr "דערהיינטיקן איצט"
+
+msgid "Updating filters…"
+msgstr "פֿילטערס ווערן דערהיינטיקט…"
+
+msgid "Regional Lists"
+msgstr "ראַיאָנאַלע ליסטעס"
+
+msgid "Custom Subscriptions"
+msgstr "אײגענע אָבאָנימענטן"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "צוגעבן נאָר HTTPS ליסטעס פֿון פּובליקאַטאָרן וואָס איר פֿאַרטרויען."
+
+msgid "HTTPS List URL"
+msgstr "URL פֿון דער HTTPS ליסטע"
+
+msgid "Custom Rules"
+msgstr "אײגענע רעגלען"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "איין נעצוואַרק־אָדער CSS־באַהאַלט־רעגל אין יעדער שורה. סקריפּלעטן ווערן נישט געשטיצט."
+
+msgid "Save Rules"
+msgstr "אָפּהיטן די רעגלען"
+
+msgid "Invalid rule on line"
+msgstr "אומגילטיקע רעגל אין שורה"
+
+msgid "Rules saved"
+msgstr "רעגלען אָפּהיט"
+
 msgid "No entries"
-msgstr ""
+msgstr "קיין איינטרעגן"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "בוכמאַרקס"
 
 msgid "History"
-msgstr ""
+msgstr "געשיכטע"
 
 msgid "Search"
-msgstr ""
+msgstr "זוכן"
 
 msgid "Remove Bookmark"
 msgstr "אַראָפּנעמען בוכמאַרק"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "עפֿנט ערשט אַ וועבזייַטל"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "אינשטאַלירן ווי אַ וועב־אַפּ?"
 
 msgid "Name"
 msgstr "נאָמען"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "אינסטאַלירן"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "וועב־אַפּ איז אינגעשטעלט"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "עפֿן דעם לינק"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "עפֿן דעם לינק אין אַ נײַעם טאַב"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "עפֿן דעם לינק אין אַ נײַעם פֿענצטער"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "עפֿן דעם לינק אין אַ פּריוואַטן פֿענצטער"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "אַראָפּלאָדן די פֿאַרבונדענע טעקע"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "קאָפּירן דעם לינק"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "עפֿן דאָס בילד אין אַ נײַעם טאַב"
 
 msgid "Save Image"
-msgstr ""
+msgstr "אָפּהיטן דאָס בילד"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "קאָפּירן דאָס בילד"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "קאָפּירן דאָס בילד־אַדרעס"
 
 msgid "Undo"
-msgstr ""
+msgstr "אומטאָן"
 
 msgid "Redo"
-msgstr ""
+msgstr "ווידערטאָן"
 
 msgid "Cut"
-msgstr ""
+msgstr "שניידן"
 
 msgid "Copy"
 msgstr "קאָפּירן"
 
 msgid "Paste"
-msgstr ""
+msgstr "אײַנפּאַסטן"
 
 msgid "Select All"
-msgstr ""
+msgstr "אויסקלײַבן אַלץ"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "זוכן אויפֿן וועב"
 
 msgid "Back"
 msgstr "צוריק"
@@ -109,744 +208,634 @@ msgid "Reload"
 msgstr "איבערלאָדן"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "בוכמאַרק צוגעבן אָדער אַראָפּנעמען"
 
 msgid "Download complete"
-msgstr ""
+msgstr "אַראָפּלאָדונג פֿאַרטיק"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "אַראָפּלאָדונג אַנולירט"
 
 msgid "Download failed"
-msgstr ""
+msgstr "אַראָפּלאָדונג איז נישט געלונגען"
+
+msgid "Save File"
+msgstr "אָפּהיטן די טעקע"
+
+msgid "Save"
+msgstr "אָפּהיטן"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "קען נישט אָפּהיטן די טעקע"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "מען קען נישט עפֿענען די טעקע"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "אַראָפּלאָדונג־פֿאָלדער"
 
 msgid "Downloads"
-msgstr ""
+msgstr "אַראָפּלאָדן"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "עפֿן דעם אַראָפּלאָדונג־פֿאָלדער"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "וויזן אַלע אַראָפּלאָדונגען"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "אָפּגעריסן"
 
 msgid "Access denied"
-msgstr ""
+msgstr "צוטריט פֿאַרבאָטן"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "נישט גענוג פּלאַץ אויף דיסק"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "טעקע־נאָמען צו לאַנג"
 
 msgid "File too large"
-msgstr ""
+msgstr "טעקע צו גרויס"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "בלאָקירט צו זיכערהייט"
 
 msgid "Network error"
-msgstr ""
+msgstr "נעצוואַרק־פֿעלער"
 
 msgid "Server error"
-msgstr ""
+msgstr "סערווער־פֿעלער"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "איבערגעבליבן"
 
 msgid "Paused"
-msgstr ""
+msgstr "אָפּגעשטעלט"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "מער אָפּציעס"
 
 msgid "Retry"
-msgstr ""
+msgstr "פּרוּוון ווידער"
+
+msgid "Resume"
+msgstr "פֿאָרזעצן"
+
+msgid "Pause"
+msgstr "פּויזע"
+
+msgid "Show in Folder"
+msgstr "וויזן אין פֿאָלדער"
+
+msgid "Open File"
+msgstr "עפֿן די טעקע"
+
+msgid "File no longer available"
+msgstr "טעקע מער נישט פֿאַראַן"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "קאָפּירן דעם אַראָפּלאָד־אַדרעס"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "אַראָפּנעמען פֿון דער געשיכטע"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "אַראָפּלאָדן פֿון נײַ פֿון דער אָריגינעלער זייַט"
+
+msgid "Today"
+msgstr "היינט"
+
+msgid "Yesterday"
+msgstr "נעכטן"
 
 msgid "No downloads"
-msgstr ""
+msgstr "קיין אַראָפּלאָדונגען"
 
 msgid "All"
-msgstr ""
+msgstr "אַלע"
 
 msgid "Downloading"
-msgstr ""
+msgstr "לאָדט אַראָפּ"
 
 msgid "Completed"
-msgstr ""
+msgstr "פֿאַרטיק"
 
 msgid "Failed"
-msgstr ""
+msgstr "נישט געלונגען"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "זוכן אין אַראָפּלאָדונגען"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "קיינע אָנגעפּאַסטע אַראָפּלאָדונגען"
+
+msgid "Try another search or filter."
+msgstr "פּרובירט אַן אַנדערע זוכן אָדער פֿילטער."
+
+msgid "Files you download will appear here."
+msgstr "טעקעס וואָס איר לאָדט אַראָפּ ווערן זיך וויזן דאָ."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "האָב נישט געקענט עפענען דעם פֿאָלדער"
 
 msgid "Pause All"
-msgstr ""
+msgstr "פּויזירן אַלץ"
 
 msgid "Resume All"
-msgstr ""
+msgstr "פֿאָרזעץ אלע"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "אויסקלערן פֿאַרטיקע אַראָפּלאָדונגען"
 
 msgid "Enabled"
-msgstr ""
+msgstr "אַקטיווירט"
 
 msgid "Software"
-msgstr ""
+msgstr "ווײַכוואַרע"
 
 msgid "Disabled"
-msgstr ""
+msgstr "אָפּגעשטעלט"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "נישט פֿאַראַן"
 
 msgid "Renderer"
-msgstr ""
+msgstr "רענדערער"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "אַקטיווער GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "גראַפֿיק API"
 
 msgid "Driver"
-msgstr ""
+msgstr "דרייווער"
 
 msgid "Compositing"
-msgstr ""
+msgstr "קאָמפּאָזיציע"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ראַסטעריזאַציע"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "ווידעאָ־דעקאָדירונג"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU אינטעראָפּעראַביליטעט"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU אַדאַפּטער"
 
 msgid "Profile"
-msgstr ""
+msgstr "פּראָפֿיל"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "קיינע געשטיצטע קאָדעקס זײַן נישט געמלדעט"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "פּלאַטפֿאָרם דעקאָדער"
 
 msgid "Unknown"
-msgstr ""
+msgstr "אומבאַקאַנט"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "קיינע אַקטיווע ווידעאָ איז נישט געמלדעט"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "לאָדט נאָך צו ניצן ווײַכוואַרע־קאַדער־איבערטרעגונג."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "וואַרט אויף דעם ערשטן קאַדער…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "אַקטועלער עקראַן"
 
 msgid "Refresh"
-msgstr ""
+msgstr "רעפֿרעש"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "קאַדער־איבערטרעגונג"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "דער בלעטערער קלײַבט אויטאָמאַטיש DMA-BUF אָדער BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium גראַפֿיק"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "אַקטועלע ווידעאָ־שפּילונג"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "דעקאָדער־מעגלעכקייטן"
+
+msgid "Native Codec Filtering"
+msgstr "נאַטיווע קאָדעק־פֿילטערונג"
+
+msgid "Available"
+msgstr "פֿאַראַן"
+
+msgid "Unavailable in this Chromium build"
+msgstr "נישט פֿאַראַן אין דער דאָזיקער Chromium־בוי"
 
 msgid "Display"
-msgstr ""
+msgstr "אַנצייג"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · לינעאַרע sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · דער דאָזיקער CEF־בוי האָט נישט קיין HDR אויסגאַבע"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR איז אָפּגעשטעלט"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · נישט קיין פֿלאָיאַטינג־פּוינט DMA-BUF"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · נישט קיין עקראַן־מאָדוס"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · דער שעריבער HDR איז אויס"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · וואַרט אויף HDR־קאַדערן"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "בלעטערער אויסגאַבע"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "פֿענצטער־ווייזונג"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "אַרויסגעוואָרפֿענע ווידעאָ־קאַדערן"
 
 msgid "discarded"
-msgstr ""
+msgstr "אַרויסגעוואָרפֿן"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "עפֿנט אַ וועבזייַטל צו זען דעם אַקטיווען מאָדוס."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ליינט גראַפֿיק־אינפֿאָרמאַציע…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "עפֿנט אַ וועבזייַטל צו זען Chromium גראַפֿיק־אינפֿאָרמאַציע."
 
 msgid "Automatic"
-msgstr ""
+msgstr "אויטאָמאַטיש"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "פֿאָרצוגטער באַקענד"
 
 msgid "Preferences"
 msgstr "פּרעפֿערענצן"
 
 msgid "General"
-msgstr ""
+msgstr "אַלגעמיינע"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "זוך־מאָטאָר און אַראָפּלאָדונגען"
 
 msgid "Appearance"
-msgstr ""
+msgstr "אויסזען"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "טאַבן און ווירקבאַלקן"
 
 msgid "Privacy"
-msgstr ""
+msgstr "פּריוואַטקייט"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "געשיכטע און פּראָפֿילן"
+
+msgid "Ad Blocking"
+msgstr "רעקלאַמע־בלאָקירונג"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "רעקלאַמעס, טראַקערס, פֿילטער־ליסטעס און אויסנאמען"
 
 msgid "Performance"
-msgstr ""
+msgstr "פּערפֿאָרמאַנס"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "זיכער און קאַדער־ראַטע"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "האַרדוועיר־באַשלײַניקונג"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "ווידעאָ־שפּילונג"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "ווידעאָ קאָדעקס און וועבזייַטלעך"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "וועב־אַפּס"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "אינגעשטעלטע לאָנטשערס"
 
 msgid "Search settings"
-msgstr ""
+msgstr "זוך סעטטינגס"
 
 msgid "No results"
-msgstr ""
+msgstr "קיין רעזולטאַטן"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "זוך־מאָטאָר"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "פרעגן וואו צו אָפּהיטן"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "אָנדערס ווערן טעקעס אָפּגעהיט אין אַראָפּלאָדונגען."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "סענכרעכטע טאַבן"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "וויזן טאַבן אין אַ זײַט־באַלקן."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "וויזן דעם טאַב־זײַטבאַלקן"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "דריקט F9 צו שטעלן אָן אָדער אויס דעם סענכרעכטן טאַב־זײַטבאַלקן."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "טאַב־פֿאָרויסווייזונגען"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "וויזן אַ פֿאָרויסווייזונג בײַם שוועבן איבער אַ טאַב."
+
+msgid "Show Reload in Toolbar"
+msgstr "וויזן דעם נאָך־לאָדן קנעפּל אין ווירקבאַלקן"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "פֿאַרשריבט דעם נאָך־לאָדן קנעפּל פֿון דעם אַדרעס־באַלקן צו די נאַוויגאַציע קנעפּלעך."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "אויסקלערן די בלעטער־געשיכטע…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "אויסקלערן די בלעטער־געשיכטע?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "בוכמאַרקס און וועבזייַטל־דאַטן בלײַבן אָפּגעהיט."
 
 msgid "Clear"
-msgstr ""
+msgstr "אויסקלערן"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "אַראָפּנעמען דעם אַלטן Firefox פּראָפֿיל…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox קען אויך ניצן דעם פּראָפֿיל. די בוכמאַרקס, פּאַסווערטער און אַנדערע דאַטן קען מען פֿאַרלירן."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "אויסמעקן דעם פּראָפֿיל אויף אייביק?"
 
 msgid "Delete"
 msgstr "אויסמעקן"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ענדערונגען ווערן גילטיק נאָכן ווידער־עפֿענען דעם בלעטערער."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "נישט אַקטיווע טאַבן"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "אײַנשלאָפֿן די נישט אַקטיווע טאַבן"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "לאָזט הינטערגרונט טאַבן אַראָפּ און לאָדט זיי נאָך בײַם אויסקלײַבן. שווערע זיכער־דרוק קען טאַבן פֿריער אַראָפּלאָזן. האַלטט אָפֿן טאַבן מיט מעדיע, אָנרופֿן, אַראָפּלאָדונגען אָדער נישט אָפּגעהיטענעם איינגעשריבענעם."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 מינוט"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 מינוט"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 מינוט"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 מינוט"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 שעה"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "אײַנשלאָפֿן נאָך"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "קיינמאָל נישט אײַנשלאָפֿן די דאָזיקע דאָמענען (געשיידט מיט אַקעס)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "ווייניקער זיכער ניצן"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "פֿרעגט ביז דרײַ רענדערער־פּראָצעסן און אַ 64 MiB דיסק־קאַש. באַגרענעצט רוענדיקע זייַטן צו 30 FPS. סקראָלן הייבט זיך אָן מיטן עקראַן־דערנײַונג־טעמפּאָ און פֿאַלאַנגזאַמט בײַ לאָדונג. ווידעאָ פֿאָלגט דעם עקראַן־דערנײַונג־טעמפּאָ. ניצט קלענערע פֿאָרויסווייזונגען. אָנגעשטעלט פֿון אָנהייב בײַ 2 GiB RAM אָדער ווייניקער."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "הויכער דינאַמישער בערך"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ניצט HDR אויף פּאַסיקע Wayland עקראַנען, ווען עס איז אָנגעשטעלט אין די שעריבער שטעלונגען. לאָזט דעם בלעטערער ווידער אָנהייבן צו דורכפֿירן די ענדערונגען."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "די פּרעפֿערענצן געלדן פֿאַר נײַע טאַבן."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "נאַטיווע קאָדעק־פֿילטערונג דאַרף דעם UFLinux Chromium־בוי. דער בוי ניצט Chromium־ס סטאַנדאַרטע קאָדעק־אויסקלײַבונגען."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "פֿאָרצוצן האַרדוועיר־דעקאָדירונג"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "נאָר פֿאָרצוגטע קאָדעקס"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ערלויבן אַלע קאָדעקס"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "ווידעאָ קאָדעקס"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ניצן דעם סטאַנדאַרטן"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "אַראָפּנעמען אַ לאָנטשער לאָזט זײַנע וועבזייַטל־דאַטן."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "קיין וועב־אַפּס זײַנען נישט אינגעשטעלט"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "אַראָפּנעמען דעם לאָנטשער"
+
+msgid "Could not start the web engine"
+msgstr "קען נישט אָנהייבן דעם וועב־מאָטאָר"
 
 msgid "Web Browser"
 msgstr "וועב־בלעטערער"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "טאַב־זײַטבאַלקן אָנשטעלן אָדער אויסשטעלן"
+
+msgid "Search or enter an address"
+msgstr "זוכט אָדער טיפּט אַן אַדרעס"
 
 msgid "New Tab"
 msgstr "נײַער טאַב"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "נײַער פֿענצטער"
 
 msgid "New Private Window"
-msgstr "נײַער פּריוואַטער פֿענצטער"
+msgstr "נײַעס פּריוואַטע פֿענצטער"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "אינשטאַלירן ווי אַ וועב־אַפּ…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "עפֿן אין בלעטערער"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "אָפּהערן לאָדן"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "פֿינען אויף דער זייַט"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "פֿול־עקראַן"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "אַראָפּלאָזן די הינטערגרונט טאַבן…"
 
 msgid "Main Menu"
 msgstr "הויפּט־מעניו"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "טאַב־איבערבליק"
+
+msgid "Tabs"
+msgstr "טאַבן"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "אומגילטיקע אַדרעסע"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "אַראָפּלאָזן די הינטערגרונט טאַבן?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "טאַבן וועלן זיך נאָך לאָדן בײַם אויסקלײַבן. נישט אָפּגעהיטענע ענדערונגען און מעדיע־שפּילונג וועלן זײַן פֿאַרלאָרן."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "אַראָפּלאָזן די טאַבן"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "פּריוואַט בלעטערן"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "קען נישט עפֿן די זייַט"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "אַנולירן די אַקטיווע אַראָפּלאָדונגען?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "איצט אויסשײַלטן וועט אָפּשטעלן די נישט פֿאַרטיקע אַראָפּלאָדונגען."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "פֿאָרזעצן אַראָפּלאָדן"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "אַנולירן די אַראָפּלאָדונגען"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "קען נישט קאָפּירן דאָס בילד"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "קען נישט וויזן די זייַט"
 
 msgid "Site Information"
-msgstr ""
+msgstr "זײַט־אינפֿאָרמאַציע"
 
 msgid "Certificate"
-msgstr ""
+msgstr "סערטיפיקאַט"
 
 msgid "Subject"
-msgstr ""
+msgstr "סוביעקט"
 
 msgid "Issuer"
-msgstr ""
+msgstr "עמיטענט"
 
 msgid "Valid From"
-msgstr ""
+msgstr "גילטיק פֿון"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "גילטיק ביז"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "סעריעלע נומער"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 פֿינגערפּרינט"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "עמיטענט־סערטיפיקאַט"
 
 msgid "Local File"
-msgstr ""
+msgstr "לאָקאַלע טעקע"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "סערטיפיקאַט־פֿעלער"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "געמישטער אינהאַלט"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "פֿאַרבינדונג זיכער"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "פֿאַרבינדונג נישט באַשטעטיקט"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "פֿאַרבינדונג נישט זיכער"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "זען דעם סערטיפיקאַט"
 
 msgid "Suspended"
-msgstr ""
+msgstr "אײַנגעשלאָפֿן"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "געשיכטע און קאָוקיזן בלײַבן נאָר אין דעם פֿענצטער."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "פֿאַרמאַכן טאַב"
+
+msgid "Reset Zoom"
+msgstr "צוריקשטעלן דעם זומ"
+
+msgid "Zoom Out"
+msgstr "פֿאַרקלענערן"
+
+msgid "Zoom In"
+msgstr "פֿאַרגרעסערן"
+
+msgid "Bookmark Page"
+msgstr "צוגעבן צו בוכמאַרקס"
+
+msgid "Previous Match"
+msgstr "פֿריערדיקער טרעף"
+
+msgid "Next Match"
+msgstr "קומענדיקער טרעף"
+
+msgid "Close Search"
+msgstr "פֿאַרמאַכן די זוכן"
 
 msgid "Browse the World Wide Web"
 msgstr "וועב־בלעטערן"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

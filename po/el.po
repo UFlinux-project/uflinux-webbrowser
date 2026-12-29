@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Τελευταία ενημέρωση"
+
+msgid "Included with the browser"
+msgstr "Περιλαμβάνεται στον περιηγητή"
+
+msgid "Not downloaded"
+msgstr "Δεν έγινε λήψη"
+
+msgid "Update failed"
+msgstr "Η ενημέρωση απέτυχε"
+
+msgid "Remove Subscription"
+msgstr "Αφαίρεση συνδρομής"
+
+msgid "Remove Exception"
+msgstr "Αφαίρεση εξαίρεσης"
+
+msgid "Protection"
+msgstr "Προστασία"
+
+msgid "Block Ads and Trackers"
+msgstr "Αποκλεισμός διαφημίσεων και ιχνιλατών"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Ισχύει για κανονικά παράθυρα, ιδιωτικά παράθυρα και εγκατεστημένες εφαρμογές ιστού."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Απόκρυψη κενών διαφημιστικών χώρων"
+
+msgid "Excepted in regular settings"
+msgstr "Εξαίρεση στις κανονικές ρυθμίσεις"
+
+msgid "Allow ads in this private window"
+msgstr "Να επιτρέπονται οι διαφημίσεις σε αυτό το ιδιωτικό παράθυρο"
+
+msgid "Allow ads on this website"
+msgstr "Να επιτρέπονται οι διαφημίσεις σε αυτόν τον ιστότοπο"
+
+msgid "Reload Page"
+msgstr "Επαναφόρτωση σελίδας"
+
+msgid "Requests blocked on this page"
+msgstr "Αποκλεισμένα αιτήματα σε αυτή τη σελίδα"
+
+msgid "Reload open pages after changing filters."
+msgstr "Επαναφόρτωση ανοιγμένων σελίδων μετά την αλλαγή των φίλτρων."
+
+msgid "Website Exceptions"
+msgstr "Εξαιρέσεις ιστοτόπων"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Οι νέες εξαιρέσεις ξεχνιούνται όταν κλείνει αυτό το ιδιωτικό παράθυρο."
+
+msgid "Add Website"
+msgstr "Προσθήκη ιστοτόπου"
+
+msgid "Filter Lists"
+msgstr "Κατάλογος φίλτρων"
+
+msgid "Update Automatically"
+msgstr "Αυτόματη ενημέρωση"
+
+msgid "Check enabled lists every four days."
+msgstr "Έλεγχος των ενεργοποιημένων καταλόγων κάθε τέσσερις ημέρες."
+
+msgid "Update Now"
+msgstr "Ενημέρωση τώρα"
+
+msgid "Updating filters…"
+msgstr "Ενημέρωση φίλτρων…"
+
+msgid "Regional Lists"
+msgstr "Περιφερειακοί κατάλογοι"
+
+msgid "Custom Subscriptions"
+msgstr "Προσαρμοσμένες συνδρομές"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Προσθέστε μόνο καταλόγους HTTPS από εκδότες στους οποίους εμπιστεύεστε."
+
+msgid "HTTPS List URL"
+msgstr "Διεύθυνση URL καταλόγου HTTPS"
+
+msgid "Custom Rules"
+msgstr "Προσαρμοσμένοι κανόνες"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Ένας κανόνας δικτύου ή απόκρυψης CSS ανά γραμμή. Τα scriptlets δεν υποστηρίζονται."
+
+msgid "Save Rules"
+msgstr "Αποθήκευση κανόνων"
+
+msgid "Invalid rule on line"
+msgstr "Μη έγκυρος κανόνας στη γραμμή"
+
+msgid "Rules saved"
+msgstr "Οι κανόνες αποθηκεύτηκαν"
+
 msgid "No entries"
-msgstr ""
+msgstr "Καμία καταχώρηση"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Σελιδοδείκτες"
 
 msgid "History"
-msgstr ""
+msgstr "Ιστορικό"
 
 msgid "Search"
-msgstr ""
+msgstr "Αναζήτηση"
 
 msgid "Remove Bookmark"
 msgstr "Αφαίρεση σελιδοδείκτη"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Ανοίξτε πρώτα έναν ιστότοπο"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Εγκατάσταση ως εφαρμογή ιστού;"
 
 msgid "Name"
 msgstr "Όνομα"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Εγκατάσταση"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Η εφαρμογή ιστού εγκαταστάθηκε"
 
 msgid "OK"
-msgstr ""
+msgstr "Εντάξει"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Άνοιγμα συνδέσμου"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Άνοιγμα συνδέσμου σε νέα καρτέλα"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Άνοιγμα συνδέσμου σε νέο παράθυρο"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Άνοιγμα συνδέσμου σε ιδιωτικό παράθυρο"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Λήψη συνδεδεμένου αρχείου"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Αντιγραφή συνδέσμου"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Άνοιγμα εικόνας σε νέα καρτέλα"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Αποθήκευση εικόνας"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Αντιγραφή εικόνας"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Αντιγραφή διεύθυνσης εικόνας"
 
 msgid "Undo"
-msgstr ""
+msgstr "Αναίρεση"
 
 msgid "Redo"
-msgstr ""
+msgstr "Επανάληψη"
 
 msgid "Cut"
-msgstr ""
+msgstr "Αποκοπή"
 
 msgid "Copy"
 msgstr "Αντιγραφή"
 
 msgid "Paste"
-msgstr ""
+msgstr "Επικόλληση"
 
 msgid "Select All"
-msgstr ""
+msgstr "Επιλογή όλων"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Αναζήτηση στον ιστό"
 
 msgid "Back"
 msgstr "Πίσω"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Επανφόρτωση"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Εναλλαγή σελιδοδείκτη"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Η λήψη ολοκληρώθηκε"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Η λήψη ακυρώθηκε"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Η λήψη απέτυχε"
+
+msgid "Save File"
+msgstr "Αποθήκευση αρχείου"
+
+msgid "Save"
+msgstr "Αποθήκευση"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αποθήκευση αυτού του αρχείου"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η άνοιξη του αρχείου"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Φάκελος λήψεων"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Λήψεις"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Άνοιγμα φακέλου λήψεων"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Εμφάνιση όλων των λήψεων"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Διακόπηκε"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Άρνηση πρόσβασης"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Ανεπαρκής χώρος στον δίσκο"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Το όνομα αρχείου είναι πολύ μεγάλο"
 
 msgid "File too large"
-msgstr ""
+msgstr "Το αρχείο είναι πολύ μεγάλο"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Αποκλείστηκε για ασφάλεια"
 
 msgid "Network error"
-msgstr ""
+msgstr "Σφάλμα δικτύου"
 
 msgid "Server error"
-msgstr ""
+msgstr "Σφάλμα διακομιστή"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "απομένουν"
 
 msgid "Paused"
-msgstr ""
+msgstr "Σε παύση"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Περισσότερες επιλογές"
 
 msgid "Retry"
-msgstr ""
+msgstr "Νέα προσπάθεια"
+
+msgid "Resume"
+msgstr "Συνέχιση"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Show in Folder"
+msgstr "Εμφάνιση στο φάκελο"
+
+msgid "Open File"
+msgstr "Άνοιγμα αρχείου"
+
+msgid "File no longer available"
+msgstr "Το αρχείο δεν είναι πλέον διαθέσιμο"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Αντιγραφή διεύθυνσης λήψης"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Αφαίρεση από το ιστορικό"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Επαναλήψη λήψης από την αρχική σελίδα"
+
+msgid "Today"
+msgstr "Σήμερα"
+
+msgid "Yesterday"
+msgstr "Χθες"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Καμία λήψη"
 
 msgid "All"
-msgstr ""
+msgstr "Όλα"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Λήψη"
 
 msgid "Completed"
-msgstr ""
+msgstr "Ολοκληρώθηκε"
 
 msgid "Failed"
-msgstr ""
+msgstr "Απέτυχε"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Αναζήτηση λήψεων"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Καμία ταιριαστή λήψη"
+
+msgid "Try another search or filter."
+msgstr "Δοκιμάστε άλλη αναζήτηση ή άλλο φίλτρο."
+
+msgid "Files you download will appear here."
+msgstr "Τα αρχεία που θα λήψετε θα εμφανιστούν εδώ."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η άνοιξη του φακέλου"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Στάσιμο Όλα"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Συνέχιση όλων"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Εκκαθάριση ολοκληρωμένων λήψεων"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ενεργό"
 
 msgid "Software"
-msgstr ""
+msgstr "Λογισμικό"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Απενεργοποιημένο"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Μη διαθέσιμο"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Απεικόνιση"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Ενεργή GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Γραφικό API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Πρόγραμμα οδήγησης"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Σύνθεση"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Ραγαιοποίηση"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Αποκωδικοποίηση βίντεο"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Διαλειτουργικότητα WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Προσαρμογέας WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Προφίλ"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Δεν αναφέρθηκαν υποστηριζόμενοι κωδικοποιητές"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Αποκωδικοποιητής πλατφόρμας"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Άγνωστο"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Δεν αναφέρθηκε ενεργό βίντεο"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Κάντε επαναφόρτωση για να χρησιμοποιήσετε μεταφορά εικόνων μέσω λογισμικού."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Αναμονή για την πρώτη εικόνα…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Τρέχουσα οθόνη"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Ανανέωση"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Μεταφορά εικόνων"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Ο περιηγητής επιλέγει αυτόματα DMA-BUF ή BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Γραφικά Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Τρέχουσα αναπαραγωγή βίντεο"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Δυνατότητες αποκωδικοποιητή"
+
+msgid "Native Codec Filtering"
+msgstr "Εγγενές φιλτράρισμα κωδικοποιητών"
+
+msgid "Available"
+msgstr "Διαθέσιμα"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Μη διαθέσιμο σε αυτή τη δόμηση Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Οθόνη"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Γραμμικό sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Αυτή η δόμηση CEF δεν έχει έξοδο HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · Το HDR είναι απενεργοποιημένο"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF κινητής υποδιαστολής μη διαθέσιμο"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Η λειτουργία οθόνης δεν είναι διαθέσιμη"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Το HDR στην επιφάνεια εργασίας είναι απενεργοποιημένο"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Αναμονή για εικόνες HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Έξοδος περιηγητή"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Παρουσίαση παραθύρου"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Παραλειφθέντα καρέ βίντεο"
 
 msgid "discarded"
-msgstr ""
+msgstr "παραλείφθηκαν"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Ανοίξτε έναν ιστότοπο για να δείτε την ενεργή λειτουργία."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Ανάγνωση πληροφοριών γραφικών…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Ανοίξτε έναν ιστότοπο για να δείτε πληροφορίες γραφικών Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Αυτόματα"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Προτιμώμενο υποσύστημα"
 
 msgid "Preferences"
 msgstr "Προτιμήσεις"
 
 msgid "General"
-msgstr ""
+msgstr "Γενικά"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Μηχανή αναζήτησης και λήψεις"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Εμφάνιση"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Καρτέλες και γραμμή εργαλείων"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Ιδιωτικότητα"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Ιστορικό και προφίλ"
+
+msgid "Ad Blocking"
+msgstr "Αποκλεισμός διαφημίσεων"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Διαφημίσεις, ιχνιλάτες, κατάλογοι φίλτρων και εξαιρέσεις"
 
 msgid "Performance"
-msgstr ""
+msgstr "Απόδοση"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Μνήμη και ρυθμός καρέ"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Επιτάχυνση υλικού"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Αναπαραγωγή βίντεο"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Κωδικοποιητές βίντεο και ιστότοποι"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Εφαρμογές ιστού"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Εγκατεστημένοι εκκινητές"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Αναζήτηση ρυθμίσεων"
 
 msgid "No results"
-msgstr ""
+msgstr "Κανένα αποτέλεσμα"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Μηχανή αναζήτησης"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Ερώτηση για το πού θα αποθηκευτεί"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Διαφορετικά, τα αρχεία αποθηκεύονται στον φάκελο Λήψεις."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Κάθετες καρτέλες"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Εμφάνιση των καρτελών σε πλαϊνή μπάρα."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Εμφάνιση πλαϊνής μπάρας καρτελών"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Πατήστε F9 για να εμφανίσετε ή να αποκρύψετε την κάθετη πλαϊνή μπάρα καρτελών."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Προεπισκοπήσεις καρτελών"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Εμφάνιση προεπισκόπησης όταν ο δείκτης βρίσκεται πάνω από καρτέλα."
+
+msgid "Show Reload in Toolbar"
+msgstr "Εμφάνιση του «Επαναφόρτωση» στη γραμμή εργαλείων"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Μετακίνηση της «Επαναφόρτωση» από τη γραμμή διευθύνσεων στα κουμπιά πλοήγησης."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Εκκαθάριση ιστορικού περιήγησης…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Εκκαθάριση ιστορικού περιήγησης;"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Οι σελιδοδείκτες και τα δεδομένα ιστοτόπων θα διατηρηθούν."
 
 msgid "Clear"
-msgstr ""
+msgstr "Εκκαθάριση"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Αφαίρεση παλιού προφίλ Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Ίσως και το Firefox χρησιμοποιεί αυτό το προφίλ. Οι σελιδοδείκτες, οι κωδικοί πρόσβασης και άλλα δεδομένα του θα χαθούν."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Οριστική αφαίρεση αυτού του προφίλ;"
 
 msgid "Delete"
 msgstr "Διαγραφή"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Οι αλλαγές ισχύουν κατά την επανεκκίνηση του περιηγητή."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Ανενεργές καρτέλες"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Αναστολή ανενεργών καρτελών"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Αποφόρτιση καρτελών παρασκηνίου και επαναφόρτωσής τους κατά την επιλογή. Η κρίσιμη πίεση μνήμης μπορεί να αποφορτίσει καρτέλες νωρίτερα. Κρατήστε ανοιχτές καρτέλες με πολυμέσα, κλήσεις, λήψεις ή μη αποθηκευμένη εισαγωγή."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 λεπτά"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 λεπτά"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 λεπτά"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 λεπτά"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 ώρα"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Αναστολή μετά από"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Ποτέ αναστολή αυτών των τομέων (χωρισμένοι με κόμμα)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Μείωση χρήσης μνήμης"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Ζητά έως τρεις διεργασίες απεικόνισης και 64 MiB προσωρινή μνήμη δίσκου. Περιορίζει τις ανενεργές σελίδες στα 30 FPS. Η κύλιση ξεκινά με τον ρυθμό ανανέωσης της οθόνης και επιβραδύνει υπό φορτίο. Το βίντεο ακολουθεί τον ρυθμό ανανέωσης της οθόνης. Χρησιμοποιεί μικρότερες προεπισκοπήσεις. Ενεργοποιημένο εξ ορισμού στα 2 GiB μνήμης ή λιγότερα."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Υψηλό δυναμικό εύρος"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Χρήση HDR σε συμβατές οθόνες Wayland όταν είναι ενεργοποιημένο στις ρυθμίσεις της επιφάνειας εργασίας. Επανεκκινήστε τον περιηγητή για να εφαρμοστούν οι αλλαγές."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Αυτές οι προτιμήσεις ισχύουν για νέες καρτέλες."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Το εγγενές φιλτράρισμα κωδικοποιητών απαιτεί τη δόμηση Chromium του UFLinux. Αυτή η δόμηση χρησιμοποιεί τις προεπιλογές κωδικοποιητών του Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Προτίμηση αποκωδικοποίησης υλικού"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Μόνο προτιμώμενοι κωδικοποιητές"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Να επιτρέπονται όλοι οι κωδικοποιητές"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Κωδικοποιητές βίντεο"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Χρήση προεπιλογής"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Η αφαίρεση ενός εκκινητή διατηρεί τα δεδομένα του ιστοτόπου."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Καμία εγκατεστημένη εφαρμογή ιστού"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Αφαίρεση εκκινητή"
+
+msgid "Could not start the web engine"
+msgstr "Δεν ήταν δυνατή η εκκίνηση της μηχανής ιστού"
 
 msgid "Web Browser"
 msgstr "Περιηγητής Διαδικτύου"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Εναλλαγή πλαϊνής μπάρας καρτελών"
+
+msgid "Search or enter an address"
+msgstr "Αναζήτηση ή εισαγωγή διεύθυνσης"
 
 msgid "New Tab"
 msgstr "Νέα καρτέλα"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Νέο παράθυρο"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Νέο ιδιωτικό παράθυρο"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Εγκατάσταση ως εφαρμογή ιστού…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Άνοιγμα στον περιηγητή"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Διακοπή φόρτωσης"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Εύρεση στη σελίδα"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Πλήρης οθόνη"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Αποφόρτιση καρτελών παρασκηνίου…"
 
 msgid "Main Menu"
 msgstr "Κύριο Μενού"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Επισκόπηση καρτελών"
+
+msgid "Tabs"
+msgstr "Καρτέλες"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Μη έγκυρη διεύθυνση"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Αποφόρτιση καρτελών παρασκηνίου;"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Οι καρτέλες θα επαναφορτωθούν όταν τις επιλέξετε. Οι μη αποθηκευμένες αλλαγές και η αναπαραγωγή πολυμέσων θα χαθούν."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Αποφόρτιση καρτελών"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Ιδιωτική περιήγηση"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Δεν ήταν δυνατό το άνοιγμα αυτής της σελίδας"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Ακύρωση ενεργών λήψεων;"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Το κλείσιμο τώρα θα σταματήσει τις ανολοκλήρωτες λήψεις."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Συνέχιση λήψης"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Ακύρωση λήψεων"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αντιγραφή της εικόνας"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η εμφάνιση αυτής της σελίδας"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Πληροφορίες τοποθεσίας"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Πιστοποιητικό"
 
 msgid "Subject"
-msgstr ""
+msgstr "Θέμα"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Εκδότης"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Ισχύει από"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Ισχύει έως"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Σειριακός αριθμός"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Δακτυλικό αποτύπωμα SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Πιστοποιητικό εκδότη"
 
 msgid "Local File"
-msgstr ""
+msgstr "Τοπικό αρχείο"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Σφάλμα πιστοποιητικού"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Μικτό περιεχόμενο"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Η σύνδεση είναι ασφαλής"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Η σύνδεση δεν επαληθεύτηκε"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Η σύνδεση δεν είναι ασφαλής"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Προβολή πιστοποιητικού"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Ανεστάλη"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Το ιστορικό και τα cookies διατηρούνται μόνο σε αυτό το παράθυρο."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Κλείσιμο καρτέλας"
+
+msgid "Reset Zoom"
+msgstr "Επαναφορά ζουμ"
+
+msgid "Zoom Out"
+msgstr "Σμίκρυνση"
+
+msgid "Zoom In"
+msgstr "Μεγέθυνση"
+
+msgid "Bookmark Page"
+msgstr "Προσθήκη σελίδας στους σελιδοδείκτες"
+
+msgid "Previous Match"
+msgstr "Προηγούμενη αντιστοίχιση"
+
+msgid "Next Match"
+msgstr "Επόμενη αντιστοίχιση"
+
+msgid "Close Search"
+msgstr "Κλείσιμο αναζήτησης"
 
 msgid "Browse the World Wide Web"
 msgstr "Περιηγηθείτε στο Διαδίκτυο"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

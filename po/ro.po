@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 "
 ">= 1 && n % 100 <= 19 ? 1 : 2);\n"
 
+msgid "Last updated"
+msgstr "Ultima actualizare"
+
+msgid "Included with the browser"
+msgstr "Inclus în navigator"
+
+msgid "Not downloaded"
+msgstr "Nedescărcat"
+
+msgid "Update failed"
+msgstr "Actualizarea a eșuat"
+
+msgid "Remove Subscription"
+msgstr "Elimină abonamentul"
+
+msgid "Remove Exception"
+msgstr "Elimină excepția"
+
+msgid "Protection"
+msgstr "Protecție"
+
+msgid "Block Ads and Trackers"
+msgstr "Blochează reclamele și urmăritorii"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Se aplică ferestrelor normale, ferestrelor private și aplicațiilor web instalate."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Ascunde spațiile publicitare goale"
+
+msgid "Excepted in regular settings"
+msgstr "Exceptat în preferințele normale"
+
+msgid "Allow ads in this private window"
+msgstr "Permite reclamele în această fereastră privată"
+
+msgid "Allow ads on this website"
+msgstr "Permite reclamele pe acest site web"
+
+msgid "Reload Page"
+msgstr "Reîncarcă pagina"
+
+msgid "Requests blocked on this page"
+msgstr "Cereri blocate pe această pagină"
+
+msgid "Reload open pages after changing filters."
+msgstr "Reîncarcă paginile deschise după schimbarea filtrelor."
+
+msgid "Website Exceptions"
+msgstr "Excepții pentru site-uri web"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Excepțiile noi sunt uitate când această fereastră privată se închide."
+
+msgid "Add Website"
+msgstr "Adaugă site web"
+
+msgid "Filter Lists"
+msgstr "Liste de filtre"
+
+msgid "Update Automatically"
+msgstr "Actualizează automat"
+
+msgid "Check enabled lists every four days."
+msgstr "Verifică listele activate la fiecare patru zile."
+
+msgid "Update Now"
+msgstr "Actualizează acum"
+
+msgid "Updating filters…"
+msgstr "Se actualizează filtrele…"
+
+msgid "Regional Lists"
+msgstr "Liste regionale"
+
+msgid "Custom Subscriptions"
+msgstr "Abonamente particularizate"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Adăugați numai liste HTTPS de la editori în care aveți încredere."
+
+msgid "HTTPS List URL"
+msgstr "URL listă HTTPS"
+
+msgid "Custom Rules"
+msgstr "Reguli particularizate"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "O regulă de rețea sau de ascundere CSS pe linie. Scriptleturile nu sunt suportate."
+
+msgid "Save Rules"
+msgstr "Salvează regulile"
+
+msgid "Invalid rule on line"
+msgstr "Regulă nevalidă la linia"
+
+msgid "Rules saved"
+msgstr "Reguli salvate"
+
 msgid "No entries"
-msgstr ""
+msgstr "Nicio intrare"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Marcaje"
 
 msgid "History"
-msgstr ""
+msgstr "Istoric"
 
 msgid "Search"
-msgstr ""
+msgstr "Caută"
 
 msgid "Remove Bookmark"
 msgstr "Elimină marcajul"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Deschideți mai întâi un site web"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Instalați ca aplicație web?"
 
 msgid "Name"
 msgstr "Nume"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "Instalează"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplicație web instalată"
 
 msgid "OK"
-msgstr ""
+msgstr "Ok"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Deschide legătura"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Deschide legătura în filă nouă"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Deschide legătura în fereastră nouă"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Deschide legătura în fereastră privată"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Descarcă fișierul legat"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Copiază legătura"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Deschide imaginea în filă nouă"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Salvează imaginea"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Copiază imaginea"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Copiază adresa imaginii"
 
 msgid "Undo"
-msgstr ""
+msgstr "Anulează"
 
 msgid "Redo"
-msgstr ""
+msgstr "Refă"
 
 msgid "Cut"
-msgstr ""
+msgstr "Decupează"
 
 msgid "Copy"
 msgstr "Copiază"
 
 msgid "Paste"
-msgstr ""
+msgstr "Lipește"
 
 msgid "Select All"
-msgstr ""
+msgstr "Selectează tot"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Caută pe web"
 
 msgid "Back"
 msgstr "Înapoi"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "Reîncarcare"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Adaugă sau elimină marcajul"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Descărcare terminată"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Descărcare anulată"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Descărcarea a eșuat"
+
+msgid "Save File"
+msgstr "Salvează fișierul"
+
+msgid "Save"
+msgstr "Salvează"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Acest fișier nu a putut fi salvat"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Nu s-a putut deschide fișierul"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Dosarul de descărcări"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Descărcări"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Deschide dosarul de descărcări"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Arată toate descărcările"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Întreruptă"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Acces refuzat"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Spațiu pe disc insuficient"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Nume de fișier prea lung"
 
 msgid "File too large"
-msgstr ""
+msgstr "Fișier prea mare"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blocat din motive de securitate"
 
 msgid "Network error"
-msgstr ""
+msgstr "Eroare de rețea"
 
 msgid "Server error"
-msgstr ""
+msgstr "Eroare de server"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "rămase"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pauză"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Mai multe opțiuni"
 
 msgid "Retry"
-msgstr ""
+msgstr "Reîncearcă"
+
+msgid "Resume"
+msgstr "Reia"
+
+msgid "Pause"
+msgstr "Pauză"
+
+msgid "Show in Folder"
+msgstr "Arată în dosar"
+
+msgid "Open File"
+msgstr "Deschide fișierul"
+
+msgid "File no longer available"
+msgstr "Fișierul nu mai este disponibil"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Copiază adresa descărcării"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Elimină din istoric"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Descarcă din nou de pe pagina originală"
+
+msgid "Today"
+msgstr "Azi"
+
+msgid "Yesterday"
+msgstr "Ieri"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Nicio descărcare"
 
 msgid "All"
-msgstr ""
+msgstr "Toate"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Se descarcă"
 
 msgid "Completed"
-msgstr ""
+msgstr "Terminată"
 
 msgid "Failed"
-msgstr ""
+msgstr "Eșuată"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Caută în descărcări"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Nicio descărcare potrivită"
+
+msgid "Try another search or filter."
+msgstr "Încercați altă căutare sau alt filtru."
+
+msgid "Files you download will appear here."
+msgstr "Fișierele descărcate vor apărea aici."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Dosarul nu a putut fi deschis"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Oprire tot"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Reia tot"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Golește descărcările terminate"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Activată"
 
 msgid "Software"
-msgstr ""
+msgstr "Programe"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Dezactivat"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Indisponibil"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Motor de redare"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU activ"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API grafic"
 
 msgid "Driver"
-msgstr ""
+msgstr "Pilot"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Compoziție"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterizare"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Decodare video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interoperabilitate WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptor WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Niciun codec suportat raportat"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Decodor al platformei"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Necunoscut"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Niciun video activ raportat"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Reîncărcați pentru a folosi transferul de imagini prin program."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Se așteaptă prima imagine…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Ecranul actual"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Reîmprospătează"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transfer de imagini"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Navigatorul alege automat DMA-BUF sau BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafică Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Redare video actuală"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Capacități ale decodorului"
+
+msgid "Native Codec Filtering"
+msgstr "Filtrare nativă de codecuri"
+
+msgid "Available"
+msgstr "Disponibil"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Indisponibil în această compilare Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Ecran"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB liniar (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Această compilare CEF nu are ieșire HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR dezactivat"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF cu virgulă mobilă indisponibil"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Mod de afișare indisponibil"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR-ul din desktop este oprit"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Se așteaptă imagini HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Ieșirea navigatorului"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Prezentarea ferestrei"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Imagini video pierdute"
 
 msgid "discarded"
-msgstr ""
+msgstr "aruncate"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Deschideți un site web pentru a vedea modul activ."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Se citesc informațiile grafice…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Deschideți un site web pentru a vedea informațiile grafice Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automat"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend preferat"
 
 msgid "Preferences"
 msgstr "Preferințe"
 
 msgid "General"
-msgstr ""
+msgstr "Generale"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Motor de căutare și descărcări"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Aspect"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "File și bară de unelte"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Confidențialitate"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Istoric și profiluri"
+
+msgid "Ad Blocking"
+msgstr "Blocarea reclamelor"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reclame, urmăritori, liste de filtre și excepții"
 
 msgid "Performance"
-msgstr ""
+msgstr "Performanță"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memorie și rată de cadre"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Accelerare hardware"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Redare video"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Codecuri video și site-uri web"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplicații web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Lansatoare instalate"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Caută în Preferințe"
 
 msgid "No results"
-msgstr ""
+msgstr "Niciun rezultat"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Motor de căutare"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Întreabă unde să salveze"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Altfel, fișierele se salvează în Descărcări."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "File verticale"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Arată filele într-o bară laterală."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Arată bara laterală a filelor"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Apăsați F9 pentru a arăta sau ascunde bara laterală a filelor verticale."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Previzualizări de file"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Arată o previzualizare când se trece cu pointerul peste o filă."
+
+msgid "Show Reload in Toolbar"
+msgstr "Arată „Reîncarcă” în bara de unelte"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Mută „Reîncarcă” din bara de adresă în butoanele de navigare."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Golește istoricul de navigare…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Goliți istoricul de navigare?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Marcajele și datele site-urilor web se păstrează."
 
 msgid "Clear"
-msgstr ""
+msgstr "Golește"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Elimină profilul vechi Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox poate folosi și el acest profil. Marcajele, parolele și celelalte date se vor pierde."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ștergeți definitiv acest profil?"
 
 msgid "Delete"
 msgstr "Șterge"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Modificările se aplică la repornirea navigatorului."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "File inactive"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Suspendă filele inactive"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Descarcă filele din fundal și reîncarcă-le la selectare. Presiunea critică de memorie le poate descărca mai devreme. Țineți deschise filele cu media, apeluri, descărcări sau date nesalvate."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minute"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minute"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minute"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 de minute"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 oră"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Suspendă după"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Nu suspendați niciodată aceste domenii (separate prin virgule)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Reduce folosirea memoriei"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Cere până la trei procese de randare și o cache pe disc de 64 MiB. Limitează paginile inactive la 30 FPS. Derularea începe la rata de reîmprospătare a ecranului și încetinește sub sarcină. Videoul urmează rata de reîmprospătare a ecranului. Folosește previzualizări mai mici. Activată implicit la 2 GiB de RAM sau mai puțin."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Gamă dinamică ridicată"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Folosește HDR pe ecrane Wayland compatibile când este activat în preferințele desktopului. Reporniți navigatorul pentru a aplica modificările."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Aceste preferințe se aplică la filele noi."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Filtrarea nativă de codecuri cere compilarea Chromium UFLinux. Această compilare folosește opțiunile implicite de codecuri ale Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Preferă decodarea hardware"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Numai codecurile preferate"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Permite toate codecurile"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Codecuri video"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Folosește implicit"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "La eliminarea unui lansator, datele site-ului web se păstrează."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Nicio aplicație web instalată"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Elimină lansatorul"
+
+msgid "Could not start the web engine"
+msgstr "Motorul web nu a putut fi pornit"
 
 msgid "Web Browser"
 msgstr "Navigator web"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Arată sau ascunde bara laterală a filelor"
+
+msgid "Search or enter an address"
+msgstr "Caută sau introdu o adresă"
 
 msgid "New Tab"
 msgstr "Filă nouă"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Fereastră nouă"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Fereastră privată nouă"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Instalează ca aplicație web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Deschide în navigator"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Oprește încărcarea"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Caută în pagină"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Ecran complet"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Descarcă filele din fundal…"
 
 msgid "Main Menu"
 msgstr "Meniu principal"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Vedere de ansamblu a filelor"
+
+msgid "Tabs"
+msgstr "File"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Adresă nevalidă"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Descărcați filele din fundal?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Filele se vor reîncărca la selectare. Modificările nesalvate și redarea media se vor pierde."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Descarcă filele"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Navigare privată"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Această pagină nu a putut fi deschisă"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Anulați descărcările active?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Dacă închideți acum, descărcările neterminate se opresc."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Continuă descărcarea"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Anulează descărcările"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Imaginea nu a putut fi copiată"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Această pagină nu a putut fi afișată"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Informații despre site"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certificat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subiect"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Emitent"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Valabil de la"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Valabil până la"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Număr de serie"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Amprentă SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certificatul emitentului"
 
 msgid "Local File"
-msgstr ""
+msgstr "Fișier local"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Eroare de certificat"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Conținut mixt"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Conexiune securizată"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Conexiune neverificată"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Conexiune nesecurizată"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Vezi certificatul"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Suspendat"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Istoricul și cookie-urile se păstrează numai în această fereastră."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Închide fila"
+
+msgid "Reset Zoom"
+msgstr "Resetează zoom-ul"
+
+msgid "Zoom Out"
+msgstr "Depărtează"
+
+msgid "Zoom In"
+msgstr "Apropie"
+
+msgid "Bookmark Page"
+msgstr "Adaugă pagina la marcaje"
+
+msgid "Previous Match"
+msgstr "Potrivirea anterioară"
+
+msgid "Next Match"
+msgstr "Potrivirea următoare"
+
+msgid "Close Search"
+msgstr "Închide căutarea"
 
 msgid "Browse the World Wide Web"
 msgstr "Navighează pe web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

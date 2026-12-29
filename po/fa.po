@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "آخرین به‌روزرسانی"
+
+msgid "Included with the browser"
+msgstr "همراه با مرورگر ارائه شده"
+
+msgid "Not downloaded"
+msgstr "دانلود نشده"
+
+msgid "Update failed"
+msgstr "به‌روزرسانی ناموفق بود"
+
+msgid "Remove Subscription"
+msgstr "حذف اشتراک"
+
+msgid "Remove Exception"
+msgstr "حذف استثنا"
+
+msgid "Protection"
+msgstr "محافظت"
+
+msgid "Block Ads and Trackers"
+msgstr "مسدود کردن تبلیغ‌ها و ردیاب‌ها"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "روی پنجره‌های عادی، پنجره‌های ناشناس و برنامه‌های وب نصب‌شده اعمال می‌شود."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "پنهان کردن فضاهای خالی تبلیغ"
+
+msgid "Excepted in regular settings"
+msgstr "در تنظیمات عادی مستثنا شده"
+
+msgid "Allow ads in this private window"
+msgstr "اجازهٔ تبلیغات در این پنجرهٔ ناشناس"
+
+msgid "Allow ads on this website"
+msgstr "اجازهٔ تبلیغات در این وب‌گاه"
+
+msgid "Reload Page"
+msgstr "بارگذاری مجدد صفحه"
+
+msgid "Requests blocked on this page"
+msgstr "درخواست‌های مسدودشده در این صفحه"
+
+msgid "Reload open pages after changing filters."
+msgstr "پس از تغییر فیلترها، صفحات باز دوباره بارگذاری شوند."
+
+msgid "Website Exceptions"
+msgstr "استثناهای وب‌گاه"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "با بستن این پنجرهٔ ناشناس، استثناهای تازه فراموش می‌شوند."
+
+msgid "Add Website"
+msgstr "افزودن وب‌گاه"
+
+msgid "Filter Lists"
+msgstr "فهرست‌های فیلتر"
+
+msgid "Update Automatically"
+msgstr "به‌روزرسانی خودکار"
+
+msgid "Check enabled lists every four days."
+msgstr "فهرست‌های فعال هر چهار روز یک‌بار بررسی می‌شوند."
+
+msgid "Update Now"
+msgstr "به‌روزرسانی فوری"
+
+msgid "Updating filters…"
+msgstr "در حال به‌روزرسانی فیلترها…"
+
+msgid "Regional Lists"
+msgstr "فهرست‌های منطقه‌ای"
+
+msgid "Custom Subscriptions"
+msgstr "اشتراک‌های دلخواه"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "فقط فهرست‌های HTTPS را از ناشران مورد اعتماد خود اضافه کنید."
+
+msgid "HTTPS List URL"
+msgstr "URL فهرست HTTPS"
+
+msgid "Custom Rules"
+msgstr "قوانین سفارشی"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "هر خط یک قاعدهٔ شبکه یا پنهان‌سازی CSS. اسکریپلت‌ها پشتیبانی نمی‌شوند."
+
+msgid "Save Rules"
+msgstr "ذخیرهٔ قوانین"
+
+msgid "Invalid rule on line"
+msgstr "قاعدهٔ نامعتبر در خط"
+
+msgid "Rules saved"
+msgstr "قوانین ذخیره شدند"
+
 msgid "No entries"
-msgstr ""
+msgstr "هیچ موردی وجود ندارد"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "نشانک‌ها"
 
 msgid "History"
-msgstr ""
+msgstr "تاریخچه"
 
 msgid "Search"
-msgstr ""
+msgstr "جست‌وجو"
 
 msgid "Remove Bookmark"
 msgstr "حذف نشانک"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "نخست یک وب‌گاه را باز کنید"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "به‌عنوان برنامهٔ وب نصب شود؟"
 
 msgid "Name"
 msgstr "نام"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "نصب"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "برنامهٔ وب نصب شد"
 
 msgid "OK"
-msgstr ""
+msgstr "قبول"
 
 msgid "Open Link"
-msgstr ""
+msgstr "باز کردن پیوند"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "باز کردن پیوند در زبانهٔ جدید"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "باز کردن پیوند در پنجرهٔ جدید"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "باز کردن پیوند در پنجرهٔ ناشناس"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "دانلود پروندهٔ پیوندشده"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "رونوشت پیوند"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "باز کردن تصویر در زبانهٔ جدید"
 
 msgid "Save Image"
-msgstr ""
+msgstr "ذخیرهٔ تصویر"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "رونوشت تصویر"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "رونوشت نشانی تصویر"
 
 msgid "Undo"
-msgstr ""
+msgstr "برگردان"
 
 msgid "Redo"
-msgstr ""
+msgstr "تکرار"
 
 msgid "Cut"
-msgstr ""
+msgstr "برش"
 
 msgid "Copy"
 msgstr "کپی"
 
 msgid "Paste"
-msgstr ""
+msgstr "چسباندن"
 
 msgid "Select All"
-msgstr ""
+msgstr "انتخاب همه"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "جست‌وجوی وب"
 
 msgid "Back"
 msgstr "عقب"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "بارگذاری مجدد"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "افزودن یا حذف نشانک"
 
 msgid "Download complete"
-msgstr ""
+msgstr "دانلود کامل شد"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "دانلود لغو شد"
 
 msgid "Download failed"
-msgstr ""
+msgstr "دانلود ناموفق بود"
+
+msgid "Save File"
+msgstr "ذخیرهٔ پرونده"
+
+msgid "Save"
+msgstr "ذخیره"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "امکان ذخیرهٔ این پرونده وجود ندارد"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "امکان باز کردن پرونده وجود ندارد"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "پوشهٔ دانلودها"
 
 msgid "Downloads"
-msgstr ""
+msgstr "دانلودها"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "باز کردن پوشهٔ دانلودها"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "نمایش همهٔ دانلودها"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "قطع شده"
 
 msgid "Access denied"
-msgstr ""
+msgstr "دسترسی مجاز نیست"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "فضای دیسک کافی نیست"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "نام پرونده خیلی بلند است"
 
 msgid "File too large"
-msgstr ""
+msgstr "پرونده خیلی بزرگ است"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "برای ایمنی مسدود شد"
 
 msgid "Network error"
-msgstr ""
+msgstr "خطای شبکه"
 
 msgid "Server error"
-msgstr ""
+msgstr "خطای سرور"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "باقی‌مانده"
 
 msgid "Paused"
-msgstr ""
+msgstr "مکث شده"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "گزینه‌های بیشتر"
 
 msgid "Retry"
-msgstr ""
+msgstr "تلاش مجدد"
+
+msgid "Resume"
+msgstr "از سر گیری"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Show in Folder"
+msgstr "نمایش در پوشه"
+
+msgid "Open File"
+msgstr "باز کردن پرونده"
+
+msgid "File no longer available"
+msgstr "پرونده دیگر در دسترس نیست"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "رونوشت نشانی دانلود"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "حذف از تاریخچه"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "دوباره از صفحهٔ اصلی دانلود شود"
+
+msgid "Today"
+msgstr "امروز"
+
+msgid "Yesterday"
+msgstr "دیروز"
 
 msgid "No downloads"
-msgstr ""
+msgstr "هیچ دانلودی وجود ندارد"
 
 msgid "All"
-msgstr ""
+msgstr "همه"
 
 msgid "Downloading"
-msgstr ""
+msgstr "در حال دانلود"
 
 msgid "Completed"
-msgstr ""
+msgstr "کامل شده"
 
 msgid "Failed"
-msgstr ""
+msgstr "ناموفق"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "جست‌وجو در دانلودها"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "دانلود منطبقی یافت نشد"
+
+msgid "Try another search or filter."
+msgstr "جست‌وجو یا فیلتر دیگری را امتحان کنید."
+
+msgid "Files you download will appear here."
+msgstr "پرونده‌هایی که دانلود کنید اینجا نمایش داده می‌شوند."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "امکان باز کردن پوشه وجود ندارد"
 
 msgid "Pause All"
-msgstr ""
+msgstr "متوقف کردن همه"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ادامه همه"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "پاک کردن دانلودهای کامل‌شده"
 
 msgid "Enabled"
-msgstr ""
+msgstr "فعال"
 
 msgid "Software"
-msgstr ""
+msgstr "نرم‌افزار"
 
 msgid "Disabled"
-msgstr ""
+msgstr "غیرفعال"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "در دسترس نیست"
 
 msgid "Renderer"
-msgstr ""
+msgstr "پرداختگر"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU فعال"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API گرافیکی"
 
 msgid "Driver"
-msgstr ""
+msgstr "راه‌انداز"
 
 msgid "Compositing"
-msgstr ""
+msgstr "ترکیب‌بندی"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "رسترسازی"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "رمزگشایی ویدیو"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "تعامل‌پذیری WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "سازگار WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "نمایه"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "هیچ کدک پشتیبانی‌شده‌ای گزارش نشد"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "رمزگشای سامانه"
 
 msgid "Unknown"
-msgstr ""
+msgstr "نامشخص"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "هیچ ویدیوی فعالی گزارش نشد"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "برای استفاده از انتقال فریم با نرم‌افزار، دوباره بارگذاری کنید."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "در انتظار نخستین فریم…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "نمایشگر فعلی"
 
 msgid "Refresh"
-msgstr ""
+msgstr "نوسازی"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "انتقال فریم"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "مرورگر به‌طور خودکار DMA-BUF یا BGRA را انتخاب می‌کند."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "گرافیک Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "پخش ویدیوی فعلی"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "توانایی‌های رمزگشا"
+
+msgid "Native Codec Filtering"
+msgstr "پالایش بومی کدک‌ها"
+
+msgid "Available"
+msgstr "در دسترس"
+
+msgid "Unavailable in this Chromium build"
+msgstr "در این نسخهٔ Chromium در دسترس نیست"
 
 msgid "Display"
-msgstr ""
+msgstr "نمایشگر"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB خطی (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · این نسخهٔ CEF خروجی HDR ندارد"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR غیرفعال"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF اعشاری در دسترس نیست"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · حالت نمایشگر در دسترس نیست"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR رومیزی خاموش است"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · در انتظار فریم‌های HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "خروجی مرورگر"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ارائهٔ پنجره"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "فریم‌های ویدیوی از دست رفته"
 
 msgid "discarded"
-msgstr ""
+msgstr "دور ریخته"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "یک وب‌گاه را باز کنید تا حالت فعال را ببینید."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "در حال خواندن اطلاعات گرافیک…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "یک وب‌گاه را باز کنید تا اطلاعات گرافیک Chromium را ببینید."
 
 msgid "Automatic"
-msgstr ""
+msgstr "خودکار"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "موتور ترجیحی"
 
 msgid "Preferences"
 msgstr "ترجیحات"
 
 msgid "General"
-msgstr ""
+msgstr "عمومی"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "موتور جست‌وجو و دانلودها"
 
 msgid "Appearance"
-msgstr ""
+msgstr "ظاهر"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "زبانه‌ها و نوار ابزار"
 
 msgid "Privacy"
-msgstr ""
+msgstr "حریم خصوصی"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "تاریخچه و نمایه‌ها"
+
+msgid "Ad Blocking"
+msgstr "مسدودسازی تبلیغات"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "تبلیغات، ردیاب‌ها، فهرست‌های فیلتر و استثناها"
 
 msgid "Performance"
-msgstr ""
+msgstr "کارایی"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "حافظه و نرخ فریم"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "شتاب‌دهی سخت‌افزاری"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "پخش ویدیو"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "کدک‌های ویدیو و وب‌گاه‌ها"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "برنامه‌های وب"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "راه‌اندازهای نصب‌شده"
 
 msgid "Search settings"
-msgstr ""
+msgstr "جست‌وجوی تنظیمات"
 
 msgid "No results"
-msgstr ""
+msgstr "نتیجه‌ای یافت نشد"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "موتور جست‌وجو"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "پرسیدن محل ذخیره"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "در غیر این صورت پرونده‌ها در پوشهٔ دانلودها ذخیره می‌شوند."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "زبانه‌های عمودی"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "نمایش زبانه‌ها در نوار کناری."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "نمایش نوار کناری زبانه‌ها"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "با F9 نوار کناری زبانه‌های عمودی نمایش داده یا پنهان می‌شود."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "پیش‌نمایش زبانه‌ها"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "نمایش پیش‌نمایش هنگام قرار گرفتن اشاره‌گر روی زبانه."
+
+msgid "Show Reload in Toolbar"
+msgstr "نمایش بارگذاری مجدد در نوار ابزار"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "دکمهٔ بارگذاری مجدد را از نوار نشانی به دکمه‌های پیمایش منتقل کنید."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "پاک کردن تاریخچهٔ مرور…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "تاریخچهٔ مرور پاک شود؟"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "نشانک‌ها و داده‌های وب‌گاه حفظ می‌شوند."
 
 msgid "Clear"
-msgstr ""
+msgstr "پاک کردن"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "حذف نمایهٔ قدیمی Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "ممکن است Firefox هم از این نمایه استفاده کند. نشانک‌ها، گذرواژه‌ها و سایر داده‌های آن از بین می‌روند."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "این نمایه برای همیشه حذف شود؟"
 
 msgid "Delete"
 msgstr "حذف"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "تغییرات پس از راه‌اندازی مجدد مرورگر اعمال می‌شوند."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "زبانه‌های غیرفعال"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "معلق کردن زبانه‌های غیرفعال"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "زبانه‌های پس‌زمینه را از حافظه خارج کنید و هنگام انتخاب دوباره بارگذاری کنید. در فشار بحرانی حافظه، ممکن است زبانه‌ها زودتر خارج شوند. زبانه‌های دارای رسانه، تماس، دانلود یا ورودی ذخیره‌نشده را باز نگه دارید."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 دقیقه"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 دقیقه"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 دقیقه"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 دقیقه"
 
 msgid "1 hour"
-msgstr ""
+msgstr "۱ ساعت"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "معلق کردن پس از"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "هرگز این دامنه‌ها را معلق نکنید (جداشده با ویرگول)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "کاهش مصرف حافظه"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "حداکثر سه فرایند پرداختگر و 64 MiB حافظهٔ نهانگاه دیسک درخواست می‌شود. صفحات بی‌کار به 30 FPS محدود می‌شوند. پیمایش با نرخ نوسازی نمایشگر شروع شده و زیر بار کند می‌شود. ویدیو با نرخ نوسازی نمایشگر هماهنگ است. پیش‌نمایش‌های کوچک‌تر استفاده می‌شود. با 2 GiB حافظه RAM یا کمتر، به‌طور پیش‌فرض فعال است."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "محدودهٔ دینامیکی بالا"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "وقتی در تنظیمات رومیزی فعال است، HDR را در نمایشگرهای سازگار Wayland استفاده کنید. برای اعمال تغییرات، مرورگر را دوباره راه‌اندازی کنید."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "این ترجیحات روی زبانه‌های جدید اعمال می‌شوند."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "پالایش بومی کدک به نسخهٔ UFLinux از Chromium نیاز دارد. این نسخه از انتخاب‌های پیش‌فرض کدک Chromium استفاده می‌کند."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ترجیح رمزگشایی سخت‌افزاری"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "فقط کدک‌های ترجیحی"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "همهٔ کدک‌ها مجاز باشند"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "کدک‌های ویدیو"
 
 msgid "Use Default"
-msgstr ""
+msgstr "استفاده از پیش‌فرض"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "با حذف یک راه‌انداز، داده‌های وب‌گاه آن باقی می‌ماند."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "هیچ برنامهٔ وبی نصب نشده است"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "حذف راه‌انداز"
+
+msgid "Could not start the web engine"
+msgstr "امکان راه‌اندازی موتور وب وجود ندارد"
 
 msgid "Web Browser"
 msgstr "مرورگر وب"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "نمایش یا پنهان کردن نوار کناری زبانه‌ها"
+
+msgid "Search or enter an address"
+msgstr "جست‌وجو کنید یا نشانی وارد کنید"
 
 msgid "New Tab"
 msgstr "زبانهٔ جدید"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "پنجره جدید"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "پنجره ناشناس جدید"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "به‌عنوان برنامهٔ وب نصب شود…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "باز کردن در مرورگر"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "توقف بارگذاری"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "جست‌وجو در صفحه"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "تمام‌صفحه"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "خارج کردن زبانه‌های پس‌زمینه از حافظه…"
 
 msgid "Main Menu"
 msgstr "فهرست اصلی"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "نمای کلی زبانه‌ها"
+
+msgid "Tabs"
+msgstr "زبانه‌ها"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "نشانی نامعتبر"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "زبانه‌های پس‌زمینه از حافظه خارج شوند؟"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "زبانه‌ها هنگام انتخاب دوباره بارگذاری می‌شوند. تغییرات ذخیره‌نشده و پخش رسانه از بین می‌رود."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "خارج کردن زبانه‌ها از حافظه"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "مرور ناشناس"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "امکان باز کردن این صفحه وجود ندارد"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "دانلودهای فعال لغو شوند؟"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "اگر الان ببندید، دانلودهای ناتمام متوقف می‌شوند."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ادامهٔ دانلود"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "لغو دانلودها"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "امکان رونوشت تصویر وجود ندارد"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "امکان نمایش این صفحه وجود ندارد"
 
 msgid "Site Information"
-msgstr ""
+msgstr "اطلاعات وب‌گاه"
 
 msgid "Certificate"
-msgstr ""
+msgstr "گواهی"
 
 msgid "Subject"
-msgstr ""
+msgstr "موضوع"
 
 msgid "Issuer"
-msgstr ""
+msgstr "صادرکننده"
 
 msgid "Valid From"
-msgstr ""
+msgstr "اعتبار از"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "اعتبار تا"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "شمارهٔ سریال"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "اثر انگشت SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "گواهی صادرکننده"
 
 msgid "Local File"
-msgstr ""
+msgstr "پروندهٔ محلی"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "خطای گواهی"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "محتوای آمیخته"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "اتصال امن"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "اتصال تأیید نشده"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "اتصال ناامن"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "نمایش گواهی"
 
 msgid "Suspended"
-msgstr ""
+msgstr "معلق"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "تاریخچه و کوکی‌ها فقط در این پنجره نگه داشته می‌شوند."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "بستن زبانه"
+
+msgid "Reset Zoom"
+msgstr "بازنشانی بزرگ‌نمایی"
+
+msgid "Zoom Out"
+msgstr "کوچک‌نمایی"
+
+msgid "Zoom In"
+msgstr "بزرگ‌نمایی"
+
+msgid "Bookmark Page"
+msgstr "نشانک کردن صفحه"
+
+msgid "Previous Match"
+msgstr "مورد قبلی"
+
+msgid "Next Match"
+msgstr "مورد بعدی"
+
+msgid "Close Search"
+msgstr "بستن جست‌وجو"
 
 msgid "Browse the World Wide Web"
 msgstr "مرور وب"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
 "|| n % 10 == 6 || n % 10 == 9);\n"
 
+msgid "Last updated"
+msgstr "Huling na-update"
+
+msgid "Included with the browser"
+msgstr "Kasama sa browser"
+
+msgid "Not downloaded"
+msgstr "Hindi na-download"
+
+msgid "Update failed"
+msgstr "Nabigong mag-update"
+
+msgid "Remove Subscription"
+msgstr "Alisin ang Subscription"
+
+msgid "Remove Exception"
+msgstr "Alisin ang Exception"
+
+msgid "Protection"
+msgstr "Proteksyon"
+
+msgid "Block Ads and Trackers"
+msgstr "I-block ang mga Ad at Tracker"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Naaapply sa normal na bintana, pribadong bintana at mga naka-install na web app."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Itago ang mga blangkong espasyo ng ad"
+
+msgid "Excepted in regular settings"
+msgstr "May exception sa regular na mga setting"
+
+msgid "Allow ads in this private window"
+msgstr "Payagan ang mga ad sa pribadong bintanang ito"
+
+msgid "Allow ads on this website"
+msgstr "Payagan ang mga ad sa website na ito"
+
+msgid "Reload Page"
+msgstr "I-reload ang Pahina"
+
+msgid "Requests blocked on this page"
+msgstr "Mga request na na-block sa pahinang ito"
+
+msgid "Reload open pages after changing filters."
+msgstr "I-reload ang mga bukas na pahina pagkatapos baguhin ang mga filter."
+
+msgid "Website Exceptions"
+msgstr "Mga Exception sa Website"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Ang mga bagong exception ay makakalimutan kapag isinara ang pribadong bintanang ito."
+
+msgid "Add Website"
+msgstr "Magdagdag ng Website"
+
+msgid "Filter Lists"
+msgstr "Mga Listahan ng Filter"
+
+msgid "Update Automatically"
+msgstr "Awtomatikong Mag-update"
+
+msgid "Check enabled lists every four days."
+msgstr "Suriin ang mga naka-enable na listahan kada apat na araw."
+
+msgid "Update Now"
+msgstr "I-update Ngayon"
+
+msgid "Updating filters…"
+msgstr "Ina-update ang mga filter…"
+
+msgid "Regional Lists"
+msgstr "Mga Listahang Panrehiyon"
+
+msgid "Custom Subscriptions"
+msgstr "Mga Custom na Subscription"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Magdagdag lamang ng HTTPS list mula sa mga publisher na pinagkakatiwalaan mo."
+
+msgid "HTTPS List URL"
+msgstr "URL ng HTTPS List"
+
+msgid "Custom Rules"
+msgstr "Mga Custom na Rule"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Isang network o CSS hiding rule bawat linya. Hindi sinusuportahan ang mga scriptlet."
+
+msgid "Save Rules"
+msgstr "I-save ang mga Rule"
+
+msgid "Invalid rule on line"
+msgstr "Di-wastong rule sa linya"
+
+msgid "Rules saved"
+msgstr "Nai-save ang mga rule"
+
 msgid "No entries"
-msgstr ""
+msgstr "Walang mga entry"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Mga Bookmark"
 
 msgid "History"
-msgstr ""
+msgstr "Kasaysayan"
 
 msgid "Search"
-msgstr ""
+msgstr "Maghanap"
 
 msgid "Remove Bookmark"
 msgstr "Alisin ang bookmark"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Magbukas muna ng website"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "I-install bilang Web App?"
 
 msgid "Name"
 msgstr "Pangalan"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "I-install"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Naka-install ang web app"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Buksan ang Link"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Buksan ang Link sa Bagong Tab"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Buksan ang Link sa Bagong Bintana"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Buksan ang Link sa Pribadong Bintana"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "I-download ang Naka-link na File"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kopyahin ang Link"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Buksan ang Imahe sa Bagong Tab"
 
 msgid "Save Image"
-msgstr ""
+msgstr "I-save ang Imahe"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kopyahin ang Imahe"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kopyahin ang Address ng Imahe"
 
 msgid "Undo"
-msgstr ""
+msgstr "I-undo"
 
 msgid "Redo"
-msgstr ""
+msgstr "Gawing Muli"
 
 msgid "Cut"
-msgstr ""
+msgstr "I-cut"
 
 msgid "Copy"
 msgstr "Kopyahin"
 
 msgid "Paste"
-msgstr ""
+msgstr "I-paste"
 
 msgid "Select All"
-msgstr ""
+msgstr "Piliin Lahat"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Maghanap sa Web"
 
 msgid "Back"
 msgstr "Bumalik"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "I-reload"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Idagdag o Alisin ang Bookmark"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Kumpleto ang download"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Kinansela ang download"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Nabigong i-download"
+
+msgid "Save File"
+msgstr "I-save ang File"
+
+msgid "Save"
+msgstr "I-save"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Hindi ma-save ang file na ito"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Hindi ma-open ang file"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Folder ng mga Download"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Mga Download"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Buksan ang Folder ng mga Download"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Ipakita Lahat ng Download"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Naantala"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Tinanggihan ang access"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Kulang sa disk space"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Masyadong mahaba ang pangalan ng file"
 
 msgid "File too large"
-msgstr ""
+msgstr "Masyadong malaki ang file"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Na-block para sa kaligtasan"
 
 msgid "Network error"
-msgstr ""
+msgstr "Error sa network"
 
 msgid "Server error"
-msgstr ""
+msgstr "Error sa server"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "natitira"
 
 msgid "Paused"
-msgstr ""
+msgstr "Napahinto"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Higit Pang Opsyon"
 
 msgid "Retry"
-msgstr ""
+msgstr "Subukang muli"
+
+msgid "Resume"
+msgstr "I-resume"
+
+msgid "Pause"
+msgstr "I-pause"
+
+msgid "Show in Folder"
+msgstr "Ipakita sa Folder"
+
+msgid "Open File"
+msgstr "Buksan ang File"
+
+msgid "File no longer available"
+msgstr "Wala na ang file"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kopyahin ang Address ng Download"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Alisin sa Kasaysayan"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Muling i-download mula sa orihinal na pahina"
+
+msgid "Today"
+msgstr "Ngayon"
+
+msgid "Yesterday"
+msgstr "Kahapon"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Walang download"
 
 msgid "All"
-msgstr ""
+msgstr "Lahat"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Dinadownload"
 
 msgid "Completed"
-msgstr ""
+msgstr "Kumpleto"
 
 msgid "Failed"
-msgstr ""
+msgstr "Nabigo"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Maghanap sa mga download"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Walang Tumutugmang Download"
+
+msgid "Try another search or filter."
+msgstr "Subukan ang ibang paghahanap o filter."
+
+msgid "Files you download will appear here."
+msgstr "Lalabas dito ang mga file na idinownload mo."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Hindi ma-open ang folder"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Itigil ang Lahat"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Ipagpatuloy Lahat"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Purahin ang mga Kumpletong Download"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Nakapagana"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Naka-disable"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Hindi magamit"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Tagapag-render"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktibong GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API ng Graphics"
 
 msgid "Driver"
-msgstr ""
+msgstr "Drayber"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Compositing"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterization"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Pag-decode ng Video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interoperability ng WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adapter ng WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profile"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Walang naulat na sinusuportahang codec"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Decoder ng platform"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Hindi alam"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Walang naulat na aktibong video"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Mag-reload para gamitin ang software na frame transfer."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Hintay ang unang frame…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Kasalukuyang Display"
 
 msgid "Refresh"
-msgstr ""
+msgstr "I-refresh"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transport ng Frame"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Awtomatiko ang pagpili ng browser sa pagitan ng DMA-BUF at BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Graphics ng Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Kasalukuyang Pag-play ng Video"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Kakayahan ng Decoder"
+
+msgid "Native Codec Filtering"
+msgstr "Native na Pag-filter ng Codec"
+
+msgid "Available"
+msgstr "Maaaring gamitin"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Hindi magagamit sa build na ito ng Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Display"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Linear na sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Walang HDR output ang build na ito ng CEF"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · Naka-disable ang HDR"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Walang floating-point na DMA-BUF"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Hindi magagamit ang display mode"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Naka-off ang HDR ng desktop"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Hintay ang mga HDR frame"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Output ng Browser"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Presentasyon ng Bintana"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Mga Tinanggal na Frame ng Video"
 
 msgid "discarded"
-msgstr ""
+msgstr "tinanggal"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Magbukas ng website para makita ang aktibong mode."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Binabasa ang impormasyon sa graphics…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Magbukas ng website para makita ang impormasyon sa graphics ng Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Awtomatiko"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Piniling Backend"
 
 msgid "Preferences"
 msgstr "Mga kagustuhan"
 
 msgid "General"
-msgstr ""
+msgstr "Pangkalahatan"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Search engine at mga download"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Anyo"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Mga Tab at toolbar"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privacy"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Kasaysayan at mga profile"
+
+msgid "Ad Blocking"
+msgstr "Pag-block ng Ad"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Mga ad, tracker, listahan ng filter at exception"
 
 msgid "Performance"
-msgstr ""
+msgstr "Pagganap"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memorya at frame rate"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Hardware Acceleration"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Pag-play ng Video"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Mga video codec at website"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Mga Web App"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Mga naka-install na launcher"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Maghanap ng mga setting"
 
 msgid "No results"
-msgstr ""
+msgstr "Walang Resulta"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Search Engine"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Itanong Kung Saan I-save"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Kung hindi, ise-save ang mga file sa Downloads."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Bertikal na mga Tab"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Ipakita ang mga tab sa sidebar."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Ipakita ang Sidebar ng Tab"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Pindutin ang F9 para ipakita o itago ang sidebar ng bertikal na tab."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Mga Preview ng Tab"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Magpakita ng preview kapag dumaan ang mouse sa isang tab."
+
+msgid "Show Reload in Toolbar"
+msgstr "Ipakita ang Reload sa Toolbar"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Ilipat ang Reload mula sa address bar patungo sa mga pindutan ng nabigasyon."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Purahin ang History ng Pagba-browse…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Purahin ang History ng Pagba-browse?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Mananatili ang mga bookmark at data ng website."
 
 msgid "Clear"
-msgstr ""
+msgstr "Purahin"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Alisin ang Lumang Profile ng Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Maaaring gamitin din ng Firefox ang profile na ito. Mawawala ang mga bookmark, password at iba pang data nito."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Burahin nang permanente ang profile na ito?"
 
 msgid "Delete"
 msgstr "Burahin"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Magkakabisa ang mga pagbabago kapag muling sinimulan ang browser."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Mga Di-aktibong Tab"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "I-suspend ang mga Di-aktibong Tab"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "I-unload ang mga tab sa background at i-reload kapag pinili. Maaaring i-unload ang mga tab nang mas maaga kapag kritikal na ang memorya. Panatilihing bukas ang mga tab na may media, tawag, download o di-naka-save na input."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minuto"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minuto"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minuto"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minuto"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 oras"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "I-suspend Pagkatapos Ng"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Huwag I-suspend Ang mga Domain na Ito (hinihiwalay ng kuwit)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Bawasan ang Paggamit ng Memorya"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Humihingi ng hanggang tatlong renderer process at 64 MiB na disk cache. Pinipigilan ang mga di-ginagamit na pahina sa 30 FPS. Nagsisimula ang pag-scroll sa refresh rate ng display at bumabagal kapag mabigat ang gawain. Sumusunod ang video sa refresh rate ng display. Gumagamit ng mas maliliit na preview. Naka-enable bilang default kapag 2 GiB o mas kaunti ang RAM."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Mataas na Dynamic Range"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Gamitin ang HDR sa mga compatible na Wayland display kapag naka-enable sa mga setting ng desktop. I-restart ang browser para mailapat ang mga pagbabago."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Naaapply ang mga kagustuhang ito sa mga bagong tab."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Nangangailangan ang native na pag-filter ng codec ng build ng Chromium ng UFLinux. Ginagamit ng build na ito ang default na pagpipilian ng codec ng Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Gustuhin ang hardware decoding"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Mga piniling codec lamang"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Payagan ang lahat ng codec"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Mga Video Codec"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Gamitin ang Default"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Mananatili ang data ng website kapag inalis ang launcher."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Walang naka-install na web app"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Alisin ang Launcher"
+
+msgid "Could not start the web engine"
+msgstr "Hindi masimulan ang web engine"
 
 msgid "Web Browser"
 msgstr "Web Browser"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Ipakita o Itago ang Sidebar ng Tab"
+
+msgid "Search or enter an address"
+msgstr "Maghanap o maglagay ng address"
 
 msgid "New Tab"
 msgstr "Bagong tab"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Bagong window"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Bagong pribadong window"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "I-install bilang Web App…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Buksan sa Browser"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Itigil ang Pag-load"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Hanapin sa Pahina"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Fullscreen"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "I-unload ang mga Tab sa Background…"
 
 msgid "Main Menu"
 msgstr "Pangunahing Menu"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Pangkalahatang-Tanaw ng Tab"
+
+msgid "Tabs"
+msgstr "Mga Tab"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Di-wastong address"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "I-unload ang mga tab sa background?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Ire-reload ang mga tab kapag pinili mo. Mawawala ang mga di-naka-save na pagbabago at ang pag-play ng media."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "I-unload ang mga Tab"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Pribadong Pagba-browse"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Hindi mabuksan ang pahinang ito"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Kanselahin ang mga aktibong download?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Hintuin ang mga di-nakumpletong download kung isasara ito ngayon."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Ituloy ang Pag-download"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Kanselahin ang mga Download"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Hindi makopya ang imahe"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Hindi madisplay ang pahinang ito"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Impormasyon ng Site"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertipiko"
 
 msgid "Subject"
-msgstr ""
+msgstr "Paksa"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Nag-isyu"
 
 msgid "Valid From"
-msgstr ""
+msgstr "May Bisa Mula"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "May Bisa Hanggang"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Numero ng Serye"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Fingerprint ng SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Sertipiko ng Nag-isyu"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lokal na File"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Error sa Sertipiko"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Halong Content"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Ligtas ang Koneksyon"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Hindi Na-verify ang Koneksyon"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Hindi Ligtas ang Koneksyon"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Tingnan ang Sertipiko"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Nasuspend"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Ang kasaysayan at cookies ay naka-save lang sa bintanang ito."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Isara ang tab"
+
+msgid "Reset Zoom"
+msgstr "I-reset ang Zoom"
+
+msgid "Zoom Out"
+msgstr "Paliitin"
+
+msgid "Zoom In"
+msgstr "Palakyuin"
+
+msgid "Bookmark Page"
+msgstr "I-bookmark ang Pahina"
+
+msgid "Previous Match"
+msgstr "Nakaraang Tugma"
+
+msgid "Next Match"
+msgstr "Susunod na Tugma"
+
+msgid "Close Search"
+msgstr "Isara ang Paghahanap"
 
 msgid "Browse the World Wide Web"
 msgstr "Mag-browse sa web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

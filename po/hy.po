@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "Վերջին թարմացումը"
+
+msgid "Included with the browser"
+msgstr "Ներառված է զննարկիչում"
+
+msgid "Not downloaded"
+msgstr "Չի ներբեռնվել"
+
+msgid "Update failed"
+msgstr "Թարմացումը չհաջողվեց"
+
+msgid "Remove Subscription"
+msgstr "Հեռացնել բաժանորդագրությունը"
+
+msgid "Remove Exception"
+msgstr "Հեռացնել բացառությունը"
+
+msgid "Protection"
+msgstr "Պաշտպանություն"
+
+msgid "Block Ads and Trackers"
+msgstr "Արգելափակել գովազդներն ու հետևիչները"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Կիրառվում է սովորական և մասնավոր պատուհանների ու տեղադրված վեբ հավելվածների նկատմամբ։"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Թաքցնել դատարկ գովազդային տարածքները"
+
+msgid "Excepted in regular settings"
+msgstr "Բացառություն է սովորական կարգավորումներում"
+
+msgid "Allow ads in this private window"
+msgstr "Թույլատրել գովազդները այս մասնավոր պատուհանում"
+
+msgid "Allow ads on this website"
+msgstr "Թույլատրել գովազդները այս կայքում"
+
+msgid "Reload Page"
+msgstr "Էջը վերաբեռնել"
+
+msgid "Requests blocked on this page"
+msgstr "Այս էջում արգելափակված հարցումներ"
+
+msgid "Reload open pages after changing filters."
+msgstr "Զտիչները փոխելուց հետո վերաբեռնել բաց էջերը։"
+
+msgid "Website Exceptions"
+msgstr "Կայքերի բացառություններ"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Այս մասնավոր պատուհանը փակելիս նոր բացառությունները կկորչեն։"
+
+msgid "Add Website"
+msgstr "Ավելացնել կայք"
+
+msgid "Filter Lists"
+msgstr "Զտիչների ցանկեր"
+
+msgid "Update Automatically"
+msgstr "Թարմացնել ավտոմատ"
+
+msgid "Check enabled lists every four days."
+msgstr "Միացված ցանկերը ստուգվում են չորս օրը մեկ։"
+
+msgid "Update Now"
+msgstr "Թարմացնել հիմա"
+
+msgid "Updating filters…"
+msgstr "Զտիչները թարմացվում են…"
+
+msgid "Regional Lists"
+msgstr "Տարածաշրջանային ցանկեր"
+
+msgid "Custom Subscriptions"
+msgstr "Սեփական բաժանորդագրություններ"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ավելացրեք միայն ձեր վստահած հրապարակողների HTTPS ցանկերը։"
+
+msgid "HTTPS List URL"
+msgstr "HTTPS ցանկի URL-ը"
+
+msgid "Custom Rules"
+msgstr "Սեփական կանոններ"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Յուրաքանչյուր տողում՝ ցանցային կամ CSS-ով թաքցնելու մեկ կանոն։ Սկրիպտլետները չեն աջակցվում։"
+
+msgid "Save Rules"
+msgstr "Պահպանել կանոնները"
+
+msgid "Invalid rule on line"
+msgstr "Անվավեր կանոն տողում"
+
+msgid "Rules saved"
+msgstr "Կանոնները պահպանվեցին"
+
 msgid "No entries"
-msgstr ""
+msgstr "Գրառումներ չկան"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Էջանիշեր"
 
 msgid "History"
-msgstr ""
+msgstr "Պատմություն"
 
 msgid "Search"
-msgstr ""
+msgstr "Փնտրում"
 
 msgid "Remove Bookmark"
 msgstr "Հեռացնել նիշում"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Նախ բացեք կայք"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Տեղադրե՞լ որպես վեբ հավելված?"
 
 msgid "Name"
 msgstr "Անուն"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Տեղադրում"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Վեբ հավելվածը տեղադրված է"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Բացել հղումը"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Բացել հղումը նոր տաբում"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Բացել հղումը նոր պատուհանում"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Բացել հղումը մասնավոր պատուհանում"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Ներբեռնել կապված ֆայլը"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Պատճենել հղումը"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Բացել պատկերը նոր տաբում"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Պահպանել պատկերը"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Պատճենել պատկերը"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Պատճենել պատկերի հասցեն"
 
 msgid "Undo"
-msgstr ""
+msgstr "Հետարկել"
 
 msgid "Redo"
-msgstr ""
+msgstr "Կրկնել"
 
 msgid "Cut"
-msgstr ""
+msgstr "Կտրել"
 
 msgid "Copy"
 msgstr "Պատճենել"
 
 msgid "Paste"
-msgstr ""
+msgstr "Տեղադրել"
 
 msgid "Select All"
-msgstr ""
+msgstr "Ընտրել բոլորը"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Փնտրել վեբում"
 
 msgid "Back"
 msgstr "Հետ"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Վերաբեռնել"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Էջանիշ ավելացնել կամ հեռացնել"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Ներբեռնումն ավարտվեց"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Ներբեռնումը չեղարկվեց"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Ներբեռնումը չհաջողվեց"
+
+msgid "Save File"
+msgstr "Պահպանել ֆայլը"
+
+msgid "Save"
+msgstr "Պահպանել"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Չհաջողվեց պահպանել այս ֆայլը"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Չհաջողվեց բացել ֆայլը"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Ներբեռնումների պանակ"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Ներբեռնումներ"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Բացել ներբեռնումների պանակը"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Ցույց տալ բոլոր ներբեռնումները"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Ընդհատված"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Մուտքը մերժվեց"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Սկավառակի վրա բավարար տարածք չկա"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Ֆայլի անունը չափազանց երկար է"
 
 msgid "File too large"
-msgstr ""
+msgstr "Ֆայլը չափազանց մեծ է"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Արգելափակված է անվտանգության նկատառումներով"
 
 msgid "Network error"
-msgstr ""
+msgstr "Ցանցային սխալ"
 
 msgid "Server error"
-msgstr ""
+msgstr "Սերվերի սխալ"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "մնացել է"
 
 msgid "Paused"
-msgstr ""
+msgstr "Կանգնեցված է"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Ավելի շատ ընտրանքներ"
 
 msgid "Retry"
-msgstr ""
+msgstr "Վերափորձ"
+
+msgid "Resume"
+msgstr "Ամփոփագիր"
+
+msgid "Pause"
+msgstr "Դադար"
+
+msgid "Show in Folder"
+msgstr "Ցույց տալ պանակում"
+
+msgid "Open File"
+msgstr "Բացել ֆայլը"
+
+msgid "File no longer available"
+msgstr "Ֆայլն այլևս հասանելի չէ"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Պատճենել ներբեռնման հասցեն"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Հեռացնել պատմությունից"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Կրկին ներբեռնել սկզբնական էջից"
+
+msgid "Today"
+msgstr "Այսօր"
+
+msgid "Yesterday"
+msgstr "Երեկ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Ներբեռնումներ չկան"
 
 msgid "All"
-msgstr ""
+msgstr "Բոլոր"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Ներբեռնվում է"
 
 msgid "Completed"
-msgstr ""
+msgstr "Ավարտված"
 
 msgid "Failed"
-msgstr ""
+msgstr "Չհաջողվեց"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Փնտրել ներբեռնումներում"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Համընկնող ներբեռնումներ չկան"
+
+msgid "Try another search or filter."
+msgstr "Փորձեք այլ հարցում կամ զտիչ։"
+
+msgid "Files you download will appear here."
+msgstr "Ձեր ներբեռնած ֆայլերը կհայտնվեն այստեղ։"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Չհաջողվեց բացել պանակը"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Դադարեցնել բոլորը"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Շարւնակեք բօրե"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Մաքրել ավարտված ներբեռնումները"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Միացված"
 
 msgid "Software"
-msgstr ""
+msgstr "Ծրագրեր"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Անջջատվաց"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Անհաշանելի"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Ռենդեր"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Ակտիվ GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Գրաֆիկական API"
 
 msgid "Driver"
-msgstr ""
+msgstr "Ջայրեն"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Կոմպոզիցիա"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Ռաստրացում"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Տեսանյութի կոդավորում"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU համատեղելիություն"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU հարմարանք"
 
 msgid "Profile"
-msgstr ""
+msgstr "Պրոֆիլ"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Աջակցվող կոդեկներ չեն հաղորդվել"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Հարթակի կոդավորիչ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Անհայտ"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Ակտիվ տեսանյութ չի հաղորդվել"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Վերաբեռնեք՝ կադրերի ծրագրային փոխանցումն օգտագործելու համար։"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Առաջին կադրի սպասում…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Ընթացիկ էկրան"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Թարմացնել"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Կադրերի փոխանցում"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Զննարկիչն ինքնաշխատ ընտրում է DMA-BUF կամ BGRA։"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium-ի գրաֆիկա"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Ընթացիկ տեսանյութի նվագարկում"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Կոդավորիչի հնարավորություններ"
+
+msgid "Native Codec Filtering"
+msgstr "Կոդեկների ներկառույց զտում"
+
+msgid "Available"
+msgstr "Հասանելի"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Անհասանելի է Chromium-ի այս տարբերակում"
 
 msgid "Display"
-msgstr ""
+msgstr "Էկրան"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Գծային sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Այս CEF տարբերակն HDR ելք չունի"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR-ը անջատված է"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Սահող ստորակետով DMA-BUF-ը հասանելի չէ"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Էկրանի ռեժիմը հասանելի չէ"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Աշխատասեղանի HDR-ը անջատված է"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR կադրերի սպասում"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Զննարկչի ելք"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Պատուհանի ներկայացում"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Բաց թողնված տեսանյութի կադրեր"
 
 msgid "discarded"
-msgstr ""
+msgstr "բաց թողնված"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Բացեք կայք՝ ակտիվ ռեժիմը տեսնելու համար։"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Գրաֆիկական տվյալները կարդացվում են…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Բացեք կայք՝ Chromium-ի գրաֆիկական տվյալները տեսնելու համար։"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Աոտօմատ"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Նախընտրելի ետնամաս"
 
 msgid "Preferences"
 msgstr "Նախընտրություններ"
 
 msgid "General"
-msgstr ""
+msgstr "Ընդհանուր"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Որոնման շարժիչ և ներբեռնումներ"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Արտաքին տեսք"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Տաբեր և գործիքների վահանակ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Գաղտնիություն"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Պատմություն և պրոֆիլներ"
+
+msgid "Ad Blocking"
+msgstr "Գովազդների արգելափակում"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Գովազդներ, հետևիչներ, զտիչների ցանկեր և բացառություններ"
 
 msgid "Performance"
-msgstr ""
+msgstr "Արդյունավետություն"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Հիշողություն և կադրերի հաճախականություն"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Սարքային արագացում"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Տեսանյութի նվագարկում"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Տեսանյութի կոդեկներ և կայքեր"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Վեբ հավելվածներ"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Տեղադրված մեկնարկիչներ"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Որոնման կարգա"
 
 msgid "No results"
-msgstr ""
+msgstr "Արդյունքներ չկան"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Որոնման շարժիչ"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Հարցնել, թե ուր պահպանել"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Հակառակ դեպքում ֆայլերը պահպանվում են «Ներբեռնումներ» պանակում։"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Ուղղահայաց տաբեր"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Ցույց տալ տաբերը կողային վահանակում։"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Ցույց տալ տաբերի կողային վահանակը"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Սեղմեք F9՝ ուղղահայաց տաբերի կողային վահանակը միացնելու կամ անջատելու համար։"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Տաբերի նախադիտում"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Ցույց տալ նախադիտումը տաբի վրա ցուցիչը տանելիս։"
+
+msgid "Show Reload in Toolbar"
+msgstr "Ցույց տալ «Վերաբեռնել»-ը գործիքների վահանակում"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "«Վերաբեռնել» կոճակը հասցեի տողից տեղափոխել նավիգացիայի կոճակների մոտ։"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Մաքրել զննարկման պատմությունը…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Մաքրե՞լ զննարկման պատմությունը?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Էջանիշերն ու կայքերի տվյալները կպահպանվեն։"
 
 msgid "Clear"
-msgstr ""
+msgstr "Մաքրել"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Հեռացնել Firefox-ի հին պրոֆիլը…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox-ը նույնպես կարող է օգտագործել այս պրոֆիլը։ Դրա էջանիշերը, գաղտնաբառերն ու այլ տվյալները կկորչեն։"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Ջնջե՞լ այս պրոֆիլը անվերադարձ?"
 
 msgid "Delete"
 msgstr "Ջնջել"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Փոփոխությունները կկիրառվեն զննարկիչը վերագործարկելիս։"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Անակտիվ տաբեր"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Կախել անակտիվ տաբերը"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Ազատեք ֆոնային տաբերը և վերաբեռնեք դրանք ընտրելիս։ Հիշողության սուր պակասը կարող է տաբերն ավելի շուտ ազատել։ Մի փակեք մեդիա, զանգ, ներբեռնում կամ չպահպանված տեքստ ունեցող տաբերը։"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 րոպե"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 րոպե"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 րոպե"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 րոպե"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 ժամ"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Կախել այսքան անց"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Երբեք չկախել այս տիրույթները (ստորակետներով բաժանված)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Նվազեցնել հիշողության օգտագործումը"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Պահանջում է մինչև երեք ռենդերի պրոցես և 64 MiB սկավառակային քեշ։ Անակտիվ էջերը սահմանափակվում են 30 FPS-ով։ Ոլորումը սկսվում է էկրանի թարմացման հաճախականությամբ և դանդաղում է բեռնվածության դեպքում։ Տեսանյութը հետևում է էկրանի թարմացման հաճախականությանը։ Օգտագործվում են ավելի փոքր նախադիտումներ։ Միացված է որպես նախնական կարգավորում՝ 2 GiB կամ պակաս հիշողության դեպքում։"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Բարձր դինամիկ տիրույթ"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Օգտագործել HDR-ը համատեղելի Wayland էկրաններին, երբ այն միացված է աշխատասեղանի կարգավորումներում։ Փոփոխությունները կիրառելու համար վերագործարկեք զննարկիչը։"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Այս կարգավորումները կիրառվում են նոր տաբերի նկատմամբ։"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Կոդեկների ներկառույց զտումը պահանջում է UFLinux-ի Chromium տարբերակը։ Այս տարբերակն օգտագործում է Chromium-ի նախնական կոդեկները։"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Նախընտրել կոդավորումը սարքային միջոցներով"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Միայն նախընտրելի կոդեկները"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Թույլատրել բոլոր կոդեկները"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Տեսանյութի կոդեկներ"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Օգտագործել նախնականը"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Մեկնարկիչը հեռացնելիս կայքի տվյալները կպահպանվեն։"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Վեբ հավելվածներ տեղադրված չկան"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Հեռացնել մեկնարկիչը"
+
+msgid "Could not start the web engine"
+msgstr "Չհաջողվեց մեկնարկել վեբ շարժիչը"
 
 msgid "Web Browser"
 msgstr "Վեբ զննարկիչ"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Ցույց տալ կամ թաքցնել տաբերի կողային վահանակը"
+
+msgid "Search or enter an address"
+msgstr "Փնտրեք կամ մուտքագրեք հասցե"
 
 msgid "New Tab"
 msgstr "Նոր տաբ"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Նոր պատուհան"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Նոր Մասնավոր պատուհան"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Տեղադրել որպես վեբ հավելված…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Բացել զննարկիչում"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Կանգնեցնել բեռնումը"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Գտնել էջում"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Ամբողջ էկրանով"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Ազատել ֆոնային տաբերը…"
 
 msgid "Main Menu"
 msgstr "Հիմնական ընտրացանկ"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Տաբերի ակնարկ"
+
+msgid "Tabs"
+msgstr "Տաբեր"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ադրեսե անվավեր ե"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Ազատե՞լ ֆոնային տաբերը?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Տաբերը կվերաբեռնվեն ընտրելիս։ Չպահպանված փոփոխություններն ու մեդիայի նվագարկումը կկորչեն։"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Ազատել տաբերը"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Մասնավոր զննարկում"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Չհաջողվեց բացել այս էջը"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Չեղարկե՞լ ակտիվ ներբեռնումները?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Հիմա փակելը կկանգնեցնի չավարտված ներբեռնումները։"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Շարունակել ներբեռնումը"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Չեղարկել ներբեռնումները"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Չհաջողվեց պատճենել պատկերը"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Չհաջողվեց ցույց տալ այս էջը"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Տվյալներ կայքի մասին"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Սերտիֆիկատ"
 
 msgid "Subject"
-msgstr ""
+msgstr "Սուբյեկտ"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Թողարկող"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Վավեր է այս ամսաթվից"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Վավեր է մինչև այս ամսաթիվ"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Սերիական համար"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 մատնահետք"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Թողարկողի սերտիֆիկատը"
 
 msgid "Local File"
-msgstr ""
+msgstr "Տեղական ֆայլ"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Սերտիֆիկատի սխալ"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Խառը բովանդակություն"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Անվտանգ միացում"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Չստուգված միացում"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Ոչ անվտանգ միացում"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Դիտել սերտիֆիկատը"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Կախված"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Պատմությունն ու թխուկները պահպանվում են միայն այս պատուհանում։"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Փակել տաբ"
+
+msgid "Reset Zoom"
+msgstr "Վերականգնել խոշորացումը"
+
+msgid "Zoom Out"
+msgstr "Փոքրացնել"
+
+msgid "Zoom In"
+msgstr "Խոշորացնել"
+
+msgid "Bookmark Page"
+msgstr "Էջը ավելացնել էջանիշերում"
+
+msgid "Previous Match"
+msgstr "Նախորդ համընկնումը"
+
+msgid "Next Match"
+msgstr "Հաջորդ համընկնումը"
+
+msgid "Close Search"
+msgstr "Փակել որոնումը"
 
 msgid "Browse the World Wide Web"
 msgstr "Դիտել Վեբ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

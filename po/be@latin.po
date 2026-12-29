@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
 ">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
+msgid "Last updated"
+msgstr "Apošniaje abnaŭliennie"
+
+msgid "Included with the browser"
+msgstr "Ukliučana ŭ braŭzier"
+
+msgid "Not downloaded"
+msgstr "Nie spampavana"
+
+msgid "Update failed"
+msgstr "Nie ŭdalosia abnavici"
+
+msgid "Remove Subscription"
+msgstr "Vydalicʼ padpisku"
+
+msgid "Remove Exception"
+msgstr "Vydalicʼ vykliučennie"
+
+msgid "Protection"
+msgstr "Abarona"
+
+msgid "Block Ads and Trackers"
+msgstr "Blakavacʼ reklamu i adsočvannie"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Dziejničaje dlia zvyčajnych aknaŭ, pryvatnych aknaŭ i ŭstaliavanych veb-prahram."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Chavacʼ pustyja reklamnyja miescy"
+
+msgid "Excepted in regular settings"
+msgstr "Vykliučennie ŭ zvyčajnych paramietrach"
+
+msgid "Allow ads in this private window"
+msgstr "Dazvolicʼ reklamu ŭ hetym pryvatnym aknie"
+
+msgid "Allow ads on this website"
+msgstr "Dazvolicʼ reklamu na hetym sajcie"
+
+msgid "Reload Page"
+msgstr "Pierazahruzicʼ staronku"
+
+msgid "Requests blocked on this page"
+msgstr "Zapyty, blakavanyja na hetaj staroncy"
+
+msgid "Reload open pages after changing filters."
+msgstr "Pierazahruzicʼ adkrytyja staronki paslia zmieny filʼtraŭ."
+
+msgid "Website Exceptions"
+msgstr "Vykliučenni sajtaŭ"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Novyja vykliučenni zabyvajucca, kali hetaje pryvatnaje akno zakryvajecca."
+
+msgid "Add Website"
+msgstr "Dadacʼ sajt"
+
+msgid "Filter Lists"
+msgstr "Spisy filʼtraŭ"
+
+msgid "Update Automatically"
+msgstr "Aŭtamatyčnaje abnaŭliennie"
+
+msgid "Check enabled lists every four days."
+msgstr "Praviaracʼ ukliučanyja spisy kožnyja čatyry dni."
+
+msgid "Update Now"
+msgstr "Abnavicʼ zaraz"
+
+msgid "Updating filters…"
+msgstr "Abnaŭliennie filʼtraŭ…"
+
+msgid "Regional Lists"
+msgstr "Rehijanalʼnyja spisy"
+
+msgid "Custom Subscriptions"
+msgstr "Ulasnyja padpiski"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Dadavajcie tolʼki HTTPS-spisy vydaŭcoŭ, jakim vy daviarajecie."
+
+msgid "HTTPS List URL"
+msgstr "URL HTTPS-spisu"
+
+msgid "Custom Rules"
+msgstr "Ulasnyja pravily"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Pa adnym sietkavym pravilie abo pravilie schavannia CSS na radok. Skrypty nie padtrymlivajucca."
+
+msgid "Save Rules"
+msgstr "Zachavacʼ pravily"
+
+msgid "Invalid rule on line"
+msgstr "Niapravilʼnaje pravila ŭ radku"
+
+msgid "Rules saved"
+msgstr "Pravily zachavany"
+
 msgid "No entries"
-msgstr ""
+msgstr "Niama zapisaŭ"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Zakladki"
 
 msgid "History"
-msgstr ""
+msgstr "Historyja"
 
 msgid "Search"
-msgstr ""
+msgstr "Pošuk"
 
 msgid "Remove Bookmark"
 msgstr "Vydalić zakładku"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Spačatku adkryjcie sajt"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Ustaliavacʼ jak veb-prahramu?"
 
 msgid "Name"
 msgstr "Nazva"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "Ustaliavaci"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Veb-prahrama ŭstaliavana"
 
 msgid "OK"
-msgstr ""
+msgstr "Dobra"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Adkrycʼ spasylku"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Adkrycʼ spasylku ŭ novaj ukladcy"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Adkrycʼ spasylku ŭ novym aknie"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Adkrycʼ spasylku ŭ pryvatnym aknie"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Spampavacʼ zviazany fajl"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Kapijavacʼ spasylku"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Adkrycʼ vidarys u novaj ukladcy"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Zachavacʼ vidarys"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Kapijavacʼ vidarys"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Kapijavacʼ adras vidarysa"
 
 msgid "Undo"
-msgstr ""
+msgstr "Adrabici"
 
 msgid "Redo"
-msgstr ""
+msgstr "Paŭtaryci"
 
 msgid "Cut"
-msgstr ""
+msgstr "Vyrazaci"
 
 msgid "Copy"
 msgstr "Kapiravać"
 
 msgid "Paste"
-msgstr ""
+msgstr "Ustavici"
 
 msgid "Select All"
-msgstr ""
+msgstr "Vylučycʼ usio"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Šukacʼ u siecivie"
 
 msgid "Back"
 msgstr "Nazad"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "Pierazahruzić"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Dadacʼ abo vydalicʼ zakladku"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Spampoŭvannie zavieršana"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Spampoŭvannie skasavana"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Pamylka spampoŭvannia"
+
+msgid "Save File"
+msgstr "Zachavacʼ fajl"
+
+msgid "Save"
+msgstr "Zachavaci"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Nie ŭdalosia zachavacʼ hety fajl"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Nie ŭdalosia adkrycʼ fajl"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Papka spampoŭvanniaŭ"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Zapampanavanaje"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Adkrycʼ papku spampoŭvanniaŭ"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Pakazacʼ usie spampoŭvanni"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Pierarvana"
 
 msgid "Access denied"
-msgstr ""
+msgstr "U dostupie admoŭliena"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Niedastatkova miesca na dysku"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Zanadta doŭhaje imia fajla"
 
 msgid "File too large"
-msgstr ""
+msgstr "Zanadta vialiki fajl"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blakiravana z mierkavanniaŭ biaspieki"
 
 msgid "Network error"
-msgstr ""
+msgstr "Pamylka sietki"
 
 msgid "Server error"
-msgstr ""
+msgstr "Pamylka sierviera"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "zastalosia"
 
 msgid "Paused"
-msgstr ""
+msgstr "Prypyniena"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Inšyja paramietry"
 
 msgid "Retry"
-msgstr ""
+msgstr "Paŭtaryci"
+
+msgid "Resume"
+msgstr "Uznavici"
+
+msgid "Pause"
+msgstr "Prypynici"
+
+msgid "Show in Folder"
+msgstr "Pakazacʼ u papcy"
+
+msgid "Open File"
+msgstr "Adkrycʼ fajl"
+
+msgid "File no longer available"
+msgstr "Fajl bolʼš niedastupny"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Kapijavacʼ adras spampoŭvannia"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Vydalicʼ z historyi"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Spampavacʼ znoŭ z zychodnaj staronki"
+
+msgid "Today"
+msgstr "Sionnia"
+
+msgid "Yesterday"
+msgstr "Učora"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Niama spampoŭvanniaŭ"
 
 msgid "All"
-msgstr ""
+msgstr "Usie"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Spampoŭvannie"
 
 msgid "Completed"
-msgstr ""
+msgstr "Zavieršana"
 
 msgid "Failed"
-msgstr ""
+msgstr "Pamylka"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Šukacʼ u spampoŭvanniach"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Niama adpaviednych spampoŭvanniaŭ"
+
+msgid "Try another search or filter."
+msgstr "Pasprabujcie inšy zapyt abo filʼtr."
+
+msgid "Files you download will appear here."
+msgstr "Spampoŭvanyja fajly z'javiacca tut."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Nie ŭdalosia adkrycʼ papku"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Paŭzapyniennie ŭsio"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Praciahnucʼ usie"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Ačyscicʼ zavieršanyja spampoŭvanni"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ukliučana"
 
 msgid "Software"
-msgstr ""
+msgstr "Prahramy"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Adkliučana"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Niedastupna"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Srodak vizualizacyi"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Aktyŭny GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Hrafičny interfiejs"
 
 msgid "Driver"
-msgstr ""
+msgstr "Drajvier"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kampazicyja"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastravannie"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Dekadavannie videa"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Uzajemadziejannie WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptar WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profili"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Padtrymlivajemyja kodeki nie paviedamliajucca"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Dekadar platformy"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Nieviadoma"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Aktyŭnaje videa nie paviedamliajecca"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Pierazahruzicie, kab pieradavacʼ vidarysy prahramna."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Čakannie pieršaha vidarysa…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Biahučy dyspliej"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Abnavici"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Pieradača vidarysaŭ"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Braŭzier aŭtamatyčna vybiraje DMA-BUF abo BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Hrafika Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Biahučaje prajhravannie videa"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Mahčymasci dekadara"
+
+msgid "Native Codec Filtering"
+msgstr "Ulasnaja filʼtracyja kodekaŭ"
+
+msgid "Available"
+msgstr "Dastupna"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Niedastupna ŭ hetaj zborcy Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "Dyspliej"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · liniejny sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Hetaja zborka CEF nie maje vyvadu HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR vykliučany"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF z koskaj, jakaja ruchajecca, niedastupny"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Režym dysplieja niedastupny"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR na pracoŭnym stalie vykliučany"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Čakannie vidarysaŭ HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Vyvad braŭziera"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Pakaz akna"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Skinutyja kadry videa"
 
 msgid "discarded"
-msgstr ""
+msgstr "skinuta"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Adkryjcie sajt, kab ubačycʼ aktyŭny režym."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Čytannie zviestak pra hrafiku…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Adkryjcie sajt, kab ubačycʼ zviestki pra hrafiku Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Aŭtamatyčna"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Pieravažny bekend"
 
 msgid "Preferences"
 msgstr "Paramietry"
 
 msgid "General"
-msgstr ""
+msgstr "Ahulʼnyja"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Pašukavik i spampoŭvanni"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Vyhliad"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Kladki i panelʼ instrumientaŭ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Pryvatnasci"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historyja i profili"
+
+msgid "Ad Blocking"
+msgstr "Blakavannie reklamy"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklama, adsočvannie, spisy filʼtraŭ i vykliučenni"
 
 msgid "Performance"
-msgstr ""
+msgstr "Pradukcyjnasci"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Pamiacʼ i častata kadraŭ"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Aparatnaje paskarennie"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Prajhravannie videa"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Videakodeki i sajty"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Veb-prahramy"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Ustaliavanyja zapuskačy"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Pošuk nalad"
 
 msgid "No results"
-msgstr ""
+msgstr "Vynikaŭ nie znojdziena"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Pašukavik"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Pytacʼ, kudy zachoŭvaci"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Inakš fajly zachoŭvajucca ŭ «Spampoŭvanni»."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Viertykalʼnyja kladki"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Pakazvacʼ kladki na bakavoj paneli."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Pakazvacʼ bakavuju panelʼ ukladak"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Nacisnicie F9, kab pakazacʼ abo schavacʼ viertykalʼnuju panelʼ ukladak."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Papiarednija prahliady ukladak"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Pakazvacʼ prahliad pry naviadzienni na kladku."
+
+msgid "Show Reload in Toolbar"
+msgstr "Pakazvacʼ «Pierazahruzicʼ» na paneli instrumientaŭ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Pieraniesci «Pierazahruzicʼ» z adrasnaha radka ŭ knopki navihacyi."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Ačyscicʼ historyju prahliadu…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Ačyscicʼ historyju prahliadu?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Zakladki i danyja sajtaŭ zachavajucca."
 
 msgid "Clear"
-msgstr ""
+msgstr "Ačyscici"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Vydalicʼ stary profilʼ Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox taksama moža vykarystoŭvacʼ hety profilʼ. Jahonyja zakladki, paroli i inšyja danyja buducʼ stračany."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Nazaŭsiody vydalicʼ hety profilʼ?"
 
 msgid "Delete"
 msgstr "Vydalić"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Zmieny nabuducʼ silu paslia pierazapusku braŭziera."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Nieaktyŭnyja kladki"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Prysypacʼ nieaktyŭnyja kladki"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Vyhružacʼ kladki na fonie i pierazahružacʼ ich pry vybary. Krytyčny cisk pamiaci moža vyhružacʼ kladki raniej. Trymajcie adkrytymi kladki z miedyja, zvankami, spampoŭvanniami abo niezachavanym uvodam."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 chvilin"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 chvilin"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 chvilin"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 chvilin"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 hadzina"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Prysypacʼ praz"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Nikoli nie prysypacʼ hetyja damieny (padzielienyja koskami)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Zmienšycʼ spažyvannie pamiaci"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Zapatravaje da troch pracesaŭ admaliavannia i 64 MiB kešu na dysku. Abmiažoŭvaje nieaktyŭnyja staronki da 30 kadraŭ u siekundu. Hortka pačynajecca z častatoj abnaŭliennia dysplieja i zapavolʼvajecca pad nahruzkaj. Videa idzie za častatoj abnaŭliennia dysplieja. Vykarystoŭvaje mienšyja prahliady. Ukliučajecca pradvyznačana pry 2 HiB pamiaci abo mienš."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Šyroki dynamičny dyjapazon"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Vykarystoŭvacʼ HDR na sumiaščalʼnych dyspliejach Wayland, kali heta ŭkliučana ŭ paramietrach pracoŭnaha stala. Pierazapusʼcicie braŭzier, kab užycʼ zmieny."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Hetyja paramietry dziejničajucʼ dlia novych ukladak."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Ulasnaja filʼtracyja kodekaŭ patrabuje zborku Chromium dlia UFLinux. Hetaja zborka vykarystoŭvaje pradvyznačany vybar kodekaŭ Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Pieravažacʼ aparatnaje dekadavannie"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Tolʼki pieravažnyja kodeki"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Dazvolicʼ usie kodeki"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Videakodeki"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Vykarystoŭvacʼ pradvyznačanaje"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Pry vydalienni zapuskaču danyja sajta zachoŭvajucca."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Veb-prahramy nie ŭstaliavany"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Vydalicʼ zapuskač"
+
+msgid "Could not start the web engine"
+msgstr "Nie ŭdalosia zapuscicʼ veb-ruchavik"
 
 msgid "Web Browser"
 msgstr "Veb-braŭzier"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Pakazacʼ abo schavacʼ panelʼ ukladak"
+
+msgid "Search or enter an address"
+msgstr "Pošuk abo ŭvod adrasa"
 
 msgid "New Tab"
 msgstr "Novaja ŭkładka"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Novaje akno"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Novaje pryvatnaje akno"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Ustaliavacʼ jak veb-prahramu…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Adkrycʼ u braŭziery"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Spynicʼ zahruzku"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Znajsci na staroncy"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Poŭnaekranny režym"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Vyhruzicʼ kladki na fonie…"
 
 msgid "Main Menu"
 msgstr "Hałoŭnaje mieniu"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Ahliad ukladak"
+
+msgid "Tabs"
+msgstr "Kladki"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Niasapraŭdny adras"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Vyhruzicʼ kladki na fonie?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Kladki buducʼ pierazahružany pry vybary. Niezachavanyja zmieny i prajhravannie miedyja buducʼ stračany."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Vyhruzicʼ kladki"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Pryvatny prahliad"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Nie ŭdalosia adkrycʼ hetuju staronku"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Skasavacʼ aktyŭnyja spampoŭvanni?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Kali zakryjecie zaraz, niezavieršanyja spampoŭvanni spyniacca."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Praciahnucʼ spampoŭvannie"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Skasavacʼ spampoŭvanni"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Nie ŭdalosia skapijavacʼ vidarys"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Nie ŭdalosia pakazacʼ hetuju staronku"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Zviestki pra sajt"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Siertyfikat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Sub'jekt"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Vydaviec"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Dziejsny z"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Dziejsny da"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Sieryjny numar"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Adbitak SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Siertyfikat vydaŭca"
 
 msgid "Local File"
-msgstr ""
+msgstr "Lakalʼny fajl"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Pamylka siertyfikata"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Zmiešany zmiesciva"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Zlučennie abaroniena"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Zlučennie nie pravierana"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Zlučennie nie abaroniena"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Pakazacʼ siertyfikat"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Spici"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Historyja i fajly cookie zachoŭvajucca tolʼki ŭ hetym aknie."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Zakrycʼ ŭkladku"
+
+msgid "Reset Zoom"
+msgstr "Skinucʼ maštab"
+
+msgid "Zoom Out"
+msgstr "Pamienšyci"
+
+msgid "Zoom In"
+msgstr "Pavialičyci"
+
+msgid "Bookmark Page"
+msgstr "Dadacʼ staronku ŭ zakladki"
+
+msgid "Previous Match"
+msgstr "Papiaredniaje supadziennie"
+
+msgid "Next Match"
+msgstr "Nastupnaje supadziennie"
+
+msgid "Close Search"
+msgstr "Začynicʼ pošuk"
 
 msgid "Browse the World Wide Web"
 msgstr "Pierahliadajcie sieciva"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

@@ -33,3 +33,10 @@ jobs:
           make -C po pot check
           make -C po install DESTDIR="$RUNNER_TEMP/browser"
           git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code -- po/
+      # Every language in GNOME-LINGUAS ships in the package, so a catalog that loses a
+      # row is a release blocker rather than a note. The check reads the staged catalogs
+      # and lets a regional variant borrow its parent's rows, the same way the session
+      # falls back at runtime.
+      - name: Require complete staged catalogs
+        working-directory: po
+        run: sh check-coverage.sh "$RUNNER_TEMP/browser/usr/share/locale" uflinux-webbrowser

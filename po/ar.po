@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % "
 "100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
 
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+msgid "Included with the browser"
+msgstr "مُضمَّن مع المتصفح"
+
+msgid "Not downloaded"
+msgstr "لم يُنزَّل"
+
+msgid "Update failed"
+msgstr "تعذّر التحديث"
+
+msgid "Remove Subscription"
+msgstr "إزالة الاشتراك"
+
+msgid "Remove Exception"
+msgstr "إزالة الاستثناء"
+
+msgid "Protection"
+msgstr "الحماية"
+
+msgid "Block Ads and Trackers"
+msgstr "احجب الإعلانات وأدوات التتبّع"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ينطبق على النوافذ العادية والنوافذ الخاصة وتطبيقات الويب المثبّتة."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "أخفِ مساحات الإعلانات الفارغة"
+
+msgid "Excepted in regular settings"
+msgstr "مستثنًى في الإعدادات العادية"
+
+msgid "Allow ads in this private window"
+msgstr "اسمح بالإعلانات في هذه النافذة الخاصة"
+
+msgid "Allow ads on this website"
+msgstr "اسمح بالإعلانات على هذا الموقع"
+
+msgid "Reload Page"
+msgstr "أعد تحميل الصفحة"
+
+msgid "Requests blocked on this page"
+msgstr "الطلبات المحجوبة في هذه الصفحة"
+
+msgid "Reload open pages after changing filters."
+msgstr "يُعيد تحميل الصفحات المفتوحة بعد تغيير المرشّحات."
+
+msgid "Website Exceptions"
+msgstr "استثناءات المواقع"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "تُتجاهل الاستثناءات الجديدة عند إغلاق هذه النافذة الخاصة."
+
+msgid "Add Website"
+msgstr "أضف موقعًا"
+
+msgid "Filter Lists"
+msgstr "قوائم المرشّحات"
+
+msgid "Update Automatically"
+msgstr "التحديث تلقائيًا"
+
+msgid "Check enabled lists every four days."
+msgstr "افحص القوائم الممكّنة كل أربعة أيام."
+
+msgid "Update Now"
+msgstr "حدّث الآن"
+
+msgid "Updating filters…"
+msgstr "جارٍ تحديث المرشّحات…"
+
+msgid "Regional Lists"
+msgstr "القوائم الإقليمية"
+
+msgid "Custom Subscriptions"
+msgstr "اشتراكات مخصّصة"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "أضف قوائم HTTPS فقط من ناشرين تثق بهم."
+
+msgid "HTTPS List URL"
+msgstr "عنوان URL لقائمة HTTPS"
+
+msgid "Custom Rules"
+msgstr "قواعد مخصّصة"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "قاعدة إخفاء واحدة للشبكة أو CSS في كل سطر. السكربتليتات غير مدعومة."
+
+msgid "Save Rules"
+msgstr "احفظ القواعد"
+
+msgid "Invalid rule on line"
+msgstr "قاعدة غير صالحة في السطر"
+
+msgid "Rules saved"
+msgstr "حُفظت القواعد"
+
 msgid "No entries"
-msgstr ""
+msgstr "لا توجد عناصر"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "الإشارات المرجعية"
 
 msgid "History"
-msgstr ""
+msgstr "السجل"
 
 msgid "Search"
-msgstr ""
+msgstr "بحث"
 
 msgid "Remove Bookmark"
 msgstr "إزالة الإشارة المرجعية"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "افتح موقعًا أولًا"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "أتثبيته كتطبيق ويب؟"
 
 msgid "Name"
 msgstr "الاسم"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "ثبت"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ثُبّت تطبيق الويب"
 
 msgid "OK"
-msgstr ""
+msgstr "موافق"
 
 msgid "Open Link"
-msgstr ""
+msgstr "افتح الرابط"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "افتح الرابط في تبويب جديد"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "افتح الرابط في نافذة جديدة"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "افتح الرابط في نافذة خاصة"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "نزّل الملف المرتبط"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "انسخ الرابط"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "افتح الصورة في تبويب جديد"
 
 msgid "Save Image"
-msgstr ""
+msgstr "احفظ الصورة"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "انسخ الصورة"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "انسخ عنوان الصورة"
 
 msgid "Undo"
-msgstr ""
+msgstr "تراجع"
 
 msgid "Redo"
-msgstr ""
+msgstr "أعد"
 
 msgid "Cut"
-msgstr ""
+msgstr "قصّ"
 
 msgid "Copy"
 msgstr "نسخ"
 
 msgid "Paste"
-msgstr ""
+msgstr "لصق"
 
 msgid "Select All"
-msgstr ""
+msgstr "حدّد الكل"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ابحث في الويب"
 
 msgid "Back"
 msgstr "إلى الخلف"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "إعادة التحميل"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "أضف إشارة مرجعية أو أزلها"
 
 msgid "Download complete"
-msgstr ""
+msgstr "اكتمل التنزيل"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "أُلغي التنزيل"
 
 msgid "Download failed"
-msgstr ""
+msgstr "فشِل التنزيل"
+
+msgid "Save File"
+msgstr "احفظ الملف"
+
+msgid "Save"
+msgstr "حفظ"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "تعذّر حفظ هذا الملف"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "تعذر فتح الملف"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "مجلد التنزيلات"
 
 msgid "Downloads"
-msgstr ""
+msgstr "التنزيلات"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "افتح مجلد التنزيلات"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "اعرض كل التنزيلات"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "مُقاطَع"
 
 msgid "Access denied"
-msgstr ""
+msgstr "رُفض الوصول"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "لا توجد مساحة كافية على القرص"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "اسم الملف طويل جدًا"
 
 msgid "File too large"
-msgstr ""
+msgstr "الملف كبير جدًا"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "حُجب للسلامة"
 
 msgid "Network error"
-msgstr ""
+msgstr "خطأ في الشبكة"
 
 msgid "Server error"
-msgstr ""
+msgstr "خطأ في الخادوم"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "متبقٍّ"
 
 msgid "Paused"
-msgstr ""
+msgstr "أُلبِث"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "خيارات أكثر"
 
 msgid "Retry"
-msgstr ""
+msgstr "أعد المحاولة"
+
+msgid "Resume"
+msgstr "استكمل"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Show in Folder"
+msgstr "اعرض في المجلد"
+
+msgid "Open File"
+msgstr "افتح الملف"
+
+msgid "File no longer available"
+msgstr "لم يعد الملف متوفرًا"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "انسخ عنوان التنزيل"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "أزل من السجل"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "نزّله مجددًا من الصفحة الأصلية"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Yesterday"
+msgstr "أمس"
 
 msgid "No downloads"
-msgstr ""
+msgstr "لا توجد تنزيلات"
 
 msgid "All"
-msgstr ""
+msgstr "الكل"
 
 msgid "Downloading"
-msgstr ""
+msgstr "جارٍ التنزيل"
 
 msgid "Completed"
-msgstr ""
+msgstr "مكتملة"
 
 msgid "Failed"
-msgstr ""
+msgstr "فاشلة"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ابحث في التنزيلات"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "لا توجد تنزيلات مطابقة"
+
+msgid "Try another search or filter."
+msgstr "جرّب بحثًا أو مرشّحًا آخر."
+
+msgid "Files you download will appear here."
+msgstr "ستظهر هنا الملفات التي تنزّلها."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "تعذر فتح المجلد"
 
 msgid "Pause All"
-msgstr ""
+msgstr "إيقاف الكل مؤقتًا"
 
 msgid "Resume All"
-msgstr ""
+msgstr "استئناف الكل"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "امسح التنزيلات المكتملة"
 
 msgid "Enabled"
-msgstr ""
+msgstr "مفعّل"
 
 msgid "Software"
-msgstr ""
+msgstr "البرمجيات"
 
 msgid "Disabled"
-msgstr ""
+msgstr "معطّل"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "غير متوفر"
 
 msgid "Renderer"
-msgstr ""
+msgstr "المُصيِّر"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "وحدة GPU النشطة"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "واجهة الرسوميات"
 
 msgid "Driver"
-msgstr ""
+msgstr "المُشغّل"
 
 msgid "Compositing"
-msgstr ""
+msgstr "التركيب"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "التنقيط"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "فك ترميز الفيديو"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "التشغيل البيني مع WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "محوّل WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "الملف الشخصي"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "لم يُبلَّغ عن أي رموز ترميز مدعومة"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "مفكّك الترميز في النظام"
 
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "لا يوجد فيديو نشط"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "أعد التحميل لاستخدام نقل الإطارات بالبرمجيات."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "في انتظار الإطار الأول…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "العرض الحالي"
 
 msgid "Refresh"
-msgstr ""
+msgstr "تحديث"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "نقل الإطارات"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "يختار المتصفح DMA-BUF أو BGRA تلقائيًا."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "رسوميات Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "تشغيل الفيديو الحالي"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "قدرات مفكّكات الترميز"
+
+msgid "Native Codec Filtering"
+msgstr "تصفية رموز الترميز الأصلية"
+
+msgid "Available"
+msgstr "متاح"
+
+msgid "Unavailable in this Chromium build"
+msgstr "غير متاح في هذا البناء من Chromium"
 
 msgid "Display"
-msgstr ""
+msgstr "العرض"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB خطي (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · يفتقر هذا البناء من CEF إلى خرج HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR معطّل"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF ذو الفاصلة العائمة غير متاح"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · وضع العرض غير متاح"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR لسطح المكتب متوقف"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · في انتظار إطارات HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "خرج المتصفح"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "عرض النافذة"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "إطارات الفيديو المسقطة"
 
 msgid "discarded"
-msgstr ""
+msgstr "مُهمَلة"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "افتح موقعًا لرؤية الوضع النشط."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "جارٍ قراءة معلومات الرسوميات…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "افتح موقعًا لرؤية معلومات رسوميات Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "تلقائي"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "الواجهة الخلفية المفضّلة"
 
 msgid "Preferences"
 msgstr "التفضيلات"
 
 msgid "General"
-msgstr ""
+msgstr "عام"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "محرك البحث والتنزيلات"
 
 msgid "Appearance"
-msgstr ""
+msgstr "المظهر"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "التبويبات وشريط الأدوات"
 
 msgid "Privacy"
-msgstr ""
+msgstr "الخصوصية"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "السجل والملفات الشخصية"
+
+msgid "Ad Blocking"
+msgstr "حجب الإعلانات"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "الإعلانات وأدوات التتبّع وقوائم المرشّحات والاستثناءات"
 
 msgid "Performance"
-msgstr ""
+msgstr "الأداء"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "الذاكرة ومعدل الإطارات"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "تسريع العتاد"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "تشغيل الفيديو"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "رموز ترميز الفيديو والمواقع"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "تطبيقات الويب"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "المشغّلات المثبّتة"
 
 msgid "Search settings"
-msgstr ""
+msgstr "البحث في الإعدادات"
 
 msgid "No results"
-msgstr ""
+msgstr "لا توجد نتائج"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "محرك البحث"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "اسأل عن مكان الحفظ"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "وإلا حُفظت الملفات في مجلد التنزيلات."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "التبويبات الرأسية"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "اعرض التبويبات في شريط جانبي."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "اعرض شريط التبويبات الجانبي"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "اضغط F9 لإظهار شريط التبويبات الجانبي أو إخفائه."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "معاينات التبويبات"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "اعرض معاينة عند التمرير فوق تبويب."
+
+msgid "Show Reload in Toolbar"
+msgstr "اعرض زر إعادة التحميل في شريط الأدوات"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "انقل إعادة التحميل من شريط العنوان إلى أزرار التنقّل."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "امسح سجل التصفّح…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "أمسح سجل التصفّح؟"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ستُحفظ الإشارات المرجعية وبيانات المواقع."
 
 msgid "Clear"
-msgstr ""
+msgstr "مسح"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "أزل الملف الشخصي القديم لـ Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "قد يستخدم Firefox هذا الملف الشخصي أيضًا. ستضيع إشاراتك المرجعية وكلمات المرور وغيرها من البيانات."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "أتحذف هذا الملف الشخصي نهائيًا؟"
 
 msgid "Delete"
 msgstr "حذف"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "تسري التغييرات عند إعادة تشغيل المتصفح."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "التبويبات الخاملة"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "علّق التبويبات الخاملة"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "أفرغ التبويبات الخلفية وأعد تحميلها عند اختيارها. قد يُفرغ ضغط الذاكرة الشديد التبويبات قبل ذلك. أبقِ تبويبات الوسائط والمكالمات والتنزيلات والإدخالات غير المحفوظة مفتوحة."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 دقائق"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 دقائق"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 دقيقة"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 دقيقة"
 
 msgid "1 hour"
-msgstr ""
+msgstr "ساعة واحدة"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "التعليق بعد"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "لا تعلّق هذه النطاقات أبدًا (مفصولة بفواصل)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "قلّل استهلاك الذاكرة"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "يطلب ما يصل إلى ثلاث عمليات عرض وذاكرة تخزين مؤقتة على القرص بحجم 64 MiB. يحدّ الصفحات الخاملة عند 30 FPS. يبدأ التمرير بمعدل تحديث الشاشة ثم يتباطأ تحت الحمل. يتبع الفيديو معدل تحديث الشاشة. يستخدم معاينات أصغر. مفعّل افتراضيًا عند 2 GiB من الذاكرة أو أقل."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "النطاق الديناميكي العالي"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "استخدم HDR على شاشات Wayland المتوافقة عند تفعيله في إعدادات سطح المكتب. أعد تشغيل المتصفح لتطبيق التغييرات."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "تنطبق هذه التفضيلات على التبويبات الجديدة."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "تتطلب تصفية رموز الترميز الأصلية بناء Chromium من UFLinux. يستخدم هذا البناء اختيارات Chromium الافتراضية لرموز الترميز."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "فضّل فك الترميز بالعتاد"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "رموز الترميز المفضّلة فقط"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "اسمح بجميع رموز الترميز"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "رموز ترميز الفيديو"
 
 msgid "Use Default"
-msgstr ""
+msgstr "استخدم الافتراضي"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "إزالة المشغّل تُبقي بيانات موقعه."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "لا توجد تطبيقات ويب مثبّتة"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "أزل المشغّل"
+
+msgid "Could not start the web engine"
+msgstr "تعذّر بدء محرّك الويب"
 
 msgid "Web Browser"
 msgstr "متصفح الويب"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "أظهر شريط التبويبات الجانبي أو أخفِه"
+
+msgid "Search or enter an address"
+msgstr "ابحث أو اكتب عنوانًا"
 
 msgid "New Tab"
 msgstr "تبويب جديد"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "نافذة جديدة"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "نافذة خاصة جديدة"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ثبّته كتطبيق ويب…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "افتح في المتصفح"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "أوقف التحميل"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "ابحث في الصفحة"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "ملء الشاشة"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "أفرغ التبويبات الخلفية…"
 
 msgid "Main Menu"
 msgstr "القائمة الرئيسية"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "نظرة عامة على التبويبات"
+
+msgid "Tabs"
+msgstr "التبويبات"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "عنوان غير صالح"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "أتفرغ التبويبات الخلفية؟"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "ستُعاد التبويبات تحميلها عند اختيارها. ستضيع التغييرات غير المحفوظة وتشغيل الوسائط."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "أفرغ التبويبات"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "التصفّح الخاص"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "تعذّر فتح هذه الصفحة"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "أتُلغي التنزيلات النشطة؟"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "الإغلاق الآن يوقف التنزيلات غير المكتملة."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "واصل التنزيل"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ألغِ التنزيلات"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "تعذّر نسخ الصورة"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "تعذّر عرض هذه الصفحة"
 
 msgid "Site Information"
-msgstr ""
+msgstr "معلومات الموقع"
 
 msgid "Certificate"
-msgstr ""
+msgstr "الشهادة"
 
 msgid "Subject"
-msgstr ""
+msgstr "الموضوع"
 
 msgid "Issuer"
-msgstr ""
+msgstr "الجهة المُصدِرة"
 
 msgid "Valid From"
-msgstr ""
+msgstr "صالح من"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "صالح حتى"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "الرقم التسلسلي"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "البصمة SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "شهادة الجهة المُصدِرة"
 
 msgid "Local File"
-msgstr ""
+msgstr "ملف محلي"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "خطأ في الشهادة"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "محتوى مختلط"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "الاتصال آمن"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "لم يُتحقَّق من الاتصال"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "الاتصال غير آمن"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "اعرض الشهادة"
 
 msgid "Suspended"
-msgstr ""
+msgstr "معلّق"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "لا يُحفظ السجل وملفات تعريف الارتباط إلا في هذه النافذة."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "إغلاق التبويب"
+
+msgid "Reset Zoom"
+msgstr "أعد ضبط التكبير"
+
+msgid "Zoom Out"
+msgstr "صغّر"
+
+msgid "Zoom In"
+msgstr "كبّر"
+
+msgid "Bookmark Page"
+msgstr "أضف الصفحة إلى الإشارات المرجعية"
+
+msgid "Previous Match"
+msgstr "المطابقة السابقة"
+
+msgid "Next Match"
+msgstr "المطابقة التالية"
+
+msgid "Close Search"
+msgstr "أغلق البحث"
 
 msgid "Browse the World Wide Web"
 msgstr "تصفّح الويب"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

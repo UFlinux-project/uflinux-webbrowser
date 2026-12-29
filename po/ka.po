@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "ბოლოს განახლდა"
+
+msgid "Included with the browser"
+msgstr "ბრაუზერთან ერთად შეტანილია"
+
+msgid "Not downloaded"
+msgstr "ჩამოტვირთული არ არის"
+
+msgid "Update failed"
+msgstr "განახლება ვერ მოხერხდა"
+
+msgid "Remove Subscription"
+msgstr "გამოწერის წაშლა"
+
+msgid "Remove Exception"
+msgstr "გამონაკლისის წაშლა"
+
+msgid "Protection"
+msgstr "დაცვა"
+
+msgid "Block Ads and Trackers"
+msgstr "რეკლამისა და თვალმდევრების დაბლოკვა"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ვეხება ჩვეულებრივ ფანჯრებს, პირად ფანჯრებსა და დაყენებულ ვებაპლიკაციებს."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "ცარიელი რეკლამის ადგილების დამალვა"
+
+msgid "Excepted in regular settings"
+msgstr "ჩვეულებრივ პარამეტრებში გამონაკლისია"
+
+msgid "Allow ads in this private window"
+msgstr "რეკლამის დაშვება ამ პირად ფანჯარაში"
+
+msgid "Allow ads on this website"
+msgstr "რეკლამის დაშვება ამ ვებგვერდზე"
+
+msgid "Reload Page"
+msgstr "გვერდის ხელახლა ჩატვირთვა"
+
+msgid "Requests blocked on this page"
+msgstr "ამ გვერდზე დაბლოკილი მოთხოვნები"
+
+msgid "Reload open pages after changing filters."
+msgstr "ფილტრების ცვლილების შემდეგ გახსნილი გვერდების ხელახლა ჩატვირთვა."
+
+msgid "Website Exceptions"
+msgstr "ვებგვერდების გამონაკლისები"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "ახალი გამონაკლისები წაიშლება, როდესაც ეს პირადი ფანჯარა დაიხურება."
+
+msgid "Add Website"
+msgstr "ვებგვერდის დამატება"
+
+msgid "Filter Lists"
+msgstr "ფილტრების სიები"
+
+msgid "Update Automatically"
+msgstr "ავტომატური განახლება"
+
+msgid "Check enabled lists every four days."
+msgstr "ჩართული სიების შემოწმება ყოველი ოთხი დღის შემდეგ."
+
+msgid "Update Now"
+msgstr "ახლა განახლება"
+
+msgid "Updating filters…"
+msgstr "ფილტრების განახლება…"
+
+msgid "Regional Lists"
+msgstr "რეგიონალური სიები"
+
+msgid "Custom Subscriptions"
+msgstr "საკუთარი გამოწერები"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "დაამატეთ მხოლოდ ის HTTPS სიები, რომლებიც საკუთარი ნდობის გამომცემლისგან მოდის."
+
+msgid "HTTPS List URL"
+msgstr "სიის HTTPS URL"
+
+msgid "Custom Rules"
+msgstr "საკუთარი წესები"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "თითო ქსელური ან CSS-ის დამალვის წესი თითო ხაზზე. სკრიპლეტები მხარდაჭერილი არ არის."
+
+msgid "Save Rules"
+msgstr "წესების შენახვა"
+
+msgid "Invalid rule on line"
+msgstr "არასწორი წესი ხაზზე"
+
+msgid "Rules saved"
+msgstr "წესები შენახულია"
+
 msgid "No entries"
-msgstr ""
+msgstr "ჩანაწერები არ არის"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "სანიშნები"
 
 msgid "History"
-msgstr ""
+msgstr "ისტორია"
 
 msgid "Search"
-msgstr ""
+msgstr "ძიება"
 
 msgid "Remove Bookmark"
 msgstr "სანიშნის წაშლა"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ჯერ გახსენით ვებგვერდი"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "დაყენდეს, როგორც ვებაპლიკაცია?"
 
 msgid "Name"
 msgstr "სახელი"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "დაყენება"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ვებაპლიკაცია დაყენებულია"
 
 msgid "OK"
-msgstr ""
+msgstr "დიახ"
 
 msgid "Open Link"
-msgstr ""
+msgstr "ბმულის გახსნა"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "ბმულის გახსნა ახალ ჩანართში"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "ბმულის გახსნა ახალ ფანჯარაში"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "ბმულის გახსნა პირად ფანჯარაში"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "დაკავშირებული ფაილის ჩამოტვირთვა"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "ბმულის კოპირება"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "სურათის გახსნა ახალ ჩანართში"
 
 msgid "Save Image"
-msgstr ""
+msgstr "სურათის შენახვა"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "სურათის კოპირება"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "სურათის მისამართის კოპირება"
 
 msgid "Undo"
-msgstr ""
+msgstr "დაბრუნება"
 
 msgid "Redo"
-msgstr ""
+msgstr "გამეორება"
 
 msgid "Cut"
-msgstr ""
+msgstr "ამოჭრა"
 
 msgid "Copy"
 msgstr "კოპირება"
 
 msgid "Paste"
-msgstr ""
+msgstr "ჩასმა"
 
 msgid "Select All"
-msgstr ""
+msgstr "ყველას მონიშვნა"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ვებში ძიება"
 
 msgid "Back"
 msgstr "უკან"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "ხელახლა დატვირთვა"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "სანიშნის გადართვა"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ჩამოტვირთვა დასრულდა"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ჩამოტვირთვა გაუქმდა"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ჩამოტვირთვა ვერ მოხერხდა"
+
+msgid "Save File"
+msgstr "ფაილის შენახვა"
+
+msgid "Save"
+msgstr "შენახვა"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "ფაილის შენახვა ვერ მოხერხდა"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ფაილის გახსნა ვერ მოხერხდა"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ჩამოტვირთვების საქაღალდე"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ჩამოტვირთვები"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ჩამოტვირთვების საქაღალდის გახსნა"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "ყველა ჩამოტვირთვის ჩვენება"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "შეწყვეტილია"
 
 msgid "Access denied"
-msgstr ""
+msgstr "წვდომა აკრძალულია"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "დისკზე ადგილი საკმარისი არ არის"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ფაილის სახელი ძალიან გრძელია"
 
 msgid "File too large"
-msgstr ""
+msgstr "ფაილი ძალიან დიდია"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "დაიბლოკა უსაფრთხოების მიზეზით"
 
 msgid "Network error"
-msgstr ""
+msgstr "ქსელის შეცდომა"
 
 msgid "Server error"
-msgstr ""
+msgstr "სერვერის შეცდომა"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "დარჩენილია"
 
 msgid "Paused"
-msgstr ""
+msgstr "შეჩერებულია"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "დამატებითი პარამეტრები"
 
 msgid "Retry"
-msgstr ""
+msgstr "ხელახლა ცდა"
+
+msgid "Resume"
+msgstr "გაგრძელება"
+
+msgid "Pause"
+msgstr "შეჩერება"
+
+msgid "Show in Folder"
+msgstr "საქაღალდეში ჩვენება"
+
+msgid "Open File"
+msgstr "ფაილის გახსნა"
+
+msgid "File no longer available"
+msgstr "ფაილი აღარ არის ხელმისაწვდომი"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ჩამოტვირთვის მისამართის კოპირება"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ისტორიიდან წაშლა"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "თავიდან ჩამოტვირთვა ორიგინალი გვერდიდან"
+
+msgid "Today"
+msgstr "დღეს"
+
+msgid "Yesterday"
+msgstr "გუშინ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ჩამოტვირთვები არ არის"
 
 msgid "All"
-msgstr ""
+msgstr "ყველა"
 
 msgid "Downloading"
-msgstr ""
+msgstr "მიმდინარეობს ჩამოტვირთვა"
 
 msgid "Completed"
-msgstr ""
+msgstr "დასრულებულია"
 
 msgid "Failed"
-msgstr ""
+msgstr "ვერ მოხერხდა"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ჩამოტვირთვებში ძიება"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "შესაბამისი ჩამოტვირთვები ვერ მოიძებნა"
+
+msgid "Try another search or filter."
+msgstr "სცადეთ სხვა ძიება ან ფილტრი."
+
+msgid "Files you download will appear here."
+msgstr "ჩამოტვირთული ფაილები აქ გამოჩნდება."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "საქაღალდის გახსნა ვერ მოხერხდა"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ყველა შეჩერება"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ყველას გაგრძელება"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "დასრულებული ჩამოტვირთვების გასუფთავება"
 
 msgid "Enabled"
-msgstr ""
+msgstr "ჩართულია"
 
 msgid "Software"
-msgstr ""
+msgstr "პროგრამული"
 
 msgid "Disabled"
-msgstr ""
+msgstr "გამორთულია"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "მიუწვდომელია"
 
 msgid "Renderer"
-msgstr ""
+msgstr "რენდერერი"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "აქტიური GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "გრაფიკის API"
 
 msgid "Driver"
-msgstr ""
+msgstr "დრაივერი"
 
 msgid "Compositing"
-msgstr ""
+msgstr "კომპოზიცია"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "რასტერიზაცია"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "ვიდეოს დეკოდირება"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU-ის ურთიერთთავსებადობა"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU-ის ადაპტერი"
 
 msgid "Profile"
-msgstr ""
+msgstr "პროფილი"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "მხარდაჭერილი კოდეკები არ არის მითითებული"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "პლატფორმის დეკოდერი"
 
 msgid "Unknown"
-msgstr ""
+msgstr "უცნობი"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "აქტიური ვიდეო არ არის მითითებული"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "ხელახლა ჩატვირთვა პროგრამული კადრის ტრანსპორტირების გამოსაყენებლად."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "პირველი კადრის ლოდინი…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "მიმდინარე ეკრანი"
 
 msgid "Refresh"
-msgstr ""
+msgstr "განახლება"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "კადრის ტრანსპორტირება"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "ბრაუზერი ავტომატურად ირჩევს DMA-BUF-ს ან BGRA-ს."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium-ის გრაფიკა"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "მიმდინარე ვიდეოს დაკვრა"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "დეკოდერის შესაძლებლობები"
+
+msgid "Native Codec Filtering"
+msgstr "ბუნებრივი კოდეკების ფილტრაცია"
+
+msgid "Available"
+msgstr "ხელმისაწვდომია"
+
+msgid "Unavailable in this Chromium build"
+msgstr "მიუწვდომელია Chromium-ის ამ აგებაში"
 
 msgid "Display"
-msgstr ""
+msgstr "ეკრანი"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · წრფივი sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · ამ CEF-ის აგებას HDR გამომავალი არ აქვს"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR გამორთულია"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · მოტივტივე წერტილიანი DMA-BUF მიუწვდომელია"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ეკრანის რეჟიმი მიუწვდომელია"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · სამუშაო მაგიდის HDR გამორთულია"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR კადრების ლოდინი"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ბრაუზერის გამომავალი"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ფანჯრის პრეზენტაცია"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "გადაგდებული ვიდეოს კადრები"
 
 msgid "discarded"
-msgstr ""
+msgstr "გადაგდებულია"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "გახსენით ვებგვერდი აქტიური რეჟიმის სანახავად."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "გრაფიკული ინფორმაციის წაკითხვა…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "გახსენით ვებგვერდი Chromium-ის გრაფიკული ინფორმაციის სანახავად."
 
 msgid "Automatic"
-msgstr ""
+msgstr "ავტომატური"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "უპირატესი ბექენდი"
 
 msgid "Preferences"
 msgstr "პარამეტრები"
 
 msgid "General"
-msgstr ""
+msgstr "ზოგადი"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "საძიებო სისტემა და ჩამოტვირთვები"
 
 msgid "Appearance"
-msgstr ""
+msgstr "გარემოს იერსახე"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "ჩანართები და ხელსაწყოების პანელი"
 
 msgid "Privacy"
-msgstr ""
+msgstr "კონფიდენციალურობა"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ისტორია და პროფილები"
+
+msgid "Ad Blocking"
+msgstr "რეკლამის დაბლოკვა"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "რეკლამა, თვალმდევრები, ფილტრების სიები და გამონაკლისები"
 
 msgid "Performance"
-msgstr ""
+msgstr "წარმადობა"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "მეხსიერება და კადრების სიხშირე"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "აპარატურული აჩქარება"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "ვიდეოს დაკვრა"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "ვიდეო კოდეკები და ვებგვერდები"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ვებაპლიკაციები"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "დაყენებული გამშველები"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ძიების პარამეტრები"
 
 msgid "No results"
-msgstr ""
+msgstr "შედეგები არ მოიძებნა"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "საძიებო სისტემა"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "კითხვა შენახვის ადგილის შესახებ"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "სხვა შემთხვევაში ფაილები ჩამოტვირთვების საქაღალდეში ინახება."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "ვერტიკალური ჩანართები"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "ჩანართების გვერდით პანელში ჩვენება."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "ჩანართების გვერდითი პანელის ჩვენება"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "დააჭირეთ F9-ს ვერტიკალური ჩანართების გვერდითი პანელის გასადართად."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "ჩანართების წინასწარი ნახვა"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "აჩვენეთ წინასწარი ნახვა ჩანართზე კურსორის დატარებისას."
+
+msgid "Show Reload in Toolbar"
+msgstr "ხელახლა ჩატვირთვის ჩვენება ხელსაწყოების პანელში"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "გადაიტანეთ ხელახლა ჩატვირთვა მისამართის ზოლიდან ნავიგაციის ღილაკებში."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "დათვალიერების ისტორიის გასუფთავება…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "გავასუფთავოთ დათვალიერების ისტორია?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "სანიშნები და ვებგვერდების მონაცემები შენარჩუნდება."
 
 msgid "Clear"
-msgstr ""
+msgstr "გასუფთავება"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "ძველი Firefox-ის პროფილის წაშლა…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "შესაძლოა, Firefox-იც იყენებდეს ამ პროფილს. მისი სანიშნები, პაროლები და სხვა მონაცემები დაიკარგება."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "საბოლოოდ წაიშალოს ეს პროფილი?"
 
 msgid "Delete"
 msgstr "წაშლა"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ცვლილებები ამოქმედდება ბრაუზერის გადატვირთვის შემდეგ."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "არააქტიური ჩანართები"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "არააქტიური ჩანართების დაძინება"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "გამოტვირთეთ ფონური ჩანართები და ხელახლა ჩატვირთეთ არჩევისას. მეხსიერების კრიტიკული წნევა შეიძლება ჩანართები უფრო ადრე გამოტვირთოს. დატოვეთ ღია ის ჩანართები, სადაც მედია, ზარები, ჩამოტვირთვები ან შეუნახავი ჩანაწერებია."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 წუთი"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 წუთი"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 წუთი"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 წუთი"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 საათი"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "დაძინების დრო"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "არასდროს დააძინოს ამ დომენებს (მძიმით გამოყოფილი)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "მეხსიერების ნაკლები გამოყენება"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "მოითხოვს მაქსიმუმ სამ რენდერერ პროცესსა და 64 MiB დისკის ქეშს. ზღუდავს უქმე გვერდებს 30 FPS-მდე. მორგვა იწყება ეკრანის განახლების სიხშირეზე და ნელდება დატვირთვისას. ვიდეო მიჰყვება ეკრანის განახლების სიხშირეს. იყენებს მცირე წინასწარ ნახვებს. ჩართულია ნაგულისხმევად 2 GiB ან ნაკლები RAM-ის შემთხვევაში."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "მაღალი დინამიური დიაპაზონი"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "გამოიყენეთ HDR თავსებად Wayland ეკრანებზე, როცა ჩართულია სამუშაო მაგიდის პარამეტრებში. ცვლილებების ამოსაქმედად გადატვირთეთ ბრაუზერი."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "ეს პარამეტრები ვრცელდება ახალ ჩანართებზე."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "ბუნებრივი კოდეკების ფილტრაციას სჭირდება UFLinux-ის Chromium-ის აგება. ეს აგება იყენებს Chromium-ის ნაგულისხმევ კოდეკებს."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "აპარატურული დეკოდირების უპირატესობა"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "მხოლოდ უპირატესი კოდეკები"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "ყველა კოდეკის დაშვება"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "ვიდეო კოდეკები"
 
 msgid "Use Default"
-msgstr ""
+msgstr "ნაგულისხმევის გამოყენება"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "გამშვების წაშლა შენარჩუნებს ვებგვერდის მონაცემებს."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ვებაპლიკაციები დაყენებული არ არის"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "გამშვების წაშლა"
+
+msgid "Could not start the web engine"
+msgstr "ვებძრავის გაშვება ვერ მოხერხდა"
 
 msgid "Web Browser"
 msgstr "ვებ-ბრაუზერი"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "ჩანართების გვერდითი პანელის გადართვა"
+
+msgid "Search or enter an address"
+msgstr "მოძებნეთ ან შეიყვანეთ მისამართი"
 
 msgid "New Tab"
 msgstr "ახალი ჩანართი"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "ახალი ფანჯარა"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "ახალი პირადი ფანჯარა"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "დაყენება, როგორც ვებაპლიკაცია…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ბრაუზერში გახსნა"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "ჩატვირთვის შეჩერება"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "გვერდზე პოვნა"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "მთელი ეკრანი"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "ფონური ჩანართების გამოტვირთვა…"
 
 msgid "Main Menu"
 msgstr "მთავარი მენიუ"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "ჩანართების მიმოხილვა"
+
+msgid "Tabs"
+msgstr "ჩანართები"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "მისამართი არასწორია"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "გამოიტვირთოს ფონური ჩანართები?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "ჩანართები არჩევისას ხელახლა ჩაიტვირთება. შეუნახავი ცვლილებები და მედიის დაკვრა დაიკარგება."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "ჩანართების გამოტვირთვა"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "პირადი დათვალიერება"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "ამ გვერდის გახსნა ვერ მოხერხდა"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "გაუქმდეს აქტიური ჩამოტვირთვები?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ახლა დახურვა შეაჩერებს დაუსრულებელ ჩამოტვირთვებს."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ჩამოტვირთვის გაგრძელება"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ჩამოტვირთვების გაუქმება"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "სურათის კოპირება ვერ მოხერხდა"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "ამ გვერდის ჩვენება ვერ მოხერხდა"
 
 msgid "Site Information"
-msgstr ""
+msgstr "საიტის ინფორმაცია"
 
 msgid "Certificate"
-msgstr ""
+msgstr "სერტიფიკატი"
 
 msgid "Subject"
-msgstr ""
+msgstr "სუბიექტი"
 
 msgid "Issuer"
-msgstr ""
+msgstr "ამომცემი"
 
 msgid "Valid From"
-msgstr ""
+msgstr "მოქმედების დაწყება"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "მოქმედების დასასრული"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "სერიული ნომერი"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 თითის ანაბეჭდი"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "ამომცემლის სერტიფიკატი"
 
 msgid "Local File"
-msgstr ""
+msgstr "ლოკალური ფაილი"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "სერტიფიკატის შეცდომა"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "შერეული შიგთავსი"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "დაცული კავშირი"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "კავშირი არ არის დადასტურებული"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "კავშირი არ არის დაცული"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "სერტიფიკატის ნახვა"
 
 msgid "Suspended"
-msgstr ""
+msgstr "დაძინებულია"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ისტორია და ქუქი-ფაილები მხოლოდ ამ ფანჯარაში ინახება."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ჩანართის დახურვა"
+
+msgid "Reset Zoom"
+msgstr "მასშტაბის აღდგენა"
+
+msgid "Zoom Out"
+msgstr "მასშტაბის შემცირება"
+
+msgid "Zoom In"
+msgstr "მასშტაბის გაზრდა"
+
+msgid "Bookmark Page"
+msgstr "გვერდის სანიშნოდ დამატება"
+
+msgid "Previous Match"
+msgstr "წინა დამთხვევა"
+
+msgid "Next Match"
+msgstr "შემდეგი დამთხვევა"
+
+msgid "Close Search"
+msgstr "ძიების დახურვა"
 
 msgid "Browse the World Wide Web"
 msgstr "დაათვალიერე ვები"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

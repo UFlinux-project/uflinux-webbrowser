@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "Last updated"
+msgstr "අවසන් යාවත්කාලීන කිරීම"
+
+msgid "Included with the browser"
+msgstr "බ්‍රවුසරයට ඇතුළත්"
+
+msgid "Not downloaded"
+msgstr "බාගත කර නැත"
+
+msgid "Update failed"
+msgstr "යාවත්කාලීන කිරීම අසාර්ථක විය"
+
+msgid "Remove Subscription"
+msgstr "දායකත්වය ඉවත් කරන්න"
+
+msgid "Remove Exception"
+msgstr "ව්‍යතිරේකය ඉවත් කරන්න"
+
+msgid "Protection"
+msgstr "ආරක්ෂාව"
+
+msgid "Block Ads and Trackers"
+msgstr "දැන්වීම් සහ ට්‍රැකර අවහිර කරන්න"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "සාමාන්‍ය කවුළු, පෞද්ගලික කවුළු සහ ස්ථාපිත වෙබ් යෙදුම් සඳහා අදාළ වේ."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "හිස් දැන්වීම් අවකාශ සඟවන්න"
+
+msgid "Excepted in regular settings"
+msgstr "සාමාන්‍ය සැකසුම්වල ව්‍යතිරේකයකි"
+
+msgid "Allow ads in this private window"
+msgstr "මෙම පෞද්ගලික කවුළුවේ දැන්වීම් වලට ඉඩ දෙන්න"
+
+msgid "Allow ads on this website"
+msgstr "මෙම වෙබ් අඩවියේ දැන්වීම් වලට ඉඩ දෙන්න"
+
+msgid "Reload Page"
+msgstr "පිටුව නැවත පූරණය කරන්න"
+
+msgid "Requests blocked on this page"
+msgstr "මෙම පිටුවේ අවහිර කළ ඉල්ලීම්"
+
+msgid "Reload open pages after changing filters."
+msgstr "පෙරහන් වෙනස් කළ පසු විවෘත පිටු නැවත පූරණය කරන්න."
+
+msgid "Website Exceptions"
+msgstr "වෙබ් අඩවි ව්‍යතිරේක"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "මෙම පෞද්ගලික කවුළුව වැසුණු පසු නව ව්‍යතිරේක අමතක වේ."
+
+msgid "Add Website"
+msgstr "වෙබ් අඩවියක් එක් කරන්න"
+
+msgid "Filter Lists"
+msgstr "පෙරහන් ලැයිස්තු"
+
+msgid "Update Automatically"
+msgstr "ස්වයංක්‍රීයව යාවත්කාලීන කරන්න"
+
+msgid "Check enabled lists every four days."
+msgstr "සක්‍රීය ලැයිස්තු දින හතරකට වරක් පරීක්ෂා කරන්න."
+
+msgid "Update Now"
+msgstr "දැන් යාවත්කාලීන කරන්න"
+
+msgid "Updating filters…"
+msgstr "පෙරහන් යාවත්කාලීන වෙමින්…"
+
+msgid "Regional Lists"
+msgstr "ප්‍රාදේශීය ලැයිස්තු"
+
+msgid "Custom Subscriptions"
+msgstr "අභිරුචි දායකත්ව"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "ඔබ විශ්වාස කරන ප්‍රකාශකයන්ගේ HTTPS ලැයිස්තු පමණක් එක් කරන්න."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS ලැයිස්තු URL"
+
+msgid "Custom Rules"
+msgstr "අභිරුචි නීති"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "පේළියකට ජාල හෝ CSS සඟවා දැමීමේ නීතියක්. ස්ක්‍රිප්ට්ලට් සහාය නොදක්වයි."
+
+msgid "Save Rules"
+msgstr "නීති සුරකින්න"
+
+msgid "Invalid rule on line"
+msgstr "පේළියේ වැරදි නීතියක්"
+
+msgid "Rules saved"
+msgstr "නීති සුරැකිණි"
+
 msgid "No entries"
-msgstr ""
+msgstr "ප්‍රවේශයන් නැත"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "පිටුසලකුණු"
 
 msgid "History"
-msgstr ""
+msgstr "ඉතිහාසය"
 
 msgid "Search"
-msgstr ""
+msgstr "සොයන්න"
 
 msgid "Remove Bookmark"
 msgstr "පිටුසලකුණ ඉවත් කරන්න"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "මුලින් වෙබ් අඩවියක් විවෘත කරන්න"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "වෙබ් යෙදුමක් ලෙස ස්ථාපනය කරන්නද?"
 
 msgid "Name"
 msgstr "නම"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ස්ථාපනය"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "වෙබ් යෙදුම ස්ථාපනය විය"
 
 msgid "OK"
-msgstr ""
+msgstr "හරි"
 
 msgid "Open Link"
-msgstr ""
+msgstr "සබැඳිය විවෘත කරන්න"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "සබැඳිය නව පටිත්තක විවෘත කරන්න"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "සබැඳිය නව කවුළුවක විවෘත කරන්න"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "සබැඳිය පෞද්ගලික කවුළුවක විවෘත කරන්න"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "සබැඳි ගොනුව බාගන්න"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "සබැඳිය පිටපත් කරන්න"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "රූපය නව පටිත්තක විවෘත කරන්න"
 
 msgid "Save Image"
-msgstr ""
+msgstr "රූපය සුරකින්න"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "රූපය පිටපත් කරන්න"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "රූපයේ ලිපිනය පිටපත් කරන්න"
 
 msgid "Undo"
-msgstr ""
+msgstr "අවලංගු කරන්න"
 
 msgid "Redo"
-msgstr ""
+msgstr "නැවත කරන්න"
 
 msgid "Cut"
-msgstr ""
+msgstr "කපන්න"
 
 msgid "Copy"
 msgstr "පිටපත් කරන්න"
 
 msgid "Paste"
-msgstr ""
+msgstr "අලවන්න"
 
 msgid "Select All"
-msgstr ""
+msgstr "සියල්ල තෝරන්න"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "වෙබයේ සොයන්න"
 
 msgid "Back"
 msgstr "පසුපසට"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "නැවත පැටවීම"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "පිටුසලකුණ එක් කරන්න හෝ ඉවත් කරන්න"
 
 msgid "Download complete"
-msgstr ""
+msgstr "බාගැනීම සම්පූර්ණයි"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "බාගැනීම අවලංගු විය"
 
 msgid "Download failed"
-msgstr ""
+msgstr "බාගැනීම අසාර්ථක විය"
+
+msgid "Save File"
+msgstr "ගොනුව සුරකින්න"
+
+msgid "Save"
+msgstr "සුරකින්න"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "මෙම ගොනුව සුරැකිය නොහැකි විය"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ගොනුව විවෘත කළ නොහැකි විය"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "බාගැනීම් ෆෝල්ඩරය"
 
 msgid "Downloads"
-msgstr ""
+msgstr "බාගැනීම්"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "බාගැනීම් ෆෝල්ඩරය විවෘත කරන්න"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "සියලු බාගැනීම් පෙන්වන්න"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "බාධාපිතයි"
 
 msgid "Access denied"
-msgstr ""
+msgstr "ප්‍රවේශය ප්‍රතික්ෂේප විය"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "තැටියේ ප්‍රමාණවත් ඉඩක් නැත"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ගොනු නාමය ඉතා දිගුයි"
 
 msgid "File too large"
-msgstr ""
+msgstr "ගොනුව ඉතා විශාලයි"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "ආරක්ෂාව සඳහා අවහිර කළා"
 
 msgid "Network error"
-msgstr ""
+msgstr "ජාල දෝෂය"
 
 msgid "Server error"
-msgstr ""
+msgstr "සේවාදායක දෝෂය"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "ඉතිරිය"
 
 msgid "Paused"
-msgstr ""
+msgstr "නවතා ඇත"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "තව විකල්ප"
 
 msgid "Retry"
-msgstr ""
+msgstr "යළි-උත්සාහය"
+
+msgid "Resume"
+msgstr "නැවත ආරම්භ කරන්න"
+
+msgid "Pause"
+msgstr "විරාමය"
+
+msgid "Show in Folder"
+msgstr "ෆෝල්ඩරයේ පෙන්වන්න"
+
+msgid "Open File"
+msgstr "ගොනුව විවෘත කරන්න"
+
+msgid "File no longer available"
+msgstr "ගොනුව දැන් ලබා ගත නොහැක"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "බාගැනීමේ ලිපිනය පිටපත් කරන්න"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "ඉතිහාසයෙන් ඉවත් කරන්න"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "මුල් පිටුවෙන් නැවත බාගන්න"
+
+msgid "Today"
+msgstr "අද"
+
+msgid "Yesterday"
+msgstr "ඊයේ"
 
 msgid "No downloads"
-msgstr ""
+msgstr "බාගැනීම් නැත"
 
 msgid "All"
-msgstr ""
+msgstr "සියල්ල"
 
 msgid "Downloading"
-msgstr ""
+msgstr "බාගත වෙමින්"
 
 msgid "Completed"
-msgstr ""
+msgstr "සම්පූර්ණයි"
 
 msgid "Failed"
-msgstr ""
+msgstr "අසාර්ථකයි"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "බාගැනීම් සොයන්න"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ගැළපෙන බාගැනීම් නැත"
+
+msgid "Try another search or filter."
+msgstr "වෙනත් සෙවුමක් හෝ පෙරහනක් උත්සාහ කරන්න."
+
+msgid "Files you download will appear here."
+msgstr "ඔබ බාගන්නා ගොනු මෙහි දිස්වේ."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "ෆෝල්ඩරය විවෘත කළ නොහැක"
 
 msgid "Pause All"
-msgstr ""
+msgstr "සියල්ල විරාම කරන්න"
 
 msgid "Resume All"
-msgstr ""
+msgstr "සියල්ල දිගටම කරන්න"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "සම්පූර්ණ වූ බාගැනීම් හිස් කරන්න"
 
 msgid "Enabled"
-msgstr ""
+msgstr "සක්‍රීයයි"
 
 msgid "Software"
-msgstr ""
+msgstr "මෘදුකාංග"
 
 msgid "Disabled"
-msgstr ""
+msgstr "අක්‍රිය"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "ලබා ගත නොහැක"
 
 msgid "Renderer"
-msgstr ""
+msgstr "රෙන්ඩරර්"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "ක්‍රියාකාරී GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "ග්‍රැෆික්ස් API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ඩ්‍රයිවර්"
 
 msgid "Compositing"
-msgstr ""
+msgstr "සංයෝජනය"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "රැස්ටරකරණය"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "වීඩියෝ විකේතනය"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU අන්තර්ක්‍රියාකාරිත්වය"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU අනුකූලකය"
 
 msgid "Profile"
-msgstr ""
+msgstr "පැතිකඩ"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "සහාය දක්වන කොඩෙක් වාර්තා වී නැත"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "වේදිකා විකේතකය"
 
 msgid "Unknown"
-msgstr ""
+msgstr "නොදන්නා"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "ක්‍රියාකාරී වීඩියෝවක් වාර්තා වී නැත"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "මෘදුකාංග රාමු සම්ප්‍රේෂණය භාවිතයට පිටුව නැවත පූරණය කරන්න."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "පළමු රාමුවට බලා පවතිනවා…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "වත්මන් තිරය"
 
 msgid "Refresh"
-msgstr ""
+msgstr "නැවුම් කරන්න"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "රාමු සම්ප්‍රේෂණය"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "DMA-BUF හෝ BGRA බ්‍රවුසරය ස්වයංක්‍රීයව තෝරයි."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium ග්‍රැෆික්ස්"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "වත්මන් වීඩියෝ ප්‍රතිදර්ශනය"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "විකේතකයේ හැකියාවන්"
+
+msgid "Native Codec Filtering"
+msgstr "දේශීය කොඩෙක් පෙරහන"
+
+msgid "Available"
+msgstr "සිටි"
+
+msgid "Unavailable in this Chromium build"
+msgstr "මෙම Chromium නිර්මාණයේ ලබා ගත නොහැක"
 
 msgid "Display"
-msgstr ""
+msgstr "තිරය"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · රේඛීය sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · මෙම CEF නිර්මාණයේ HDR ප්‍රතිදානයක් නැත"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR අක්‍රියයි"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · ෆ්ලෝටිං-පොයින්ට් DMA-BUF නොමැත"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · තිර මාදිලිය නොමැත"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · වැඩතල HDR අක්‍රියයි"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR රාමු බලා පවතිනවා"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "බ්‍රවුසර ප්‍රතිදානය"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "කවුළු ඉදිරිපත් කිරීම"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "ඉවත දැමූ වීඩියෝ රාමු"
 
 msgid "discarded"
-msgstr ""
+msgstr "ඉවත දැමූ"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ක්‍රියාකාරී ප්‍රකාරය දැකීමට වෙබ් අඩවියක් විවෘත කරන්න."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "ග්‍රැෆික්ස් තොරතුරු කියවමින්…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium ග්‍රැෆික්ස් තොරතුරු දැකීමට වෙබ් අඩවියක් විවෘත කරන්න."
 
 msgid "Automatic"
-msgstr ""
+msgstr "ස්වයංක්‍රීය"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "ප්‍රියතම බැකඑන්ඩ්"
 
 msgid "Preferences"
 msgstr "මනාපයන්"
 
 msgid "General"
-msgstr ""
+msgstr "සාමාන්‍ය"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "සෙවුම් යන්ත්‍රය සහ බාගැනීම්"
 
 msgid "Appearance"
-msgstr ""
+msgstr "පෙනුම"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "පටිත්ත සහ මෙවලම් තීරුව"
 
 msgid "Privacy"
-msgstr ""
+msgstr "පෞද්ගලිකත්වය"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "ඉතිහාසය සහ පැතිකඩ"
+
+msgid "Ad Blocking"
+msgstr "දැන්වීම් අවහිර කිරීම"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "දැන්වීම්, ට්‍රැකර, පෙරහන් ලැයිස්තු සහ ව්‍යතිරේක"
 
 msgid "Performance"
-msgstr ""
+msgstr "කාර්යසාධනය"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "මතකය සහ රාමු අනුපාතය"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "දෘඪාංග ත්වරණය"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "වීඩියෝ ප්‍රතිදර්ශනය"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "වීඩියෝ කොඩෙක් සහ වෙබ් අඩවි"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "වෙබ් යෙදුම්"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "ස්ථාපිත ලෝචක"
 
 msgid "Search settings"
-msgstr ""
+msgstr "සෙවුම් සැකසීම්"
 
 msgid "No results"
-msgstr ""
+msgstr "ප්‍රතිඵල නැත"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "සෙවුම් යන්ත්‍රය"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "කොහේ සුරකින්නේ දැයි අසන්න"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "එසේ නොමැති නම් ගොනු බාගැනීම් ෆෝල්ඩරයේ සුරැකේ."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "සිරස් පටිත්ත"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "පටිත්ත පැති තීරුවේ පෙන්වන්න."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "පටිත්තු පැති තීරුව පෙන්වන්න"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "සිරස් පටිත්තු පැති තීරුව සඳහා F9 ඔබන්න."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "පටිත්තු පෙරදසුන්"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "පටිත්තක් මත මූසිකය තැබූ විට පෙරදසුනක් පෙන්වන්න."
+
+msgid "Show Reload in Toolbar"
+msgstr "මෙවලම් තීරුවේ නැවත පූරණ බොත්තම පෙන්වන්න"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "නැවත පූරණ බොත්තම ලිපින තීරුවේ සිට සංචාලන බොත්තම් වෙත ගෙන යන්න."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "සංචාලන ඉතිහාසය හිස් කරන්න…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "සංචාලන ඉතිහාසය හිස් කරන්නද?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "පිටුසලකුණු සහ වෙබ් අඩවි දත්ත රඳා පවතී."
 
 msgid "Clear"
-msgstr ""
+msgstr "හිස් කරන්න"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "පැරණි Firefox පැතිකඩ ඉවත් කරන්න…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox ද මෙම පැතිකඩ භාවිත කළ හැක. එහි පිටුසලකුණු, මුරපද සහ අනෙක් දත්ත නැති වේ."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "මෙම පැතිකඩ ස්ථිරව මකන්නද?"
 
 msgid "Delete"
 msgstr "මකන්න"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "බ්‍රවුසරය නැවත ආරම්භ කළ පසු වෙනස්කම් ක්‍රියාත්මක වේ."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "අක්‍රිය පටිත්ත"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "අක්‍රිය පටිත්ත විරාම කරන්න"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "පසුබිම් පටිත්ත ඉවතලා ඒවා තෝරන විට නැවත පූරණය කරන්න. මතක පීඩනය තීව්‍ර වූ විට පටිත්ත ඉක්මනින් ඉවතලිය හැක. මාධ්‍ය, ඇමතුම්, බාගැනීම් හෝ නොසුරැකි ප්‍රවේශය ඇති පටිත්ත විවෘතව තබන්න."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "මිනිත්තු 5"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "මිනිත්තු 10"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "මිනිත්තු 15"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "මිනිත්තු 30"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 පැය"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "විරාම කරන කාලය"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "මෙම වසම් කිසි විටෙක විරාම නොකරන්න (කොමා වලින් වෙන් කළ)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "මතක භාවිතය අඩු කරන්න"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "රෙන්ඩරර් ක්‍රියාවන් තුනක් දක්වා සහ 64 MiB තැටි කැෂයක් ඉල්ලා සිටී. අක්‍රිය පිටු 30 FPS දක්වා සීමා කරයි. අනුචලනය තිර යාවත්කාල සීග්‍රතාවයෙන් අරඹා බර යටතේ මන්දගාමී වේ. වීඩියෝව තිර යාවත්කාල සීග්‍රතාවය අනුගමනය කරයි. කුඩා පෙරදසුන් භාවිතා කරයි. RAM 2 GiB හෝ අඩු විට ස්වයංක්‍රීයව සක්‍රීය වේ."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ඉහළ ගතික පරාසය"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "වැඩතල සැකසුම්වල සක්‍රීය නම්, අනුකූල Wayland තිරවල HDR භාවිතා කරන්න. වෙනස්කම් යෙදීමට බ්‍රවුසරය නැවත ආරම්භ කරන්න."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "මෙම මනාපයන් නව පටිත්ත සඳහා අදාළ වේ."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "දේශීය කොඩෙක් පෙරහනට UFLinux Chromium නිර්මාණය අවශ්‍යයි. මෙම නිර්මාණය Chromiumගේ පෙරනිමි කොඩෙක් තේරීම් භාවිතා කරයි."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "දෘඪාංග විකේතනයට ප්‍රමුණ දෙන්න"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "ප්‍රියතම කොඩෙක් පමණක්"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "සියලු කොඩෙක් වලට ඉඩ දෙන්න"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "වීඩියෝ කොඩෙක්"
 
 msgid "Use Default"
-msgstr ""
+msgstr "පෙරනිමිය භාවිතා කරන්න"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "ලෝචකයක් ඉවත් කළත් එහි වෙබ් අඩවි දත්ත රැඳේ."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "වෙබ් යෙදුම් ස්ථාපනය වී නැත"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "ලෝචකය ඉවත් කරන්න"
+
+msgid "Could not start the web engine"
+msgstr "වෙබ් එන්ජිම දියත් කළ නොහැකි විය"
 
 msgid "Web Browser"
 msgstr "වෙබ් බ්‍රවුසරය"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "පටිත්තු පැති තීරුව පෙන්වන්න හෝ සඟවන්න"
+
+msgid "Search or enter an address"
+msgstr "සොයන්න හෝ ලිපිනයක් ඇතුළත් කරන්න"
 
 msgid "New Tab"
 msgstr "නව පටිත්ත"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "නව කවුළුව"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "නව පෞද්ගලික කවුළුව"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "වෙබ් යෙදුමක් ලෙස ස්ථාපනය කරන්න…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "බ්‍රවුසරයේ විවෘත කරන්න"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "පූරණය නවතන්න"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "පිටුවෙන් සොයන්න"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "තිර පුරා"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "පසුබිම් පටිත්ත ඉවතලන්න…"
 
 msgid "Main Menu"
 msgstr "ප්‍රධාන මෙනුව"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "පටිත්තු අවලෝකනය"
+
+msgid "Tabs"
+msgstr "පටිත්ත"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ලිපිනය වලංගු නොවේ"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "පසුබිම් පටිත්ත ඉවතලන්නද?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "පටිත්ත ඔබ තෝරන විට නැවත පූරණය වේ. නොසුරැකි වෙනස්කම් සහ මාධ්‍ය ප්‍රතිදර්ශනය නැති වේ."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "පටිත්ත ඉවතලන්න"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "පෞද්ගලික සංචාලනය"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "මෙම පිටුව විවෘත කළ නොහැකි විය"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "ක්‍රියාකාරී බාගැනීම් අවලංගු කරන්නද?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "දැන් වැසුවහොත් නොනිමි බාගැනීම් නතර වේ."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "බාගැනීම දිගටම කරන්න"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "බාගැනීම් අවලංගු කරන්න"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "රූපය පිටපත් කළ නොහැකි විය"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "මෙම පිටුව දැක්විය නොහැකි විය"
 
 msgid "Site Information"
-msgstr ""
+msgstr "අඩවි තොරතුරු"
 
 msgid "Certificate"
-msgstr ""
+msgstr "සහතිකය"
 
 msgid "Subject"
-msgstr ""
+msgstr "අයිතිකරු"
 
 msgid "Issuer"
-msgstr ""
+msgstr "නිකුත් කළේ"
 
 msgid "Valid From"
-msgstr ""
+msgstr "වලංගු වන දිනය"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "වලංගු වන අවසානය"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "අනුක්‍රමික අංකය"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 ඇඟිලි සලකුණ"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "නිකුත් කළ සහතිකය"
 
 msgid "Local File"
-msgstr ""
+msgstr "ස්ථානීය ගොනුව"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "සහතික දෝෂය"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "මිශ්‍ර අන්තර්ගතය"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "සම්බන්ධතාව ආරක්ෂිතයි"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "සම්බන්ධතාව තහවුරු කර නැත"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "සම්බන්ධතාව ආරක්ෂිත නොවේ"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "සහතිකය නරඹන්න"
 
 msgid "Suspended"
-msgstr ""
+msgstr "විරාම කර ඇත"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "ඉතිහාසය සහ කුකී රඳා පවතින්නේ මෙම කවුළුවේ පමණි."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "පටිත්ත වසන්න"
+
+msgid "Reset Zoom"
+msgstr "විශාලනය යළි සකසන්න"
+
+msgid "Zoom Out"
+msgstr "කුඩා කරන්න"
+
+msgid "Zoom In"
+msgstr "විශාල කරන්න"
+
+msgid "Bookmark Page"
+msgstr "පිටුව පිටුසලකුණු කරන්න"
+
+msgid "Previous Match"
+msgstr "පෙර ගැළපුම"
+
+msgid "Next Match"
+msgstr "ඊළඟ ගැළපුම"
+
+msgid "Close Search"
+msgstr "සෙවුම වසන්න"
 
 msgid "Browse the World Wide Web"
 msgstr "වෙබ් අඩවිය බලන්න"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

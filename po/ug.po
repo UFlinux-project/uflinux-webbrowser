@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "ئاخىرقى يېڭىلانغان ۋاقىت"
+
+msgid "Included with the browser"
+msgstr "براۋزېر بىلەن بىرگە كەلگەن"
+
+msgid "Not downloaded"
+msgstr "چۈشۈرۈلمىگەن"
+
+msgid "Update failed"
+msgstr "يېڭىلاش مەغلۇپ بولدى"
+
+msgid "Remove Subscription"
+msgstr "مۇشتەرىلىكنى ئۆچۈرۈش"
+
+msgid "Remove Exception"
+msgstr "مۇستىسنىنى ئۆچۈرۈش"
+
+msgid "Protection"
+msgstr "قوغلىنىش"
+
+msgid "Block Ads and Trackers"
+msgstr "ئېلان ۋە ئىز قوغلىغۇچلارنى توسۇش"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "ئادەتتىكى كۆزنەكلەر، شەخسىي كۆزنەكلەر ۋە ئورنىتىلغان تور پروگراممىلىرىغا تەۋە."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "بوش ئېلان ئورۇنلىرىنى يوشۇرۇش"
+
+msgid "Excepted in regular settings"
+msgstr "ئادەتتىكى تەڭشەكلەردە مۇستىسنا قىلىنغان"
+
+msgid "Allow ads in this private window"
+msgstr "بۇ شەخسىي كۆزنەكتە ئېلانلارغا يول قويۇش"
+
+msgid "Allow ads on this website"
+msgstr "بۇ تور بېكىتىدە ئېلانلارغا يول قويۇش"
+
+msgid "Reload Page"
+msgstr "بەتنى قايتا يۈكلەش"
+
+msgid "Requests blocked on this page"
+msgstr "بۇ بەتتە توسۇلغان تەلەپلەر"
+
+msgid "Reload open pages after changing filters."
+msgstr "سۈزگۈچلەرنى ئۆزگەرتكەندىن كېيىن ئوچۇق بەتلەرنى قايتا يۈكلەڭ."
+
+msgid "Website Exceptions"
+msgstr "تور بېكىتى مۇستىسنىلىرى"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "بۇ شەخسىي كۆزنەك تاقالغاندا يېڭى مۇستىسنىلار ئۇنتۇلىدۇ."
+
+msgid "Add Website"
+msgstr "تور بېكىتى قوشۇش"
+
+msgid "Filter Lists"
+msgstr "سۈزگۈچ تىزىملىكلىرى"
+
+msgid "Update Automatically"
+msgstr "ئاپتوماتىك يېڭىلاش"
+
+msgid "Check enabled lists every four days."
+msgstr "قوزغىتىلغان تىزىملىكلەرنى تۆت كۈندە بىر قېتىم تەكشۈرۈڭ."
+
+msgid "Update Now"
+msgstr "ھازىر يېڭىلاش"
+
+msgid "Updating filters…"
+msgstr "سۈزگۈچلەر يېڭىلىنىۋاتىدۇ…"
+
+msgid "Regional Lists"
+msgstr "رايونلۇق تىزىملىكلەر"
+
+msgid "Custom Subscriptions"
+msgstr "ئۆز مۇشتەرىلىكلىرىڭىز"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "ئىشەنچىلىك نەشرىياتچىلارنىڭ HTTPS تىزىملىكلىرىنىلا قوشۇڭ."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS تىزىملىكىنىڭ URL ئادرېسى"
+
+msgid "Custom Rules"
+msgstr "ئۆز قائىدىلىرىڭىز"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "ھەر قۇرغا بىر تور ياكى CSS يوشۇرۇش قائىدىسى. سكرىپتېتلار قوللانمايدۇ."
+
+msgid "Save Rules"
+msgstr "قائىدىلەرنى ساقلاش"
+
+msgid "Invalid rule on line"
+msgstr "قۇردا ئىناۋەتسىز قائىدە"
+
+msgid "Rules saved"
+msgstr "قائىدىلەر ساقلاندى"
+
 msgid "No entries"
-msgstr ""
+msgstr "تۈر يوق"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "خەتكۈچلەر"
 
 msgid "History"
-msgstr ""
+msgstr "تارىخ"
 
 msgid "Search"
-msgstr ""
+msgstr "ئىزدە"
 
 msgid "Remove Bookmark"
 msgstr "خەتكۈچ ئۆچۈرۈش"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ئاۋۋال بىر تور بېكىتى ئېچىڭ"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "تور پروگراممىسى قىلىپ ئورنىتىلامدۇ؟"
 
 msgid "Name"
 msgstr "ئاتى"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "ئورنات"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "تور پروگراممىسى ئورنىتىلدى"
 
 msgid "OK"
-msgstr ""
+msgstr "تامام"
 
 msgid "Open Link"
-msgstr ""
+msgstr "ئۇلانمىنى ئېچىش"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "ئۇلانمىنى يېڭى بەت بەلگىسىدە ئېچىش"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "ئۇلانمىنى يېڭى كۆزنەكتە ئېچىش"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "ئۇلانمىنى شەخسىي كۆزنەكتە ئېچىش"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "ئۇلانغان ھۆججەتنى چۈشۈرۈش"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "ئۇلانمىنى كۆچۈرۈش"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "رەسىمنى يېڭى بەت بەلگىسىدە ئېچىش"
 
 msgid "Save Image"
-msgstr ""
+msgstr "رەسىمنى ساقلاش"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "رەسىمنى كۆچۈرۈش"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "رەسىم ئادرېسىنى كۆچۈرۈش"
 
 msgid "Undo"
-msgstr ""
+msgstr "يېنىۋال"
 
 msgid "Redo"
-msgstr ""
+msgstr "قايتىلاش"
 
 msgid "Cut"
-msgstr ""
+msgstr "كېسىش"
 
 msgid "Copy"
 msgstr "كۆچۈرۈش"
 
 msgid "Paste"
-msgstr ""
+msgstr "چاپلاش"
 
 msgid "Select All"
-msgstr ""
+msgstr "ھەممىنى تاللاش"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "توردا ئىزدەش"
 
 msgid "Back"
 msgstr "قايت"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "قايتا يۈكلەش"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "خەتكۈچ قوشۇش/ئۆچۈرۈش"
 
 msgid "Download complete"
-msgstr ""
+msgstr "چۈشۈرۈش تاماملاندى"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "چۈشۈرۈش بىكار قىلىندى"
 
 msgid "Download failed"
-msgstr ""
+msgstr "چۈشۈرۈش مەغلۇپ بولدى"
+
+msgid "Save File"
+msgstr "ھۆججەتنى ساقلاش"
+
+msgid "Save"
+msgstr "ساقلاش"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "بۇ ھۆججەتنى ساقلاپ بولمىدى"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ھۆججەتنى ئاچقىلى بولمىدى"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "چۈشۈرۈش قىسقۇچى"
 
 msgid "Downloads"
-msgstr ""
+msgstr "چۈشۈرۈشلەر"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "چۈشۈرۈشلەر قىسقۇچىنى ئېچىش"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "بارلىق چۈشۈرۈشلەرنى كۆرسىتىش"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "ئۈزۈلگەن"
 
 msgid "Access denied"
-msgstr ""
+msgstr "زىيارەت رەت قىلىندى"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "دىسكىدا يېتەرلىك بوشلۇق يوق"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ھۆججەت نامى بەك ئۇزۇن"
 
 msgid "File too large"
-msgstr ""
+msgstr "ھۆججەت بەك چوڭ"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "بىخەتەرلىك ئۈچۈن توسۇلدى"
 
 msgid "Network error"
-msgstr ""
+msgstr "تور خاتالىقى"
 
 msgid "Server error"
-msgstr ""
+msgstr "مۇلازىمېتىر خاتالىقى"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "قالدى"
 
 msgid "Paused"
-msgstr ""
+msgstr "ۋاقىتلىق توختىدى"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "قوشۇمچە تاللاشلار"
 
 msgid "Retry"
-msgstr ""
+msgstr "قايتا ئۇرۇنداش"
+
+msgid "Resume"
+msgstr "داۋاملاشتۇر"
+
+msgid "Pause"
+msgstr "ۋاقىتلىق توختا"
+
+msgid "Show in Folder"
+msgstr "قىسقۇچتا كۆرسىتىش"
+
+msgid "Open File"
+msgstr "ھۆججەتنى ئېچىش"
+
+msgid "File no longer available"
+msgstr "ھۆججەت ئەمدى ئىشلىتكىلى بولمايدۇ"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "چۈشۈرۈش ئادرېسىنى كۆچۈرۈش"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "تارىختىن ئۆچۈرۈش"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "ئەسلى بەتتىن قايتا چۈشۈرۈش"
+
+msgid "Today"
+msgstr "بۈگۈن"
+
+msgid "Yesterday"
+msgstr "تۈنۈگۈن"
 
 msgid "No downloads"
-msgstr ""
+msgstr "چۈشۈرۈش يوق"
 
 msgid "All"
-msgstr ""
+msgstr "ھەممىسى"
 
 msgid "Downloading"
-msgstr ""
+msgstr "چۈشۈرۈلىۋاتىدۇ"
 
 msgid "Completed"
-msgstr ""
+msgstr "تاماملاندى"
 
 msgid "Failed"
-msgstr ""
+msgstr "مەغلۇپ بولدى"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "چۈشۈرۈشلەردىن ئىزدەش"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "ماس كەلگەن چۈشۈرۈش يوق"
+
+msgid "Try another search or filter."
+msgstr "باشقا ئىزدەش ياكى سۈزگۈچنى سىناڭ."
+
+msgid "Files you download will appear here."
+msgstr "چۈشۈرگەن ھۆججەتلىرىڭىز مۇشۇ يەردە كۆرىنىدۇ."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "پوچكىنى ئاچقىلى بولمىدى"
 
 msgid "Pause All"
-msgstr ""
+msgstr "ھەممىسىنى توختىت"
 
 msgid "Resume All"
-msgstr ""
+msgstr "ھەممىنى داۋاملاشتۇرۇش"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "تاماملانغان چۈشۈرۈشلەرنى تازىلاش"
 
 msgid "Enabled"
-msgstr ""
+msgstr "قوزغىتىلغان"
 
 msgid "Software"
-msgstr ""
+msgstr "يۇمشاق دېتال"
 
 msgid "Disabled"
-msgstr ""
+msgstr "ئۆچۈرۈلگەن"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "قوللانغىلى بولمايدۇ"
 
 msgid "Renderer"
-msgstr ""
+msgstr "شەكىللەندۈرگۈچ"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "ئاكتىپ GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "گرافىك API"
 
 msgid "Driver"
-msgstr ""
+msgstr "قوزغاتقۇ"
 
 msgid "Compositing"
-msgstr ""
+msgstr "كومپوزىتسىيە"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "راستېرلاش"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "سىن كود ئېچىش"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU ئۆزئارا ماسلىشىشچانلىقى"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU ماسلاشتۇرغۇچىسى"
 
 msgid "Profile"
-msgstr ""
+msgstr "پروفىل"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "قوللايدىغان كودېك دوكلات قىلىنمىدى"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "سۇپا كود ئاچقۇچى"
 
 msgid "Unknown"
-msgstr ""
+msgstr "يوچۇن"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "ئاكتىپ سىن دوكلات قىلىنمىدى"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "كادىرلارنى پروگرامما ئارقىلىق يوللاشنى ئىشلىتىش ئۈچۈن قايتا يۈكلەڭ."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "بىرىنچى كادىر كۈتۈلمەكتە…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "نۆۋەتتىكى ئېكران"
 
 msgid "Refresh"
-msgstr ""
+msgstr "يېڭىلاش"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "كادىر يوللاش"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "براۋزېر DMA-BUF ياكى BGRA نى ئۆزلۈكىدىن تاللايدۇ."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium گرافىكىسى"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "نۆۋەتتىكى سىن قويۇش"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "كود ئاچقۇچى ئىقتىدارلىرى"
+
+msgid "Native Codec Filtering"
+msgstr "تەبىئىي كودېك سۈزۈش"
+
+msgid "Available"
+msgstr "مۇۋاپىق"
+
+msgid "Unavailable in this Chromium build"
+msgstr "بۇ Chromium نۇسخىسىدا قوللانمايدۇ"
 
 msgid "Display"
-msgstr ""
+msgstr "كۆرسەتكۈچ"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · سىزىقلىق sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · بۇ CEF نۇسخىسىدا HDR چىقىرىش يوق"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR ئۆچۈرۈلگەن"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · سۇزۇق نۇقتىلىق DMA-BUF قوللانمايدۇ"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ئېكران ھالىتى قوللانمايدۇ"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · ئۈستەل HDR ئۆچۈك"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR كادىرلىرى كۈتۈلىۋاتىدۇ"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "براۋزېر چىقىرىشى"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "كۆزنەك كۆرسىتىلىشى"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "تاشلانغان سىن كادىرلىرى"
 
 msgid "discarded"
-msgstr ""
+msgstr "تاشلانغان"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "ئاكتىپ ھالەتنى كۆرۈش ئۈچۈن بىر تور بېكىتى ئېچىڭ."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "گرافىك ئۇچۇرلىرى ئوقۇلۇۋاتىدۇ…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium گرافىك ئۇچۇرلىرىنى كۆرۈش ئۈچۈن بىر تور بېكىتى ئېچىڭ."
 
 msgid "Automatic"
-msgstr ""
+msgstr "ئاپتوماتىك"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "ئالدى كۆرۈلگەن گرافىك سىستېمىسى"
 
 msgid "Preferences"
 msgstr "مايىللىق"
 
 msgid "General"
-msgstr ""
+msgstr "ئادەتتىكى"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "ئىزدەش سىستېمىسى ۋە چۈشۈرۈشلەر"
 
 msgid "Appearance"
-msgstr ""
+msgstr "قىياپەت"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "بەت بەلگىلىرى ۋە قورال بالداقچىسى"
 
 msgid "Privacy"
-msgstr ""
+msgstr "شەخسىيەت"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "تارىخ ۋە پروفىللار"
+
+msgid "Ad Blocking"
+msgstr "ئېلان توسۇش"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "ئېلانلار، ئىز قوغلىغۇچلار، سۈزگۈچ تىزىملىكلىرى ۋە مۇستىسنىلار"
 
 msgid "Performance"
-msgstr ""
+msgstr "ئۈنۈم"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "ئەستەلىك ۋە كادىر تېزلىكى"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "قاتتىق دېتال تېزلىتىش"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "سىن قويۇش"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "سىن كودېكلىرى ۋە تور بېكەتلىرى"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "تور پروگراممىلىرى"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "ئورنىتىلغان قوزغاتقۇلار"
 
 msgid "Search settings"
-msgstr ""
+msgstr "ئىزدەش تەڭشىكى"
 
 msgid "No results"
-msgstr ""
+msgstr "ھېچقانداق نەتىجە يوق"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "ئىزدەش سىستېمىسى"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "قەيەرگە ساقلىنىدىغانلىقىنى سوراش"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "بولمىسا ھۆججەتلەر چۈشۈرۈشلەر قىسقۇچىغا ساقلىنىدۇ."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "تىك بەت بەلگىلىرى"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "بەت بەلگىلىرىنى يان بالداقچىدا كۆرسىتىش."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "بەت بەلگىسى يان بالداقچىسىنى كۆرسىتىش"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "تىك بەت بەلگىسى يان بالداقچىسىنى قوزغىتىش/توختىتىش ئۈچۈن F9 بېسىڭ."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "بەت بەلگىسى ئالدىن كۆرۈنۈشلىرى"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "بەت بەلگىسىگە ئېلىپ بارغاندا ئالدىن كۆرۈنۈش كۆرسىتىش."
+
+msgid "Show Reload in Toolbar"
+msgstr "قورال بالداقچىدا قايتا يۈكلەش كۇنۇپكىسىنى كۆرسىتىش"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "قايتا يۈكلەش كۇنۇپكىسىنى ئادرېس بالداقچىسىدىن يۆنىلىش كۇنۇپكىلىرىغا يۆتكەڭ."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "كۆرۈش تارىخىنى تازىلاش…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "كۆرۈش تارىخى تازىلانمامدۇ؟"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "خەتكۈچلەر ۋە تور بېكەت سانلىق مەلۇماتلىرى ساقلىنىدۇ."
 
 msgid "Clear"
-msgstr ""
+msgstr "تازىلاش"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "كونا Firefox پروفىلىنى ئۆچۈرۈش…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox مۇشۇ پروفىلنىمۇ ئىشلىتىشى مۇمكىن. ئۇنىڭ خەتكۈچلىرى، پاروللىرى ۋە باشقا سانلىق مەلۇماتلىرى يوقىلىدۇ."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "بۇ پروفىل مەڭگۈلۈك ئۆچۈرۈلۈمامدۇ؟"
 
 msgid "Delete"
 msgstr "ئۆچۈرۈش"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "ئۆزگەرتىشلەر براۋزېر قايتا قوزغالغاندا كۈچكە ئىگە بولىدۇ."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "پائال بەت بەلگىلىرى"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "پائال بەت بەلگىلىرىنى توڭلىتىش"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "تەگلىك بەت بەلگىلىرى بوشىتىلىپ، تاللانغاندا قايتا يۈكلىنىدۇ. ئەستەلىك يېتىشمەسلىك بەت بەلگىلىرىنى تېزىراق بوشىتىشى مۇمكىن. مېدىيا، چاقىرىق، چۈشۈرۈش ياكى ساقلانمغان كىرگۈزۈلمە بار بەت بەلگىلىرىنى ئوچۇق تۇتۇڭ."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 مىنۇت"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 مىنۇت"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 مىنۇت"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 مىنۇت"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 سائەت"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "توڭلىتىش ۋاقتى"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "بۇ دائىرىلەر ھەرگىز توڭلىتىلمايدۇ (پەش بىلەن ئايرىلغان)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "ئەستەلىك سەرپىياتىنى ئازايتىش"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "ئۈچكە قەدەر شەكىللەندۈرگۈچ جەريانى ۋە 64 MiB دىسكا كېشى تەلەپ قىلىدۇ. بوش تۇرغان بەتلەرنى 30 FPS بىلەن چەكلەيدۇ. سۈرۈش ئېكران يېڭىلىنىش تېزلىكىدىن باشلىنىپ، يۈك ئاستىدا ئاستىلايدۇ. سىن ئېكران يېڭىلىنىش تېزلىكىگە ئەگىشىدۇ. كىچىكرەك ئالدىن كۆرۈنۈشلەرنى ئىشلىتىدۇ. 2 GiB ياكى ئۇنىڭدىن ئاز RAM بولغاندا سۈكۈتتىكى ھالەتتە قوزغىتىلغان."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "يۇقىرى دىنامىك دائىرە"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "ئۈستەل تەڭشىكىدە قوزغىتىلغاندا ماس كېلىدىغان Wayland ئېكرانلىرىدا HDR ئىشلىتىڭ. ئۆزگەرتىشلەر ئۈچۈن براۋزېرنى قايتا قوزغىتىڭ."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "بۇ تەڭشەكلەر يېڭى بەت بەلگىلىرىگە قارىتىلغان."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "تەبىئىي كودېك سۈزۈش ئۈچۈن UFLinux Chromium نۇسخىسى كېرەك. بۇ نۇسخا Chromium نىڭ سۈكۈتتىكى كودېك تاللاشلىرىنى ئىشلىتىدۇ."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "قاتتىق دېتال كود ئېچىشنى ئالدى كۆرۈش"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "پەقەت ئالدى كۆرۈلگەن كودېكلار"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "بارلىق كودېكلارغا يول قويۇش"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "سىن كودېكلىرى"
 
 msgid "Use Default"
-msgstr ""
+msgstr "سۈكۈتتىكى قىممەتنى ئىشلىتىش"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "قوزغاتقۇنى ئۆچۈرسىڭىز، تور بېكەت سانلىق مەلۇماتلىرى ساقلىنىدۇ."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ئورنىتىلغان تور پروگراممىسى يوق"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "قوزغاتقۇنى ئۆچۈرۈش"
+
+msgid "Could not start the web engine"
+msgstr "تور ماتورىنى قوزغىغىلى بولمىدى"
 
 msgid "Web Browser"
 msgstr "تور براۋزېرى"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "بەت بەلگىسى يان بالداقچىسىنى قوزغىتىش/توختىتىش"
+
+msgid "Search or enter an address"
+msgstr "ئىزدەڭ ياكى ئادرېس كىرگۈزۈڭ"
 
 msgid "New Tab"
 msgstr "يېڭى بەت بەلگىسى"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "يېڭى كۆزنەك"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "يېڭى شەخسىي كۆزنەك"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "تور پروگراممىسى قىلىپ ئورنىتىش…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "براۋزېردا ئېچىش"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "يۈكلەشنى توختىتىش"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "بەت ئىچىدىن ئىزدەش"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "تولۇق ئېكران"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "تەگلىك بەت بەلگىلىرىنى بوشىتىش…"
 
 msgid "Main Menu"
 msgstr "ئاساسىي تىزىملىك"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "بەت بەلگىلىرى كۆرۈنۈشى"
+
+msgid "Tabs"
+msgstr "بەت بەلگىلىرى"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "ئادرېس ئىناۋەتسىز"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "تەگلىك بەت بەلگىلىرى بوشىتىلامدۇ؟"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "بەت بەلگىلىرى تاللانغاندا قايتا يۈكلىنىدۇ. ساقلانمىغان ئۆزگەرتىشلەر ۋە مېدىيا قويۇش يوقىلىدۇ."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "بەت بەلگىلىرىنى بوشىتىش"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "شەخسىي كۆرۈش"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "بۇ بەتنى ئېچىپ بولمىدى"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "ئاكتىپ چۈشۈرۈشلەر بىكار قىلىنمامدۇ؟"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "ھازىر تاقىسىڭىز، تاماملانمىغان چۈشۈرۈشلەر توختايدۇ."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "چۈشۈرۈشنى داۋاملاشتۇرۇش"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "چۈشۈرۈشلەرنى بىكار قىلىش"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "رەسىمنى كۆچۈرگىلى بولمىدى"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "بۇ بەتنى كۆرسەتكىلى بولمىدى"
 
 msgid "Site Information"
-msgstr ""
+msgstr "بېكەت ئۇچۇرى"
 
 msgid "Certificate"
-msgstr ""
+msgstr "سېرتىفىكات"
 
 msgid "Subject"
-msgstr ""
+msgstr "ئىگىسى"
 
 msgid "Issuer"
-msgstr ""
+msgstr "قويغۇچى"
 
 msgid "Valid From"
-msgstr ""
+msgstr "ئىناۋەتلىك باشلىنىشى"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "ئىناۋەتلىك ئاخىرى"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "تەرتىپ نومۇرى"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 بارماق ئىزى"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "قويغۇچى سېرتىفىكاتى"
 
 msgid "Local File"
-msgstr ""
+msgstr "يەرلىك ھۆججەت"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "سېرتىفىكات خاتالىقى"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "ئارىلاش مەزمۇن"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "ئۇلىنىش بىخەتەر"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "ئۇلىنىش دەلىللەنمىگەن"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "ئۇلىنىش بىخەتەر ئەمەس"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "سېرتىفىكاتنى كۆرۈش"
 
 msgid "Suspended"
-msgstr ""
+msgstr "توڭلىتىلغان"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "تارىخ ۋە كۇكىلار پەقەت مۇشۇ كۆزنەكتىلا ساقلىنىدۇ."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "بەت بەلگىسىنى تاقاش"
+
+msgid "Reset Zoom"
+msgstr "چوڭلۇقنى ئەسلىگە كەلتۈرۈش"
+
+msgid "Zoom Out"
+msgstr "كىچىكلىتىش"
+
+msgid "Zoom In"
+msgstr "چوڭايتىش"
+
+msgid "Bookmark Page"
+msgstr "بەتكە خەتكۈچ قوشۇش"
+
+msgid "Previous Match"
+msgstr "ئالدىنقى ماس كەلگەن"
+
+msgid "Next Match"
+msgstr "كېيىنكى ماس كەلگەن"
+
+msgid "Close Search"
+msgstr "ئىزدەشنى تاقاش"
 
 msgid "Browse the World Wide Web"
 msgstr "توردا كۆرۈڭ"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

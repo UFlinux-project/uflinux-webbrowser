@@ -13,26 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=5; plural=(n == 1 ? 0 : n == 2 ? 1 : n >= 3 && n <= "
 "6 ? 2 : n >= 7 && n <= 10 ? 3 : 4);\n"
 
+msgid "Last updated"
+msgstr "Nuashonraithe go deireanach"
+
+msgid "Included with the browser"
+msgstr "San áireamh leis an mbrabhsálaí"
+
+msgid "Not downloaded"
+msgstr "Gan íoslódáil"
+
+msgid "Update failed"
+msgstr "Theip ar an nuashonrú"
+
+msgid "Remove Subscription"
+msgstr "Bain liostáil"
+
+msgid "Remove Exception"
+msgstr "Bain eisceacht"
+
+msgid "Protection"
+msgstr "Cosaint"
+
+msgid "Block Ads and Trackers"
+msgstr "Cosain fógraí agus rianairí"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Baineann sé do fhuinneoga gnátha, fuinneoga príobháideacha agus aipeanna gréasáin suiteáilte."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Folaigh spásanna folmha fógraí"
+
+msgid "Excepted in regular settings"
+msgstr "Eisceacht sna socruithe rialta"
+
+msgid "Allow ads in this private window"
+msgstr "Ceadóigh fógraí san fhuinneoig phríobháideach seo"
+
+msgid "Allow ads on this website"
+msgstr "Ceadóigh fógraí ar an láithreán gréasáin seo"
+
+msgid "Reload Page"
+msgstr "Athlódáil an leathanaigh"
+
+msgid "Requests blocked on this page"
+msgstr "Iarrataí blocáilte ar an leathanaigh seo"
+
+msgid "Reload open pages after changing filters."
+msgstr "Athlódáil leathanaigh oscailte tar éis scagairí a athrú."
+
+msgid "Website Exceptions"
+msgstr "Eisceachtaí láithreán gréasáin"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Déarfar dearmad ar na heisceachtaí nua nuair a dhúnfar an fhuinneoig phríobháideach seo."
+
+msgid "Add Website"
+msgstr "Cuir láithreán gréasáin leis"
+
+msgid "Filter Lists"
+msgstr "Liostaí scagairí"
+
+msgid "Update Automatically"
+msgstr "Nuashonraigh go huathoibríoch"
+
+msgid "Check enabled lists every four days."
+msgstr "Seiceáil na liostaí cumasaithe gach ceithre lá."
+
+msgid "Update Now"
+msgstr "Nuashonraigh anois"
+
+msgid "Updating filters…"
+msgstr "Scagairí á nuashonrú…"
+
+msgid "Regional Lists"
+msgstr "Liostaí réigiúnacha"
+
+msgid "Custom Subscriptions"
+msgstr "Liostálacha saincheaptha"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Ná cuir ach HTTPS-liste ó fhoilsitheoirí a bhfuil do mhuinín agat ann."
+
+msgid "HTTPS List URL"
+msgstr "URL na liosta HTTPS"
+
+msgid "Custom Rules"
+msgstr "Rialacha saincheaptha"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Riail líonra nó riail folaithe CSS in aghaidh an líne. Ní thacaítear le scriptlets."
+
+msgid "Save Rules"
+msgstr "Sábháil rialacha"
+
+msgid "Invalid rule on line"
+msgstr "Riail neamhbhailí ar líne"
+
+msgid "Rules saved"
+msgstr "Rialacha sábháilte"
+
 msgid "No entries"
-msgstr ""
+msgstr "Gan iontrálacha"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Leabharmhairc"
 
 msgid "History"
-msgstr ""
+msgstr "Stair"
 
 msgid "Search"
-msgstr ""
+msgstr "Cuardaigh"
 
 msgid "Remove Bookmark"
 msgstr "Bain leabharmharc"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Oscail láithreán gréasáin ar dtús"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Suiteáil mar aip gréasáin?"
 
 msgid "Name"
 msgstr "Ainm"
@@ -44,61 +143,61 @@ msgid "Install"
 msgstr "Suiteáil"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aip gréasáin suiteáilte"
 
 msgid "OK"
-msgstr ""
+msgstr "Tá go Maith"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Oscail nasc"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Oscail nasc i gcluaisín nua"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Oscail nasc i bhfuinneog nua"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Oscail nasc i bhfuinneog phríobháideach"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Íoslódáil an chomhaid nasctha"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Cóipeáil an nasc"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Oscail íomhá i gcluaisín nua"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Sábháil íomhá"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Cóipeáil íomhá"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Cóipeáil seoladh na híomhá"
 
 msgid "Undo"
-msgstr ""
+msgstr "Cealaigh"
 
 msgid "Redo"
-msgstr ""
+msgstr "Athdhéan"
 
 msgid "Cut"
-msgstr ""
+msgstr "Gearr"
 
 msgid "Copy"
 msgstr "Cóipeáil"
 
 msgid "Paste"
-msgstr ""
+msgstr "Greamaigh"
 
 msgid "Select All"
-msgstr ""
+msgstr "Roghnaigh gach rud"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Cuardaigh ar an ngréasán"
 
 msgid "Back"
 msgstr "Ar Ais"
@@ -110,451 +209,487 @@ msgid "Reload"
 msgstr "Athlódáil"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Cuir leabharmharc leis nó bain de"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Íoslódáil críochnaithe"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Íoslódáil cealaithe"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Theip ar an íoslódáil"
+
+msgid "Save File"
+msgstr "Sábháil comhad"
+
+msgid "Save"
+msgstr "Sábháil"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Níorbh fhéidir an comhad seo a shábháil"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Níor fhéadadh an comhad a oscailt"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Fillteán íoslódálacha"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Íoslódálacha"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Oscail fillteán na n-íoslódálacha"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Taispeáin gach íoslódáil"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Briste"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Rochtain diúltaithe"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Níl go leor spás diosca ann"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Ainm comhaid rófhada"
 
 msgid "File too large"
-msgstr ""
+msgstr "Comhad ró mhór"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Blocáilte ar chúinsí sábháilteachta"
 
 msgid "Network error"
-msgstr ""
+msgstr "Earráid líonra"
 
 msgid "Server error"
-msgstr ""
+msgstr "Earráid freastalaí"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "fágtha"
 
 msgid "Paused"
-msgstr ""
+msgstr "Curtha ar sos"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Tuilleadh roghanna"
 
 msgid "Retry"
-msgstr ""
+msgstr "Barr arís"
+
+msgid "Resume"
+msgstr "Lean"
+
+msgid "Pause"
+msgstr "Sos"
+
+msgid "Show in Folder"
+msgstr "Taispeáin sa fhillteán"
+
+msgid "Open File"
+msgstr "Oscail comhad"
+
+msgid "File no longer available"
+msgstr "Níl an comhad ar fáil a thuilleadh"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Cóipeáil seoladh na híoslódála"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Bain ón stair"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Íoslódáil arís ón leathana bhunaidh"
+
+msgid "Today"
+msgstr "Inniu"
+
+msgid "Yesterday"
+msgstr "Inné"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Gan íoslódálacha"
 
 msgid "All"
-msgstr ""
+msgstr "Gach Feidhmchlár"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Á íoslódáil"
 
 msgid "Completed"
-msgstr ""
+msgstr "Críochnaithe"
 
 msgid "Failed"
-msgstr ""
+msgstr "Teipthe"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Cuardaigh íoslódálacha"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Níl aon íoslódáil meaitseála"
+
+msgid "Try another search or filter."
+msgstr "Bain triail as cuardach nó scagaire eile."
+
+msgid "Files you download will appear here."
+msgstr "Beidh na comhaid a íoslódálann tú le feiceáil anseo."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Níor fhéadfaí an fillteán a oscailt"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Socraigh ar Fionraí Uile"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Atosaigh Gach Rud"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Glan íoslódálacha críochnaithe"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Cumasaithe"
 
 msgid "Software"
-msgstr ""
+msgstr "Bogearraí"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Díchumasaithe"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Neamhfháraithe"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Léiritheoir"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU gníomhach"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API grafacha"
 
 msgid "Driver"
-msgstr ""
+msgstr "Tiománaí"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Comhshuíomh"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastaráilíú"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Díchódú físe"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Idoibríocht WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Caird WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Próifíl"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Níl aon códaí tacaithe tuairiscithe"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Díchódóir an ardáin"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Anaithnid"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Níl aon fhíseán gníomhach tuairiscithe"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Athlódáil chun aistriú bogearraí a úsáid."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Ag fanacht ar an gcéad chreat…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Scáileán reatha"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Nuashonraigh"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Aistriú creatlúin"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Roghnaíonn an brabhsálaí DMA-BUF nó BGRA go huathoibríoch."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Grafacha Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Seachaint físe reatha"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Cumas an díchódóra"
+
+msgid "Native Codec Filtering"
+msgstr "Scagadh dúchasach códaí"
+
+msgid "Available"
+msgstr "Ar fáil"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Gan a bheith ar fáil sa tógáil Chromium seo"
 
 msgid "Display"
-msgstr ""
+msgstr "Scáileán"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB líneach (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Níl aschur HDR sa tógáil CEF seo"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR díchumasaithe"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Níl DMA-BUF snámhphointe ar fáil"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Níl mód scáileáin ar fáil"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · Tá HDR deisce as"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Ag fanacht ar chreatlúin HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Aschur an bhrabhsálaí"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Cur i láthair fuinneoige"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Creatlúin físe chaillte"
 
 msgid "discarded"
-msgstr ""
+msgstr "caillte"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Oscail láithreán gréasáin chun an mód gníomhach a fheiceáil."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Faisnéis ghrafach á léamh…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Oscail láithreán gréasáin chun faisnéis ghrafach Chromium a fheiceáil."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Uathoibríoch"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Inneall cúil is fearr"
 
 msgid "Preferences"
 msgstr "Sainroghanna"
 
 msgid "General"
-msgstr ""
+msgstr "Ginearálta"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Inneall cuardaigh agus íoslódálacha"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Cuma"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Cluaisíní agus barra uirlisí"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Príobháideacht"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Stair agus próifílí"
+
+msgid "Ad Blocking"
+msgstr "Blocáil fógraí"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Fógraí, rianairí, liostaí scagairí agus eisceachtaí"
 
 msgid "Performance"
-msgstr ""
+msgstr "Fheidhmíocht"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Cuimhne agus ráta creat"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Luasú crua-earraí"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Seachaint físe"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Códaí físeáin agus láithreáin ghréasáin"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aipeanna gréasáin"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Seoladóirí suiteáilte"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Cuardaigh socruithe"
 
 msgid "No results"
-msgstr ""
+msgstr "Níl aon Toradh ann"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Inneall cuardaigh"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Fiafraigh cá háit a sábháilfear"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Ar shlí eile, sábhálfar comhaid in Íoslódálacha."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Cluaisíní ingearacha"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Taispeáin cluaisíní i mbarra taobh."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Taispeáin an barra taobh cluaisíní"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Brúigh F9 chun barra taobh na gcluaisíní ingearacha a thaispeáint nó a chur i bhfolach."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Réamhamhairc chluaisín"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Taispeáin réamhamharc nuair a bhíonn an luch os cionn cluaisín."
+
+msgid "Show Reload in Toolbar"
+msgstr "Taispeáin Athlódáil sa bharra uirlisí"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Bog Athlódáil ón mbarra seoltaí go dtí na cnaipí nascleanúna."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Glan stair brabhsála…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Glan stair brabhsála?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Coinnífar na leabharmhairc agus sonraí an láithreáin ghréasáin."
 
 msgid "Clear"
-msgstr ""
+msgstr "Glan"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Bain Sean-phróifíl Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "B'fhéidir go n-úsáidfidh Firefox an profil seo freisin. Caillfear a leabharmhairc, a focal faire agus a chuid sonraí eile."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Scrios an phróifíl seo go buan?"
 
 msgid "Delete"
 msgstr "Scrios"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Tiocfaidh na hathruithe i bhfeidhm nuair a atosóidh an brabhsálaí."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Cluaisíní neamhghníomhacha"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Cuir cluaisíní neamhghníomhacha ar fionraí"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Díluchtaigh cluaisíní cúlra agus athlódáil iad nuair a roghnaítear iad. D'fhéadfadh brú criticiúil cuimhne cluaisíní a dhíluchtú níos luaithe. Coinnigh cluaisíní ina bhfuil meáin, glaonna, íoslódálacha nó ionchur gan sábháil ar oscailt."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 nóiméad"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 nóiméad"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 nóiméad"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 nóiméad"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 uair"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Cuir ar fionraí tar éis"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Ná cuir na fearainn seo ar fionraí choíche (scartha le camóg)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Laghdaigh úsáid cuimhne"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Iarrann suas le trí thomhaltóir próiseas agus 64 MiB taife diosca. Cumann leathanaigh neamhghníomhacha ag 30 FPS. Tosaíonn scrollú ag ráta frescnaíochta an scáileáin agus moillíonn sé faoi load. Leanann físeán ráta frescnaíochta an scáileáin. Úsáideann réamhamhairc níos lú. Cumasaithe go réamhshocraithe ag 2 GiB RAM nó níos lú."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Raon dinimiciúil ard"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Úsáid HDR ar scáileáin Wayland atá comhoiriúnach, nuair atá sé cumasaithe i socruithe an deisce. Athshainigh an brabhsálaí chun na hathruithe a chur i bhfeidhm."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Baineann na sainroghanna seo le cluaisíní nua."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Teastaíonn tógáil Chromium UFLinux le haghaidh scagadh dúchasach códaí. Úsáideann an tógáil seo roghanna réamhshocraithe códaí Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Roghnaigh díchódú crua-earraí"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Níl ach códaí is fearr"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Ceadaigh gach códaí"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Códaí físe"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Úsáid réamhshocraithe"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Coinnífar sonraí an láithreáin ghréasáin nuair a bhaintear seoladóir."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Níl aon aip gréasáin suiteáilte"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Bain seoladóir"
+
+msgid "Could not start the web engine"
+msgstr "Theip ar an innill ghréasáin a thosú"
 
 msgid "Web Browser"
 msgstr "Brabhsálaí Gréasáin"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Barra taobh cluaisíní a thaispeáint nó a chur i bhfolach"
+
+msgid "Search or enter an address"
+msgstr "Cuardaigh nó cuir isteach seoladh"
 
 msgid "New Tab"
 msgstr "Cluaisín nua"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Fuinneog nua"
@@ -563,291 +698,145 @@ msgid "New Private Window"
 msgstr "Fuinneog phríobháideach nua"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Suiteáil mar aip gréasáin…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Oscail sa bhrabhsálaí"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Stad ag lódáil"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Aimsigh sa leathanaigh"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Lánscáileán"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Díluchtaigh cluaisíní cúlra…"
 
 msgid "Main Menu"
 msgstr "Príomhroghchlár"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Forbhreathnú ar chluaisíní"
+
+msgid "Tabs"
+msgstr "Cluaisíní"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Seoladh neamhbhailí"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Díluchtaigh cluaisíní cúlra?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Athlódálfar na cluaisíní nuair a roghnaíonn tú iad. Caillfear athruithe neamhshábháilte agus seachaint na meáin."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Díluchtaigh cluaisíní"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Brabhsáil phríobháideach"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Theip ar an leathanaigh seo a oscailt"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Cealaigh íoslódálacha gníomhacha?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Má dhúntar anois é, stopfar íoslódálacha neamhchríochnaithe."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Lean ort ag íoslódáil"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Cealaigh íoslódálacha"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Theip ar an íomhá a chóipeáil"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Theip ar an leathanaigh seo a thaispeáint"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Eolas faoin láithreán"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Teastas"
 
 msgid "Subject"
-msgstr ""
+msgstr "Ábhar"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Eisitheoir"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Bailí ó"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Bailí go"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Sraithuimhir"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Fianra SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Teastas an eisitheora"
 
 msgid "Local File"
-msgstr ""
+msgstr "Comhad áitiúil"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Earráid teastais"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Ábhar measctha"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Nasc slán"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Nasc gan fhíordheimhniú"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Nasc neamhshlán"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Taispeáin an teastas"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Ar fionraí"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Coinnífar an stair agus na fianáin sa bhfuinneoig seo amháin."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Dún cluaisín"
+
+msgid "Reset Zoom"
+msgstr "Athshocraigh súmáil"
+
+msgid "Zoom Out"
+msgstr "Súmáil amach"
+
+msgid "Zoom In"
+msgstr "Súmáil isteach"
+
+msgid "Bookmark Page"
+msgstr "Cuir an leathanaigh le leabharmhairc"
+
+msgid "Previous Match"
+msgstr "Comhoiriúnú roimhe"
+
+msgid "Next Match"
+msgstr "Comhoiriúnú eile"
+
+msgid "Close Search"
+msgstr "Dún cuardach"
 
 msgid "Browse the World Wide Web"
 msgstr "Brabhsáil an Gréasán"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

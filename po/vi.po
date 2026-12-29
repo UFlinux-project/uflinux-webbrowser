@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "Cập nhật lần cuối"
+
+msgid "Included with the browser"
+msgstr "Đi kèm trình duyệt"
+
+msgid "Not downloaded"
+msgstr "Chưa tải xuống"
+
+msgid "Update failed"
+msgstr "Cập nhật thất bại"
+
+msgid "Remove Subscription"
+msgstr "Xóa bản đăng ký"
+
+msgid "Remove Exception"
+msgstr "Xóa ngoại lệ"
+
+msgid "Protection"
+msgstr "Bảo vệ"
+
+msgid "Block Ads and Trackers"
+msgstr "Chặn quảng cáo và trình theo dõi"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Áp dụng cho cửa sổ thường, cửa sổ ẩn danh và ứng dụng web đã cài."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Ẩn khoảng quảng cáo trống"
+
+msgid "Excepted in regular settings"
+msgstr "Được ngoại lệ trong cài đặt thường"
+
+msgid "Allow ads in this private window"
+msgstr "Cho phép quảng cáo trong cửa sổ ẩn danh này"
+
+msgid "Allow ads on this website"
+msgstr "Cho phép quảng cáo trên trang web này"
+
+msgid "Reload Page"
+msgstr "Tải lại trang"
+
+msgid "Requests blocked on this page"
+msgstr "Yêu cầu đã chặn trên trang này"
+
+msgid "Reload open pages after changing filters."
+msgstr "Tải lại các trang đang mở sau khi thay đổi bộ lọc."
+
+msgid "Website Exceptions"
+msgstr "Ngoại lệ trang web"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Các ngoại lệ mới sẽ bị quên khi đóng cửa sổ ẩn danh này."
+
+msgid "Add Website"
+msgstr "Thêm trang web"
+
+msgid "Filter Lists"
+msgstr "Danh sách bộ lọc"
+
+msgid "Update Automatically"
+msgstr "Tự động cập nhật"
+
+msgid "Check enabled lists every four days."
+msgstr "Kiểm tra các danh sách đã bật sau mỗi bốn ngày."
+
+msgid "Update Now"
+msgstr "Cập nhật ngay"
+
+msgid "Updating filters…"
+msgstr "Đang cập nhật bộ lọc…"
+
+msgid "Regional Lists"
+msgstr "Danh sách theo khu vực"
+
+msgid "Custom Subscriptions"
+msgstr "Các bản đăng ký tự chọn"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Chỉ thêm danh sách HTTPS từ những nhà xuất bản bạn tin tưởng."
+
+msgid "HTTPS List URL"
+msgstr "URL danh sách HTTPS"
+
+msgid "Custom Rules"
+msgstr "Quy tắc tự chọn"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Mỗi dòng một quy tắc che mạng hoặc CSS. Không hỗ trợ scriptlet."
+
+msgid "Save Rules"
+msgstr "Lưu quy tắc"
+
+msgid "Invalid rule on line"
+msgstr "Quy tắc không hợp lệ ở dòng"
+
+msgid "Rules saved"
+msgstr "Đã lưu quy tắc"
+
 msgid "No entries"
-msgstr ""
+msgstr "Không có mục nào"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Dấu trang"
 
 msgid "History"
-msgstr ""
+msgstr "Lịch sử"
 
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 msgid "Remove Bookmark"
 msgstr "Gỡ đánh dấu"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Hãy mở một trang web trước"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Cài đặt thành ứng dụng web?"
 
 msgid "Name"
 msgstr "Tên"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Cài đặt"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Đã cài ứng dụng web"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Mở liên kết"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Mở liên kết trong tab mới"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Mở liên kết trong cửa sổ mới"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Mở liên kết trong cửa sổ ẩn danh"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Tải xuống tệp được liên kết"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Sao chép liên kết"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Mở ảnh trong tab mới"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Lưu ảnh"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Sao chép ảnh"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Sao chép địa chỉ ảnh"
 
 msgid "Undo"
-msgstr ""
+msgstr "Hoàn tác"
 
 msgid "Redo"
-msgstr ""
+msgstr "Làm lại"
 
 msgid "Cut"
-msgstr ""
+msgstr "Cắt"
 
 msgid "Copy"
 msgstr "Sao chép"
 
 msgid "Paste"
-msgstr ""
+msgstr "Dán"
 
 msgid "Select All"
-msgstr ""
+msgstr "Chọn tất cả"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Tìm kiếm trên web"
 
 msgid "Back"
 msgstr "Kế trước"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Tải lại"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Bật/tắt dấu trang"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Đã tải xuống xong"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Đã hủy tải xuống"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Tải xuống thất bại"
+
+msgid "Save File"
+msgstr "Lưu tệp"
+
+msgid "Save"
+msgstr "Lưu"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Không lưu được tệp này"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Không mở được tệp"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Thư mục tải xuống"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Tải xuống"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Mở thư mục Tải xuống"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Hiện tất cả tải xuống"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Bị gián đoạn"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Bị từ chối truy cập"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Không đủ dung lượng đĩa"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Tên tệp quá dài"
 
 msgid "File too large"
-msgstr ""
+msgstr "Tệp quá lớn"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Đã chặn vì an toàn"
 
 msgid "Network error"
-msgstr ""
+msgstr "Lỗi mạng"
 
 msgid "Server error"
-msgstr ""
+msgstr "Lỗi máy chủ"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "còn lại"
 
 msgid "Paused"
-msgstr ""
+msgstr "Tạm ngừng"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Tùy chọn khác"
 
 msgid "Retry"
-msgstr ""
+msgstr "Thử lại"
+
+msgid "Resume"
+msgstr "Tiếp tục lại"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Show in Folder"
+msgstr "Hiện trong thư mục"
+
+msgid "Open File"
+msgstr "Mở tệp"
+
+msgid "File no longer available"
+msgstr "Tệp không còn nữa"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Sao chép địa chỉ tải xuống"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Xóa khỏi lịch sử"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Tải xuống lại từ trang gốc"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Yesterday"
+msgstr "Hôm qua"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Không có tải xuống"
 
 msgid "All"
-msgstr ""
+msgstr "Tất cả"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Đang tải xuống"
 
 msgid "Completed"
-msgstr ""
+msgstr "Hoàn tất"
 
 msgid "Failed"
-msgstr ""
+msgstr "Thất bại"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Tìm trong tải xuống"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Không có tải xuống khớp"
+
+msgid "Try another search or filter."
+msgstr "Hãy thử từ khóa hoặc bộ lọc khác."
+
+msgid "Files you download will appear here."
+msgstr "Các tệp bạn tải xuống sẽ xuất hiện ở đây."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Không thể mở thư mục"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Dừng tất cả"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Tiếp tục tất cả"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Xóa các tải xuống đã hoàn tất"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Bật"
 
 msgid "Software"
-msgstr ""
+msgstr "Phần mềm"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Tắt"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Không khả dụng"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Bộ vẽ"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU đang dùng"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "API đồ họa"
 
 msgid "Driver"
-msgstr ""
+msgstr "Trình điều khiển"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Hoà trộn hình"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Raster hoá"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Giải mã video"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Khả năng tương tác WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Bộ thích ứng WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Hồ sơ"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Không có codec được hỗ trợ nào được báo cáo"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Bộ giải mã của nền tảng"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Không xác định"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Không có video đang phát nào được báo cáo"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Hãy tải lại để chuyển khung hình bằng phần mềm."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Đang chờ khung hình đầu tiên…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Màn hình hiện tại"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Làm mới lại"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Vận chuyển khung hình"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Trình duyệt tự chọn DMA-BUF hoặc BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Đồ họa Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Video đang phát"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Khả năng của bộ giải mã"
+
+msgid "Native Codec Filtering"
+msgstr "Lọc codec gốc"
+
+msgid "Available"
+msgstr "Có sẵn"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Không có trong bản dựng Chromium này"
 
 msgid "Display"
-msgstr ""
+msgstr "Màn hình"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB tuyến tính (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Bản dựng CEF này không có đầu ra HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR đã tắt"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Không có DMA-BUF số thực dấu phẩy động"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Không có chế độ hiển thị"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · HDR của máy tính để bàn đang tắt"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · Đang chờ khung hình HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Đầu ra của trình duyệt"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Hiển thị cửa sổ"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Khung hình video bị loại bỏ"
 
 msgid "discarded"
-msgstr ""
+msgstr "đã loại bỏ"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Hãy mở một trang web để xem chế độ đang dùng."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Đang đọc thông tin đồ họa…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Hãy mở một trang web để xem thông tin đồ họa Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Tự động"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Backend ưu tiên"
 
 msgid "Preferences"
 msgstr "Tùy chọn"
 
 msgid "General"
-msgstr ""
+msgstr "Chung"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Công cụ tìm kiếm và tải xuống"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Diện mạo"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Tab và thanh công cụ"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Quyền riêng tư"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Lịch sử và hồ sơ"
+
+msgid "Ad Blocking"
+msgstr "Chặn quảng cáo"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Quảng cáo, trình theo dõi, danh sách bộ lọc và ngoại lệ"
 
 msgid "Performance"
-msgstr ""
+msgstr "Hiệu suất"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Bộ nhớ và tốc độ khung hình"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Tăng tốc phần cứng"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Phát video"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Codec video và trang web"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Ứng dụng web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Trình khởi chạy đã cài"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Tìm kiếm các cài đặt"
 
 msgid "No results"
-msgstr ""
+msgstr "Không có kết quả"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Công cụ tìm kiếm"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Hỏi nơi lưu"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Nếu không, tệp sẽ được lưu trong Tải xuống."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Tab dọc"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Hiển thị tab ở thanh bên."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Hiện thanh bên tab"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Nhấn F9 để bật hoặc tắt thanh bên tab dọc."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Xem trước tab"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Hiển thị bản xem trước khi rê chuột lên tab."
+
+msgid "Show Reload in Toolbar"
+msgstr "Hiện nút Tải lại trên thanh công cụ"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Chuyển nút Tải lại từ thanh địa chỉ sang các nút điều hướng."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Xóa lịch sử duyệt web…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Xóa lịch sử duyệt web?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Dấu trang và dữ liệu trang web sẽ được giữ lại."
 
 msgid "Clear"
-msgstr ""
+msgstr "Xóa"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Xóa hồ sơ Firefox cũ…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox cũng có thể dùng hồ sơ này. Dấu trang, mật khẩu và dữ liệu khác của hồ sơ sẽ bị mất."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Xóa vĩnh viễn hồ sơ này?"
 
 msgid "Delete"
 msgstr "Xóa"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Thay đổi có hiệu lực khi trình duyệt khởi động lại."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Tab không hoạt động"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Tạm ngưng tab không hoạt động"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Các tab nền sẽ được giải phóng và tải lại khi bạn chọn. Khi bộ nhớ căng thẳng, tab có thể bị giải phóng sớm hơn. Hãy giữ lại các tab đang có phương tiện, cuộc gọi, tải xuống hoặc nội dung chưa lưu."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 phút"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 phút"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 phút"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 phút"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 giờ"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Tạm ngưng sau"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Không bao giờ tạm ngưng các miền này (ngăn cách bằng dấu phẩy)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Giảm dùng bộ nhớ"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Yêu cầu tối đa ba tiến trình bộ vẽ và bộ nhớ đệm đĩa 64 MiB. Giới hạn trang nhàn rỗi ở 30 FPS. Cuộn bắt đầu ở tốc độ làm tươi của màn hình và chậm lại khi tải nặng. Video theo tốc độ làm tươi của màn hình. Dùng bản xem trước nhỏ hơn. Được bật mặc định khi RAM từ 2 GiB trở xuống."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Dải tương phản động cao"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Dùng HDR trên màn hình Wayland phù hợp khi đã bật trong cài đặt máy tính để bàn. Khởi động lại trình duyệt để áp dụng thay đổi."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Các tùy chọn này áp dụng cho tab mới."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Lọc codec gốc cần bản dựng Chromium của UFLinux. Bản dựng này dùng các lựa chọn codec mặc định của Chromium."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Ưu tiên giải mã bằng phần cứng"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Chỉ codec ưu tiên"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Cho phép mọi codec"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Codec video"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Dùng mặc định"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Xóa trình khởi chạy vẫn giữ dữ liệu trang web."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Chưa cài ứng dụng web nào"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Xóa trình khởi chạy"
+
+msgid "Could not start the web engine"
+msgstr "Không khởi động được công cụ web"
 
 msgid "Web Browser"
 msgstr "Trình duyệt web"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Bật/tắt thanh bên tab"
+
+msgid "Search or enter an address"
+msgstr "Tìm kiếm hoặc nhập địa chỉ"
 
 msgid "New Tab"
 msgstr "Tab mới"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Cửa sổ mới"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Cửa sổ ẩn danh mới"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Cài đặt thành ứng dụng web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Mở trong trình duyệt"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Dừng tải"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Tìm trong trang"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Toàn màn hình"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Giải phóng tab nền…"
 
 msgid "Main Menu"
 msgstr "Menu chính"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Tổng quan tab"
+
+msgid "Tabs"
+msgstr "Tab"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Địa chỉ không hợp lệ"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Giải phóng các tab nền?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Các tab sẽ tải lại khi bạn chọn. Thay đổi chưa lưu và việc phát phương tiện sẽ bị mất."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Giải phóng tab"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Duyệt web ẩn danh"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Không mở được trang này"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Hủy các tải xuống đang chạy?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Đóng ngay sẽ làm dừng các tải xuống chưa xong."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Tiếp tục tải xuống"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Hủy tải xuống"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Không sao chép được ảnh"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Không hiển thị được trang này"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Thông tin trang"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Chứng chỉ"
 
 msgid "Subject"
-msgstr ""
+msgstr "Chủ thể"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Nơi cấp"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Có hiệu lực từ"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Có hiệu lực đến"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Số sê-ri"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Dấu vân tay SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Chứng chỉ của nơi cấp"
 
 msgid "Local File"
-msgstr ""
+msgstr "Tệp cục bộ"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Lỗi chứng chỉ"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Nội dung hỗn hợp"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Kết nối an toàn"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Kết nối chưa được xác minh"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Kết nối không an toàn"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Xem chứng chỉ"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Đã tạm ngưng"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Lịch sử và cookie chỉ được giữ trong cửa sổ này."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Đóng tab"
+
+msgid "Reset Zoom"
+msgstr "Đặt lại thu phóng"
+
+msgid "Zoom Out"
+msgstr "Thu nhỏ"
+
+msgid "Zoom In"
+msgstr "Phóng to"
+
+msgid "Bookmark Page"
+msgstr "Đánh dấu trang"
+
+msgid "Previous Match"
+msgstr "Kết quả trước"
+
+msgid "Next Match"
+msgstr "Kết quả tiếp theo"
+
+msgid "Close Search"
+msgstr "Đóng tìm kiếm"
 
 msgid "Browse the World Wide Web"
 msgstr "Lướt web"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

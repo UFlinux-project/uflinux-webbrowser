@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Last updated"
+msgstr "Soňky täzelenme"
+
+msgid "Included with the browser"
+msgstr "Brauzer bilen gelýär"
+
+msgid "Not downloaded"
+msgstr "Ýüklenmedi"
+
+msgid "Update failed"
+msgstr "Täzeleme şowsuz boldy"
+
+msgid "Remove Subscription"
+msgstr "Ýazylymy aýyr"
+
+msgid "Remove Exception"
+msgstr "Çetleşdirmäni aýyr"
+
+msgid "Protection"
+msgstr "Gorag"
+
+msgid "Block Ads and Trackers"
+msgstr "Reklamalary we yzarlaýjylary petikle"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "Adaty penjirelere, hususy penjirelere we gurnelen web programmalaryna degişlidir."
+
+msgid "Hide Empty Ad Spaces"
+msgstr "Boş ýerleri görkezme"
+
+msgid "Excepted in regular settings"
+msgstr "Adaty sazlamalarda çetleşdirilen"
+
+msgid "Allow ads in this private window"
+msgstr "Bu hususy penjirede reklamalara rugsat ber"
+
+msgid "Allow ads on this website"
+msgstr "Bu web sahypada reklamalara rugsat ber"
+
+msgid "Reload Page"
+msgstr "Sahypany täzeden ýükle"
+
+msgid "Requests blocked on this page"
+msgstr "Bu sahypada petiklenen soraglar"
+
+msgid "Reload open pages after changing filters."
+msgstr "Süzgüçleri üýtgedeniňden soň açyk sahypalary täzeden ýükläň."
+
+msgid "Website Exceptions"
+msgstr "Web sahypa çetleşdirmeleri"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "Bu hususy penjire ýapylanda täze çetleşdirmeler ýatdan çykar."
+
+msgid "Add Website"
+msgstr "Web sahypa goş"
+
+msgid "Filter Lists"
+msgstr "Süzgüç sanawlary"
+
+msgid "Update Automatically"
+msgstr "Awtomatik täzele"
+
+msgid "Check enabled lists every four days."
+msgstr "Işjeň sanawlary dört günden bir gezek barlaň."
+
+msgid "Update Now"
+msgstr "Häzir täzele"
+
+msgid "Updating filters…"
+msgstr "Süzgüçler täzelenýär…"
+
+msgid "Regional Lists"
+msgstr "Sebitleýin sanawlar"
+
+msgid "Custom Subscriptions"
+msgstr "Öz ýazylymlaryňyz"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "Diňe ynanýan neşirçileriň HTTPS sanawlaryny goşuň."
+
+msgid "HTTPS List URL"
+msgstr "HTTPS sanawynyň URL salgysy"
+
+msgid "Custom Rules"
+msgstr "Öz düzgünleriňiz"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "Her setirde bir ulgam ýa-da CSS gizleýiş düzgüni. Skriptletler goldanok."
+
+msgid "Save Rules"
+msgstr "Düzgünleri sakla"
+
+msgid "Invalid rule on line"
+msgstr "Nädogry düzgün, setir"
+
+msgid "Rules saved"
+msgstr "Düzgünler saklandy"
+
 msgid "No entries"
-msgstr ""
+msgstr "Ýazgy ýok"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Salgyjyklar"
 
 msgid "History"
-msgstr ""
+msgstr "Taryh"
 
 msgid "Search"
-msgstr ""
+msgstr "Gözlemek"
 
 msgid "Remove Bookmark"
 msgstr "Salgyjygy aýyrmak"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Ilki bir web sahypa açyň"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Web programmasy hökmünde gurnalmaly?"
 
 msgid "Name"
 msgstr "Ad"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "Gurşylyş"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Web programmasy gurnaldy"
 
 msgid "OK"
-msgstr ""
+msgstr "Bolýar"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Baglanyşygy aç"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Baglanyşygy täze goýmada aç"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Baglanyşygy täze penjirede aç"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Baglanyşygy hususy penjirede aç"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Baglanyşykly faýly ýükle"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Baglanyşygy göçür"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Suraty täze goýmada aç"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Suraty sakla"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Suraty göçür"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Surat salgysyny göçür"
 
 msgid "Undo"
-msgstr ""
+msgstr "Yza gaýtaryň"
 
 msgid "Redo"
-msgstr ""
+msgstr "Öňe gaýtaryň"
 
 msgid "Cut"
-msgstr ""
+msgstr "Kes"
 
 msgid "Copy"
 msgstr "Göçür"
 
 msgid "Paste"
-msgstr ""
+msgstr "Ýerleşdir"
 
 msgid "Select All"
-msgstr ""
+msgstr "Ählisini saýla"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Webde gözle"
 
 msgid "Back"
 msgstr "Yza"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "Täzeden ýükle"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Salgyjygy goş-ýok et"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Ýükleme tamamlandy"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Ýükleme ýatyryldy"
 
 msgid "Download failed"
-msgstr ""
+msgstr "Ýükleme şowsuz boldy"
+
+msgid "Save File"
+msgstr "Faýly sakla"
+
+msgid "Save"
+msgstr "Ýatda sakla"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "Bu faýly saklap bolmady"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Faýly açyp bolmady"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Ýükleme papkasy"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Ýüklenmeler"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Ýüklenmeler papkasyny aç"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Ähli ýüklemeleri görkez"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Bölündi"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Giriş ret edildi"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Diskde ýeterlik ýer ýok"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "Faýlyň ady gaty uzyn"
 
 msgid "File too large"
-msgstr ""
+msgstr "Faýl gaty uly"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Howpsuzlyk üçin petiklendi"
 
 msgid "Network error"
-msgstr ""
+msgstr "Tor ýalňyşy"
 
 msgid "Server error"
-msgstr ""
+msgstr "Serwer ýalňyşy"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "galdy"
 
 msgid "Paused"
-msgstr ""
+msgstr "Duraldyryldy"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "Goşmaça wariantlar"
 
 msgid "Retry"
-msgstr ""
+msgstr "Täzeden synanyş"
+
+msgid "Resume"
+msgstr "Dowam etdiriň"
+
+msgid "Pause"
+msgstr "Gatnaş"
+
+msgid "Show in Folder"
+msgstr "Papkada görkez"
+
+msgid "Open File"
+msgstr "Faýly aç"
+
+msgid "File no longer available"
+msgstr "Faýl indi elýeterli däl"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Ýükleme salgysyny göçür"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Taryhdan aýyr"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Asyl sahypadan ýene ýükle"
+
+msgid "Today"
+msgstr "Şeýle"
+
+msgid "Yesterday"
+msgstr "Düýn"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Ýükleme ýok"
 
 msgid "All"
-msgstr ""
+msgstr "Ähli"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Ýüklenýär"
 
 msgid "Completed"
-msgstr ""
+msgstr "Tamamlandy"
 
 msgid "Failed"
-msgstr ""
+msgstr "Şowsuz"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Ýüklemeleri gözle"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "Laýyk ýükleme tapylmady"
+
+msgid "Try another search or filter."
+msgstr "Başga gözleg ýa-da süzgüç synanyşyň."
+
+msgid "Files you download will appear here."
+msgstr "Ýükän faýllaryňyz şu ýerde görüler."
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Papkany açyp bolmady"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Hemmesini duraldyr"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Ählisini dowam etdir"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Tamamlanan ýüklemeleri arassala"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Ýokary"
 
 msgid "Software"
-msgstr ""
+msgstr "Programma üpjünçiligi"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Öçürilen"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Elýeterli däl"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderleýji"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "Işjeň GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Grafika API-si"
 
 msgid "Driver"
-msgstr ""
+msgstr "Sürüji"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Kompozisiýa"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rastirleme"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Wideo kod açylyşy"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU özara utgaşyklygy"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU adapteri"
 
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Goldanylýan kodek habar berilmedi"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Platforma kod açyjysy"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Natanyş"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Işjeň wideo habar berilmedi"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Çarçywalary programmalaýyn usulda geçirmek üçin täzeden ýükläň."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Birinji çarçywa garaşylýar…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Häzirki ekran"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Täzeden ýükle"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Çarçywa geçirilişi"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "Brauzer DMA-BUF ýa-da BGRA usulyny awtomatik saýlaýar."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium grafikasy"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Häzirki wideo oýnadylyşy"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Kod açyjynyň mümkinçilikleri"
+
+msgid "Native Codec Filtering"
+msgstr "Ýerli kodek süzgüji"
+
+msgid "Available"
+msgstr "Elýeterli"
+
+msgid "Unavailable in this Chromium build"
+msgstr "Bu Chromium gurluşynda elýeterli däl"
 
 msgid "Display"
-msgstr ""
+msgstr "Ekran"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · Çyzykly sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · Bu CEF gurluşynda HDR çykyşy ýok"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR öçürilen"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · Üzgün nokatly DMA-BUF elýeterli däl"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · Ekran tertibi elýeterli däl"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · İş stoly HDR öçürilen"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR çarçywalaryna garaşylýar"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Brauzer çykyşy"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Penjireniň görkezilişi"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Taşlanan wideo çarçywalary"
 
 msgid "discarded"
-msgstr ""
+msgstr "taşlanan"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Işjeň tertibi görmek üçin bir web sahypa açyň."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Grafika maglumatlary okalýar…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium grafika maglumatlaryny görmek üçin bir web sahypa açyň."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Awtomatik"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Ileri tutulýan grafika ulgamy"
 
 msgid "Preferences"
 msgstr "Tercihler"
 
 msgid "General"
-msgstr ""
+msgstr "Umumy"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Gözleg ulgamy we ýüklemeler"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Daşky keşbi"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Goýmalar we gurallar paneli"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Gizlinlik"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Taryh we profiller"
+
+msgid "Ad Blocking"
+msgstr "Reklama petikleyji"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "Reklamalar, yzarlaýjylar, süzgüç sanawlary we çetleşdirmeler"
 
 msgid "Performance"
-msgstr ""
+msgstr "Öndürijilik"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Ýat we çarçywa tizligi"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Enjam tizlendirmesi"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Wideo oýnadylyşy"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Wideo kodekler we web sahypalar"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Web programmalary"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Gurnelen başladjylar"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Sazlamalary gözleň"
 
 msgid "No results"
-msgstr ""
+msgstr "Netije ýok"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Gözleg ulgamy"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Nirede saklamalydygyny sor"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Bolmasa faýllar Ýüklenmelerde saklanar."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Dik goýmalar"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Goýmalary gapdal panelde görkez."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Goýma gapdal panelini görkez"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Dik goýma gapdal panelini aç-ýap üçin F9 basyň."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Goýmalaryň öňünden görnüşi"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Goýmanyň üstüne gelende öňünden görnüşi görkez."
+
+msgid "Show Reload in Toolbar"
+msgstr "Gurallar panelinde täzele düwmesini görkez"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "Täzele düwmesini salgy setirinden nawigasiýa düwmelerine geçiriň."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Brauzer taryhyny arassala…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Brauzer taryhy arassalansynmy?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Salgyjyklar we web sahypa maglumatlary saklanar."
 
 msgid "Clear"
-msgstr ""
+msgstr "Arassala"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Köne Firefox profilini aýyr…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "Firefox bu profili hem ulanyp biler. Onuň salgyjyklary, parollary we beýleki maglumatlary ýitip biler."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Bu profil doly pozulsunmy?"
 
 msgid "Delete"
 msgstr "Poz"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Üýtgeşmeler brauzer gaýtadan başlanda güýje girer."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Işjeň däl goýmalar"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Işjeň däl goýmaly uklat"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Arka plan goýmaly boşadylar we saýlananda täzeden ýükleniler. Ýat ýetmezçiligi goýmaly has ir boşadyp biler. Mediýa, jaňlar, ýüklemeler ýa-da saklanmadyk girizilen maglumaty bolan goýmaly açyk saklaň."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minut"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minut"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minut"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minut"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 sagat"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Şu wagt geçenden soň uklat"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Bu domenler hiç wagt uklatylmasyn (otur bilen bölünen)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Ýat sarp edilişini azalt"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Üç renderleýji prosesine we 64 MiB disk keşine çenli soraýar. Dynç alyşdaky sahypalary 30 FPS bilen çäklendirýär. Aşak sürüşme ekranyň ýaňalanış tizligi bilen başlaýar we ýük astynda haýallaýar. Wideo ekranyň ýaňalanış tizligine eýerýär. Kiçi öňünden görnüşleri ulanýar. 2 GiB ýa-da ondan az RAM bolanda deslapky ýagdaýda işjeň."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Ýokary dinamika aralygy"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Iş stoly sazlamalarynda işjeňleşdirilende, laýyk gelýän Wayland ekranlarynda HDR ulanyň. Üýtgeşmeleri ulanmak üçin brauzeri gaýtadan başlaň."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Bu tercihler täze goýmalara degişlidir."
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "Ýerli kodek süzgüji UFLinux Chromium gurluşyny talap edýär. Bu gurluş Chromium-yň deslapky kodek saýlawlaryny ulanýar."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Enjam kod açylyşyny ileri tut"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Diňe ileri tutulýan kodekler"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Ähli kodeklere rugsat ber"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Wideo kodekler"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Deslapky saýlawy ulan"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Başladjyny aýyrsaň, web sahypa maglumatlary saklanar."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Gurnelen web programmasy ýok"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Başladjyny aýyr"
+
+msgid "Could not start the web engine"
+msgstr "Web hereketlendirijisini başlap bolmady"
 
 msgid "Web Browser"
 msgstr "Web brauzeri"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "Goýma gapdal panelini aç-ýap"
+
+msgid "Search or enter an address"
+msgstr "Gözläň ýa-da salgy giriziň"
 
 msgid "New Tab"
 msgstr "Täze goýma"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "Täze penjire"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "Täze hususy penjire"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Web programmasy hökmünde gurnamak…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Brauzerde aç"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Ýüklemegi bes et"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "Sahypada tap"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Doly ekran"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Arka plan goýmaly boşat…"
 
 msgid "Main Menu"
 msgstr "Esasy menýu"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Goýmalar syny"
+
+msgid "Tabs"
+msgstr "Goýmalar"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Salgy nädogry"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Arka plan goýmaly boşadylsynmy?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "Goýmalar saýlananda täzeden ýükleniler. Saklanmadyk üýtgeşmeler we mediýa oýnadylyşy ýiteler."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Goýmaly boşat"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Gizlin serediş"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Bu sahypany açyp bolmady"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Işleýän ýüklemeler ýatyrylsynmy?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Häzir ýapylsa, tamamlanmadyk ýüklemeler durar."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Ýüklemegi dowam etdir"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Ýüklemeleri ýatyr"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Suraty göçürip bolmady"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Bu sahypany görkezip bolmady"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Sahypa maglumaty"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Sertifikat"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subýekt"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Çykaryjy"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Şu wagtdan geçerli"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Şu wagta çenli geçerli"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Seriýa belgisi"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 barmak yzy"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Çykaryjynyň sertifikaty"
 
 msgid "Local File"
-msgstr ""
+msgstr "Ýerli faýl"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Sertifikat ýalňyşy"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Gatyşyk mazmun"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Baglanyşyk howpsuz"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Baglanyşyk barlanmady"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Baglanyşyk howpsuz däl"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Sertifikaty görkez"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Uklanan"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "Taryh we kukiler diňe bu penjirede saklanar."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Goýmany ýapmak"
+
+msgid "Reset Zoom"
+msgstr "Ölçegi dikelt"
+
+msgid "Zoom Out"
+msgstr "Kiçelt"
+
+msgid "Zoom In"
+msgstr "Ulalt"
+
+msgid "Bookmark Page"
+msgstr "Sahypa salgyjyk goş"
+
+msgid "Previous Match"
+msgstr "Öňki tapylan"
+
+msgid "Next Match"
+msgstr "Indiki tapylan"
+
+msgid "Close Search"
+msgstr "Gözlegi ýap"
 
 msgid "Browse the World Wide Web"
 msgstr "Web sahypalaryna serediň"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""

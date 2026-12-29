@@ -12,26 +12,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Last updated"
+msgstr "最終更新"
+
+msgid "Included with the browser"
+msgstr "ブラウザに同梱されています"
+
+msgid "Not downloaded"
+msgstr "未ダウンロード"
+
+msgid "Update failed"
+msgstr "更新に失敗しました"
+
+msgid "Remove Subscription"
+msgstr "購読を削除"
+
+msgid "Remove Exception"
+msgstr "例外を削除"
+
+msgid "Protection"
+msgstr "保護"
+
+msgid "Block Ads and Trackers"
+msgstr "広告とトラッカーをブロック"
+
+msgid "Applies to normal windows, private windows and installed web apps."
+msgstr "通常のウィンドウ、プライベートウィンドウ、インストール済みのウェブアプリに適用されます。"
+
+msgid "Hide Empty Ad Spaces"
+msgstr "空の広告枠を非表示"
+
+msgid "Excepted in regular settings"
+msgstr "通常の設定で例外になっています"
+
+msgid "Allow ads in this private window"
+msgstr "このプライベートウィンドウで広告を許可"
+
+msgid "Allow ads on this website"
+msgstr "このウェブサイトで広告を許可"
+
+msgid "Reload Page"
+msgstr "ページを再読み込み"
+
+msgid "Requests blocked on this page"
+msgstr "このページでブロックしたリクエスト"
+
+msgid "Reload open pages after changing filters."
+msgstr "フィルターを変更したら開いているページを再読み込みします。"
+
+msgid "Website Exceptions"
+msgstr "ウェブサイトの例外"
+
+msgid "New exceptions are forgotten when this private window closes."
+msgstr "このプライベートウィンドウを閉じると、新しい例外は破棄されます。"
+
+msgid "Add Website"
+msgstr "ウェブサイトを追加"
+
+msgid "Filter Lists"
+msgstr "フィルターリスト"
+
+msgid "Update Automatically"
+msgstr "自動更新"
+
+msgid "Check enabled lists every four days."
+msgstr "有効なリストを 4 日ごとに確認します。"
+
+msgid "Update Now"
+msgstr "今すぐ更新"
+
+msgid "Updating filters…"
+msgstr "フィルターを更新中…"
+
+msgid "Regional Lists"
+msgstr "地域のリスト"
+
+msgid "Custom Subscriptions"
+msgstr "カスタム購読"
+
+msgid "Only add HTTPS lists from publishers you trust."
+msgstr "信頼できる発行元の HTTPS のリストのみを追加してください。"
+
+msgid "HTTPS List URL"
+msgstr "HTTPS リストの URL"
+
+msgid "Custom Rules"
+msgstr "カスタムルール"
+
+msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
+msgstr "1 行につきネットワークルールまたは CSS 非表示ルールを 1 つ記述します。スクリプトレットには対応していません。"
+
+msgid "Save Rules"
+msgstr "ルールを保存"
+
+msgid "Invalid rule on line"
+msgstr "無効なルールがある行"
+
+msgid "Rules saved"
+msgstr "ルールを保存しました"
+
 msgid "No entries"
-msgstr ""
+msgstr "項目がありません"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "ブックマーク"
 
 msgid "History"
-msgstr ""
+msgstr "履歴"
 
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 msgid "Remove Bookmark"
 msgstr "ブックマークを削除"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "ウェブサイトを先に表示してください"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "ウェブアプリとしてインストールしますか？"
 
 msgid "Name"
 msgstr "名前"
@@ -43,61 +142,61 @@ msgid "Install"
 msgstr "インストール"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "ウェブアプリをインストールしました"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "リンクを開く"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "新しいタブでリンクを開く"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "新しいウィンドウでリンクを開く"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "プライベートウィンドウでリンクを開く"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "リンク先のファイルをダウンロード"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "リンクをコピー"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "新しいタブで画像を開く"
 
 msgid "Save Image"
-msgstr ""
+msgstr "画像を保存"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "画像をコピー"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "画像のアドレスをコピー"
 
 msgid "Undo"
-msgstr ""
+msgstr "元に戻す"
 
 msgid "Redo"
-msgstr ""
+msgstr "やり直し"
 
 msgid "Cut"
-msgstr ""
+msgstr "切り取り"
 
 msgid "Copy"
 msgstr "コピー"
 
 msgid "Paste"
-msgstr ""
+msgstr "貼り付け"
 
 msgid "Select All"
-msgstr ""
+msgstr "すべて選択"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "ウェブを検索"
 
 msgid "Back"
 msgstr "戻る"
@@ -109,451 +208,487 @@ msgid "Reload"
 msgstr "再読み込み"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "ブックマークの切り替え"
 
 msgid "Download complete"
-msgstr ""
+msgstr "ダウンロードが完了しました"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "ダウンロードがキャンセルされました"
 
 msgid "Download failed"
-msgstr ""
+msgstr "ダウンロードに失敗しました"
+
+msgid "Save File"
+msgstr "ファイルを保存"
+
+msgid "Save"
+msgstr "保存"
 
 msgid "Could not save this file"
-msgstr ""
-
-msgid "Open File"
-msgstr ""
-
-msgid "Show in Folder"
-msgstr ""
+msgstr "このファイルを保存できませんでした"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "ファイルを開けませんでした"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "ダウンロードフォルダー"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ダウンロード"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "ダウンロードフォルダーを開く"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "すべてのダウンロードを表示"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "中断されました"
 
 msgid "Access denied"
-msgstr ""
+msgstr "アクセスが拒否されました"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "ディスク容量が不足しています"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "ファイル名が長すぎます"
 
 msgid "File too large"
-msgstr ""
+msgstr "ファイルが大きすぎます"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "安全のためブロックしました"
 
 msgid "Network error"
-msgstr ""
+msgstr "ネットワークエラー"
 
 msgid "Server error"
-msgstr ""
+msgstr "サーバーエラー"
 
 msgid "remaining"
-msgstr ""
-
-msgid "File no longer available"
-msgstr ""
+msgstr "残り"
 
 msgid "Paused"
-msgstr ""
+msgstr "一時停止"
 
-msgid "Resume"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
+msgid "More Options"
+msgstr "その他のオプション"
 
 msgid "Retry"
-msgstr ""
+msgstr "再試行"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Show in Folder"
+msgstr "フォルダーに表示"
+
+msgid "Open File"
+msgstr "ファイルを開く"
+
+msgid "File no longer available"
+msgstr "ファイルはもう利用できません"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "ダウンロードのアドレスをコピー"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "履歴から削除"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "元のページから再ダウンロード"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Yesterday"
+msgstr "昨日"
 
 msgid "No downloads"
-msgstr ""
+msgstr "ダウンロードはありません"
 
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 msgid "Downloading"
-msgstr ""
+msgstr "ダウンロード中"
 
 msgid "Completed"
-msgstr ""
+msgstr "完了"
 
 msgid "Failed"
-msgstr ""
+msgstr "失敗しました"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "ダウンロードを検索"
 
-msgid "Could not start the web engine"
-msgstr ""
+msgid "No Matching Downloads"
+msgstr "一致するダウンロードがありません"
+
+msgid "Try another search or filter."
+msgstr "別の検索語やフィルターでお試しください。"
+
+msgid "Files you download will appear here."
+msgstr "ダウンロードしたファイルがここに表示されます。"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "フォルダを開けませんでした"
 
 msgid "Pause All"
-msgstr ""
+msgstr "すべて一時停止"
 
 msgid "Resume All"
-msgstr ""
+msgstr "すべて続行"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "完了したダウンロードを消去"
 
 msgid "Enabled"
-msgstr ""
+msgstr "有効"
 
 msgid "Software"
-msgstr ""
+msgstr "ソフトウェア"
 
 msgid "Disabled"
-msgstr ""
+msgstr "無効"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "使用できません"
 
 msgid "Renderer"
-msgstr ""
+msgstr "レンダラー"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "使用中の GPU"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "グラフィックス API"
 
 msgid "Driver"
-msgstr ""
+msgstr "ドライバー"
 
 msgid "Compositing"
-msgstr ""
+msgstr "コンポジティング"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "ラスター化"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "動画のデコード"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "WebGPU との相互運用"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "WebGPU アダプター"
 
 msgid "Profile"
-msgstr ""
+msgstr "プロフィール"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "対応コーデックは報告されていません"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "プラットフォームのデコーダー"
 
 msgid "Unknown"
-msgstr ""
+msgstr "不明"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "アクティブな動画は報告されていません"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "ソフトウェアによるフレーム転送を使うには再読み込みしてください。"
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "最初のフレームを待っています…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "現在のディスプレイ"
 
 msgid "Refresh"
-msgstr ""
+msgstr "更新"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "フレームの転送"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "ブラウザは DMA-BUF または BGRA を自動的に選択します。"
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Chromium のグラフィックス"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "現在の動画再生"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "デコーダーの対応機能"
+
+msgid "Native Codec Filtering"
+msgstr "ネイティブコーデックのフィルター"
+
+msgid "Available"
+msgstr "利用可能"
+
+msgid "Unavailable in this Chromium build"
+msgstr "この Chromium ビルドでは使用できません"
 
 msgid "Display"
-msgstr ""
+msgstr "ディスプレイ"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · リニア sRGB (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · この CEF ビルドは HDR 出力に対応していません"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR 無効"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · 浮動小数点 DMA-BUF が使用できません"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · ディスプレイモードが使用できません"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · デスクトップの HDR がオフです"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · HDR フレームを待っています"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "ブラウザの出力"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "ウィンドウのプレゼンテーション"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "破棄された動画フレーム"
 
 msgid "discarded"
-msgstr ""
+msgstr "破棄済み"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "使用中のモードを表示するにはウェブサイトを開いてください。"
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "グラフィックス情報を読み込んでいます…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Chromium のグラフィックス情報を表示するにはウェブサイトを開いてください。"
 
 msgid "Automatic"
-msgstr ""
+msgstr "自動"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "優先するバックエンド"
 
 msgid "Preferences"
 msgstr "設定"
 
 msgid "General"
-msgstr ""
+msgstr "一般"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "検索エンジンとダウンロード"
 
 msgid "Appearance"
-msgstr ""
+msgstr "外観"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "タブとツールバー"
 
 msgid "Privacy"
-msgstr ""
+msgstr "プライバシー"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "履歴とプロフィール"
+
+msgid "Ad Blocking"
+msgstr "広告ブロック"
+
+msgid "Ads, trackers, filter lists and exceptions"
+msgstr "広告、トラッカー、フィルターリスト、例外"
 
 msgid "Performance"
-msgstr ""
+msgstr "パフォーマンス"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "メモリとフレームレート"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "ハードウェア アクセラレーション"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "動画の再生"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "動画コーデックとウェブサイト"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "ウェブアプリ"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "インストール済みのランチャー"
 
 msgid "Search settings"
-msgstr ""
+msgstr "設定を検索"
 
 msgid "No results"
-msgstr ""
+msgstr "結果なし"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "検索エンジン"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "保存場所を確認する"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "オフにするとファイルはダウンロードフォルダーに保存されます。"
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "縦方向のタブ"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "タブをサイドバーに表示します。"
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "タブサイドバーを表示"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "F9 で縦方向のタブのサイドバーを切り替えます。"
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "タブのプレビュー"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "タブにマウスを合わせるとプレビューを表示します。"
+
+msgid "Show Reload in Toolbar"
+msgstr "ツールバーに再読み込みを表示"
+
+msgid "Move Reload from the address bar to the navigation buttons."
+msgstr "再読み込みをアドレスバーからナビゲーションボタンに移動します。"
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "閲覧履歴を消去…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "閲覧履歴を消去しますか？"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "ブックマークとウェブサイトのデータは保持されます。"
 
 msgid "Clear"
-msgstr ""
+msgstr "クリア"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "古い Firefox のプロフィールを削除…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "このプロフィールは Firefox も使用している可能性があります。ブックマーク、パスワード、その他のデータは失われます。"
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "このプロフィールを完全に削除しますか？"
 
 msgid "Delete"
 msgstr "削除"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "変更はブラウザの再起動後に有効になります。"
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "非アクティブなタブ"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "非アクティブなタブを休止"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "バックグラウンドのタブをアンロードし、選択すると再読み込みします。メモリが逼迫するとタブは早めにアンロードされることがあります。メディア、通話、ダウンロード、未保存の入力があるタブは開いたままにします。"
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 分"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 分"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 分"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 分"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1時間"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "休止するまでの時間"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "休止しないドメイン (カンマ区切り)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "メモリ使用量を削減"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "レンダラープロセスを最大 3 つ、ディスクキャッシュを 64 MiB 要求します。アイドル状態のページは 30 FPS に制限されます。スクロールはディスプレイのリフレッシュレートで始まりますが、負荷が高いと遅くなります。動画はディスプレイのリフレッシュレートに追従します。プレビューは小さくなります。RAM が 2 GiB 以下の環境では既定で有効になります。"
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "ハイダイナミックレンジ"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "デスクトップの設定で有効にすると、対応した Wayland ディスプレイで HDR を使用します。変更を適用するにはブラウザを再起動してください。"
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "これらの設定は新しいタブに適用されます。"
+
+msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
+msgstr "ネイティブコーデックのフィルターには UFLinux の Chromium ビルドが必要です。このビルドでは Chromium の既定のコーデックが使用されます。"
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "ハードウェアデコードを優先"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "優先するコーデックのみ"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "すべてのコーデックを許可"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "動画コーデック"
 
 msgid "Use Default"
-msgstr ""
+msgstr "既定を使用"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "ランチャーを削除してもウェブサイトのデータは保持されます。"
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "ウェブアプリはインストールされていません"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "ランチャーを削除"
+
+msgid "Could not start the web engine"
+msgstr "ウェブエンジンを起動できませんでした"
 
 msgid "Web Browser"
 msgstr "ウェブブラウザ"
 
-msgid "Tabs"
-msgstr ""
+msgid "Toggle Tab Sidebar"
+msgstr "タブサイドバーの切り替え"
+
+msgid "Search or enter an address"
+msgstr "検索またはアドレスを入力"
 
 msgid "New Tab"
 msgstr "新しいタブ"
-
-msgid "Toggle Tab Sidebar"
-msgstr ""
-
-msgid "Search or enter an address"
-msgstr ""
 
 msgid "New Window"
 msgstr "新しいウィンドウ"
@@ -562,291 +697,145 @@ msgid "New Private Window"
 msgstr "新しいプライベートウィンドウ"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "ウェブアプリとしてインストール…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "ブラウザで開く"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "読み込みを停止"
 
 msgid "Find in Page"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
+msgstr "ページ内を検索"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "フルスクリーン"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "バックグラウンドのタブをアンロード…"
 
 msgid "Main Menu"
 msgstr "メインメニュー"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "タブの概要"
+
+msgid "Tabs"
+msgstr "タブ"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "アドレスが無効です"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "バックグラウンドのタブをアンロードしますか？"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "タブは選択すると再読み込みされます。未保存の変更とメディアの再生は失われます。"
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "タブをアンロード"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "プライベート閲覧"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "このページを開けませんでした"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "進行中のダウンロードをキャンセルしますか？"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "今閉じると、未完のダウンロードは停止します。"
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "ダウンロードを続行"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "ダウンロードをキャンセル"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "画像をコピーできませんでした"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "このページを表示できませんでした"
 
 msgid "Site Information"
-msgstr ""
+msgstr "サイトの情報"
 
 msgid "Certificate"
-msgstr ""
+msgstr "証明書"
 
 msgid "Subject"
-msgstr ""
+msgstr "サブジェクト"
 
 msgid "Issuer"
-msgstr ""
+msgstr "発行者"
 
 msgid "Valid From"
-msgstr ""
+msgstr "有効開始日"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "有効期限"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "シリアルナンバー"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "SHA-256 フィンガープリント"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "発行者の証明書"
 
 msgid "Local File"
-msgstr ""
+msgstr "ローカルファイル"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "証明書エラー"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "混合コンテンツ"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "安全な接続"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "未検証の接続"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "安全ではない接続"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "証明書を表示"
 
 msgid "Suspended"
-msgstr ""
+msgstr "休止中"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "履歴とクッキーはこのウィンドウ内でのみ保持されます。"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "タブを閉じる"
+
+msgid "Reset Zoom"
+msgstr "ズームをリセット"
+
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgid "Zoom In"
+msgstr "拡大"
+
+msgid "Bookmark Page"
+msgstr "ページをブックマーク"
+
+msgid "Previous Match"
+msgstr "前の一致"
+
+msgid "Next Match"
+msgstr "次の一致"
+
+msgid "Close Search"
+msgstr "検索を閉じる"
 
 msgid "Browse the World Wide Web"
 msgstr "ウェブを閲覧"
-
-msgid "Last updated"
-msgstr ""
-
-msgid "Included with the browser"
-msgstr ""
-
-msgid "Not downloaded"
-msgstr ""
-
-msgid "Update failed"
-msgstr ""
-
-msgid "Remove Subscription"
-msgstr ""
-
-msgid "Remove Exception"
-msgstr ""
-
-msgid "Protection"
-msgstr ""
-
-msgid "Block Ads and Trackers"
-msgstr ""
-
-msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
-
-msgid "Hide Empty Ad Spaces"
-msgstr ""
-
-msgid "Excepted in regular settings"
-msgstr ""
-
-msgid "Allow ads in this private window"
-msgstr ""
-
-msgid "Allow ads on this website"
-msgstr ""
-
-msgid "Reload Page"
-msgstr ""
-
-msgid "Requests blocked on this page"
-msgstr ""
-
-msgid "Reload open pages after changing filters."
-msgstr ""
-
-msgid "Website Exceptions"
-msgstr ""
-
-msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
-
-msgid "Add Website"
-msgstr ""
-
-msgid "Filter Lists"
-msgstr ""
-
-msgid "Update Automatically"
-msgstr ""
-
-msgid "Check enabled lists every four days."
-msgstr ""
-
-msgid "Update Now"
-msgstr ""
-
-msgid "Updating filters…"
-msgstr ""
-
-msgid "Regional Lists"
-msgstr ""
-
-msgid "Custom Subscriptions"
-msgstr ""
-
-msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
-
-msgid "HTTPS List URL"
-msgstr ""
-
-msgid "Custom Rules"
-msgstr ""
-
-msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
-
-msgid "Save Rules"
-msgstr ""
-
-msgid "Invalid rule on line"
-msgstr ""
-
-msgid "Rules saved"
-msgstr ""
-
-msgid "Native Codec Filtering"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Unavailable in this Chromium build"
-msgstr ""
-
-msgid "Ad Blocking"
-msgstr ""
-
-msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
-
-msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
-
-msgid "Save File"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "More Options"
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No Matching Downloads"
-msgstr ""
-
-msgid "Try another search or filter."
-msgstr ""
-
-msgid "Files you download will appear here."
-msgstr ""
-
-msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
-
-msgid "Bookmark Page"
-msgstr ""
-
-msgid "Previous Match"
-msgstr ""
-
-msgid "Next Match"
-msgstr ""
-
-msgid "Close Search"
-msgstr ""
-
-msgid "Show Reload in Toolbar"
-msgstr ""
