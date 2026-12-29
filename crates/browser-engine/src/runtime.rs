@@ -355,6 +355,11 @@ pub fn start(path: &Path, low: bool, v4l2: bool, software: bool) -> bool {
         "--disable-sync".into(),
         "--no-first-run".into(),
     ];
+    if std::env::var("XDG_CURRENT_DESKTOP")
+        .is_ok_and(|desktop| desktop.split(':').any(|name| name == "UFlinux"))
+    {
+        argv.push("--password-store=gnome-libsecret".into());
+    }
     if std::env::var_os("WAYLAND_DISPLAY").is_some() {
         argv.push("--ozone-platform=wayland".into());
         // Chromium 160's per-window Wayland scaling overrides GetScreenInfo

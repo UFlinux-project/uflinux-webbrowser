@@ -1,12 +1,12 @@
 # Candidate package built from this checkout and the SDK from ci/cef/pipeline.py.
 pkgname=uflinux-webbrowser
 pkgver=160.0.8195.19
-pkgrel=0
+pkgrel=1
 pkgdesc="UFLinux Web Browser"
 url="https://github.com/UFlinux-project/uflinux-webbrowser"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="BSD-3-Clause AND LicenseRef-Chromium AND MPL-2.0 AND CC-BY-SA-3.0"
-provides="webbrowser=$pkgver-r$pkgrel"
+provides="webbrowser=$pkgver-r$pkgrel uflinux-webbrowser-secret-service=1"
 depends="ca-certificates curl font-opensans icu-data-full mesa-dri-gallium so:libudev.so.1 xdg-utils"
 makedepends="gettext python3 desktop-file-utils"
 options="suid !check !strip" # CI runs cargo tests and installed-package desktop tests
@@ -14,7 +14,7 @@ if [ "${UF_PREVIEW:-0}" = 1 ]; then
     pkgver=${pkgver}_pre1
     pkgdesc="UFLinux Web Browser (CEF preview)"
     arch="x86_64 aarch64"
-    provides="webbrowser=$pkgver-r$pkgrel"
+    provides="webbrowser=$pkgver-r$pkgrel uflinux-webbrowser-secret-service=1"
     options="$options !tracedeps"
     depends="ca-certificates curl font-opensans libadwaita adwaita-icon-theme xdg-utils"
     license="$license AND LicenseRef-Fedora-Runtime"
