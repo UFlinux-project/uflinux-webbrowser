@@ -469,7 +469,7 @@ msgid "Window Presentation"
 msgstr "སྒེའུ་ཁུང་སྟོན་སྟངས།"
 
 msgid "Dropped Video Frames"
-msgstr "ཤོར་བའི་བརྙན་ཟློས་རིས་ཆ"
+msgstr "ོར་བའི་བརྙན་ཟློས་རིས་ཆ"
 
 msgid "discarded"
 msgstr "ཕྱིར་བཏང་།"
