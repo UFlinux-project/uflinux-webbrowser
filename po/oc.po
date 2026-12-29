@@ -292,7 +292,7 @@ msgid "Open File"
 msgstr "Dobrir lo fichier"
 
 msgid "File no longer available"
-msgstr "Lo fichier es pas più disponible"
+msgstr "Lo fichier es pas mai disponible"
 
 msgid "Copy Download Address"
 msgstr "Copiar l'adreça de telecargament"
@@ -840,8 +840,11 @@ msgstr "Tampar la recèrca"
 msgid "Browse the World Wide Web"
 msgstr "Navigar sul Web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pòt recebre lo tèxte de la pagina seleccionada pendent cinc minutas o fins a la navigacion. Las modificacions an totjorn besonh de vòstra aprovacion."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Partejar un onglet amb UFlinux AI ?"
+msgstr "Partejar un onglet amb UFlinux AI ?"
 
 msgid "Share tab"
 msgstr "Partejar l’onglet"

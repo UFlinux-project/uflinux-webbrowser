@@ -841,8 +841,11 @@ msgstr "Zapri iskanje"
 msgid "Browse the World Wide Web"
 msgstr "Brskaj po spletu"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} lahko pet minut ali dokler se stran ne premakne, prejme besedilo izbrane strani. Spremembe še vedno zahtevajo vašo potrditev."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Želite deliti zavihek z UFlinux AI?"
+msgstr "Souporaba zavihka z UFlinux AI?"
 
 msgid "Share tab"
-msgstr "Deli zavihek"
+msgstr "Souporabi zavihek"

@@ -841,8 +841,11 @@ msgstr "Začynicʼ pošuk"
 msgid "Browse the World Wide Web"
 msgstr "Pierahliadajcie sieciva"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} zmoža atrymlivać tekst abranaj staronki piać chvilin abo paki jana nie pierajdzie pa spasyłcy. Zmieny pa-raniejšamu patrabujuć vašaha pacvierdžanńnia."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Abahulić układku z UFlinux AI?"
+msgstr "Ačylić dastup da kladki ź UFlinux AI?"
 
 msgid "Share tab"
-msgstr "Abahulić układku"
+msgstr "Apulnaja kladka"

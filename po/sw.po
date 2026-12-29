@@ -840,8 +840,11 @@ msgstr "Funga Utafutaji"
 msgid "Browse the World Wide Web"
 msgstr "Vinjari wavuti"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} inaweza kupokea maandishi ya ukurasa uliochaguliwa kwa dakika tano au hadi inapoburizwa. Mabadiliko bado yanahitaji idhini yako."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Ungependa kushiriki kichupo na UFlinux AI?"
+msgstr "Shiriki kichupo na UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Shiriki kichupo"

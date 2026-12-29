@@ -840,8 +840,11 @@ msgstr "Sykjen slute"
 msgid "Browse the World Wide Web"
 msgstr "Blêdzje op it web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} kin de tekst fan de selektearre side fiif minuten lang ûntfange of oant it navigearret. Feroaringen hawwe noch altyd jo goedkarring nedich."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "In ljepblêd mei UFlinux AI diele?"
+msgstr "Ljepblêd diele mei UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Ljepblêd diele"

@@ -840,6 +840,9 @@ msgstr "Қидирувни ёпиш"
 msgid "Browse the World Wide Web"
 msgstr "Вебда сайр этинг"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} танланган саҳифа матнини беш дақиқа ёки у ўтганига қадар қабул қирилиши мумкин. Ўзгаришлар барибир сизнинг розилигингизни талаб қилади."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Варақни UFlinux AI билан улашасизми?"
 

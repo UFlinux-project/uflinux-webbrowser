@@ -840,8 +840,11 @@ msgstr "অনুসন্ধান বন্ধ করুন"
 msgid "Browse the World Wide Web"
 msgstr "ওয়েব ব্রাউজ করুন"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} নির্বাচিত পৃষ্ঠার পাঁচ মিনিট ধরে বা তা নেভিগেট করা পর্যন্ত টেক্সট পেতে পারবে। পরিবর্তনের জন্য এখনও আপনার অনুমোদন প্রয়োজন।"
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "UFlinux AI-এর সঙ্গে একটি ট্যাব শেয়ার করবেন?"
+msgstr "UFlinux AI-এর সাথে একটি ট্যাব ভাগ করবেন?"
 
 msgid "Share tab"
-msgstr "ট্যাব শেয়ার করুন"
+msgstr "ট্যাব ভাগ করুন"

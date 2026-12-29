@@ -840,6 +840,9 @@ msgstr "Mbyll kërkimin"
 msgid "Browse the World Wide Web"
 msgstr "Shfletoni rrjetin"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} mund të marrë tekstin e faqes së përzgjedhur për pesë minuta ose deri sa të lëvizë. Ndryshimet ende kërkojnë miratimin tuaj."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Të ndahet një skedë me UFlinux AI?"
 

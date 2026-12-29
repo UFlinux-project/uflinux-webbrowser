@@ -840,6 +840,9 @@ msgstr "Fèmen Rechèch"
 msgid "Browse the World Wide Web"
 msgstr "Navige sou entènèt la"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} ka resevwa tèks paj chwazi a pandan senk minit oswa jouk li navige. Chanjman yo toujou bezwen apwobasyon ou."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Pataje yon onglè ak UFlinux AI?"
 

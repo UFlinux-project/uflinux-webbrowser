@@ -781,6 +781,14 @@ msgstr ""
 msgid "Site Information"
 msgstr ""
 
+#. Translators: {provider} is the name of the assistant the user asked to share
+#. a tab with. It is a proper name and stays where it is put in the sentence.
+#, rust-format
+msgid ""
+"{provider} can receive the selected page’s text for five minutes or until it "
+"navigates. Changes still need your approval."
+msgstr ""
+
 msgid "Share a tab with UFlinux AI?"
 msgstr ""
 

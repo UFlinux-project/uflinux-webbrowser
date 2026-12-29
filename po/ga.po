@@ -841,8 +841,11 @@ msgstr "Dún cuardach"
 msgid "Browse the World Wide Web"
 msgstr "Brabhsáil an Gréasán"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "Is féidir le {provider} téacs na leathana roghnaithe a fháil ar feadh cúig nóiméad nó go dtí go ndéanann sé nascleanúint. Teastaíonn do chead fós le hathruithe."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "An bhfuil fonn ort cluaisín a chomhroinnt le UFlinux AI?"
+msgstr "Comhroinn cluaisín le UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Comhroinn cluaisín"

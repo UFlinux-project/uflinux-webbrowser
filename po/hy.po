@@ -840,8 +840,11 @@ msgstr "Փակել որոնումը"
 msgid "Browse the World Wide Web"
 msgstr "Դիտել Վեբ"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "«{provider}»-ը կարող է ընտրյալ էջի տեքստը ստանալ հինգ րոպե կամ մինչև էջի տեղափոխումը։ Փոփոխությունները դեռ պահանջում են ձեր հաստատումը։"
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Կիսվե՞լ ներդիրով UFlinux AI-ի հետ։"
+msgstr "Համատե՞լ տաբը UFlinux AI-ի հետ։"
 
 msgid "Share tab"
-msgstr "Կիսվել ներդիրով"
+msgstr "Համատեմել տաբը"

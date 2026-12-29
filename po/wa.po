@@ -840,8 +840,11 @@ msgstr "Clôre l' cwerou"
 msgid "Browse the World Wide Web"
 msgstr "Naviguêye so l' waibe"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pout riccevo l' tecse del pådje tchoezeye cwandj minutes ou disk' a tant k' i navigue. Les candjmints ont co mezåjhe di vosse aprouvåcion."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Pårtaedjî ene lingalette avou UFlinux AI ?"
+msgstr "Parti on lingnoct avou UFlinux AI ?"
 
 msgid "Share tab"
-msgstr "Pårtaedjî l’ lingalette"
+msgstr "Parti lingnoct"

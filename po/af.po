@@ -840,6 +840,9 @@ msgstr "Sluit soektog"
 msgid "Browse the World Wide Web"
 msgstr "Blaai die web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} kan die teks van die gekose bladsy vyf minute lank of totdat dit blaai, ontvang. Veranderinge benodig steeds u goedkeuring."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Deel ’n oortjie met UFlinux AI?"
 

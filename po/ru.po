@@ -841,8 +841,11 @@ msgstr "Закрыть поиск"
 msgid "Browse the World Wide Web"
 msgstr "Обзор интернета"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} может пять минут или до перехода на другую страницу получать текст выбранной страницы. Изменения по-прежнему требуют вашего подтверждения."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Поделиться вкладкой с UFlinux AI?"
+msgstr "Открыть UFlinux AI доступ к вкладке?"
 
 msgid "Share tab"
 msgstr "Поделиться вкладкой"

@@ -840,8 +840,11 @@ msgstr "Ҷустуҷӯро пӯшидан"
 msgid "Browse the World Wide Web"
 msgstr "Дар шабака гаштан"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} метавонад матни саҳифаи интихобшударо панҷ дақиқа ё то гузариш қабул кунад. Тағйирот ҳамчунон тасдиқи шуморо талаб мекунанд."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Варақаро бо UFlinux AI мубодила мекунед?"
+msgstr "Варақаро бо UFlinux AI мубодила кунам?"
 
 msgid "Share tab"
 msgstr "Мубодилаи варақа"

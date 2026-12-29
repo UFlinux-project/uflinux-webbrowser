@@ -840,8 +840,11 @@ msgstr "Lat leiting aftur"
 msgid "Browse the World Wide Web"
 msgstr "Ambið um netið"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} kann modtaka tekstina á tí valdu síðuni í fimm minuttir ella til hon navigerar. Broytingar krevja framvegis tína góðkenning."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Deila ein flipa við UFlinux AI?"
+msgstr "Deil ein flið við UFlinux AI?"
 
 msgid "Share tab"
-msgstr "Deil flipa"
+msgstr "Deil flið"

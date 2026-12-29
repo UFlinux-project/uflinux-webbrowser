@@ -840,8 +840,11 @@ msgstr "Zarrar busca"
 msgid "Browse the World Wide Web"
 msgstr "Explorar a web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} puede recibir o texto d'a pachina mientres cinco menutos u dica que navegue. Os cambios encara necesitan a tuya aprobación."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Compartir una pestanya con UFlinux AI?"
+msgstr "¿Compartir una pestanya con UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Compartir pestanya"

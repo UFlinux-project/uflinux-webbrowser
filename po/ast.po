@@ -840,6 +840,9 @@ msgstr "Zarrar el guete"
 msgid "Browse the World Wide Web"
 msgstr "Restola la web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pue recibir el testu de la páxina esbillada mientres cinco minutos o hasta que navegue. Los cambios entá precisen la to aprobación."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "¿Compartir una pestaña con UFlinux AI?"
 

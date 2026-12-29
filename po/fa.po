@@ -840,8 +840,11 @@ msgstr "بستن جست‌وجو"
 msgid "Browse the World Wide Web"
 msgstr "مرور وب"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} می‌تواند متن صفحهٔ انتخاب‌شده را برای پنج دقیقه یا تا زمان جابه‌جایی صفحه دریافت کند. تغییرات همچنان به تأیید شما نیاز دارند."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "یک زبانه با UFlinux AI به اشتراک گذاشته شود؟"
+msgstr "اشتراک زبانه با UFlinux AI؟"
 
 msgid "Share tab"
-msgstr "هم‌رسانی زبانه"
+msgstr "اشتراک زبانه"

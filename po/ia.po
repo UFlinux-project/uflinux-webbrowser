@@ -840,8 +840,11 @@ msgstr "Clauder le cerca"
 msgid "Browse the World Wide Web"
 msgstr "Navigar per le web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pote reciper le texto del pagina seligite durante cinque minutes o usque a illo naviga. Le modificationes ancora require tu approbation."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Compartir un scheda con UFlinux AI?"
+msgstr "Partir un scheda con UFlinux AI?"
 
 msgid "Share tab"
-msgstr "Compartir scheda"
+msgstr "Partir scheda"

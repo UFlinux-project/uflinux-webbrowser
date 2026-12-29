@@ -840,6 +840,9 @@ msgstr "Tutup Pencarian"
 msgid "Browse the World Wide Web"
 msgstr "Jelajahi web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} dapat menerima teks halaman terpilih selama lima menit atau sampai halaman berpindah. Perubahan masih memerlukan persetujuan Anda."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Bagikan tab dengan UFlinux AI?"
 

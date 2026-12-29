@@ -840,8 +840,11 @@ msgstr "ปิดการค้นหา"
 msgid "Browse the World Wide Web"
 msgstr "เรียกดูเว็บ"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} สามารถรับข้อความของหน้าที่เลือกได้ห้านาทีหรือจนกว่าจะเปลี่ยนหน้า การเปลี่ยนแปลงยังคงต้องได้รับอนุญาตจากคุณ"
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "แชร์แท็บกับ UFlinux AI ไหม"
+msgstr "แชร์แท็บกับ UFlinux AI ไหม?"
 
 msgid "Share tab"
 msgstr "แชร์แท็บ"

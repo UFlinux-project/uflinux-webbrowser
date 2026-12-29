@@ -840,6 +840,9 @@ msgstr "खोज बंद करें"
 msgid "Browse the World Wide Web"
 msgstr "वेब ब्राउज़ करें"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} चुने पृष्ठ का पाँच मिनट तक या जब तक वह नेविगेट करता है, पाठ प्राप्त कर सकता है। बदलावों के लिए अभी भी आपकी स्वीकृति चाहिए।"
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "UFlinux AI के साथ टैब साझा करें?"
 

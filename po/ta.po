@@ -840,8 +840,11 @@ msgstr "தேடலை மூடு"
 msgid "Browse the World Wide Web"
 msgstr "வலைத்தளத்தை உலாவு"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} தேர்ந்தெடுக்கப்பட்ட பக்கத்தின் எழுத்தை ஐந்து நிமிடங்களுக்கு அல்லது அது செல்லும் வரை பெறும். மாற்றங்களுக்கு இன்னும் உங்கள் ஒப்புதல் தேவை."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "UFlinux AI உடன் ஒரு தாவலைப் பகிரவா?"
+msgstr "தாவலை UFlinux AI உடன் பகிரவா?"
 
 msgid "Share tab"
 msgstr "தாவலைப் பகிர்"

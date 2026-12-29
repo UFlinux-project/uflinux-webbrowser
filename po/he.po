@@ -840,6 +840,9 @@ msgstr "סגירת החיפוש"
 msgid "Browse the World Wide Web"
 msgstr "גלישה באינטרנט"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "פקת {provider} יכול לקבל את טקסט הדף הנבחר חמשה דקות או עד הגלישה בו. שינויים עדיין דורשים את האישור שלך."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "לשתף לשונית עם UFlinux AI?"
 

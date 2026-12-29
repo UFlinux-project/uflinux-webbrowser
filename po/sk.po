@@ -840,6 +840,9 @@ msgstr "Zavrieť hľadanie"
 msgid "Browse the World Wide Web"
 msgstr "Prehliadať web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} môže päť minút alebo do ďalšieho presunu prijímať text vybranej stránky. Zmeny stále vyžadujú váš súhlas."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Zdieľať kartu s UFlinux AI?"
 

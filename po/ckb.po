@@ -840,8 +840,11 @@ msgstr "گەڕان دابخە"
 msgid "Browse the World Wide Web"
 msgstr "گەڕان لە ئینتەرنێت"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} دەتوانێت دەقی پەڕەی هەڵبژێردراو وەربگرێت بۆ پێنج خولەک یان تا گەڕان. گۆڕانکارییەکان هێشتا پێویستیان بە ڕەزامەنی تۆیە."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "تابێک لەگەڵ UFlinux AI هاوبەش دەکەیت؟"
+msgstr "پەڕەیەک لەگەڵ UFlinux AI هاوبەش بکرێت؟"
 
 msgid "Share tab"
-msgstr "هاوبەشکردنی تاب"
+msgstr "هاوبەشکردنی پەڕە"

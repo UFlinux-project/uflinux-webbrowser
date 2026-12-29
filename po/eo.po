@@ -840,8 +840,11 @@ msgstr "Fermi Serĉon"
 msgid "Browse the World Wide Web"
 msgstr "Foliumu la reton"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} povas ricevi la tekston de la elektita paĝo dum kvin minutoj aŭ ĝis ĝi navigas. Ŝanĝoj ankoraŭ bezonas vian aprobon."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Ĉu kunhavigi langeton kun UFlinux AI?"
+msgstr "Ĉu kundividi langeton kun UFlinux AI?"
 
 msgid "Share tab"
-msgstr "Kunhavigi langeton"
+msgstr "Kundividi langeton"

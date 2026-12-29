@@ -841,6 +841,9 @@ msgstr "Tanca la cerca"
 msgid "Browse the World Wide Web"
 msgstr "Navega per la web"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pot rebre el text de la pàgina seleccionada durant cinc minuts o fins que navegue. Els canvis encara necessiten la vostra aprovació."
+
 msgid "Share a tab with UFlinux AI?"
 msgstr "Voleu compartir una pestanya amb UFlinux AI?"
 

@@ -841,8 +841,11 @@ msgstr "Dùin an lorg"
 msgid "Browse the World Wide Web"
 msgstr "Rùraich an lìon"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "Faodaidh {provider} teacsa na duilleige a thagh thu fhaighinn airson còig mionaidean no gus an gluais e. Feumaidh atharrachaidhean do chead fhathast."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "A bheil thu airson taba a cho-roinneadh le UFlinux AI?"
+msgstr "Co-roinn taba le UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Co-roinn taba"

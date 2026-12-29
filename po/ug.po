@@ -840,8 +840,11 @@ msgstr "ئىزدەشنى تاقاش"
 msgid "Browse the World Wide Web"
 msgstr "توردا كۆرۈڭ"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} تاللانغان بەتنىڭ يېزىقىنى بەش مىنۇت ياكى شۇ بەت يۆتكەلگۈچە قوبۇل قىلالايدۇ. ئۆزگەرتىشلەر يەنىلا سىزنىڭ قوبۇللىشىڭىزغا موھتاج."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "UFlinux AI بىلەن بەت بەلگىسىنى ھەمبەھىرلەمسىز؟"
+msgstr "بەتنى UFlinux AI بىلەن ئورتاقلاشامسىز؟"
 
 msgid "Share tab"
-msgstr "بەت بەلگىسىنى ھەمبەھىرلەش"
+msgstr "بەتنى ئورتاقلىشىش"

@@ -840,8 +840,11 @@ msgstr "തിരയൽ അടയ്ക്കുക"
 msgid "Browse the World Wide Web"
 msgstr "വെബ് ബ്രൗൺ ചെയ്യുക"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} തിരഞ്ഞെടുത്ത പേജിന്റെ എഴുത്ത് അഞ്ചു മിനിറ്റോ അല്ലെങ്കിൽ ആ പേജ് നീങ്ങുന്നതു വരെയോ സ്വീകരിക്കും. മാറ്റങ്ങൾക്ക് ഇപ്പോഴും നിങ്ങളുടെ അംഗീകാരം ആവശ്യമാണ്."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "UFlinux AI-യുമായി ഒരു ടാബ് പങ്കിടണോ?"
+msgstr "UFlinux AI-യോടൊപ്പം ഒരു ടാബ് പങ്കുവയ്‌ക്കണോ?"
 
 msgid "Share tab"
-msgstr "ടാബ് പങ്കിടുക"
+msgstr "ടാബ് പങ്കുവയ്ക്കുക"

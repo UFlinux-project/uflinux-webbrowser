@@ -842,8 +842,11 @@ msgstr "Užverti paiešką"
 msgid "Browse the World Wide Web"
 msgstr "Naršyti webą"
 
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} gali penkias minutes arba kol puslapis naršys, gauti pasirinkto puslapio tekstą. Pakeitimai vis tiek reikalauja jūsų pritarimo."
+
 msgid "Share a tab with UFlinux AI?"
-msgstr "Bendrinti kortelę su „UFlinux AI“?"
+msgstr "Bendrinti kortelę su UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Bendrinti kortelę"
