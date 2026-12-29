@@ -205,7 +205,7 @@ msgid "Forward"
 msgstr "Ɣer sdat"
 
 msgid "Reload"
-msgstr "Iġġedded"
+msgstr "Ales asali"
 
 msgid "Toggle Bookmark"
 msgstr "Beddel aɛraḍ"
@@ -235,7 +235,7 @@ msgid "Download Folder"
 msgstr "Akaram n yisudran"
 
 msgid "Downloads"
-msgstr "Kawż"
+msgstr "Iḍran"
 
 msgid "Open Downloads Folder"
 msgstr "Ldi akaram n yisudran"
@@ -277,7 +277,7 @@ msgid "More Options"
 msgstr "Ugar n ismenyifen"
 
 msgid "Retry"
-msgstr "Erġa' ipprova"
+msgstr "Ɛreḍ tikkelt-nniḍen"
 
 msgid "Resume"
 msgstr "Kemmel"
@@ -337,7 +337,7 @@ msgid "Files you download will appear here."
 msgstr "Ifuyla i tsedareḍ ad d-banen dagi."
 
 msgid "Could not open folder"
-msgstr "Ma daretx n fettet l-folder"
+msgstr "Ulamek ad d-eldi akaram"
 
 msgid "Pause All"
 msgstr "Waqqaf kollo"
@@ -433,7 +433,7 @@ msgid "Native Codec Filtering"
 msgstr "Asefreq n kuḍiken yezgan"
 
 msgid "Available"
-msgstr "Disponibbli"
+msgstr "Yella"
 
 msgid "Unavailable in this Chromium build"
 msgstr "Ulac-it deg tbnit-a n Chromium"
@@ -541,7 +541,7 @@ msgid "Search settings"
 msgstr "Iɣewwaṛen n unadi"
 
 msgid "No results"
-msgstr "Aucun résultat"
+msgstr "Ulac igmaḍ"
 
 msgid "Search Engine"
 msgstr "Amsuɣ n unadi"
@@ -763,7 +763,7 @@ msgid "Site Information"
 msgstr "Talɣut n usebter"
 
 msgid "Certificate"
-msgstr "Ċertifikat"
+msgstr "Tcahidt"
 
 msgid "Subject"
 msgstr "Asent"
