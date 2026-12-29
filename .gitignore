@@ -25,5 +25,10 @@ __pycache__/
 extensions/codec-filter/host/uflinux-codec-probe
 extensions/codec-filter/host/uflinux-codec-probe.o
 
+# The Firefox-era codec filter extension is gone, but a working tree can still hold
+# the add-on it built there before the CEF migration removed its sources.
+extensions/codec-filter/build/
+extensions/codec-filter/codec-filter@uflinux.xpi
+
 /artifacts/
 /target/
