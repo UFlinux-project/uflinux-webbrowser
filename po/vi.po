@@ -839,3 +839,12 @@ msgstr "Đóng tìm kiếm"
 
 msgid "Browse the World Wide Web"
 msgstr "Lướt web"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} có thể nhận văn bản của trang đã chọn trong năm phút hoặc cho tới khi trang chuyển hướng. Thay đổi vẫn cần bạn phê duyệt."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Chia sẻ tab với UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Chia sẻ tab"

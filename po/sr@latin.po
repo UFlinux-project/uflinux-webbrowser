@@ -840,3 +840,12 @@ msgstr "Zatvori traženje"
 
 msgid "Browse the World Wide Web"
 msgstr "Prehledaj veb"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "Primanje teksta izabrane stranice od {provider} pet minuta ili dok se ne pomeri. Izmene i dalje zahtevaju vaše odobrenje."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Podeliti jezičak sa UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Podeli jezičak"

@@ -839,3 +839,12 @@ msgstr "Siere la ricercje"
 
 msgid "Browse the World Wide Web"
 msgstr "Navighe tal web"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} al pò ricevi il test de pagjine selezionade par cinc minuts o fin ae prossime navigazion. Lis modifichis a domandin simpri la tô aprovazion."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Condividi une schede cun UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Condivît schede"

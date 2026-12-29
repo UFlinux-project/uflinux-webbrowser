@@ -839,3 +839,12 @@ msgstr "Itxi bilaketa"
 
 msgid "Browse the World Wide Web"
 msgstr "Arakatu weba"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider}-k hautatako orriaren testua jaso dezake bost minutuz edo nabigatu arte. Aldaketek oraindik zure onartzea behar dute."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Partekatu fitxa bat UFlinux AI-rekin?"
+
+msgid "Share tab"
+msgstr "Partekatu fitxa"

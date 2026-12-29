@@ -839,3 +839,12 @@ msgstr "פֿאַרמאַכן די זוכן"
 
 msgid "Browse the World Wide Web"
 msgstr "וועב־בלעטערן"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} קען באַקומען דעם אויסגעוויילטן בלאַטס טעקסט פֿיר מינוט אָדער ביז ער וועט נאַוויגירן. ענדערונגען דאַרפֿן נאָך אייער גענעמיקונג."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "טיילן אַ טאַב מיט UFlinux AI?"
+
+msgid "Share tab"
+msgstr "טיילן טאַב"

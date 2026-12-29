@@ -839,3 +839,12 @@ msgstr "සෙවුම වසන්න"
 
 msgid "Browse the World Wide Web"
 msgstr "වෙබ් අඩවිය බලන්න"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} තෝරාගත් පිටුවේ පෙළ විනාඩි පහක් හෝ එය යාවත්කාලීන වන තුරු ලබා ගත හැක. වෙනස්කම් සඳහා තවමත් ඔබේ අනුමැතිය අවශ්‍යයි."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "පටිත්ත UFlinux AI සමඟ බෙදා ගන්නද?"
+
+msgid "Share tab"
+msgstr "පටිත්ත බෙදා ගන්න"

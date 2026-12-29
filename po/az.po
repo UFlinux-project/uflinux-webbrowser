@@ -839,3 +839,12 @@ msgstr "Axtarışı bağla"
 
 msgid "Browse the World Wide Web"
 msgstr "Vebdə gəzin"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} seçilmiş səhifənin mətnini beş dəqiqə və ya naviqasiya edilənə qədər qəbul edə bilər. Dəyişikliklər yenə də təsdikinizi tələb edir."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Vərəq UFlinux AI ilə bölüşülsün?"
+
+msgid "Share tab"
+msgstr "Vərəqi bölüş"

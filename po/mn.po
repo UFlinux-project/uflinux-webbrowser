@@ -839,3 +839,12 @@ msgstr "Хайлтыг хаах"
 
 msgid "Browse the World Wide Web"
 msgstr "Вэб үзэх"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} сонгосон хуудасны текстыг таван минут эсвэл тэр хөшөх хүртэл хүлээн авч чадна. Өөрчлөлтүүд хэвээр таны зөвшөөрөл шаарддаг."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Табыг UFlinux AI-тай хуваалцах уу?"
+
+msgid "Share tab"
+msgstr "Табыг хуваалцах"

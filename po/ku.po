@@ -839,3 +839,12 @@ msgstr "Lêgerînê bigire"
 
 msgid "Browse the World Wide Web"
 msgstr "Li torê bigere"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} dikare metna rûpela hilbijartî pênc deqîqe an heta ku ew bigere werbigire. Guherîn hîn jî hewcedarê destûra we ne."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Rûpek bi UFlinux AI re parve bike?"
+
+msgid "Share tab"
+msgstr "Rûpelê parve bike"

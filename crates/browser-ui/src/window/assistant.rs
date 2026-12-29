@@ -145,7 +145,16 @@ async fn request(
         let list =
             gtk::DropDown::from_strings(&choices.iter().map(|c| c.0.as_str()).collect::<Vec<_>>());
         list.set_selected(gtk::INVALID_LIST_POSITION);
-        let dialog=adw::AlertDialog::builder().heading(tr("Share a tab with UFlinux AI?")).body(format!("{} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval.",v["provider"].as_str()?)).extra_child(&list).build();
+        // Translators: {provider} is the name of the assistant the user asked to share
+        // a tab with. It is a proper name and stays where it is put in the sentence.
+        let body = tr("{provider} can receive the selected page’s text for five minutes \
+                      or until it navigates. Changes still need your approval.")
+            .replace("{provider}", v["provider"].as_str()?);
+        let dialog = adw::AlertDialog::builder()
+            .heading(tr("Share a tab with UFlinux AI?"))
+            .body(&body)
+            .extra_child(&list)
+            .build();
         dialog.add_response("deny", &tr("Cancel"));
         dialog.add_response("share", &tr("Share tab"));
         dialog.set_response_enabled("share", false);

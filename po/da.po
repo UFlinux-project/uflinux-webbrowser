@@ -839,3 +839,12 @@ msgstr "Luk søgning"
 
 msgid "Browse the World Wide Web"
 msgstr "Surf på nettet"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} kan modtage den valgte sides tekst i fem minutter eller indtil den navigerer. Ændringer kræver stadig din godkendelse."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Del et faneblad med UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Del faneblad"

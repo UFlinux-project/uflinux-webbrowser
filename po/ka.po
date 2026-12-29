@@ -839,3 +839,12 @@ msgstr "ძიების დახურვა"
 
 msgid "Browse the World Wide Web"
 msgstr "დაათვალიერე ვები"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "შეგიძლია {provider} მიიღოს შერხევლის გვერდის ტექსტი ხუთი წუთის განმავლობაში ან გვერდის გადსვლამდე. ცვლილებს კვლავ სსმევალია თქვენის დადასტურება."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "გაუზიაროთ ტაბი UFlinux AI-ს?"
+
+msgid "Share tab"
+msgstr "ტაბის გაზიარება"

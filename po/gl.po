@@ -13,25 +13,25 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "No entries"
-msgstr ""
+msgstr "Sen elementos"
 
 msgid "Bookmarks"
-msgstr ""
+msgstr "Marcadores"
 
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 msgid "Search"
-msgstr ""
+msgstr "Buscar"
 
 msgid "Remove Bookmark"
 msgstr "Retirar marcador"
 
 msgid "Open a website first"
-msgstr ""
+msgstr "Abra primeiro un sitio web"
 
 msgid "Install as Web App?"
-msgstr ""
+msgstr "Instalar como aplicación web?"
 
 msgid "Name"
 msgstr "Nome"
@@ -43,61 +43,61 @@ msgid "Install"
 msgstr "Instalar"
 
 msgid "Web app installed"
-msgstr ""
+msgstr "Aplicación web instalada"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Open Link"
-msgstr ""
+msgstr "Abrir ligazón"
 
 msgid "Open Link in New Tab"
-msgstr ""
+msgstr "Abrir a ligazón nunha lapela nova"
 
 msgid "Open Link in New Window"
-msgstr ""
+msgstr "Abrir a ligazón nunha xanela nova"
 
 msgid "Open Link in Private Window"
-msgstr ""
+msgstr "Abrir a ligazón nunha xanela privada"
 
 msgid "Download Linked File"
-msgstr ""
+msgstr "Descargar o ficheiro da ligazón"
 
 msgid "Copy Link"
-msgstr ""
+msgstr "Copiar a ligazón"
 
 msgid "Open Image in New Tab"
-msgstr ""
+msgstr "Abrir a imaxe nunha lapela nova"
 
 msgid "Save Image"
-msgstr ""
+msgstr "Gardar a imaxe"
 
 msgid "Copy Image"
-msgstr ""
+msgstr "Copiar a imaxe"
 
 msgid "Copy Image Address"
-msgstr ""
+msgstr "Copiar o enderezo da imaxe"
 
 msgid "Undo"
-msgstr ""
+msgstr "Desfacer"
 
 msgid "Redo"
-msgstr ""
+msgstr "Refacer"
 
 msgid "Cut"
-msgstr ""
+msgstr "Cortar"
 
 msgid "Copy"
 msgstr "Copiar"
 
 msgid "Paste"
-msgstr ""
+msgstr "Pegar"
 
 msgid "Select All"
-msgstr ""
+msgstr "Seleccionar todo"
 
 msgid "Search the Web"
-msgstr ""
+msgstr "Buscar na web"
 
 msgid "Back"
 msgstr "Atrás"
@@ -109,451 +109,442 @@ msgid "Reload"
 msgstr "Recargar"
 
 msgid "Toggle Bookmark"
-msgstr ""
+msgstr "Engadir ou quitar marcador"
 
 msgid "Download complete"
-msgstr ""
+msgstr "Descarga completada"
 
 msgid "Download cancelled"
-msgstr ""
+msgstr "Descarga cancelada"
 
 msgid "Download failed"
-msgstr ""
+msgstr "A descarga fallou"
 
 msgid "Could not save this file"
-msgstr ""
+msgstr "Non se puido gardar este ficheiro"
 
 msgid "Open File"
-msgstr ""
+msgstr "Abrir ficheiro"
 
 msgid "Show in Folder"
-msgstr ""
+msgstr "Mostrar na carpeta"
 
 msgid "Could not open file"
-msgstr ""
+msgstr "Non se puido abrir o ficheiro"
 
 msgid "Download Folder"
-msgstr ""
+msgstr "Carpeta de descargas"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Descargas"
 
 msgid "Open Downloads Folder"
-msgstr ""
+msgstr "Abrir a carpeta de descargas"
 
 msgid "Show All Downloads"
-msgstr ""
+msgstr "Mostrar todas as descargas"
 
 msgid "Interrupted"
-msgstr ""
+msgstr "Interrompida"
 
 msgid "Access denied"
-msgstr ""
+msgstr "Acceso denegado"
 
 msgid "Not enough disk space"
-msgstr ""
+msgstr "Non hai espazo suficiente no disco"
 
 msgid "Filename too long"
-msgstr ""
+msgstr "O nome do ficheiro é demasiado longo"
 
 msgid "File too large"
-msgstr ""
+msgstr "O ficheiro é demasiado grande"
 
 msgid "Blocked for safety"
-msgstr ""
+msgstr "Bloqueado por seguridade"
 
 msgid "Network error"
-msgstr ""
+msgstr "Erro de rede"
 
 msgid "Server error"
-msgstr ""
+msgstr "Erro do servidor"
 
 msgid "remaining"
-msgstr ""
+msgstr "restante"
 
 msgid "File no longer available"
-msgstr ""
+msgstr "O ficheiro xa non está dispoñíbel"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pausada"
 
 msgid "Resume"
-msgstr ""
+msgstr "Continuar"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pausar"
 
 msgid "Retry"
-msgstr ""
+msgstr "Reintentar"
 
 msgid "Copy Download Address"
-msgstr ""
+msgstr "Copiar o enderezo da descarga"
 
 msgid "Remove from History"
-msgstr ""
+msgstr "Retirar do historial"
 
 msgid "Download again from the original page"
-msgstr ""
+msgstr "Descargue de novo o ficheiro desde a páxina orixinal"
 
 msgid "No downloads"
-msgstr ""
+msgstr "Sen descargas"
 
 msgid "All"
-msgstr ""
+msgstr "Todas"
 
 msgid "Downloading"
-msgstr ""
+msgstr "Descargando"
 
 msgid "Completed"
-msgstr ""
+msgstr "Completadas"
 
 msgid "Failed"
-msgstr ""
+msgstr "Falladas"
 
 msgid "Search downloads"
-msgstr ""
+msgstr "Buscar nas descargas"
 
 msgid "Could not start the web engine"
-msgstr ""
+msgstr "Non se puido iniciar o motor web"
 
 msgid "Could not open folder"
-msgstr ""
+msgstr "Non se puido abrir a carpeta"
 
 msgid "Pause All"
-msgstr ""
+msgstr "Pausar todo"
 
 msgid "Resume All"
-msgstr ""
+msgstr "Retomar todo"
 
 msgid "Clear Completed Downloads"
-msgstr ""
+msgstr "Borrar as descargas completadas"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Activado"
 
 msgid "Software"
-msgstr ""
+msgstr "Software"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Desactivado"
 
 msgid "Unavailable"
-msgstr ""
+msgstr "Non dispoñíbel"
 
 msgid "Renderer"
-msgstr ""
+msgstr "Renderizador"
 
 msgid "Active GPU"
-msgstr ""
+msgstr "GPU activa"
 
 msgid "Graphics API"
-msgstr ""
+msgstr "Interface gráfica"
 
 msgid "Driver"
-msgstr ""
+msgstr "Controladores"
 
 msgid "Compositing"
-msgstr ""
+msgstr "Composición"
 
 msgid "Rasterization"
-msgstr ""
+msgstr "Rasterización"
 
 msgid "Video Decoding"
-msgstr ""
+msgstr "Decodificación de vídeo"
 
 msgid "WebGPU Interoperability"
-msgstr ""
+msgstr "Interoperabilidade WebGPU"
 
 msgid "WebGPU Adapter"
-msgstr ""
+msgstr "Adaptador WebGPU"
 
 msgid "Profile"
-msgstr ""
+msgstr "Perfil"
 
 msgid "No supported codecs reported"
-msgstr ""
+msgstr "Non se informaron códecs compatíbeis"
 
 msgid "Platform decoder"
-msgstr ""
+msgstr "Decodificador do sistema"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Descoñecido"
 
 msgid "No active video reported"
-msgstr ""
+msgstr "Non se informou ningún vídeo activo"
 
 msgid "Reload to use software frame transfer."
-msgstr ""
+msgstr "Volva cargar para usar a transferencia de cadros por software."
 
 msgid "Waiting for the first frame…"
-msgstr ""
+msgstr "Agardando polo primeiro cadro…"
 
 msgid "Current Display"
-msgstr ""
+msgstr "Pantalla actual"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 msgid "Frame Transport"
-msgstr ""
+msgstr "Transporte de cadros"
 
 msgid "The browser selects DMA-BUF or BGRA automatically."
-msgstr ""
+msgstr "O navegador escolle automaticamente DMA-BUF ou BGRA."
 
 msgid "Chromium Graphics"
-msgstr ""
+msgstr "Graficos de Chromium"
 
 msgid "Current Video Playback"
-msgstr ""
+msgstr "Reprodución de vídeo actual"
 
 msgid "Decoder Capabilities"
-msgstr ""
+msgstr "Capacidades dos decodificadores"
 
 msgid "Display"
-msgstr ""
+msgstr "Pantalla"
 
 msgid "HDR · Linear sRGB (FP16)"
-msgstr ""
+msgstr "HDR · sRGB lineal (FP16)"
 
 msgid "SDR · This CEF build lacks HDR output"
-msgstr ""
+msgstr "SDR · esta compilación de CEF non ten saída HDR"
 
 msgid "SDR · HDR disabled"
-msgstr ""
+msgstr "SDR · HDR desactivado"
 
 msgid "SDR · Floating-point DMA-BUF unavailable"
-msgstr ""
+msgstr "SDR · DMA-BUF en coma flotante non dispoñíbel"
 
 msgid "SDR · Display mode unavailable"
-msgstr ""
+msgstr "SDR · modo de pantalla non dispoñíbel"
 
 msgid "SDR · Desktop HDR is off"
-msgstr ""
+msgstr "SDR · o HDR do escritorio está desactivado"
 
 msgid "SDR · Waiting for HDR frames"
-msgstr ""
+msgstr "SDR · á espera de cadros HDR"
 
 msgid "Browser Output"
-msgstr ""
+msgstr "Saída do navegador"
 
 msgid "Window Presentation"
-msgstr ""
+msgstr "Presentación da xanela"
 
 msgid "Dropped Video Frames"
-msgstr ""
+msgstr "Cadros de vídeo perdidos"
 
 msgid "discarded"
-msgstr ""
+msgstr "descartados"
 
 msgid "Open a website to see the active mode."
-msgstr ""
+msgstr "Abra un sitio web para ver o modo activo."
 
 msgid "Reading graphics information…"
-msgstr ""
+msgstr "Lendo a información gráfica…"
 
 msgid "Open a website to see Chromium graphics information."
-msgstr ""
+msgstr "Abra un sitio web para ver a información gráfica de Chromium."
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automático"
 
 msgid "Preferred Backend"
-msgstr ""
+msgstr "Interface preferida"
 
 msgid "Preferences"
 msgstr "Preferencias"
 
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 msgid "Search engine and downloads"
-msgstr ""
+msgstr "Buscador e descargas"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Aparencia"
 
 msgid "Tabs and toolbar"
-msgstr ""
+msgstr "Lapelas e barra de ferramentas"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Privacidade"
 
 msgid "History and profiles"
-msgstr ""
+msgstr "Historial e perfís"
 
 msgid "Performance"
-msgstr ""
+msgstr "Rendemento"
 
 msgid "Memory and frame rate"
-msgstr ""
+msgstr "Memoria e taxa de cadros"
 
 msgid "Hardware Acceleration"
-msgstr ""
+msgstr "Aceleración por hardware"
 
 msgid "Video Playback"
-msgstr ""
+msgstr "Reprodución de vídeo"
 
 msgid "Video codecs and websites"
-msgstr ""
+msgstr "Códecs de vídeo e sitios web"
 
 msgid "Web Apps"
-msgstr ""
+msgstr "Aplicacións web"
 
 msgid "Installed launchers"
-msgstr ""
+msgstr "Iniciadores instalados"
 
 msgid "Search settings"
-msgstr ""
+msgstr "Buscar preferencias"
 
 msgid "No results"
-msgstr ""
+msgstr "Sen resultados"
 
 msgid "Search Engine"
-msgstr ""
+msgstr "Buscador"
 
 msgid "Ask Where to Save"
-msgstr ""
+msgstr "Preguntar onde gardar"
 
 msgid "Otherwise files are saved in Downloads."
-msgstr ""
+msgstr "Se non, os ficheiros gárdanse na carpeta de descargas."
 
 msgid "Vertical Tabs"
-msgstr ""
+msgstr "Lapelas verticais"
 
 msgid "Show tabs in a sidebar."
-msgstr ""
+msgstr "Mostrar as lapelas nunha barra lateral."
 
 msgid "Show Tab Sidebar"
-msgstr ""
+msgstr "Mostrar a barra lateral de lapelas"
 
 msgid "Press F9 to toggle the vertical tab sidebar."
-msgstr ""
+msgstr "Prema F9 para mostrar ou agochar a barra lateral de lapelas verticais."
 
 msgid "Tab Previews"
-msgstr ""
+msgstr "Vistas previas das lapelas"
 
 msgid "Show a preview when hovering over a tab."
-msgstr ""
+msgstr "Mostrar unha vista previa ao pasar o ratoiro por unha lapela."
 
 msgid "Clear Browsing History…"
-msgstr ""
+msgstr "Borrar o historial de navegación…"
 
 msgid "Clear Browsing History?"
-msgstr ""
+msgstr "Borrar o historial de navegación?"
 
 msgid "Bookmarks and website data will be kept."
-msgstr ""
+msgstr "Conservaranse os marcadores e os datos dos sitios web."
 
 msgid "Clear"
-msgstr ""
+msgstr "Claro"
 
 msgid "Remove Old Firefox Profile…"
-msgstr ""
+msgstr "Retirar o perfil antigo de Firefox…"
 
-msgid ""
-"Firefox may also use this profile. Its bookmarks, passwords and other data "
-"will be lost."
-msgstr ""
+msgid "Firefox may also use this profile. Its bookmarks, passwords and other data will be lost."
+msgstr "É posible que Firefox tamén use este perfil. Perderanse os seus marcadores, contrasinais e outros datos."
 
 msgid "Permanently delete this profile?"
-msgstr ""
+msgstr "Eliminar este perfil permanentemente?"
 
 msgid "Delete"
 msgstr "Eliminar"
 
 msgid "Changes take effect when the browser restarts."
-msgstr ""
+msgstr "Os cambios terán efecto cando o navegador se reinicie."
 
 msgid "Inactive Tabs"
-msgstr ""
+msgstr "Lapelas inactivas"
 
 msgid "Suspend Inactive Tabs"
-msgstr ""
+msgstr "Suspender as lapelas inactivas"
 
-msgid ""
-"Unload background tabs and reload them when selected. Keep tabs with media, "
-"calls, downloads or unsaved input open."
-msgstr ""
+msgid "Unload background tabs and reload them when selected. Critical memory pressure can unload tabs sooner. Keep tabs with media, calls, downloads or unsaved input open."
+msgstr "Descarga as lapelas en segundo plano e volve cargar as cando as seleccione. A presión crítica de memoria pode descargalas antes. Mantén abertas as lapelas con medios, chamadas, descargas ou escrita sen gardar."
 
 msgid "5 minutes"
-msgstr ""
+msgstr "5 minutos"
 
 msgid "10 minutes"
-msgstr ""
+msgstr "10 minutos"
 
 msgid "15 minutes"
-msgstr ""
+msgstr "15 minutos"
 
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minutos"
 
 msgid "1 hour"
-msgstr ""
+msgstr "1 hora"
 
 msgid "Suspend After"
-msgstr ""
+msgstr "Suspender despois de"
 
 msgid "Never Suspend These Domains (comma-separated)"
-msgstr ""
+msgstr "Non suspender nunca estes dominios (separados por comas)"
 
 msgid "Reduce Memory Use"
-msgstr ""
+msgstr "Reducir o uso de memoria"
 
-msgid ""
-"Requests up to three renderer processes and a 64 MiB disk cache. Limits idle "
-"pages to 30 FPS and interaction to 60 FPS. Video follows the display refresh "
-"rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
-msgstr ""
+msgid "Requests up to three renderer processes and a 64 MiB disk cache. Limits idle pages to 30 FPS. Scrolling starts at the display refresh rate and slows down under load. Video follows the display refresh rate. Uses smaller previews. Enabled by default at 2 GiB of RAM or less."
+msgstr "Solicita como máximo tres procesos de renderizado e unha caché de disco de 64 MiB. Limita as páxinas inactivas a 30 FPS. O desplazamento comeza á taxa de refrescamento da pantalla e se amainar baixo carga. O vídeo segue a taxa de refrescamento da pantalla. Usa vistas previas máis pequenas. Actívase de forma predeterminada con 2 GiB de RAM ou menos."
 
 msgid "High Dynamic Range"
-msgstr ""
+msgstr "Alcance dinámico alto"
 
-msgid ""
-"Use HDR on compatible Wayland displays when enabled in the desktop settings. "
-"Restart the browser to apply changes."
-msgstr ""
+msgid "Use HDR on compatible Wayland displays when enabled in the desktop settings. Restart the browser to apply changes."
+msgstr "Usar HDR en pantallas Wayland compatibles cando estea activado na configuración do escritorio. Reinicie o navegador para aplicar os cambios."
 
 msgid "These preferences apply to new tabs."
-msgstr ""
+msgstr "Estas preferencias aplícanse ás lapelas novas."
 
 msgid "Prefer hardware decoding"
-msgstr ""
+msgstr "Preferir a decodificación por hardware"
 
 msgid "Only preferred codecs"
-msgstr ""
+msgstr "Só os códecs preferidos"
 
 msgid "Allow all codecs"
-msgstr ""
+msgstr "Permitir todos os códecs"
 
 msgid "Video Codecs"
-msgstr ""
+msgstr "Códecs de vídeo"
 
 msgid "Use Default"
-msgstr ""
+msgstr "Usar o predeterminado"
 
 msgid "Removing a launcher keeps its website data."
-msgstr ""
+msgstr "Ao retirar un iniciador consérvanse os datos do sitio web."
 
 msgid "No web apps installed"
-msgstr ""
+msgstr "Non hai aplicacións web instaladas"
 
 msgid "Remove Launcher"
-msgstr ""
+msgstr "Retirar o iniciador"
 
 msgid "Web Browser"
 msgstr "Navegador web"
 
 msgid "Tabs"
-msgstr ""
+msgstr "Lapelas"
 
 msgid "New Tab"
 msgstr "Nova lapela"
 
 msgid "Toggle Tab Sidebar"
-msgstr ""
+msgstr "Mostrar ou agochar a barra lateral de lapelas"
 
 msgid "Search or enter an address"
-msgstr ""
+msgstr "Busque ou escriba un enderezo"
 
 msgid "New Window"
 msgstr "Nova xanela"
@@ -562,291 +553,298 @@ msgid "New Private Window"
 msgstr "Xanela privada nova"
 
 msgid "Install as Web App…"
-msgstr ""
+msgstr "Instalar como aplicación web…"
 
 msgid "Open in Browser"
-msgstr ""
+msgstr "Abrir no navegador"
 
 msgid "Stop Loading"
-msgstr ""
+msgstr "Deter a carga"
 
 msgid "Find in Page"
-msgstr ""
+msgstr "Buscar na páxina"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Ampliar"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Reducir"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Restabelecer o zoom"
 
 msgid "Fullscreen"
-msgstr ""
+msgstr "Pantalla completa"
 
 msgid "Unload Background Tabs…"
-msgstr ""
+msgstr "Descargar as lapelas en segundo plano…"
 
 msgid "Main Menu"
 msgstr "Menú principal"
 
 msgid "Tab Overview"
-msgstr ""
+msgstr "Vista xeral das lapelas"
 
 msgid "Invalid address"
-msgstr ""
+msgstr "Enderezo non válido"
 
 msgid "Unload background tabs?"
-msgstr ""
+msgstr "Descargar as lapelas en segundo plano?"
 
-msgid ""
-"Tabs will reload when you select them. Unsaved changes and media playback "
-"will be lost."
-msgstr ""
+msgid "Tabs will reload when you select them. Unsaved changes and media playback will be lost."
+msgstr "As lapelas volveranse cargar cando as seleccione. Perderanse os cambios sen gardar e a reprodución de medios."
 
 msgid "Unload Tabs"
-msgstr ""
+msgstr "Descargar as lapelas"
 
 msgid "Private Browsing"
-msgstr ""
+msgstr "Navegación privada"
 
 msgid "Could not open this page"
-msgstr ""
+msgstr "Non se puido abrir esta páxina"
 
 msgid "Cancel active downloads?"
-msgstr ""
+msgstr "Cancelar as descargas activas?"
 
 msgid "Closing now will stop unfinished downloads."
-msgstr ""
+msgstr "Se agora pecha, deteranse as descargas sen rematar."
 
 msgid "Keep Downloading"
-msgstr ""
+msgstr "Seguir descargando"
 
 msgid "Cancel Downloads"
-msgstr ""
+msgstr "Cancelar as descargas"
 
 msgid "Could not copy image"
-msgstr ""
+msgstr "Non se puido copiar a imaxe"
 
 msgid "Could not display this page"
-msgstr ""
+msgstr "Non se puido mostrar esta páxina"
 
 msgid "Site Information"
-msgstr ""
+msgstr "Información do sitio"
 
 msgid "Certificate"
-msgstr ""
+msgstr "Certificado"
 
 msgid "Subject"
-msgstr ""
+msgstr "Subxecto"
 
 msgid "Issuer"
-msgstr ""
+msgstr "Emisor"
 
 msgid "Valid From"
-msgstr ""
+msgstr "Válido desde"
 
 msgid "Valid Until"
-msgstr ""
+msgstr "Válido ata"
 
 msgid "Serial Number"
-msgstr ""
+msgstr "Número de serie"
 
 msgid "SHA-256 Fingerprint"
-msgstr ""
+msgstr "Impresión dixital SHA-256"
 
 msgid "Issuer Certificate"
-msgstr ""
+msgstr "Certificado emisor"
 
 msgid "Local File"
-msgstr ""
+msgstr "Ficheiro local"
 
 msgid "Certificate Error"
-msgstr ""
+msgstr "Erro do certificado"
 
 msgid "Mixed Content"
-msgstr ""
+msgstr "Contido mixto"
 
 msgid "Connection Secure"
-msgstr ""
+msgstr "Conexión segura"
 
 msgid "Connection Not Verified"
-msgstr ""
+msgstr "Conexión sen verificar"
 
 msgid "Connection Not Secure"
-msgstr ""
+msgstr "Conexión non segura"
 
 msgid "View Certificate"
-msgstr ""
+msgstr "Ver o certificado"
 
 msgid "Suspended"
-msgstr ""
+msgstr "Suspendida"
 
 msgid "History and cookies are kept only in this window."
-msgstr ""
+msgstr "O historial e as cookies consérvanse só nesta xanela."
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Pechar lapela"
 
 msgid "Browse the World Wide Web"
 msgstr "Navegar pola web"
 
 msgid "Last updated"
-msgstr ""
+msgstr "Actualizado por última vez"
 
 msgid "Included with the browser"
-msgstr ""
+msgstr "Incluído co navegador"
 
 msgid "Not downloaded"
-msgstr ""
+msgstr "Non descargado"
 
 msgid "Update failed"
-msgstr ""
+msgstr "A actualización fallou"
 
 msgid "Remove Subscription"
-msgstr ""
+msgstr "Retirar a subscrición"
 
 msgid "Remove Exception"
-msgstr ""
+msgstr "Retirar a excepción"
 
 msgid "Protection"
-msgstr ""
+msgstr "Protección"
 
 msgid "Block Ads and Trackers"
-msgstr ""
+msgstr "Bloquear anuncios e rastreadores"
 
 msgid "Applies to normal windows, private windows and installed web apps."
-msgstr ""
+msgstr "Aplícase ás xanelas normais, ás xanelas privadas e ás aplicacións web instaladas."
 
 msgid "Hide Empty Ad Spaces"
-msgstr ""
+msgstr "Agochar os espazos baleiros dos anuncios"
 
 msgid "Excepted in regular settings"
-msgstr ""
+msgstr "Excepción da configuración normal"
 
 msgid "Allow ads in this private window"
-msgstr ""
+msgstr "Permitir anuncios nesta xanela privada"
 
 msgid "Allow ads on this website"
-msgstr ""
+msgstr "Permitir anuncios neste sitio web"
 
 msgid "Reload Page"
-msgstr ""
+msgstr "Volver cargar a páxina"
 
 msgid "Requests blocked on this page"
-msgstr ""
+msgstr "Solicitudes bloqueadas nesta páxina"
 
 msgid "Reload open pages after changing filters."
-msgstr ""
+msgstr "Volva cargar as páxinas abertas despois de cambiar os filtros."
 
 msgid "Website Exceptions"
-msgstr ""
+msgstr "Excepcións de sitios web"
 
 msgid "New exceptions are forgotten when this private window closes."
-msgstr ""
+msgstr "As novas excepcións esquécese cando se pecha esta xanela privada."
 
 msgid "Add Website"
-msgstr ""
+msgstr "Engadir sitio web"
 
 msgid "Filter Lists"
-msgstr ""
+msgstr "Listas de filtros"
 
 msgid "Update Automatically"
-msgstr ""
+msgstr "Actualizar automaticamente"
 
 msgid "Check enabled lists every four days."
-msgstr ""
+msgstr "Comprobar as listas activas cada catro días."
 
 msgid "Update Now"
-msgstr ""
+msgstr "Actualizar agora"
 
 msgid "Updating filters…"
-msgstr ""
+msgstr "Actualizando os filtros…"
 
 msgid "Regional Lists"
-msgstr ""
+msgstr "Listas rexionais"
 
 msgid "Custom Subscriptions"
-msgstr ""
+msgstr "Subscricións personalizadas"
 
 msgid "Only add HTTPS lists from publishers you trust."
-msgstr ""
+msgstr "Engada só listas HTTPS de editores de confianza."
 
 msgid "HTTPS List URL"
-msgstr ""
+msgstr "URL da lista HTTPS"
 
 msgid "Custom Rules"
-msgstr ""
+msgstr "Regras personalizadas"
 
 msgid "One network or CSS hiding rule per line. Scriptlets are not supported."
-msgstr ""
+msgstr "Unha regra de rede ou de ocultación CSS por liña. Os scriptlets non son compatíbeis."
 
 msgid "Save Rules"
-msgstr ""
+msgstr "Gardar as regras"
 
 msgid "Invalid rule on line"
-msgstr ""
+msgstr "Regra non válida na liña"
 
 msgid "Rules saved"
-msgstr ""
+msgstr "Regras gardadas"
 
 msgid "Native Codec Filtering"
-msgstr ""
+msgstr "Filtrado nativo de códecs"
 
 msgid "Available"
-msgstr ""
+msgstr "Dispoñible"
 
 msgid "Unavailable in this Chromium build"
-msgstr ""
+msgstr "Non dispoñíbel nesta compilación de Chromium"
 
 msgid "Ad Blocking"
-msgstr ""
+msgstr "Bloqueo de anuncios"
 
 msgid "Ads, trackers, filter lists and exceptions"
-msgstr ""
+msgstr "Anuncios, rastreadores, listas de filtros e excepcións"
 
 msgid "Native codec filtering requires the UFLinux Chromium build. This build uses Chromium’s default codec choices."
-msgstr ""
+msgstr "O filtrado nativo de códecs require a compilación de Chromium de UFLinux. Esta compilación usa as opcións de códecs predeterminadas de Chromium."
 
 msgid "Save File"
-msgstr ""
+msgstr "Gardar ficheiro"
 
 msgid "Save"
-msgstr ""
+msgstr "_Gardar"
 
 msgid "More Options"
-msgstr ""
+msgstr "Máis opcións"
 
 msgid "Today"
-msgstr ""
+msgstr "Hoxe"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Onte"
 
 msgid "No Matching Downloads"
-msgstr ""
+msgstr "Non hai descargas coincidentes"
 
 msgid "Try another search or filter."
-msgstr ""
+msgstr "Probe con outra busca ou filtro."
 
 msgid "Files you download will appear here."
-msgstr ""
+msgstr "Os ficheiros que descargue aparecerán aquí."
 
 msgid "Move Reload from the address bar to the navigation buttons."
-msgstr ""
+msgstr "Mover o botón de recarga desde a barra de enderezos aos botóns de navegación."
 
 msgid "Bookmark Page"
-msgstr ""
+msgstr "Engadir páxina a marcadores"
 
 msgid "Previous Match"
-msgstr ""
+msgstr "Coincidencia anterior"
 
 msgid "Next Match"
-msgstr ""
+msgstr "Coincidencia seguinte"
 
 msgid "Close Search"
-msgstr ""
+msgstr "Pechar a busca"
 
 msgid "Show Reload in Toolbar"
-msgstr ""
+msgstr "Mostrar o botón de recarga na barra de ferramentas"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pode recibir o texto da páxina seleccionada durante cinco minutos ou ata que navegue. Os cambios aínda precisan da túa aprobación."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Quere compartir unha lapela con UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Compartir lapela"

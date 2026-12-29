@@ -839,3 +839,12 @@ msgstr "Akatony ny fikarohana"
 
 msgid "Browse the World Wide Web"
 msgstr "Mitahiry ny aterineto"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "Afaka mahazo ny lahatsortran'ny pejy voafidy mandritra ny dimy minitra na hatramin'ny hitetezana ilay {provider}. Mila ny fanekena anao ny fanovana."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Hampitovy tab amin'ny UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Hampitovy tab"

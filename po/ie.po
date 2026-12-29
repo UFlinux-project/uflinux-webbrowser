@@ -839,3 +839,12 @@ msgstr "Closer li sercha"
 
 msgid "Browse the World Wide Web"
 msgstr "Navigar in li web"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} posse recepter li textu del select págine por quin minutes o til it naviga. Changes encora nebesita tui aproba."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Parti un tab con UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Parti tab"

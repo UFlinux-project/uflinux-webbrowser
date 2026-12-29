@@ -839,3 +839,12 @@ msgstr "ፍለጋውን ዘጋ"
 
 msgid "Browse the World Wide Web"
 msgstr "ድረ-ገጾችን ይቃኙ"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} ምርኮ አመትቀ ተማርዮኜበት በድ ምውቁበሙ አመትቀ ታለተምርቅ ኤመት ብልተማረሇቤባህማኔታድኑይኔታድ ምሳልቤባለም."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "ታማርዮኜ አደዩ UFlinux AI ደምርቅ ናንጞ?"
+
+msgid "Share tab"
+msgstr "ታማርዮኜ ደምርቅ"

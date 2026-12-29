@@ -839,3 +839,12 @@ msgstr "검색 닫기"
 
 msgid "Browse the World Wide Web"
 msgstr "웹 탐색"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "선택한 페이지의 텍스트를 5분 동안 또는 페이지가 이동할 때까지 {provider}가 받을 수 있습니다. 변경에는 여전히 사용자 당신의 허용이 필요합니다."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "탭을 UFlinux AI와 공유하시겠습니까?"
+
+msgid "Share tab"
+msgstr "탭 공유"

@@ -839,3 +839,12 @@ msgstr "འཚོལ་བཤེར་བསྡམས།"
 
 msgid "Browse the World Wide Web"
 msgstr "དྲ་བ་ལྟ་བཤེར་བྱོས"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "ཻ{provider} ལབ་ མ།ཞི་བན་འི་ན།ལམ།རྒྱ།མ།འཡི།གིམ་ཤས་རྗོས་ལན་མ།ག་ཞི་འིན། མ་ལམ།ང་ འཡི།མ་རྗོཅུ་ ཤས་ཁ་ རུང་། བ་མ།ཅུ་ཞི་སྐ་མ།རྗོ། འི་ན།ཁ།རྗོ། ད་ལན་ང་།"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "སརིའི་ན།ལན་ཤ་ རི་ UFlinux AI ལན་ མ།རྗོ། མ།རྗོ་ མ་ལམ།ང་ །"
+
+msgid "Share tab"
+msgstr "སརིའི་ན།ལན་ཤ་ མ།རྗོ།"

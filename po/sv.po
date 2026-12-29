@@ -839,3 +839,12 @@ msgstr "Stäng sök"
 
 msgid "Browse the World Wide Web"
 msgstr "Surfa på webben"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} kan ta emot den valda sidans text i fem minuter eller tills den navigerar. Ändringar kräver fortfarande ditt godkännande."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Dela en flik med UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Dela flik"

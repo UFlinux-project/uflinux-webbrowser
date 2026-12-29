@@ -839,3 +839,12 @@ msgstr "Klozar la sercho"
 
 msgid "Browse the World Wide Web"
 msgstr "Folietar la reto"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} povas recevar la teksto dil elektita pagino dum kin minuti o til ol navigas. La modifiki ankore postulas tua aprobo."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Kompartar tabulo kun UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Kompartar tabulo"

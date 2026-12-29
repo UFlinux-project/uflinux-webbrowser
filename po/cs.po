@@ -870,3 +870,6 @@ msgstr "Sdílet kartu s UFlinux AI?"
 
 msgid "Share tab"
 msgstr "Sdílet kartu"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} může pět minut nebo do dalšího přesunu přijímat text vybrané stránky. Změny pořád vyžadují váš souhlas."

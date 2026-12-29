@@ -839,3 +839,12 @@ msgstr "Затваряне на търсенето"
 
 msgid "Browse the World Wide Web"
 msgstr "Разгледайте уеба"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} може да получава текста на избраната страница за пет минути или докато тя се презареди. Промените все още изискват вашето одобрение."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Да се сподели ли раздел с UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Споделяне на раздел"

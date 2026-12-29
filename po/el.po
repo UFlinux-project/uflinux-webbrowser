@@ -839,3 +839,12 @@ msgstr "Κλείσιμο αναζήτησης"
 
 msgid "Browse the World Wide Web"
 msgstr "Περιηγηθείτε στο Διαδίκτυο"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "Ο {provider} μπορεί να λαμβάνει το κείμενο της επιλεγμένης σελίδας για πέντε λεπτά ή έως ότου πλοηγηθεί. Οι αλλαγές εξακολουτούν να απαιτούν την έγκρισή σας."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Κοινοποίηση καρτέλας με το UFlinux AI;"
+
+msgid "Share tab"
+msgstr "Κοινοποίηση καρτέλας"

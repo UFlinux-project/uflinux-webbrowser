@@ -839,3 +839,12 @@ msgstr "Aramayı kapat"
 
 msgid "Browse the World Wide Web"
 msgstr "Web'de gezin"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} seçili sayfanın metnini beş dakika boyunca veya gezinene kadar alabilir. Değişiklikler hâlâ onayınızı gerektiriyor."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Sekme UFlinux AI ile paylaşılsın mı?"
+
+msgid "Share tab"
+msgstr "Sekmeyi paylaş"

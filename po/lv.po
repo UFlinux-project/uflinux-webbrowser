@@ -840,3 +840,12 @@ msgstr "Aizvērt meklēšanu"
 
 msgid "Browse the World Wide Web"
 msgstr "Pārlūko tīmekli"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} var saņemt izvēlētās lapas tekstu piecas minūtes vai līdz tā pārvietojas. Grozījumi joprojām pieprasa jūsu apstiprinājumu."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Kopīgot cilni ar UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Kopīgot cilni"

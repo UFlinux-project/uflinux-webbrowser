@@ -839,3 +839,12 @@ msgstr "Xir Raadinta"
 
 msgid "Browse the World Wide Web"
 msgstr "Fiiri shabakadda"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} wuxuu heli karaa qoraalka bogga la doortay shan daqiiqad ama ilaa uu baadho. Isbeddeladu waxay weli u baahan yihiin ogolaanshahaaga."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "La wadaag tab UFlinux AI?"
+
+msgid "Share tab"
+msgstr "La wadaag tab"

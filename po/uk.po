@@ -840,3 +840,12 @@ msgstr "Закрити пошук"
 
 msgid "Browse the World Wide Web"
 msgstr "Перегляд інтернету"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} може п’ять хвилин або до переходу на іншу сторінку отримувати текст вибраної сторінки. Зміни досі потребують вашого підтвердження."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Поділитися вкладкою з UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Поділитися вкладкою"

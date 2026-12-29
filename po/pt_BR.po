@@ -840,3 +840,12 @@ msgstr "Fechar pesquisa"
 
 msgid "Browse the World Wide Web"
 msgstr "Navegar na Web"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} pode receber o texto da página selecionada por cinco minutos ou até que ela navegue. As alterações ainda precisam da sua aprovação."
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "Compartilhar uma aba com UFlinux AI?"
+
+msgid "Share tab"
+msgstr "Compartilhar aba"

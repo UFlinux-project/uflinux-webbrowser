@@ -839,3 +839,12 @@ msgstr "ရှာဖွေမှုကို ပိတ်ရန်"
 
 msgid "Browse the World Wide Web"
 msgstr "ဝက်ဘ်ကို ရှာဖွေပါ"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} သည် ရွေးချယ်ထားသော စာမျက်နှာ၏ စာသားကို ငါးမိနစ် သို့မဟုတ် ၎င်း စာမျက်နှာပြောင်းသည်အထိ လက်ခံနိုင်သည်။ ပြောင်းလဲမှုများအတွက် သင့် အတည်ပြုချက် လိုအပ်နေဆဲ ဖြစ်သည်။"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "တက်ကို UFlinux AI ဖြင့် မျှဝေမလား?"
+
+msgid "Share tab"
+msgstr "တက်ကို မျှဝေရန်"

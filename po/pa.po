@@ -839,3 +839,12 @@ msgstr "ਖੋਜ ਬੰਦ ਕਰੋ"
 
 msgid "Browse the World Wide Web"
 msgstr "ਵੈੱਬ ਬ੍ਰਾਊਜ਼ ਕਰੋ"
+
+msgid "{provider} can receive the selected page’s text for five minutes or until it navigates. Changes still need your approval."
+msgstr "{provider} ਚੁਣੇ ਪੰਨੇ ਦਾ ਲਿਖਤ ਪੰਜ ਮਿੰਟ ਤੱਕ ਜਾਂ ਜਦੋਂ ਤੱਕ ਉਹ ਨੈਵੀਗੇਟ ਕਰਦਾ ਹੈ, ਪ੍ਰਾਪਤ ਕਰ ਸਕਦਾ ਹੈ। ਬਦਲਾਵਾਂ ਲਈ ਤੁਹਾਡੀ ਮਨਜ਼ੂਰਤੀ ਚਾਹੀਦੀ ਹੈ।"
+
+msgid "Share a tab with UFlinux AI?"
+msgstr "UFlinux AI ਨਾਲ ਟੈਬ ਸਾਂਝੀ ਕਰਨੀ ਹੈ?"
+
+msgid "Share tab"
+msgstr "ਟੈਬ ਸਾਂਝੀ ਕਰੋ"
