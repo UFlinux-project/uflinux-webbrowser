@@ -23,6 +23,8 @@ The POWER build adapts the [Debian Chromium POWER port](https://snapshot.debian.
 
 ## Parallel compilation
 
+Before each Chromium compile phase, CI [checks the target compiler commands](check-commands.py) and [links a small shared library](check-buildflags.sh) with Blink's generated headers. The browser loads `libcef.so` at runtime. Even with `is_component_build=false`, every architecture needs `blink_heap_inside_shared_library=true` to avoid executable-only thread-local storage relocations. CEF's V8 patch supplies `V8_TLS_USED_IN_LIBRARY`. CI also checks the generated VA-API, V4L2 and seccomp flags at this point.
+
 For each Chromium build, [the graph planner](shards.py) reads the Samurai dependency graph for `chrome_sandbox` and `libcef`. A shared job prepares GN files, generated headers and the tools needed to produce them. Four runners then build disjoint sets of independent C and C++ objects. The planner removes the GN regeneration rules from the working graph so a restored build cannot overwrite the compiler rules that keep dependency files. Each runner exports its completed objects, depfiles and matching Ninja log records. The next job restores all four sets, checks the complete graph and builds any remaining inputs. The linker wrapper saves the exact libcef arguments and response file in the object checkpoint. Backend and link jobs replay this invocation directly, so they cannot schedule another frontend build.
 
 For a ThinLTO build, four runners independently regenerate the LLVM index from the same frontend outputs. [The distributor](dtlto.py) assigns each module to one runner by its stable input name and runs a local compiler pool there. The final link regenerates the index and requires every backend object to match the toolchain, flags, index and bitcode content. It fails on a cache miss.
@@ -42,6 +44,6 @@ Large source and object transfers consume Actions storage and build time. Source
 
 ## Local checks
 
-Run `python3 -m unittest discover -s ci/cef` for the scheduler, cache, artifact handoff, ABI and distributor tests. The fast CI job also [combines four independent Ninja builds](test-shards.sh), checks that an implicit header change triggers recompilation and [links four targets with real LLVM](test-thinlto.sh) using tiny objects and an archive. Run the scripts only in a fresh disposable container with the repository mounted at `/repo`. They never execute a foreign image.
+Run `python3 -m unittest discover -s ci/cef` for the scheduler, cache, artifact handoff, ABI and distributor tests. The fast CI job also [combines four independent Ninja builds](test-shards.sh), checks that an implicit header change triggers recompilation and [links four targets with real LLVM](test-thinlto.sh) using thread-local storage, native objects and a bitcode archive. It verifies that the x86_64 and AArch64 links retain text relocations for BOLT. Run the scripts only in a fresh disposable container with the repository mounted at `/repo`. They never execute a foreign image.
 
 For performance comparisons use the [Wayland measurement harness](perf/README.md) with the matching SDK and browser for each build. Compare process launch to first presentation separately from first web paint, scrolling and memory use. Hardware acceleration needs a compatible driver and device.

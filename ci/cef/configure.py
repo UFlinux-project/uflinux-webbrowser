@@ -25,6 +25,8 @@ def adapt(recipe):
     )
     funcs = funcs.replace("chrome_pgo_phase=0", "$UF_GN_ARGS")
     funcs = funcs.replace("use_thin_lto=false", "thin_lto_enable_cache=false")
+    # Match CEF's Linux defaults in cef/tools/gn_args.py. Blink is part of
+    # dlopen'ed libcef.so even with is_component_build=false.
     funcs = funcs.replace(
         "use_vaapi=$vaapi",
         """use_vaapi=true
@@ -32,6 +34,7 @@ def adapt(recipe):
         use_dawn=true
         enable_vulkan=true
         enable_cef=true
+        blink_heap_inside_shared_library=true
         cef_use_gtk=false
         enable_widevine=true
         enable_background_mode=false
@@ -53,6 +56,7 @@ def adapt(recipe):
         "$UF_GN_ARGS",
         "$UF_HOST_TOOLCHAIN",
         "use_vaapi=true",
+        "blink_heap_inside_shared_library=true",
         "thin_lto_enable_cache=false",
     ):
         if funcs.count(marker) != 1:

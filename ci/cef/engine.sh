@@ -51,6 +51,10 @@ if [[ $STEP == shared && ! -e $out/build.ninja ]]; then
 fi
 cd "$builddir"
 cp "$out/args.gn" /control/diagnostics/
+grep -Eq '^blink_heap_inside_shared_library = true$' "$out/args.gn" || {
+    echo "libcef requires blink_heap_inside_shared_library=true" >&2
+    exit 1
+}
 grep -Eq '^use_vaapi = true$' "$out/args.gn"
 grep -Eq '^use_v4l2_codec = true$' "$out/args.gn"
 # Validate actual target commands, including the profile path and VA-API sources.
@@ -60,7 +64,10 @@ if [[ $STEP == shared && ! -e $out/validated ]]; then
         cd /build
         python3 "$repo/ci/cef/shards.py" plan "$WORKERS"
     )
+    bash "$repo/ci/cef/check-buildflags.sh" "$out"
     touch "$out/validated"
+elif [[ $STEP == link ]]; then
+    bash "$repo/ci/cef/check-buildflags.sh" "$out"
 fi
 # The linker wrapper and DTLTO distributor stop at explicit stage boundaries.
 # A normal Ninja failure never produces a completion marker.
@@ -106,10 +113,6 @@ tail -c 3000 "$log"
 if [[ $UF_PHASE != generate ]]; then
     jq -e '.restored > 0 and .compiled == 0 and .pending == 0' /control/diagnostics/dtlto.json
 fi
-for flag in USE_VAAPI USE_V4L2_CODEC; do
-    grep -Eq "BUILDFLAG_INTERNAL_${flag}\\(\\) +\\(1\\)" "$out/gen/media/gpu/buildflags.h"
-done
-grep -Eq 'BUILDFLAG_INTERNAL_USE_SECCOMP_BPF\(\) +\(1\)' "$out/gen/sandbox/sandbox_buildflags.h"
 sdk=/build/sdk
 mkdir -p "$sdk/Release/locales"
 cp -R cef/include "$sdk/"

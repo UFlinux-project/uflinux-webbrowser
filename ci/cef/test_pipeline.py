@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 import dtlto
 import pipeline
+import sdk
 import shards
 from verify import check_header
 
@@ -89,6 +90,20 @@ class Policy(unittest.TestCase):
             self.assertNotEqual(key, pipeline.fingerprint(root, b"llvm24"))
             (root / "patches/chromium-media.patch").touch()
             self.assertNotEqual(key, pipeline.fingerprint(root, b"llvm23"))
+
+    def test_sdk_requires_blink_shared_library_tls(self):
+        flag = "blink_heap_inside_shared_library"
+        for arch in pipeline.ARCHES:
+            phase = 2 if arch in pipeline.NATIVE else 0
+            args = "use_vaapi = true\nuse_v4l2_codec = true\nuse_thin_lto = true\n"
+            args += f"chrome_pgo_phase = {phase}\n"
+            for option in ("", f"{flag} = false"):
+                with (
+                    self.subTest(arch=arch, option=option),
+                    self.assertRaisesRegex(ValueError, flag),
+                ):
+                    sdk.validate_gn(args + option, arch)
+            sdk.validate_gn(args + f"{flag} = true\n", arch)
 
     def test_reuse_requires_success_and_provenance(self):
         gh = pipeline.Artifacts("owner/repo")

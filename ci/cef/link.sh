@@ -24,6 +24,10 @@ if [[ ${out##*/} == libcef.so ]]; then
         grep -qx -- '-Wl,--lto-O2' /control/diagnostics/link-command
         grep -q '^-fthinlto-distributor=' /control/diagnostics/link-command
         if grep -qx -- '-Wl,--lto-O0' /control/diagnostics/link-command; then exit 1; fi
+        if [[ $UF_PHASE == use ]]; then
+            grep -qx -- '-Wl,--emit-relocs' /control/diagnostics/link-command
+            grep -qx -- '-Wl,--no-relax' /control/diagnostics/link-command
+        fi
     fi
     if [[ $STEP == compile ]]; then
         # Samurai owns the response file and may remove it after we exit.
