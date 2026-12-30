@@ -5,8 +5,7 @@ set -euo pipefail
 export PATH="/usr/lib/llvm23/bin:$PATH"
 cd /build
 case "$1" in
-    setup)
-        bash "$repo/ci/cef/deps.sh"
+    inventory)
         {
             echo "$ARCH"
             clang-23 --version

@@ -144,6 +144,27 @@ class Policy(unittest.TestCase):
             (root / "patches/chromium-media.patch").touch()
             self.assertNotEqual(key, pipeline.fingerprint(root, b"llvm23"))
 
+    def test_missing_or_damaged_snapshot_never_starts_docker(self):
+        image = b"musl-1.2.6-r7"
+        snapshot = {"id": "456", "sha256": hashlib.sha256(image).hexdigest()}
+        gh = pipeline.Artifacts("owner/repo")
+
+        def download(artifact, member, path):
+            self.assertEqual((artifact, member), ("456", "toolchain.tar.zst"))
+            path.write_bytes(b"musl-1.2.6-r9")
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(gh, "download", download),
+            patch.object(pipeline.sp, "run") as run,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            with self.assertRaisesRegex(ValueError, "Missing toolchain"):
+                pipeline.start_builder(gh, Path(tmp), {})
+            with self.assertRaisesRegex(ValueError, "Invalid digest"):
+                pipeline.start_builder(gh, Path(tmp), snapshot)
+            run.assert_not_called()
+
     def test_sdk_requires_blink_shared_library_tls(self):
         flag = "blink_heap_inside_shared_library"
         for arch in pipeline.ARCHES:
@@ -203,6 +224,7 @@ class Policy(unittest.TestCase):
                         "key": "k",
                         "arch": "x86_64",
                         "commit": "c",
+                        "snapshot": {},
                     }
                 )
             )
@@ -288,6 +310,13 @@ class Handoff(unittest.TestCase):
         ):
             self.simulate(Path(tmp), "x86_64", cached=True, corrupt=True)
 
+    def test_restored_environment_still_requires_matching_inventory(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            self.assertRaisesRegex(ValueError, "Toolchain changed after restore"),
+        ):
+            self.simulate(Path(tmp), "ppc64le", drift=True)
+
     def test_sample_and_resume(self):
         for arch in ("ppc64le", "aarch64"):
             with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
@@ -304,12 +333,14 @@ class Handoff(unittest.TestCase):
         cached=False,
         cached_tools=False,
         corrupt=False,
+        drift=False,
         instrument=True,
         resume=False,
     ):
         control = root / "control"
         (control / "diagnostics").mkdir(parents=True)
-        (control / "diagnostics/toolchain").write_text("sdk")
+        image = b"Alpine with musl-r7"
+        snapshot = {"id": "456", "sha256": hashlib.sha256(image).hexdigest()}
         output = root / "output"
         artifacts = {}
         stages = []
@@ -318,7 +349,13 @@ class Handoff(unittest.TestCase):
         attempts = {}
 
         def docker(cmd, check):
-            if cmd[-1] == "restore":
+            if cmd[-1] == "ci/cef/start.sh":
+                archive = control / "toolchain.tar.zst"
+                self.assertEqual(archive.read_bytes(), image)
+                inventory = b"updated musl" if drift and stages else image
+                (control / "diagnostics/toolchain").write_bytes(inventory)
+                archive.unlink()
+            elif cmd[-1] == "restore":
                 restored.append((control / "layer.tar.zst").read_text())
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
@@ -388,6 +425,11 @@ class Handoff(unittest.TestCase):
                 return {k: f"{r}/{k}" for r, k in artifacts if r == run}
 
             def download(self, artifact, member, path):
+                if member == "toolchain.tar.zst":
+                    if artifact != snapshot["id"]:
+                        raise ValueError("Wrong toolchain artifact")
+                    path.write_bytes(image)
+                    return
                 run, name = artifact.split("/", 1)
                 data = artifacts[int(run), name]
                 (control / "sha256").write_text(hashlib.sha256(data).hexdigest())
@@ -395,6 +437,7 @@ class Handoff(unittest.TestCase):
 
         env = {
             "ARCH": arch,
+            "SNAPSHOT": json.dumps(snapshot),
             "RUNNER_TEMP": str(root),
             "GITHUB_RUN_ID": "11",
             "GITHUB_RUN_ATTEMPT": "1",
@@ -451,6 +494,8 @@ class Handoff(unittest.TestCase):
                             "parallel_stage",
                         ):
                             self.assertEqual(combined.setdefault(k, v), v)
+                # Later rounds and manual resumes get only the checkpoint.
+                os.environ.pop("SNAPSHOT", None)
                 if combined["next"] == "done":
                     break
                 # Mirror the workflow's matrix and its exclusion of empty positions.
@@ -513,12 +558,17 @@ class Sharding(unittest.TestCase):
                 "key": "key",
                 "arch": "ppc64le",
                 "commit": "main",
+                "snapshot": {},
                 "layers": {},
             }
             for i in range(4)
         ]
         with self.assertRaises(ValueError):
             pipeline.merge(group[:-1])
+        group[-1]["snapshot"] = {"id": "other"}
+        with self.assertRaisesRegex(ValueError, "Mismatched build workers"):
+            pipeline.merge(group)
+        group[-1]["snapshot"] = {}
         group[-1]["key"] = "stale"
         with self.assertRaises(ValueError):
             pipeline.merge(group)

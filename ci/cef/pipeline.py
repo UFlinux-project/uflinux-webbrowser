@@ -226,7 +226,7 @@ def merge(states):
         raise ValueError("Incomplete worker set")
     for worker, state in zip(active, states):
         if (state["worker"], state["width"]) != (worker, width) or any(
-            state[k] != first[k] for k in ("key", "arch", "commit")
+            state[k] != first[k] for k in ("key", "arch", "commit", "snapshot")
         ):
             raise ValueError("Mismatched build workers")
     if not parallel:
@@ -271,6 +271,18 @@ def output(**values):
             print(f"{k}={v}", file=out)
 
 
+def start_builder(gh, control, snapshot):
+    """Only import the exact root filesystem recorded by the toolchain job."""
+    if not snapshot or not snapshot.get("id") or not snapshot.get("sha256"):
+        raise ValueError("Missing toolchain snapshot. Start a fresh build without resume_run.")
+    archive = control / "toolchain.tar.zst"
+    print(f"Restoring toolchain artifact {snapshot['id']}", flush=True)
+    gh.download(snapshot["id"], archive.name, archive)
+    if sha256(archive) != snapshot["sha256"]:
+        raise ValueError("Invalid digest for toolchain snapshot")
+    sp.run(["bash", "ci/cef/start.sh"], check=True)
+
+
 def main():
     env = os.environ
     arch = env["ARCH"]
@@ -284,13 +296,13 @@ def main():
     slot = int(env["SLOT"])
     suffix = f"{arch}-{int(env['GITHUB_RUN_ATTEMPT'])}-{slot}-{index}of{width}"
     gh = Artifacts(env["GITHUB_REPOSITORY"])
-    key = fingerprint(Path.cwd(), (control / "diagnostics/toolchain").read_bytes())
-    identity = {"key": key, "arch": arch, "commit": env["GITHUB_SHA"]}
+    identity = {"arch": arch, "commit": env["GITHUB_SHA"]}
     docker = ["docker", "exec", "builder"]
     script = ["bash", "/repo/ci/cef/build.sh"]
     layer = control / "layer.tar.zst"
     previous = json.loads(env.get("PREVIOUS") or "{}")
     resume = env.get("RESUME_RUN")
+    state = None
     pending = []
     plan = stages(arch)
     if previous or resume:
@@ -304,7 +316,16 @@ def main():
                 raise ValueError("Resume requires the same workflow, repository, branch and commit")
         state = gh.checkpoint(origin, arch, previous, control)
         if any(state[k] != v for k, v in identity.items()):
-            raise ValueError("Source, target or toolchain changed since checkpoint")
+            raise ValueError("Source or target changed since checkpoint")
+
+    # A resumed run keeps the original artifact, even across subsequent resumes.
+    snapshot = state.get("snapshot") if state else json.loads(env["SNAPSHOT"])
+    start_builder(gh, control, snapshot)
+    key = fingerprint(Path.cwd(), (control / "diagnostics/toolchain").read_bytes())
+    identity.update(key=key, snapshot=snapshot)
+    if state:
+        if state["key"] != key:
+            raise ValueError(f"Toolchain changed after restore: expected {state['key']}, got {key}")
         stage, layers = state["next"], state["layers"]
         pending = state.get("pending", [])
     elif arch in NATIVE and worker == 1:

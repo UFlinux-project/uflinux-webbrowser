@@ -180,10 +180,37 @@ jobs:
           gh release create "$tag" --target "$REVISION" --title "UFLinux Web Browser $tag" \
             --notes "$notes" "${flags[@]}" ./*.apk ./*.apk.sig SHA256SUMS
 
-  # Native workers prepare Chromium and LLVM BOLT concurrently.
-  # Each subsequent matrix depends only on the previous round for this target.
-  x86_64_1:
+  # Freeze the installed host tools and target sysroot before workers fan out.
+  x86_64_toolchain:
     if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'native' || inputs.arch == 'x86_64')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env: {ARCH: x86_64}
+    outputs: &toolchain_outputs
+      id: ${{ steps.upload.outputs.artifact-id }}
+      sha256: ${{ steps.freeze.outputs.sha256 }}
+    steps: &toolchain_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Freeze Alpine build environment
+        if: inputs.resume_run == ''
+        id: freeze
+        run: bash ci/cef/snapshot.sh
+      - name: Save toolchain for workers and resumes
+        if: inputs.resume_run == ''
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: toolchain-${{ env.ARCH }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/toolchain.tar.zst
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+
+  # Native workers prepare Chromium and LLVM BOLT concurrently.
+  x86_64_1:
+    needs: x86_64_toolchain
     name: x86_64 / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false
@@ -191,7 +218,7 @@ jobs:
         shard: ${{ fromJSON(inputs.resume_run && '[0]' || '[0,1]') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 345
-    env: {ARCH: x86_64, SLOT: '1'}
+    env: {ARCH: x86_64, SLOT: '1', SNAPSHOT: '${{ toJSON(needs.x86_64_toolchain.outputs) }}'}
     outputs: &stage_outputs
       next: ${{ steps.build.outputs.next }}
       parallel_stage: ${{ steps.build.outputs.parallel_stage }}
@@ -604,8 +631,16 @@ jobs:
     outputs: *stage_outputs
     steps: *stage_steps
 
-  aarch64_1:
+  aarch64_toolchain:
     if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'native' || inputs.arch == 'aarch64')
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 45
+    env: {ARCH: aarch64}
+    outputs: *toolchain_outputs
+    steps: *toolchain_steps
+
+  aarch64_1:
+    needs: aarch64_toolchain
     name: aarch64 / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false
@@ -613,7 +648,7 @@ jobs:
         shard: ${{ fromJSON(inputs.resume_run && '[0]' || '[0,1]') }}
     runs-on: ubuntu-26.04-arm
     timeout-minutes: 345
-    env: {ARCH: aarch64, SLOT: '1'}
+    env: {ARCH: aarch64, SLOT: '1', SNAPSHOT: '${{ toJSON(needs.aarch64_toolchain.outputs) }}'}
     outputs: *stage_outputs
     steps: *stage_steps
 
@@ -958,8 +993,16 @@ jobs:
     outputs: *stage_outputs
     steps: *stage_steps
 
-  ppc64le_1:
+  ppc64le_toolchain:
     if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'ppc64le')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env: {ARCH: ppc64le}
+    outputs: *toolchain_outputs
+    steps: *toolchain_steps
+
+  ppc64le_1:
+    needs: ppc64le_toolchain
     name: ppc64le / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false
@@ -967,7 +1010,7 @@ jobs:
         shard: [0]
     runs-on: ubuntu-26.04
     timeout-minutes: 345
-    env: {ARCH: ppc64le, SLOT: '1'}
+    env: {ARCH: ppc64le, SLOT: '1', SNAPSHOT: '${{ toJSON(needs.ppc64le_toolchain.outputs) }}'}
     outputs: *stage_outputs
     steps: *stage_steps
 
@@ -1158,8 +1201,16 @@ jobs:
     outputs: *stage_outputs
     steps: *stage_steps
 
-  riscv64_1:
+  riscv64_toolchain:
     if: github.event_name == 'workflow_dispatch' && inputs.sign_run == '' && (inputs.arch == 'all' || inputs.arch == 'riscv64')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env: {ARCH: riscv64}
+    outputs: *toolchain_outputs
+    steps: *toolchain_steps
+
+  riscv64_1:
+    needs: riscv64_toolchain
     name: riscv64 / 1 / setup / ${{ matrix.shard }}
     strategy:
       fail-fast: false
@@ -1167,7 +1218,7 @@ jobs:
         shard: [0]
     runs-on: ubuntu-26.04
     timeout-minutes: 345
-    env: {ARCH: riscv64, SLOT: '1'}
+    env: {ARCH: riscv64, SLOT: '1', SNAPSHOT: '${{ toJSON(needs.riscv64_toolchain.outputs) }}'}
     outputs: *stage_outputs
     steps: *stage_steps
 

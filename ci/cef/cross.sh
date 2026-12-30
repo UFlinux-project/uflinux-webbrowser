@@ -17,7 +17,13 @@ cp /etc/apk/repositories "$sysroot/etc/apk/"
 apk --root "$sysroot" --arch "$arch" --initdb --no-scripts add --no-cache \
 	alpine-baselayout musl-dev linux-headers gcc g++ rust compiler-rt \
 	libadwaita-dev libdrm-dev gettext-dev vulkan-headers "$@"
-test "$(apk info -v rust | head -n 1)" = "$(apk --root "$sysroot" info -v rust | head -n 1)"
+# apk info -v rust prints the same description even for different versions.
+host_rust=$(apk query --installed --fields version rust)
+target_rust=$(apk --root "$sysroot" query --installed --fields version rust)
+if [ -z "$host_rust" ] || [ "$host_rust" != "$target_rust" ]; then
+	echo "Mismatched Rust packages (host $host_rust, $arch $target_rust)" >&2
+	exit 1
+fi
 rustlib=$(rustc --print sysroot)/lib/rustlib
 ln -sfn "$sysroot/usr/lib/rustlib/$triple" "$rustlib/$triple"
 rustc --target "$triple" --print target-libdir

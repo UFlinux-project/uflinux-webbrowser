@@ -35,7 +35,6 @@ def jobs():
         for slot in range(1, SLOTS[arch] + 1):
             if arch == "x86_64" and slot == 1:
                 continue
-            yield f"\n  {arch}_{slot}:\n"
             if slot == 1:
                 label = "setup"
                 native = "inputs.arch == 'native' || " if arch in NATIVE else ""
@@ -48,7 +47,17 @@ def jobs():
                     if arch in NATIVE
                     else "[0]"
                 )
-                previous = ""
+                yield f"""
+  {arch}_toolchain:
+    if: {condition}
+    runs-on: {runner}
+    timeout-minutes: 45
+    env: {{ARCH: {arch}}}
+    outputs: *toolchain_outputs
+    steps: *toolchain_steps
+"""
+                dependency = f"needs: {arch}_toolchain"
+                previous = f", SNAPSHOT: '${{{{ toJSON(needs.{arch}_toolchain.outputs) }}}}'"
                 strategy = f"""
       fail-fast: false
       matrix:
@@ -56,13 +65,14 @@ def jobs():
             else:
                 parent = f"{arch}_{slot - 1}"
                 source = f"needs.{parent}.outputs"
-                yield f"    needs: {parent}\n"
-                condition = f"{source}.state0 != ''"
+                dependency = f"needs: {parent}\n    if: {source}.state0 != ''"
                 label = f"${{{{ {source}.parallel_stage || {source}.next }}}}"
                 strategy = round_strategy() if (arch, slot) == ("x86_64", 2) else " *round_strategy"
                 previous = f", PREVIOUS: '${{{{ toJSON({source}) }}}}'"
             last = ", LAST: 'true'" if slot == SLOTS[arch] else ""
-            yield f"""    if: {condition}
+            yield f"""
+  {arch}_{slot}:
+    {dependency}
     name: {arch} / {slot} / {label} / ${{{{ matrix.shard }}}}
     strategy:{strategy}
     runs-on: {runner}
