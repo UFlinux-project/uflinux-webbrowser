@@ -8,8 +8,9 @@ import re
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from functools import cache
+from itertools import islice
 from pathlib import Path
 
 
@@ -19,9 +20,23 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-# LLD appends a hexadecimal process ID even inside the bitcode index for
-# archive members. Normalize only this LLVM-generated component.
-MEMBER = re.compile(rb"(\.a\([^\n]+? at [0-9]+\)\.[0-9]+\.)[0-9A-Fa-f]+(\.o)")
+# LLD appends a hexadecimal PID to members of both native archives and Rust
+# rlibs, including references in importing modules' indexes. Keep the member
+# name, archive offset and module number when normalizing these paths.
+MEMBER = re.compile(rb"(\.(?:a|rlib)\([^\n]+? at [0-9]+\)\.[0-9]+\.)[0-9A-Fa-f]+(\.o)")
+
+
+def backend_flags(target, phase):
+    # LLD invokes Clang directly, bypassing cross.sh. LLVM 23 also omits
+    # the linker's -mllvm backend options from the distributor JSON.
+    flags = ["-mllvm", "-inlinehint-threshold=360"]
+    if target == "powerpc64le-alpine-linux-musl":
+        flags += ["-mcpu=power8", "-mabi=elfv2"]
+    elif target == "riscv64-alpine-linux-musl":
+        flags += ["-march=rv64gc", "-mabi=lp64d"]
+    if phase == "use":
+        flags += ["-mllvm", "-enable-ext-tsp-block-placement=1"]
+    return flags
 
 
 def key(common, job, context):
@@ -74,7 +89,7 @@ def distribute(data, root, step, context, workers, deadline, shard=0, width=1):
             return "pending"
         out = Path(job["outputs"][0])
         obj = cache / key(common, job, context)
-        if obj.is_file():
+        if obj.is_file() and obj.stat().st_size:
             if step == "link":
                 out.unlink(missing_ok=True)
                 os.link(obj, out)
@@ -89,11 +104,19 @@ def distribute(data, root, step, context, workers, deadline, shard=0, width=1):
         out.replace(obj)
         return "compiled"
 
+    # Only queue one job per worker. On an error we wait for running compilers,
+    # not every remaining module. Refill in completion order to avoid stalls.
+    remaining = iter(jobs)
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for i, status in enumerate(pool.map(run, jobs), 1):
-            stats[status] += 1
-            if i % 1000 == 0:
-                print(f"DTLTO {i}/{len(jobs)} {stats}", flush=True)
+        active = {pool.submit(run, job) for job in islice(remaining, workers)}
+        while active:
+            done, active = wait(active, return_when=FIRST_COMPLETED)
+            for future in done:
+                stats[future.result()] += 1
+                i = sum(stats.values())
+                if i % 1000 == 0:
+                    print(f"DTLTO {i}/{len(jobs)} {stats}", flush=True)
+            active.update(pool.submit(run, job) for job in islice(remaining, len(done)))
     return stats
 
 
@@ -103,18 +126,10 @@ def main():
     step = os.environ["STEP"]
     if step not in ("backend", "link") or Path(common["linker_output"]).name != "libcef.so":
         raise ValueError("Unexpected DTLTO invocation")
-    if not any(
-        a.startswith("--target=" + os.environ["CTARGET"].split("-")[0]) for a in common["args"]
-    ):
+    target = os.environ["CTARGET"]
+    if "--target=" + target not in common["args"]:
         raise ValueError(f"DTLTO target mismatch: {common['args']}")
-    # LLVM 23 does not forward the linker's -mllvm backend flags in JSON.
-    # Mirror Chromium's ThinLTO inlining and PGO block-placement settings.
-    common["args"] += ["-mllvm", "-inlinehint-threshold=360"]
-    # LLD invokes the backend Clang directly, bypassing our cross wrapper.
-    if os.environ["CTARGET"] == "powerpc64le-alpine-linux-musl":
-        common["args"].append("-mcpu=power8")
-    if os.environ.get("UF_PHASE") == "use":
-        common["args"] += ["-mllvm", "-enable-ext-tsp-block-placement=1"]
+    common["args"] += backend_flags(target, os.environ["UF_PHASE"])
     stats = distribute(
         data,
         Path("/build"),

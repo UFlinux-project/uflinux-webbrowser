@@ -96,3 +96,58 @@ diff --git a/sandbox/linux/services/libc_interceptor.cc b/sandbox/linux/services
 +  g_libc_localtime_r = base::ResolveLibcSymbol("localtime_r", &::localtime_r);
    g_libc_localtime64_r =
        reinterpret_cast<LocaltimeRFunction>(dlsym(RTLD_NEXT, "localtime64_r"));
+diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
+--- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
++++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
+@@ -7,3 +7,4 @@
+ #include <errno.h>
++#include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/socket.h>
+@@ -124,4 +125,10 @@ ResultExpr EvaluateSyscallImpl(int fs_denied_errno,
+ #if BUILDFLAG(CLANG_PROFILING_INSIDE_SANDBOX)
++  // Profiling also hands writable files to children with no ioctl policy.
++  // Deny the musl fdopen() probe without granting any other ioctl.
++  if (sysno == __NR_ioctl) {
++    return If(Arg<unsigned long>(1) == TIOCGWINSZ, Error(ENOTTY))
++        .Else(CrashSIGSYS());
++  }
+   if (SyscallSets::IsPrctl(sysno)) {
+     return Allow();
+   }
+diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc b/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc
+--- a/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc
++++ b/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc
+@@ -240,6 +240,10 @@ ResultExpr RestrictArchPrctl() {
+ ResultExpr RestrictIoctl() {
+   const Arg<int> request(1);
+-  return Switch(request).Cases({TCGETS, FIONREAD}, Allow()).Default(
+-      CrashSIGSYSIoctl());
++  // musl probes writable streams in fdopen(), including LLVM profile files.
++  // Report a non-terminal without passing the ioctl to the kernel.
++  return Switch(request)
++      .Case(TIOCGWINSZ, Error(ENOTTY))
++      .Cases({TCGETS, FIONREAD}, Allow())
++      .Default(CrashSIGSYSIoctl());
+ }
+
+diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.h b/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.h
+--- a/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.h
++++ b/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.h
+@@ -38,5 +38,5 @@ SANDBOX_EXPORT bpf_dsl::ResultExpr RestrictArchPrctl();
+ #endif
+
+-// Allow TCGETS and FIONREAD.
++// Allow TCGETS and FIONREAD. Return ENOTTY for the musl TIOCGWINSZ probe.
+ // Crash if anything else is attempted.
+ SANDBOX_EXPORT bpf_dsl::ResultExpr RestrictIoctl();
+diff --git a/sandbox/policy/linux/bpf_renderer_policy_linux.cc b/sandbox/policy/linux/bpf_renderer_policy_linux.cc
+--- a/sandbox/policy/linux/bpf_renderer_policy_linux.cc
++++ b/sandbox/policy/linux/bpf_renderer_policy_linux.cc
+@@ -45,4 +45,6 @@ ResultExpr RestrictIoctl() {
+   const Arg<unsigned long> request(1);
+   return Switch(request)
++      // Match the musl fdopen() handling in sandbox::RestrictIoctl().
++      .Case(TIOCGWINSZ, Error(ENOTTY))
+       .Cases({static_cast<unsigned long>(TCGETS), FIONREAD,
+               static_cast<unsigned long>(LOCAL_DMA_BUF_IOCTL_SYNC)},

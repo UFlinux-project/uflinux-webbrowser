@@ -24,6 +24,7 @@
     const elapsed = time - start;
     scrollTo(0, Math.round(elapsed * 1.6));
     if (elapsed < 4500) animation = requestAnimationFrame(paint);
+    else if (location.search === '?training' && scrollY > 0) document.title = 'Scroll benchmark complete';
   }
   function manual() {
     cancelAnimationFrame(animation);

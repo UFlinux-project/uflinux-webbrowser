@@ -30,7 +30,7 @@ for(let i=0;i<800;i++){
 }
 Promise.all([WebAssembly.instantiate(new Uint8Array([0,97,115,109,1,0,0,0])),
              document.querySelector('video').play()]).then(()=>{
-  document.title='training-ready';
+  document.title='training-ready-'+(location.search.slice(1)||'first');
   let i=0;function frame(){
     grid.style.gap=(5+i%10)+'px';
     window.scrollBy(0,20);
@@ -41,15 +41,23 @@ Promise.all([WebAssembly.instantiate(new Uint8Array([0,97,115,109,1,0,0,0])),
 HTML
 python3 -u -m http.server 0 --bind 127.0.0.1 --directory www >http.log 2>&1 &
 server=$!
-trap 'kill "$server" 2>/dev/null || true' EXIT
+cleanup() {
+    if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || true; fi
+    kill "$server" 2>/dev/null || true
+}
+trap cleanup EXIT
 for _ in {1..100}; do if grep -q 'port ' http.log; then break; fi; sleep .1; done
 base="http://127.0.0.1:$(awk '/^Serving HTTP/ {print $6;exit}' http.log)"
 wait_window() {
+    local window
     for _ in {1..600}; do
-        if xdotool search --onlyvisible --name "$1" >/dev/null; then return; fi
+        # Bare Xvfb has no window manager to direct keyboard input.
+        if window=$(xdotool search --onlyvisible --limit 1 --name "$1") &&
+            xdotool windowfocus "$window"; then return; fi
         kill -0 "$pid"
         sleep .1
     done
+    echo "Timed out waiting for $1" >&2
     cat http.log
     return 1
 }
@@ -60,6 +68,7 @@ start() {
 stop() {
     gapplication action org.uflinux.WebBrowser quit
     wait "$pid"
+    unset pid
 }
 action() {
     gdbus call --session --dest org.uflinux.WebBrowser \
@@ -79,17 +88,17 @@ for _ in {1..5}; do
 done
 for _ in {1..3}; do
     start "$base/page.html"
-    wait_window training-ready
+    wait_window training-ready-first
     sleep 3
     action location
-    xdotool type --delay 10 "$base/scroll.html"
+    xdotool type --delay 10 "$base/scroll.html?training"
     xdotool key Return
-    wait_window 'Scroll benchmark'
-    sleep 5
+    wait_window 'Scroll benchmark complete'
     for cmd in history escape downloads escape; do action "$cmd"; sleep .6; done
     "$bin" "$base/page.html?second" "$base/page.html?third"
-    wait_window training-ready
+    wait_window training-ready-third
     action prev-tab
+    wait_window training-ready-second
     "$bin" --new-window
     sleep 2
     stop

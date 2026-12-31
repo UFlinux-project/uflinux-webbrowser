@@ -170,7 +170,10 @@ class Policy(unittest.TestCase):
         for arch in pipeline.ARCHES:
             phase = 2 if arch in pipeline.NATIVE else 0
             args = "use_vaapi = true\nuse_v4l2_codec = true\nuse_thin_lto = true\n"
+            args += "thin_lto_enable_optimizations = true\n"
             args += f"chrome_pgo_phase = {phase}\n"
+            if arch in pipeline.NATIVE:
+                args += 'pgo_data_path = "//out/cef.profdata"\n'
             for option in ("", f"{flag} = false"):
                 with (
                     self.subTest(arch=arch, option=option),
@@ -178,6 +181,52 @@ class Policy(unittest.TestCase):
                 ):
                     sdk.validate_gn(args + option, arch)
             sdk.validate_gn(args + f"{flag} = true\n", arch)
+
+    def test_sdk_optimization_evidence(self):
+        for arch in pipeline.ARCHES:
+            with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                native = arch in pipeline.NATIVE
+                phase = "use" if native else "plain"
+                gn = (
+                    "blink_heap_inside_shared_library = true\n"
+                    "use_vaapi = true\nuse_v4l2_codec = true\nuse_thin_lto = true\n"
+                    "thin_lto_enable_optimizations = true\n"
+                    f"chrome_pgo_phase = {2 if native else 0}\n"
+                )
+                target = sdk.triple(arch)
+                link = [
+                    "--target=" + target,
+                    "-flto=thin",
+                    "-Wl,--lto-O2",
+                    "-Wl,-mllvm,-import-instr-limit=30",
+                    "-fthinlto-distributor=/repo/ci/cef/dtlto.py",
+                ]
+                if native:
+                    with self.assertRaisesRegex(ValueError, "pgo_data_path"):
+                        sdk.validate_gn(gn, arch)
+                    gn += 'pgo_data_path = "//out/cef.profdata"\n'
+                    link += ["-Wl,--emit-relocs", "-Wl,--no-relax"]
+                    if arch == "aarch64":
+                        link.append("-Wl,-init=,-fini=")
+                with self.assertRaisesRegex(ValueError, "link options"):
+                    sdk.validate_link(link[:-1], arch, phase)
+                (root / "link-command").write_text("\n".join(link))
+                (root / "args.gn").write_text(gn)
+                args = ["clang", "-O2", "--target=" + target, *dtlto.backend_flags(target, phase)]
+                stats = dict(restored=2, pending=0, compiled=0, args=args)
+                (root / "dtlto.json").write_text(json.dumps(stats))
+                if native:
+                    log = " out of 2 functions have non-empty execution profile"
+                    (root / "cef-bolt.log").write_text("0" + log)
+                    with self.assertRaisesRegex(ValueError, "BOLT"):
+                        sdk.validate_optimizations(root, arch)
+                    (root / "cef-bolt.log").write_text("1" + log)
+                sdk.validate_optimizations(root, arch)
+                args.pop()
+                (root / "dtlto.json").write_text(json.dumps(stats))
+                with self.assertRaisesRegex(ValueError, "backend options"):
+                    sdk.validate_optimizations(root, arch)
 
     def test_reuse_requires_success_and_provenance(self):
         gh = pipeline.Artifacts("owner/repo")
@@ -280,10 +329,24 @@ class Policy(unittest.TestCase):
                 self.assertEqual(output.read_bytes(), b"obj")
                 with self.assertRaises(ValueError):
                     run("link", key="wrong-engine")
+                output.write_bytes(b"")  # Linked to the cache entry.
+                with self.assertRaisesRegex(ValueError, "Unmatched ThinLTO"):
+                    run("link")
+                self.assertEqual(run("backend")["compiled"], 1)
                 dtlto.digest.cache_clear()  # a fresh LLD invocation
                 index.write_bytes(b"changed")
                 with self.assertRaises(ValueError):
                     run("link")
+                self.assertEqual(clang.call_count, 2)
+
+    def test_distributor_stops_scheduling_after_compiler_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = str(Path(tmp) / "module.o")
+            job = {"args": ["-o", output], "inputs": [], "outputs": [output]}
+            data = {"common": {"args": ["clang", "-O2"], "inputs": []}, "jobs": [job] * 10}
+            with patch.object(dtlto.subprocess, "run", side_effect=RuntimeError) as clang:
+                with self.assertRaises(RuntimeError):
+                    dtlto.distribute(data, Path(tmp), "backend", "engine", 1, 10**11)
                 clang.assert_called_once()
 
 

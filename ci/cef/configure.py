@@ -99,6 +99,10 @@ def patch_tree(src, cross):
     }
     if (getenv("UF_PHASE") == "use") {
       ldflags += [ "-Wl,--emit-relocs", "-Wl,--no-relax" ]
+      if (current_cpu == "arm64") {
+        # AArch64 musl skips DT_INIT/DT_FINI. Make BOLT use the arrays.
+        ldflags += [ "-Wl,-init=,-fini=" ]
+      }
     }
   }
 

@@ -40,6 +40,10 @@ case "$UF_PHASE" in
         if [[ ! -s $builddir/out/cef.profdata ]]; then
             cp /build/cef.profdata "$builddir/out/"
         fi
+        test -s "$builddir/out/cef.profdata"
+        if [[ -f /build/cef.profdata ]]; then
+            cmp /build/cef.profdata "$builddir/out/cef.profdata"
+        fi
         # Quotation marks are GN syntax, passed verbatim via the environment.
         # shellcheck disable=SC2089
         UF_GN_ARGS+=' chrome_pgo_phase=2 pgo_data_path="//out/cef.profdata" use_thin_lto=true'
@@ -136,6 +140,9 @@ done
 cp net/base/net_error_list.h "$sdk/include/base/internal/cef_net_error_list.h"
 cp cef/LICENSE.txt "$out/gen/components/resources/about_credits.html" "$sdk/"
 cp "$out"/{libcef.so,chrome_sandbox,resources.pak,chrome_100_percent.pak,chrome_200_percent.pak,v8_context_snapshot.bin} "$sdk/Release/"
+if [[ $UF_PHASE == use ]]; then
+    bash "$repo/ci/cef/check-bolt.sh" "$sdk/Release/libcef.so" /control/diagnostics/sections
+fi
 cp "$out"/locales/*.pak "$sdk/Release/locales/"
 for file in icudtl.dat snapshot_blob.bin libEGL.so libGLESv2.so libvulkan.so.1 libvk_swiftshader.so vk_swiftshader_icd.json; do
     if test -e "$out/$file"; then cp -L "$out/$file" "$sdk/Release/"; fi

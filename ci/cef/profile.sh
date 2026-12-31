@@ -21,6 +21,11 @@ train() {
     chmod 1777 /tmp
     su trainer -s /bin/sh -c "dbus-run-session -- xvfb-run -a -s '-screen 0 1440x900x24' $1 bash /repo/ci/cef/train.sh $exe" \
         >"$log/workload.log" 2>&1 || { tail -80 "$log/workload.log"; return 1; }
+    # Chromium can restart a crashed child and still finish the workload.
+    if grep -Fm1 '**CRASHING**:seccomp-bpf failure' "$log/workload.log" >&2; then
+        echo "Sandbox violation during $component training" >&2
+        return 1
+    fi
     grep -q 'PASS offline profile workload' "$log/workload.log"
     grep -q 'uflinux-startup web-paint' "$log/workload.log"
 }
@@ -28,18 +33,8 @@ case "$phase" in
     pgo)
         train ""
         shopt -s nullglob
-        files=(/build/raw/*.profraw)
-        (( ${#files[@]} > 0 ))
-        llvm-profdata merge --failure-mode=any -o "$profile.profdata" "${files[@]}"
-        llvm-profdata show "$profile.profdata" | tee "$log/summary"
-        grep -Eq 'Maximum function count: [1-9]' "$log/summary"
-        # Counter names establish that the intended code was really exercised.
-        filter='browser_ui|browser_core'
-        if [[ $component == cef ]]; then filter='CefBrowser|CefContext|CefRequest'; fi
-        llvm-profdata show --all-functions --counts "$profile.profdata" |
-            awk -v pattern="$filter" '/^  [^ ]/ {keep=($0 ~ pattern)}
-               keep && /(Block counts|Function count):.*[1-9]/ {n++}
-               END {print "Matching hot functions:",n; exit !n}' | tee -a "$log/summary"
+        bash /repo/ci/cef/merge-profile.sh "$component" "$profile.profdata" /build/raw/*.profraw |
+            tee "$log/summary"
         ;;
     sample)
         # Hardware PMUs are often absent on hosted VMs. Check access as the
@@ -50,14 +45,20 @@ case "$phase" in
             exit 0
         fi
         train "perf record -e cycles:u -j any,u -o /build/raw/perf.data --"
-        perf2bolt "$binary" -p /build/raw/perf.data -o "$profile.fdata"
-        test -s "$profile.fdata"
+        # A successful PMU probe does not guarantee branch samples for this
+        # particular image. Only fall back after the workload itself passed.
+        if ! perf2bolt "$binary" -p /build/raw/perf.data -o "$profile.fdata" >"$log/perf2bolt" 2>&1 ||
+            ! awk 'NF >= 8 && $1 ~ /^[01]$/ && $NF ~ /^[1-9][0-9]*$/ {ok=1; exit}
+                  END {exit !ok}' "$profile.fdata"; then
+            tail -40 "$log/perf2bolt"
+            echo "No usable branch samples for $component. Switching to instrumentation."
+            touch /control/instrument
+            exit 0
+        fi
         sha256sum "$binary" >"$profile.sha256"
         ;;
     instrument)
-        readelf -SW "$binary" >"$log/sections"
-        grep -q '\.rela.text' "$log/sections"
-        grep -q '\.symtab' "$log/sections"
+        bash /repo/ci/cef/check-bolt.sh "$binary" "$log/sections"
         mkdir -p instrumented
         sha256sum "$binary" >instrumented/original.sha256
         llvm-bolt "$binary" --instrument --thread-count="$JOBS" --sequential-disassembly \
@@ -74,7 +75,7 @@ case "$phase" in
         train ""
         shopt -s nullglob
         shards=(/build/raw/data.fdata.*)
-        (( ${#shards[@]} > 0 ))
+        (( ${#shards[@]} > 0 )) || { echo "No BOLT profiles for $component" >&2; exit 1; }
         merge-fdata "${shards[@]}" >"$profile.fdata"
         test -s "$profile.fdata"
         ;;

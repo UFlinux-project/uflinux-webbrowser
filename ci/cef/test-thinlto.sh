@@ -19,7 +19,7 @@ using Pixel = float __attribute__((ext_vector_type(4)));
 extern "C" Pixel scale_pixel(Pixel color, Pixel scale) { return color * scale; }
 #endif
 CPP
-echo 'int read_value(); int entry() { return read_value(); }' >entry.cc
+echo 'int read_value(); int helper0(); int entry() { return read_value() + helper0(); }' >entry.cc
 # Mix native and bitcode inputs like the real link. With -nostdlib, POWER
 # would otherwise lack the early .TOC. reference normally supplied by crti.o.
 echo 'extern thread_local int counter; int current() { return counter; }' >native.cc
@@ -34,21 +34,28 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
         x86_64|aarch64)
             export UF_PHASE=use
             bolt_flags=("-Wl,--emit-relocs" "-Wl,--no-relax")
+            if [[ $cpu == aarch64 ]]; then bolt_flags+=("-Wl,-init=,-fini="); fi
             ;;
         powerpc64le)
             export UF_PHASE=plain
-            cpu_flags=(-mcpu=power8 -mtune=power8 -faltivec-src-compat=mixed)
+            cpu_flags=(-mcpu=power8 -mabi=elfv2 -mtune=power8 -faltivec-src-compat=mixed)
             ;;
-        *) export UF_PHASE=plain ;;
+        riscv64)
+            export UF_PHASE=plain
+            cpu_flags=(-march=rv64gc -mabi=lp64d)
+            ;;
     esac
     "$CXX" --target="$CTARGET" -flto=thin -fPIC -fsplit-lto-unit -fwhole-program-vtables \
         "${cpu_flags[@]}" -O2 -c module.cc entry.cc helper*.cc
-    "$CXX" --target="$CTARGET" -fPIC -O2 -c native.cc
+    "$CXX" --target="$CTARGET" -fPIC -O2 -Wa,--crel,--allow-experimental-crel -c native.cc
     llvm-ar rcs modules.a module.o
-    echo 'native.o entry.o helper0.o modules.a' >libcef.so.rsp
+    # LLD extracts bitcode from .rlib archives too. Exercise the archive
+    # member and its importer without needing four Rust standard libraries.
+    llvm-ar rcs helpers.rlib helper0.o
+    echo 'native.o entry.o helpers.rlib modules.a' >libcef.so.rsp
     link=(/repo/ci/cef/link.sh --target="$CTARGET" -nostdlib -fuse-ld=lld -flto=thin
           "-Wl,--lto-O2" "${bolt_flags[@]}" -shared -fthinlto-distributor=/repo/ci/cef/dtlto.py
-          "-Wl,--thinlto-jobs=all,-mllvm,-import-instr-limit=30" @./libcef.so.rsp helper{1..15}.o -o ./libcef.so)
+          "-Wl,--thinlto-jobs=all" "-Wl,-mllvm,-import-instr-limit=30" @./libcef.so.rsp helper{1..15}.o -o ./libcef.so)
     rm -f /control/{backend-state,compiled,diagnostics/dtlto.json} libcef.so
     if STEP=compile "${link[@]}"; then exit 1; fi
     test -f /control/compiled
@@ -71,15 +78,44 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
     mv "$cpu-3"/* /build/backend/
     STEP="link" "${link[@]}"
     grep -q '"restored": 18,' /control/diagnostics/dtlto.json
+    PYTHONPATH=/repo/ci/cef python3 - "$cpu" <<'PY'
+import os, sys
+from pathlib import Path
+from sdk import validate_link
+from verify import check_header
+
+arch = "ppc64le" if sys.argv[1] == "powerpc64le" else sys.argv[1]
+validate_link(Path("/control/diagnostics/link-command").read_text().splitlines(), arch, os.environ["UF_PHASE"])
+check_header(Path("libcef.so").read_bytes()[:64], arch)
+PY
     if [[ $cpu == powerpc64le ]]; then
         grep -q '"-mcpu=power8"' /control/diagnostics/dtlto.json
+        grep -q '"-mabi=elfv2"' /control/diagnostics/dtlto.json
         llvm-objdump --mcpu=pwr8 --disassemble-symbols=scale_pixel libcef.so >pixel.asm
         grep -w xvmulsp pixel.asm
+    elif [[ $cpu == riscv64 ]]; then
+        grep -q '"-march=rv64gc"' /control/diagnostics/dtlto.json
+        grep -q '"-mabi=lp64d"' /control/diagnostics/dtlto.json
+    else
+        grep -q '"-enable-ext-tsp-block-placement=1"' /control/diagnostics/dtlto.json
     fi
     mv /build/backend "$cpu-joined"
     llvm-readelf -h libcef.so
     if [[ $UF_PHASE == use ]]; then
-        llvm-readelf -SW libcef.so >sections
-        grep -q ' \.rela\.text ' sections
+        bash /repo/ci/cef/check-bolt.sh libcef.so sections
+        # Also cover ordinary RELA and a link without --emit-relocs.
+        plain=("$CXX" --target="$CTARGET" -nostdlib -fuse-ld=lld -shared -fPIC -O2 native.cc -o plain.so)
+        "${plain[@]}"
+        if bash /repo/ci/cef/check-bolt.sh plain.so sections 2>/dev/null; then exit 1; fi
+        "${plain[@]}" -Wl,--emit-relocs
+        bash /repo/ci/cef/check-bolt.sh plain.so sections
+        if [[ $cpu == aarch64 ]]; then
+            # Simulate the legacy tags supplied by musl's startup objects.
+            echo 'extern "C" void _init() {} extern "C" void _fini() {}' >legacy.cc
+            "${plain[@]}" legacy.cc -Wl,--emit-relocs
+            if bash /repo/ci/cef/check-bolt.sh plain.so sections 2>/dev/null; then exit 1; fi
+            "${plain[@]}" legacy.cc "${bolt_flags[@]}"
+            bash /repo/ci/cef/check-bolt.sh plain.so sections
+        fi
     fi
 done

@@ -37,3 +37,5 @@ install -Dm644 "$runtime" "$prefix/lib/libbolt_rt_instr.a"
 if [ -f "$build/bolt_rt-bins/lib/libbolt_rt_hugify.a" ]; then
 	install -Dm644 "$build/bolt_rt-bins/lib/libbolt_rt_hugify.a" "$prefix/lib/libbolt_rt_hugify.a"
 fi
+
+bash /repo/ci/cef/test-profiles.sh
