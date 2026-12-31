@@ -1,0 +1,73 @@
+--- a/cef/libcef/browser/main_runner.cc
++++ b/cef/libcef/browser/main_runner.cc
+@@ -12,4 +12,8 @@
+ #include "base/run_loop.h"
+ #include "base/synchronization/waitable_event.h"
++#include "base/check_op.h"
++#include "base/threading/platform_thread.h"
++#include "base/time/time.h"
++#include "content/public/browser/profiling_utils.h"
+ #include "cef/libcef/browser/browser_message_loop.h"
+ #include "cef/libcef/browser/chrome/chrome_content_browser_client_cef.h"
+@@ -442,4 +446,19 @@
+     CEF_REQUIRE_UIT();
+
++    // The external pump returns after a short slice, even when a nested
++    // RunLoop has not been quit. Drain the PGO replies while the UI and GPU
++    // services still exist. QuitClosure also handles an immediate reply.
++    if (external_message_pump_) {
++      base::RunLoop replies;
++      content::AskAllChildrenToDumpProfilingData(replies.QuitClosure());
++      const auto deadline = base::TimeTicks::Now() + base::Minutes(2);
++      while (!replies.AnyQuitCalled()) {
++        CHECK_LT(base::TimeTicks::Now(), deadline)
++            << "Timed out flushing Chromium PGO profiles";
++        base::RunLoop().RunUntilIdle();
++        base::PlatformThread::Sleep(base::Milliseconds(1));
++      }
++    }
++
+     // Execute all pending tasks now before proceeding with shutdown. Otherwise,
+     // objects bound to tasks and released at the end of shutdown via
+--- a/chrome/browser/lifetime/browser_shutdown.cc
++++ b/chrome/browser/lifetime/browser_shutdown.cc
+@@ -80,4 +80,5 @@
+ #if BUILDFLAG(CLANG_PROFILING_INSIDE_SANDBOX) && BUILDFLAG(CLANG_PGO_PROFILING)
+ #include "base/run_loop.h"
++#include "content/public/browser/browser_main_runner.h"
+ #include "content/public/browser/profiling_utils.h"
+ #endif
+@@ -242,5 +243,8 @@
+   // Wait for all the child processes to dump their profiling data without
+   // blocking the main thread.
+-  if (base::SingleThreadTaskRunner::HasCurrentDefault()) {
++  // CEF can first get here from ProcessExiting, after browser teardown.
++  // Running queued UI work then can access a destroyed browser collection.
++  if (!content::BrowserMainRunner::ExitedMainMessageLoop() &&
++      base::SingleThreadTaskRunner::HasCurrentDefault()) {
+     base::RunLoop nested_run_loop(base::RunLoop::Type::kNestableTasksAllowed);
+     content::AskAllChildrenToDumpProfilingData(nested_run_loop.QuitClosure());
+--- a/content/common/profiling_utils.cc
++++ b/content/common/profiling_utils.cc
+@@ -69,11 +69,7 @@
+   base::FilePath path = GetProfileFileDirectory();
+
+-  // sajjadm@ and liaoyuke@ experimentally determined that a size 4 pool works
+-  // well for the coverage builder.
+-  // TODO(crbug.com/40121559): Check if this is an appropriate value for
+-  // the PGO builds.
+-  int pool_index = base::RandIntInclusive(0, 3);
++  // An interrupted dump must not damage another child's counters.
+   std::string filename = base::StrCat(
+-      {"child_pool-", base::NumberToString(pool_index), ".profraw"});
++      {"child-", base::NumberToString(base::RandUint64()), ".profraw"});
+ #if BUILDFLAG(IS_WIN)
+   path = path.Append(base::UTF8ToWide(filename));
+@@ -81,6 +77,6 @@
+   path = path.Append(filename);
+ #endif
+-  uint32_t flags = base::File::FLAG_OPEN_ALWAYS | base::File::FLAG_READ |
++  uint32_t flags = base::File::FLAG_CREATE | base::File::FLAG_READ |
+                    base::File::FLAG_WRITE;
+
+   // The profiling file is passed to an untrusted process.

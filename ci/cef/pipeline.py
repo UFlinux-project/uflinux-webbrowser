@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess as sp
+import tempfile
 import time
 from pathlib import Path
 
@@ -109,6 +110,33 @@ def fingerprint(root, toolchain):
     return digest.hexdigest()
 
 
+def check_training_update(base, head):
+    """Only reuse phase 1 objects when all inputs through compilation match."""
+    if not all(re.fullmatch(r"[a-f0-9]{40}", sha) for sha in (base, head)):
+        raise ValueError("Invalid training revision")
+    # Actions checks out only HEAD. Compare both complete trees, including
+    # deletions and renames, rather than a paginated list of changed files.
+    sp.run(["git", "fetch", "--no-tags", "--depth=1", "origin", base], check=True)
+    diff = sp.check_output(["git", "diff", "--no-renames", "--name-only", "-z", base, head])
+    allowed = {
+        "ci/cef/pipeline.py",
+        "ci/cef/pgo-link.sh",
+        "ci/cef/merge-profile.sh",
+        "ci/cef/test_pipeline.py",
+        "ci/cef/README.md",
+        "patches/cef-pgo-shutdown.patch",
+    }
+    if set(os.fsdecode(diff).split("\0")) - {""} - allowed:
+        raise ValueError("Training build inputs changed. Start a fresh run.")
+
+
+def original_fingerprint(base, toolchain):
+    with tempfile.TemporaryDirectory() as tmp:
+        files = sp.check_output(["git", "archive", base, "ci/cef", "patches"])
+        sp.run(["tar", "-xf", "-", "-C", tmp], input=files, check=True)
+        return fingerprint(Path(tmp), toolchain)
+
+
 class Artifacts:
     def __init__(self, repo):
         self.api = f"repos/{repo}/actions"
@@ -184,7 +212,7 @@ class Artifacts:
             if stream.wait():
                 raise RuntimeError(f"Download failed for {artifact_id}")
 
-    def checkpoint(self, run, arch, previous, control):
+    def checkpoint(self, run, arch, previous, control, *, training_link=False):
         items = self.items(run)
         if previous:
             # Explicit names survive "re-run failed jobs", where successful
@@ -200,6 +228,20 @@ class Artifacts:
             complete = [k for k, group in groups.items() if set(group) == set(range(k[2]))]
             if not complete:
                 raise ValueError(f"No complete checkpoint for {arch} in run {run}")
+            if training_link:
+                # The linked training library and harness predate the fix.
+                # Find the complete frontend checkpoint even after retries.
+                for key in sorted(complete, reverse=True):
+                    if key[2] != 1:
+                        continue
+                    name = groups[key][0]
+                    path = control / "previous.json"
+                    self.download(items[name], "state.json", path)
+                    state = json.loads(path.read_text())
+                    if state["stage"] == "generate-compile" and state["next"] == "generate-link":
+                        print(f"Restoring training objects from {name}", flush=True)
+                        return merge([state])
+                raise ValueError("No complete CEF training compile checkpoint")
             group = groups[max(complete)]
             names = [group[i] for i in range(len(group))]
         states = []
@@ -302,6 +344,7 @@ def main():
     layer = control / "layer.tar.zst"
     previous = json.loads(env.get("PREVIOUS") or "{}")
     resume = env.get("RESUME_RUN")
+    base = identity["commit"]
     state = None
     pending = []
     plan = stages(arch)
@@ -309,23 +352,29 @@ def main():
         origin = run if previous else int(resume)
         if origin != run:
             info = gh.get(f"runs/{origin}")
-            if (
-                not gh.trusted(info, env["GITHUB_REF_NAME"])
-                or info["head_sha"] != identity["commit"]
-            ):
-                raise ValueError("Resume requires the same workflow, repository, branch and commit")
-        state = gh.checkpoint(origin, arch, previous, control)
-        if any(state[k] != v for k, v in identity.items()):
+            if not gh.trusted(info, env["GITHUB_REF_NAME"]):
+                raise ValueError("Resume requires the same workflow, repository and branch")
+            base = info["head_sha"]
+            if base != identity["commit"]:
+                if arch not in NATIVE:
+                    raise ValueError("Cross builds require the same commit")
+                check_training_update(base, identity["commit"])
+        state = gh.checkpoint(
+            origin, arch, previous, control, training_link=base != identity["commit"]
+        )
+        if state["commit"] != base or state["arch"] != arch:
             raise ValueError("Source or target changed since checkpoint")
 
     # A resumed run keeps the original artifact, even across subsequent resumes.
     snapshot = state.get("snapshot") if state else json.loads(env["SNAPSHOT"])
     start_builder(gh, control, snapshot)
-    key = fingerprint(Path.cwd(), (control / "diagnostics/toolchain").read_bytes())
+    inventory = (control / "diagnostics/toolchain").read_bytes()
+    key = fingerprint(Path.cwd(), inventory)
     identity.update(key=key, snapshot=snapshot)
     if state:
-        if state["key"] != key:
-            raise ValueError(f"Toolchain changed after restore: expected {state['key']}, got {key}")
+        expected = key if base == identity["commit"] else original_fingerprint(base, inventory)
+        if state["key"] != expected:
+            raise ValueError(f"Toolchain changed after restore: expected {state['key']}, got {expected}")
         stage, layers = state["next"], state["layers"]
         pending = state.get("pending", [])
     elif arch in NATIVE and worker == 1:
@@ -418,6 +467,8 @@ def main():
 
     if stage.endswith(("-pgo", "-sample", "-train")):
         sp.run(["docker", "network", "disconnect", "bridge", "builder"], check=True)
+    if stage == "generate-link":
+        sp.run(docker + ["bash", "/repo/ci/cef/pgo-link.sh"], check=True)
     execute(stage)
     if stage.endswith("-sample") and (control / "instrument").exists():
         # No PMU on the runner. Instrument the already restored binary, then

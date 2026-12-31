@@ -270,6 +270,8 @@ class Policy(unittest.TestCase):
                         "id": artifact,
                         "worker": 0,
                         "width": 1,
+                        "stage": "generate-compile" if artifact in (1, 2) else "rust-harness",
+                        "next": "generate-link" if artifact == 2 else "cef-pgo",
                         "key": "k",
                         "arch": "x86_64",
                         "commit": "c",
@@ -285,8 +287,29 @@ class Policy(unittest.TestCase):
             contextlib.redirect_stdout(io.StringIO()),
         ):
             self.assertEqual(gh.checkpoint(11, "x86_64", "", Path(tmp))["id"], 3)
+            relink = gh.checkpoint(11, "x86_64", "", Path(tmp), training_link=True)
+            self.assertEqual(relink["id"], 2)
+            del items["state-x86_64-2-9-0of1"]
+            with self.assertRaisesRegex(ValueError, "training compile checkpoint"):
+                gh.checkpoint(11, "x86_64", "", Path(tmp), training_link=True)
             with self.assertRaises(ValueError):
                 gh.checkpoint(11, "ppc64le", "", Path(tmp))
+
+    def test_training_update_rejects_changes_to_compile_inputs(self):
+        base, head = "a" * 40, "b" * 40
+        training = b"ci/cef/pgo-link.sh\0patches/cef-pgo-shutdown.patch\0"
+        with patch.object(pipeline.sp, "run") as fetch, patch.object(
+            pipeline.sp, "check_output", return_value=training
+        ) as diff:
+            with self.assertRaisesRegex(ValueError, "revision"):
+                pipeline.check_training_update("main", head)
+            fetch.assert_not_called()
+            pipeline.check_training_update(base, head)
+            self.assertIn("--no-renames", diff.call_args.args[0])
+            for path in (b"ci/cef/prepare.py", b"ci/cef/engine.sh", b"patches/cef.patch"):
+                diff.return_value = training + path + b"\0"
+                with self.assertRaisesRegex(ValueError, "inputs changed"):
+                    pipeline.check_training_update(base, head)
 
     def test_architecture(self):
         def header(machine, flags):
@@ -410,6 +433,7 @@ class Handoff(unittest.TestCase):
         restored = []
         retries = set()
         attempts = {}
+        training_updates = []
 
         def docker(cmd, check):
             if cmd[-1] == "ci/cef/start.sh":
@@ -420,6 +444,9 @@ class Handoff(unittest.TestCase):
                 archive.unlink()
             elif cmd[-1] == "restore":
                 restored.append((control / "layer.tar.zst").read_text())
+            elif cmd[-1] == "/repo/ci/cef/pgo-link.sh":
+                self.assertIn("generate-compile", restored)
+                training_updates.append(len(stages))
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
                 stage = cmd[-1]
@@ -573,6 +600,7 @@ class Handoff(unittest.TestCase):
                     workers = [0]
                     os.environ.update(PREVIOUS="", RESUME_RUN="11", GITHUB_RUN_ID="12")
             self.assertEqual(stages[-1], "package")
+            self.assertEqual(training_updates, [i for i, s in enumerate(stages) if s == "generate-link"])
             expected = list(pipeline.stages(arch, cached=cached))
             if not instrument:
                 expected = [s for s in expected if not s.endswith(("-instrument", "-train"))]

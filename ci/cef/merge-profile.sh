@@ -10,6 +10,38 @@ case "$component" in
     *) exit 2 ;;
 esac
 (( $# > 0 )) || { echo "No raw profiles for $component" >&2; exit 1; }
+if [[ $component == cef ]]; then
+    # A short-lived renderer can exit while LLVM is writing its own file.
+    # Never discard browser profiles, or ignore any other kind of corruption.
+    inputs=()
+    children=0
+    complete=0
+    for file in "$@"; do
+        if [[ ${file##*/} =~ ^child-[0-9]+\.profraw$ ]]; then
+            ((children += 1))
+            if [[ -f $file && ! -s $file ]]; then
+                echo "Skipping empty child profile $file" >&2
+                continue
+            fi
+            if ! result=$(llvm-profdata show "$file" 2>&1); then
+                if [[ $result == *": truncated profile data" ]]; then
+                    echo "Skipping truncated child profile $file" >&2
+                    continue
+                fi
+                echo "$result" >&2
+                exit 1
+            fi
+            ((complete += 1))
+        fi
+        inputs+=("$file")
+    done
+    if (( ${#inputs[@]} == complete || (children && !complete) )); then
+        echo "Missing browser or complete child profiles" >&2
+        exit 1
+    fi
+    echo "Complete child profiles: $complete of $children"
+    set -- "${inputs[@]}"
+fi
 # A parallel merge can hold multiple copies of Chromium's counters in memory.
 # Keep zero-count functions in the profile, but only inspect executed names.
 llvm-profdata merge --num-threads=1 --failure-mode=any -o "$output" "$@"
