@@ -1,5 +1,6 @@
 """Check target ELF headers and resolve DT_NEEDED without executing foreign code."""
 
+import posixpath
 import re
 import struct
 import subprocess as sp
@@ -22,7 +23,7 @@ def check_header(header, arch):
         raise ValueError("Expected LP64D")
 
 
-def verify_elf(path, arch, interpreter=None):
+def elf_info(path, arch, interpreter=None):
     with path.open("rb") as f:
         try:
             check_header(f.read(64), arch)
@@ -35,7 +36,24 @@ def verify_elf(path, arch, interpreter=None):
         raise ValueError(f"Expected interpreter {interpreter} in {path}")
     if interpreter is None and loader and loader[1] != f"/lib/ld-musl-{musl}.so.1":
         raise ValueError(f"Unexpected interpreter in {path}: {loader[1]}")
-    return re.findall(r"\(NEEDED\).*?\[(.*?)\]", info)
+    needed = re.findall(r"\(NEEDED\).*?\[(.*?)\]", info)
+    paths = dict(re.findall(r"\((RUNPATH|RPATH)\).*?\[(.*?)\]", info))
+    return needed, paths.get("RUNPATH", paths.get("RPATH", ""))
+
+
+def verify_elf(path, arch, interpreter=None):
+    return elf_info(path, arch, interpreter)[0]
+
+
+def runpaths(root, path, value):
+    """Resolve this object's ELF search directories inside the installed root."""
+    origin = "/" + str(path.parent.relative_to(root))
+    for entry in value.split(":"):
+        entry = entry.replace("${ORIGIN}", origin).replace("$ORIGIN", origin)
+        if not entry.startswith("/") or "$" in entry:
+            continue
+        # Normalize .. in the target namespace, before prefixing the host path.
+        yield root / posixpath.normpath(entry).lstrip("/")
 
 
 def resolve(root, path):
@@ -84,8 +102,12 @@ def closure(root, arch, preview=False):
             expected = (
                 "/lib64/ld-linux-x86-64.so.2" if arch == "x86_64" else "/lib/ld-linux-aarch64.so.1"
             )
-        for soname in verify_elf(path, arch, expected):
-            for base in search:
+        needed, runpath = elf_info(path, arch, expected)
+        # Alpine libraries such as libpulse carry their own private RUNPATH.
+        # A preview must remain self-contained in its bundled runtime.
+        locations = search if preview else (*runpaths(root, path, runpath), *search)
+        for soname in needed:
+            for base in locations:
                 dep = resolve(root, base / soname)
                 if dep:
                     todo.append(dep)

@@ -140,6 +140,7 @@ def check_resume_update(base, head, arch):
         "ci/cef/dtlto.py",
         "ci/cef/riscv-cpuinfo.sh",
         "ci/cef/power_xnnpack.py",
+        "ci/cef/verify.py",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
         "ci/cef/README.md",
@@ -151,7 +152,15 @@ def check_resume_update(base, head, arch):
 
 
 def check_link_checkpoint(state, arch, training_link):
-    # A revision change may reuse only a complete set of linker inputs.
+    # A completed link can feed the next operation without repeating ThinLTO.
+    # A training fix still requires going back to the training link.
+    if not training_link:
+        completed = ("use-link", "cef-sample") if arch in NATIVE else ("plain-link", "rust-plain")
+        if (state["stage"], state["next"]) == completed:
+            for kind in stages(arch)[state["next"]][0]:
+                if len(state["layers"].get(kind, [])) != 1:
+                    raise ValueError(f"Missing completed link input: {kind}")
+            return
     # Cross builds never consume the native training patches or profiles.
     phase = "use" if arch in NATIVE else "plain"
     if training_link:
@@ -402,6 +411,11 @@ def main():
             raise ValueError("Source or target changed since checkpoint")
         if base != identity["commit"]:
             check_link_checkpoint(state, arch, training_link)
+            if state["next"] == "rust-plain":
+                # Never bypass a change to this target's link repair.
+                repair = "power_xnnpack.py" if arch == "ppc64le" else "riscv-cpuinfo.sh"
+                sp.run(["git", "diff", "--quiet", base, identity["commit"], "--", "ci/cef/" + repair],
+                       check=True)
 
     # A resumed run keeps the original artifact, even across subsequent resumes.
     snapshot = state.get("snapshot") if state else json.loads(env["SNAPSHOT"])
@@ -482,7 +496,9 @@ def main():
             sp.run(docker + script + ["restore"], check=True)
             layer.unlink()
     if "sdk" in inputs and stage != "rust-harness" and not stage.startswith("cef-"):
-        sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "verify", key, arch], check=True)
+        # A completed cross SDK still carries its original verified manifest.
+        sdk_key = state["key"] if state and stage == "rust-plain" else key
+        sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "verify", sdk_key, arch], check=True)
 
     deadline = int(env["DEADLINE"])
 

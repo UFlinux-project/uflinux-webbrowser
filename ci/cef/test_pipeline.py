@@ -17,7 +17,25 @@ import pipeline
 import power_xnnpack
 import sdk
 import shards
+import verify
 from verify import check_header
+
+
+class InstalledLibraries(unittest.TestCase):
+    def test_private_runpath_is_relative_to_target_root(self):
+        root = Path("/target")
+        lib = root / "usr/lib/libpulse.so.0"
+        dynamic = """(NEEDED) Shared library: [libpulsecommon-17.0.so]
+        (RPATH) Library rpath: [/old]
+        (RUNPATH) Library runpath: [/usr/lib/pulseaudio:$ORIGIN/../local:relative::/../../lib]"""
+        with patch.object(verify.sp, "check_output", return_value=dynamic), \
+             patch.object(Path, "open", return_value=io.BytesIO(b"header")), \
+             patch.object(verify, "check_header"):
+            needed, value = verify.elf_info(lib, "riscv64")
+        self.assertEqual(needed, ["libpulsecommon-17.0.so"])
+        self.assertEqual(list(verify.runpaths(root, lib, value)), [
+            root / "usr/lib/pulseaudio", root / "usr/local", root / "lib",
+        ])
 
 
 class BrowserSandbox(unittest.TestCase):
@@ -466,6 +484,11 @@ class Handoff(unittest.TestCase):
             with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
                 self.simulate(Path(tmp), arch, relink=True)
 
+    def test_resume_after_link_across_revisions(self):
+        for arch in ("riscv64", "ppc64le", "aarch64", "x86_64"):
+            with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
+                self.simulate(Path(tmp), arch, relink=True, after_link=True)
+
     def simulate(
         self,
         root,
@@ -477,6 +500,7 @@ class Handoff(unittest.TestCase):
         instrument=True,
         resume=False,
         relink=False,
+        after_link=False,
     ):
         control = root / "control"
         (control / "diagnostics").mkdir(parents=True)
@@ -490,10 +514,12 @@ class Handoff(unittest.TestCase):
         attempts = {}
         training_updates = []
         cross_steps = []
-        training_link = arch == "x86_64"
+        training_link = arch == "x86_64" and not after_link
         target = "use-link" if arch in pipeline.NATIVE else "plain-link"
         if training_link:
             target = "generate-link"
+        if after_link:
+            target = "cef-sample" if arch in pipeline.NATIVE else "rust-plain"
         original_key = pipeline.fingerprint(Path.cwd(), image)
 
         def docker(cmd, check):
@@ -516,11 +542,13 @@ class Handoff(unittest.TestCase):
                     self.assertEqual(stages[-1], "prepare")
                 else:
                     self.assertIn("plain-compile", restored)
+            elif "verify" in cmd and after_link and arch not in pipeline.NATIVE:
+                self.assertEqual(cmd[-2], original_key)
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
                 stage = cmd[-1]
                 self.assertEqual("timeout" in cmd, stage.endswith(("-pgo", "-sample", "-train")))
-                if relink and stage == target and not training_link:
+                if relink and stage == target and not training_link and not after_link:
                     self.assertIn(f"ENGINE_KEY={original_key}", cmd)
                 elif relink and os.environ["GITHUB_RUN_ID"] == "12":
                     self.assertIn("ENGINE_KEY=updated-key", cmd)
