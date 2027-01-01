@@ -54,6 +54,8 @@ Each fresh native BOLT tools build [tests the complete profile cycle](test-profi
 
 RISC-V retains hardware Vulkan through ANGLE and Dawn. Its build omits SwiftShader because the bundled LLVM 10 lacks a RISC-V ELF JITLink backend. The command audit checks both Vulkan backends and rejects the unsupported SwiftShader compiler on this target.
 
+On RISC-V, [the cpuinfo build fix](riscv-cpuinfo.sh) adds the Linux cache discovery source to Chromium's GN target. Older checkpoints have a frozen link graph. For those, the linker job recompiles the existing cpuinfo initialization module with the cache implementation included, using its original Ninja command. It checks both required symbols before running ThinLTO.
+
 The POWER build adapts the [Debian Chromium POWER port](https://snapshot.debian.org/package/chromium/156.0.8078.159-1/) for musl. The RISC-V build uses [Chromium sandbox change 4935120, revision 17](https://chromium-review.googlesource.com/c/chromium/src/+/4935120/17). Both downloads are pinned by SHA-256. CI checks the generated seccomp BPF flag on every architecture. Verify sandbox startup and policy enforcement on POWER and RISC-V hardware before deployment.
 
 On ppc64le, [the POWER build](power.py) adapts Debian's `skia-vsx-instructions.patch` to Chromium 160. Skia keeps the scalar raster pipeline available and selects VSX when runtime optimizations are enabled. Clang's POWER wrappers accelerate bitmap filtering, blitting and pixel conversion. The VSX target and distributed ThinLTO backends use the POWER8 baseline. The x86_64 snapshot tools retain their native Skia paths.

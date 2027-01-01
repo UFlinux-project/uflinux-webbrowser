@@ -473,6 +473,7 @@ class Handoff(unittest.TestCase):
         retries = set()
         attempts = {}
         training_updates = []
+        cpuinfo_steps = []
         training_link = arch == "x86_64"
         target = "use-link" if arch in pipeline.NATIVE else "plain-link"
         if training_link:
@@ -491,6 +492,12 @@ class Handoff(unittest.TestCase):
             elif cmd[-1] == "/repo/ci/cef/pgo-link.sh":
                 self.assertIn("generate-compile", restored)
                 training_updates.append(len(stages))
+            elif cmd[-2] == "/repo/ci/cef/riscv-cpuinfo.sh":
+                cpuinfo_steps.append(cmd[-1])
+                if cmd[-1] == "prepare":
+                    self.assertEqual(stages[-1], "prepare")
+                else:
+                    self.assertIn("plain-compile", restored)
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
                 stage = cmd[-1]
@@ -659,6 +666,9 @@ class Handoff(unittest.TestCase):
                     workers = [0]
                     os.environ.update(PREVIOUS="", RESUME_RUN="11", GITHUB_RUN_ID="12")
             self.assertEqual(stages[-1], "package")
+            self.assertEqual(
+                cpuinfo_steps, ["prepare", "link"] if arch == "riscv64" and not cached else []
+            )
             self.assertEqual(training_updates, [i for i, s in enumerate(stages) if s == "generate-link"])
             expected = list(pipeline.stages(arch, cached=cached))
             if not instrument:
