@@ -98,6 +98,9 @@ def distribute(data, root, step, context, workers, deadline, shard=0, width=1):
             raise ValueError(f"Unmatched ThinLTO module {job['args'][0]}")
         if time.time() >= deadline:
             return "pending"
+        # A previous attempt may have left an output or a hard link to a
+        # verified cache entry. Never write through it or accept it as new.
+        out.unlink(missing_ok=True)
         subprocess.run(common["args"] + job["args"], check=True)
         if not out.stat().st_size:
             raise ValueError(f"Empty object {out}")
@@ -120,6 +123,31 @@ def distribute(data, root, step, context, workers, deadline, shard=0, width=1):
     return stats
 
 
+def link(data, root, context, workers, deadline):
+    """Reconcile complete worker outputs with this invocation's live indexes."""
+    # Each worker ran an independent LLD index. A module whose exact inputs
+    # differ must be recompiled while the final LLD still owns those inputs.
+    # Missing worker layers or empty objects are not index differences.
+    cache = root / "backend"
+    count = sum(
+        1 for obj in cache.iterdir()
+        if re.fullmatch("[0-9a-f]{64}", obj.name) and obj.is_file() and obj.stat().st_size
+    )
+    expected = len(data["jobs"])
+    if count < expected:
+        raise ValueError(f"Incomplete ThinLTO cache: {count} objects for {expected} jobs")
+    checked = distribute(data, root, "backend", context, workers, deadline)
+    if checked["pending"]:
+        raise RuntimeError(f"ThinLTO link deadline reached: {checked}")
+    print("DTLTO final index check", checked, flush=True)
+    # Keep the actual link pass strictly read-only. Recheck all keys before
+    # handing LLD the native outputs, including any that were just rebuilt.
+    result = distribute(data, root, "link", context, workers, deadline)
+    if result["restored"] != expected:
+        raise ValueError(f"Incomplete ThinLTO link: {result}")
+    return {**result, "recompiled": checked["compiled"]}
+
+
 def main():
     data = json.loads(Path(sys.argv[-1]).read_text())
     common = data["common"]
@@ -130,16 +158,17 @@ def main():
     if "--target=" + target not in common["args"]:
         raise ValueError(f"DTLTO target mismatch: {common['args']}")
     common["args"] += backend_flags(target, os.environ["UF_PHASE"])
-    stats = distribute(
-        data,
-        Path("/build"),
-        step,
-        os.environ["ENGINE_KEY"],
-        int(os.environ["JOBS"]),
-        int(os.environ["DEADLINE"]) - 300,
-        int(os.environ.get("SHARD", "0")) if step == "backend" else 0,
-        int(os.environ.get("WORKERS", "1")) if step == "backend" else 1,
-    )
+    root = Path("/build")
+    context = os.environ["ENGINE_KEY"]
+    workers = int(os.environ["JOBS"])
+    deadline = int(os.environ["DEADLINE"]) - 300
+    if step == "link":
+        stats = link(data, root, context, workers, deadline)
+    else:
+        stats = distribute(
+            data, root, step, context, workers, deadline,
+            int(os.environ.get("SHARD", "0")), int(os.environ.get("WORKERS", "1")),
+        )
     print("DTLTO", stats, flush=True)
     Path("/control/diagnostics/dtlto.json").write_text(
         json.dumps({**stats, "args": common["args"]})

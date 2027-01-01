@@ -74,10 +74,17 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
     done
     # The final link must refuse to fill in missing work on the linker runner.
     if STEP="link" "${link[@]}" >incomplete.log 2>&1; then exit 1; fi
-    grep -q 'Unmatched ThinLTO module' incomplete.log
+    grep -q 'Incomplete ThinLTO cache' incomplete.log
     mv "$cpu-3"/* /build/backend/
+    # All four workers finished. Give LLD one changed module so a stale key
+    # must be reconciled using the final index on every architecture.
+    echo 'int helper15() {return 1515;}' | "$CXX" --target="$CTARGET" -flto=thin -fPIC \
+        -fsplit-lto-unit -fwhole-program-vtables "${cpu_flags[@]}" -O2 -x c++ -c - -o helper15.o
     STEP="link" "${link[@]}"
     grep -q '"restored": 18,' /control/diagnostics/dtlto.json
+    grep -q '"recompiled": 1,' /control/diagnostics/dtlto.json
+    STEP="link" "${link[@]}"
+    grep -q '"recompiled": 0,' /control/diagnostics/dtlto.json
     PYTHONPATH=/repo/ci/cef python3 - "$cpu" <<'PY'
 import os, sys
 from pathlib import Path

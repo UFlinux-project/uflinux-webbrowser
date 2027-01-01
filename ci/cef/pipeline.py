@@ -110,24 +110,61 @@ def fingerprint(root, toolchain):
     return digest.hexdigest()
 
 
-def check_training_update(base, head):
-    """Only reuse phase 1 objects when all inputs through compilation match."""
+def resume_id(value, arch):
+    """Allow one run ID or a JSON map when architectures finished in different runs."""
+    selection = json.loads(value)
+    if isinstance(selection, dict):
+        if selection.keys() - set(ARCHES) or arch not in selection:
+            raise ValueError(f"Invalid resume_run selection for {arch}")
+        selection = selection[arch]
+    if type(selection) is not int or selection <= 0:
+        raise ValueError(f"Invalid resume_run ID for {arch}")
+    return selection
+
+
+def check_resume_update(base, head, arch):
+    """Return whether the native training link must be replayed."""
     if not all(re.fullmatch(r"[a-f0-9]{40}", sha) for sha in (base, head)):
-        raise ValueError("Invalid training revision")
+        raise ValueError("Invalid checkpoint revision")
     # Actions checks out only HEAD. Compare both complete trees, including
     # deletions and renames, rather than a paginated list of changed files.
     sp.run(["git", "fetch", "--no-tags", "--depth=1", "origin", base], check=True)
     diff = sp.check_output(["git", "diff", "--no-renames", "--name-only", "-z", base, head])
-    allowed = {
-        "ci/cef/pipeline.py",
+    training = {
         "ci/cef/pgo-link.sh",
         "ci/cef/merge-profile.sh",
-        "ci/cef/test_pipeline.py",
-        "ci/cef/README.md",
         "patches/cef-pgo-shutdown.patch",
     }
-    if set(os.fsdecode(diff).split("\0")) - {""} - allowed:
-        raise ValueError("Training build inputs changed. Start a fresh run.")
+    allowed = training | {
+        "ci/cef/pipeline.py",
+        "ci/cef/dtlto.py",
+        "ci/cef/test_pipeline.py",
+        "ci/cef/test-thinlto.sh",
+        "ci/cef/README.md",
+    }
+    changed = set(os.fsdecode(diff).split("\0")) - {""}
+    if changed - allowed:
+        raise ValueError("Build inputs changed. Start a fresh run.")
+    return arch in NATIVE and bool(changed & training)
+
+
+def check_link_checkpoint(state, arch, training_link):
+    # A revision change may reuse only a complete set of linker inputs.
+    # Cross builds never consume the native training patches or profiles.
+    phase = "use" if arch in NATIVE else "plain"
+    if training_link:
+        phase = "generate"
+    previous = "compile" if training_link else "backend"
+    if state["stage"] != f"{phase}-{previous}" or state["next"] != f"{phase}-link":
+        raise ValueError(f"Expected a completed {phase}-{previous} checkpoint for {arch}")
+    if not training_link:
+        workers = {
+            part["worker"]
+            for part in state["layers"]["backend"]
+            if part["stage"] == state["stage"]
+        }
+        if workers != set(range(WORKERS)):
+            raise ValueError("Missing ThinLTO backend workers")
 
 
 def original_fingerprint(base, toolchain):
@@ -345,25 +382,24 @@ def main():
     previous = json.loads(env.get("PREVIOUS") or "{}")
     resume = env.get("RESUME_RUN")
     base = identity["commit"]
+    training_link = False
     state = None
     pending = []
     plan = stages(arch)
     if previous or resume:
-        origin = run if previous else int(resume)
+        origin = run if previous else resume_id(resume, arch)
         if origin != run:
             info = gh.get(f"runs/{origin}")
             if not gh.trusted(info, env["GITHUB_REF_NAME"]):
                 raise ValueError("Resume requires the same workflow, repository and branch")
             base = info["head_sha"]
             if base != identity["commit"]:
-                if arch not in NATIVE:
-                    raise ValueError("Cross builds require the same commit")
-                check_training_update(base, identity["commit"])
-        state = gh.checkpoint(
-            origin, arch, previous, control, training_link=base != identity["commit"]
-        )
+                training_link = check_resume_update(base, identity["commit"], arch)
+        state = gh.checkpoint(origin, arch, previous, control, training_link=training_link)
         if state["commit"] != base or state["arch"] != arch:
             raise ValueError("Source or target changed since checkpoint")
+        if base != identity["commit"]:
+            check_link_checkpoint(state, arch, training_link)
 
     # A resumed run keeps the original artifact, even across subsequent resumes.
     snapshot = state.get("snapshot") if state else json.loads(env["SNAPSHOT"])
@@ -451,15 +487,23 @@ def main():
     def execute(name):
         if deadline < time.time() + 60:
             raise RuntimeError("Restore exhausted the build budget")
+        # Backends are keyed by the verified build that produced the objects.
+        # All new checkpoints and SDK manifests use the current fingerprint.
+        context = state["key"] if name in ("plain-link", "use-link") else key
+        # Stop a stuck shutdown before the Actions timeout destroys diagnostics.
+        limit = []
+        if name.endswith(("-pgo", "-sample", "-train")):
+            limit = ["timeout", "-k", "30", "3600"]
         sp.run(
             docker
             + [
                 "env",
-                f"ENGINE_KEY={key}",
+                f"ENGINE_KEY={context}",
                 f"DEADLINE={deadline}",
                 f"SHARD={worker}",
                 f"WORKERS={WORKERS}",
             ]
+            + limit
             + script
             + ["run", name],
             check=True,

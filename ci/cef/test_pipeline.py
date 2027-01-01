@@ -295,21 +295,47 @@ class Policy(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gh.checkpoint(11, "ppc64le", "", Path(tmp))
 
-    def test_training_update_rejects_changes_to_compile_inputs(self):
+    def test_resume_ids(self):
+        self.assertEqual(pipeline.resume_id("123", "x86_64"), 123)
+        runs = json.dumps({"aarch64": 456, "riscv64": 123})
+        self.assertEqual(pipeline.resume_id(runs, "aarch64"), 456)
+        self.assertEqual(pipeline.resume_id(runs, "riscv64"), 123)
+        for value in (runs, '{"ppc64le": 1, "wrong": 2}', "true", "-1", "3.5", "null"):
+            with self.assertRaises(ValueError):
+                pipeline.resume_id(value, "ppc64le")
+
+    def test_resume_update_rejects_changes_to_compile_inputs(self):
         base, head = "a" * 40, "b" * 40
         training = b"ci/cef/pgo-link.sh\0patches/cef-pgo-shutdown.patch\0"
         with patch.object(pipeline.sp, "run") as fetch, patch.object(
             pipeline.sp, "check_output", return_value=training
         ) as diff:
             with self.assertRaisesRegex(ValueError, "revision"):
-                pipeline.check_training_update("main", head)
+                pipeline.check_resume_update("main", head, "x86_64")
             fetch.assert_not_called()
-            pipeline.check_training_update(base, head)
+            for arch in pipeline.ARCHES:
+                self.assertEqual(pipeline.check_resume_update(base, head, arch), arch in pipeline.NATIVE)
             self.assertIn("--no-renames", diff.call_args.args[0])
+            diff.return_value = b"ci/cef/dtlto.py\0ci/cef/pipeline.py\0"
+            self.assertFalse(pipeline.check_resume_update(base, head, "aarch64"))
             for path in (b"ci/cef/prepare.py", b"ci/cef/engine.sh", b"patches/cef.patch"):
                 diff.return_value = training + path + b"\0"
                 with self.assertRaisesRegex(ValueError, "inputs changed"):
-                    pipeline.check_training_update(base, head)
+                    pipeline.check_resume_update(base, head, "riscv64")
+
+    def test_relink_requires_complete_workers_and_matching_phase(self):
+        state = {
+            "stage": "use-backend", "next": "use-link",
+            "layers": {"backend": [{"stage": "use-backend", "worker": i} for i in range(4)]},
+        }
+        pipeline.check_link_checkpoint(state, "aarch64", False)
+        with self.assertRaisesRegex(ValueError, "plain-backend"):
+            pipeline.check_link_checkpoint(state, "ppc64le", False)
+        state["layers"]["backend"].pop()
+        with self.assertRaisesRegex(ValueError, "Missing ThinLTO"):
+            pipeline.check_link_checkpoint(state, "aarch64", False)
+        with self.assertRaisesRegex(ValueError, "generate-compile"):
+            pipeline.check_link_checkpoint(state, "x86_64", True)
 
     def test_architecture(self):
         def header(machine, flags):
@@ -361,6 +387,13 @@ class Policy(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     run("link")
                 self.assertEqual(clang.call_count, 2)
+                with self.assertRaisesRegex(RuntimeError, "deadline"):
+                    dtlto.link(data, root, "engine", 2, 0)
+                result = dtlto.link(data, root, "engine", 2, 10**11)
+                self.assertEqual(result["recompiled"], 1)
+                self.assertEqual(result["restored"], 1)
+                self.assertEqual(clang.call_count, 3)
+                self.assertEqual(run("link")["restored"], 1)
 
     def test_distributor_stops_scheduling_after_compiler_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -412,6 +445,11 @@ class Handoff(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.simulate(Path(tmp), "riscv64", cached=True)
 
+    def test_resume_at_link_across_revisions(self):
+        for arch in pipeline.ARCHES:
+            with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
+                self.simulate(Path(tmp), arch, relink=True)
+
     def simulate(
         self,
         root,
@@ -422,6 +460,7 @@ class Handoff(unittest.TestCase):
         drift=False,
         instrument=True,
         resume=False,
+        relink=False,
     ):
         control = root / "control"
         (control / "diagnostics").mkdir(parents=True)
@@ -434,6 +473,11 @@ class Handoff(unittest.TestCase):
         retries = set()
         attempts = {}
         training_updates = []
+        training_link = arch == "x86_64"
+        target = "use-link" if arch in pipeline.NATIVE else "plain-link"
+        if training_link:
+            target = "generate-link"
+        original_key = pipeline.fingerprint(Path.cwd(), image)
 
         def docker(cmd, check):
             if cmd[-1] == "ci/cef/start.sh":
@@ -450,6 +494,11 @@ class Handoff(unittest.TestCase):
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
                 stage = cmd[-1]
+                self.assertEqual("timeout" in cmd, stage.endswith(("-pgo", "-sample", "-train")))
+                if relink and stage == target and not training_link:
+                    self.assertIn(f"ENGINE_KEY={original_key}", cmd)
+                elif relink and os.environ["GITHUB_RUN_ID"] == "12":
+                    self.assertIn("ENGINE_KEY=updated-key", cmd)
                 worker = int(os.environ["SHARD"])
                 attempts[stage, worker] = attempts.get((stage, worker), 0) + 1
                 parallel = stage.endswith(pipeline.PARALLEL)
@@ -545,6 +594,9 @@ class Handoff(unittest.TestCase):
             patch.dict(os.environ, env),
             patch.object(pipeline, "Artifacts", GitHub),
             patch.object(pipeline.sp, "run", docker),
+            patch.object(pipeline, "check_resume_update", return_value=training_link),
+            patch.object(pipeline, "original_fingerprint", return_value=original_key),
+            patch.object(pipeline, "fingerprint", wraps=pipeline.fingerprint) as fingerprint,
             contextlib.redirect_stdout(io.StringIO()),
         ):
             workers = [0, 1] if arch in pipeline.NATIVE else [0]
@@ -594,6 +646,13 @@ class Handoff(unittest.TestCase):
                     workers = [int(combined.get(f"work{i}", -1)) for i in range(4)]
                     workers = [i for i in workers if i != -1]
                 os.environ["PREVIOUS"] = json.dumps(combined)
+                if relink and combined["next"] == target and "parallel_stage" not in combined:
+                    slot = 0
+                    fingerprint.return_value = "updated-key"
+                    os.environ.update(
+                        PREVIOUS="", RESUME_RUN=json.dumps({arch: 11}),
+                        GITHUB_RUN_ID="12", GITHUB_SHA="new",
+                    )
                 if resume and workers == [2] and any(s.endswith("-shard") for s in stages):
                     resume = False
                     slot = 0
