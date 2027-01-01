@@ -418,18 +418,16 @@ class Policy(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "flags"):
             power_xnnpack.portable_groups(gn.replace("cflags = []", 'cflags = ["-march=rv64gc"]'))
 
-    def test_vsx_quantizers_use_current_api(self):
-        for fp, prefix in ((False, "vpx_quantize_b"), (True, "vp9_quantize_fp")):
-            src = "".join(
-                f"void {prefix}{size}_vsx(const int16_t *iscan) {{\n}}\n"
-                for size in ("", "_32x32")
-            )
-            patched = power_vpx.quantizers(src, fp)
-            self.assertEqual(patched.count("scan_order->iscan"), 2)
-            self.assertEqual(patched.count("mb_plane->round_fp" if fp else "mb_plane->round;"), 2)
-            self.assertEqual(patched.count("intptr_t n_coeffs"), 2 if fp else 1)
-            with self.assertRaisesRegex(ValueError, "signature"):
-                power_vpx.quantizers(patched, fp)
+    def test_power_vpx_dispatch_requires_a_portable_implementation(self):
+        declarations = "void vp9_iht_c(void);\nvoid vp9_iht_vsx(void);\n"
+        alias = "#define vp9_iht vp9_iht_vsx\n"
+        self.assertEqual(
+            power_vpx.dispatch(declarations + alias), declarations + "#define vp9_iht vp9_iht_c\n"
+        )
+        with self.assertRaisesRegex(ValueError, "No portable"):
+            power_vpx.dispatch(alias)
+        with self.assertRaisesRegex(ValueError, "dispatch"):
+            power_vpx.dispatch(declarations)
 
     def test_distributor(self):
         with tempfile.TemporaryDirectory() as tmp:
