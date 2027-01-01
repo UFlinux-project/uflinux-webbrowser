@@ -92,10 +92,16 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
         echo 'int portable_kernel() {return 1;}' | "$CXX" --target="$CTARGET" -flto=thin -fPIC \
             -fsplit-lto-unit -fwhole-program-vtables "${cpu_flags[@]}" -O2 -x c++ -c - -o "$extra/0.o"
         echo "$extra/0.o" >>uf-link.rsp
+        extra=obj/third_party/libvpx/power-extra
+        mkdir -p "$extra"
+        echo 'int example_vsx() {return 2;}' | "$CXX" --target="$CTARGET" -flto=thin -fPIC \
+            -fsplit-lto-unit -fwhole-program-vtables "${cpu_flags[@]}" -O2 -x c++ -c - -o "$extra/0.o"
+        echo "$extra/0.o" >>uf-link.rsp
         STEP="link" "${link[@]}"
-        grep -q '"restored": 19,' /control/diagnostics/dtlto.json
-        grep -q '"recompiled": 1,' /control/diagnostics/dtlto.json
+        grep -q '"restored": 20,' /control/diagnostics/dtlto.json
+        grep -q '"recompiled": 2,' /control/diagnostics/dtlto.json
         llvm-nm -C --defined-only libcef.so | grep -F ' T portable_kernel()'
+        llvm-nm -C --defined-only libcef.so | grep -F ' T example_vsx()'
     fi
     PYTHONPATH=/repo/ci/cef python3 - "$cpu" <<'PY'
 import os, sys

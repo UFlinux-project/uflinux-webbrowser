@@ -13,6 +13,10 @@ NATIVE = ("x86_64", "aarch64")
 ARCHES = (*NATIVE, "ppc64le", "riscv64")
 WORKERS = 4
 PARALLEL = ("-shard", "-backend")
+CROSS_FIXES = {
+    "riscv64": [("bash", "riscv-cpuinfo.sh")],
+    "ppc64le": [("python3", "power_xnnpack.py"), ("python3", "power_vpx.py")],
+}
 LAYER_PATHS = {
     "tools": ["tools"],
     "source": [],  # special archive, see build.sh
@@ -138,8 +142,7 @@ def check_resume_update(base, head, arch):
     allowed = training | {
         "ci/cef/pipeline.py",
         "ci/cef/dtlto.py",
-        "ci/cef/riscv-cpuinfo.sh",
-        "ci/cef/power_xnnpack.py",
+        *("ci/cef/" + script for fixes in CROSS_FIXES.values() for _, script in fixes),
         "ci/cef/verify.py",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
@@ -413,9 +416,8 @@ def main():
             check_link_checkpoint(state, arch, training_link)
             if state["next"] == "rust-plain":
                 # Never bypass a change to this target's link repair.
-                repair = "power_xnnpack.py" if arch == "ppc64le" else "riscv-cpuinfo.sh"
-                sp.run(["git", "diff", "--quiet", base, identity["commit"], "--", "ci/cef/" + repair],
-                       check=True)
+                repairs = ["ci/cef/" + script for _, script in CROSS_FIXES[arch]]
+                sp.run(["git", "diff", "--quiet", base, identity["commit"], "--", *repairs], check=True)
 
     # A resumed run keeps the original artifact, even across subsequent resumes.
     snapshot = state.get("snapshot") if state else json.loads(env["SNAPSHOT"])
@@ -531,15 +533,15 @@ def main():
         sp.run(["docker", "network", "disconnect", "bridge", "builder"], check=True)
     if stage == "generate-link":
         sp.run(docker + ["bash", "/repo/ci/cef/pgo-link.sh"], check=True)
-    fix = {
-        "riscv64": ["bash", "/repo/ci/cef/riscv-cpuinfo.sh"],
-        "ppc64le": ["python3", "/repo/ci/cef/power_xnnpack.py"],
-    }.get(arch)
-    if fix and stage == "plain-link":
-        sp.run(docker + fix + ["link"], check=True)
+    def cross_fixes(action):
+        for interpreter, filename in CROSS_FIXES.get(arch, []):
+            sp.run(docker + [interpreter, "/repo/ci/cef/" + filename, action], check=True)
+
+    if stage == "plain-link":
+        cross_fixes("link")
     execute(stage)
-    if fix and stage == "prepare":
-        sp.run(docker + fix + ["prepare"], check=True)
+    if stage == "prepare":
+        cross_fixes("prepare")
     if stage.endswith("-sample") and (control / "instrument").exists():
         # No PMU on the runner. Instrument the already restored binary, then
         # train it in a fresh job, separate from both instrumentation and rewrite.
