@@ -61,12 +61,33 @@ case "$phase" in
         bash /repo/ci/cef/check-bolt.sh "$binary" "$log/sections"
         mkdir -p instrumented
         sha256sum "$binary" >instrumented/original.sha256
-        llvm-bolt "$binary" --instrument --thread-count="$JOBS" --sequential-disassembly \
+        selection=()
+        threads=$JOBS
+        if [[ $component == cef ]]; then
+            # Building CFGs for all of Chromium exhausts the runner before
+            # BOLT can emit the image. Select hot functions before disassembly.
+            # LLVM IR PGO prefixes local names with the source path and ';'.
+            # BOLT gives the first local definition the suffix /1.
+            names=/tmp/cef-bolt-functions
+            llvm-profdata show --topn=60000 /build/cef.profdata |
+                awk -F', max count = ' 'NF == 2 && $2 > 0 {
+                    sub(/^  /, "", $1)
+                    sub(/^.*;/, "", $1)
+                    print $1
+                    print $1 "/1"
+                }' >"$names"
+            test -s "$names"
+            selection=("--funcs-file-no-regex=$names")
+            if ((threads > 2)); then threads=2; fi
+        fi
+        llvm-bolt "$binary" --instrument --thread-count="$threads" --sequential-disassembly \
+            "${selection[@]}" \
             --runtime-instrumentation-lib=/build/tools/lib/libbolt_rt_instr.a \
             --instrumentation-binpath="$binary" --instrumentation-file=/build/raw/data.fdata \
             --instrumentation-file-append-pid --instrumentation-no-counters-clear \
             -o instrumented/image 2>&1 | tee "$log/instrument.log"
         test -s instrumented/image
+        grep -Eq 'Number of function descriptors: [1-9][0-9]*' "$log/instrument.log"
         ;;
     train)
         sha256sum -c instrumented/original.sha256

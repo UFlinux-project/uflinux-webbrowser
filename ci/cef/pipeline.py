@@ -50,7 +50,8 @@ def stages(arch, cached=False):
         add(mode + "-link", inputs, "sdk")
 
     def bolt(component, image):
-        add(component + "-sample", "sdk program tools", component + "-bolt")
+        inputs = "sdk program tools" + (" cef-pgo" if component == "cef" else "")
+        add(component + "-sample", inputs, component + "-bolt")
         add(component + "-instrument", image + " tools", "instrumented")
         add(component + "-train", "sdk program tools instrumented", component + "-bolt")
         add(
@@ -144,6 +145,7 @@ def check_resume_update(base, head, arch):
         "ci/cef/dtlto.py",
         *("ci/cef/" + script for fixes in CROSS_FIXES.values() for _, script in fixes),
         "ci/cef/verify.py",
+        "ci/cef/profile.sh",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
         "ci/cef/README.md",
@@ -262,6 +264,39 @@ class Artifacts:
                     )
             if stream.wait():
                 raise RuntimeError(f"Download failed for {artifact_id}")
+
+    def restore_profile_ref(self, state, branch, control):
+        """Recover the PGO layer dropped by older builds after use-shared."""
+        layers = state["layers"]
+        if state["next"] != "cef-sample" or "cef-pgo" in layers:
+            return
+        arch = state["arch"]
+        program, = layers["program"]
+        run = program["run"]
+        info = self.get(f"runs/{run}")
+        if not self.trusted(info, branch):
+            raise ValueError("Untrusted CEF profile run")
+        # The training job immediately follows rust-harness. A failed job
+        # may have retried under a later attempt number in the same slot.
+        match = re.fullmatch(rf"part-{arch}-\d+-(\d+)-0of1", program["name"])
+        if not match:
+            raise ValueError("Unexpected CEF harness layer")
+        slot = int(match[1]) + 1
+        items = self.items(run)
+        path = control / "training.json"
+        for name in items:
+            if not re.fullmatch(rf"state-{arch}-\d+-{slot}-0of1", name):
+                continue
+            self.download(items[name], "state.json", path)
+            saved = json.loads(path.read_text())
+            if (saved["arch"] == arch and saved["commit"] == info["head_sha"]
+                    and saved["snapshot"] == state["snapshot"] and saved["stage"] == "cef-pgo"
+                    and saved["next"] == "use-shared" and saved["layers"]["program"] == [program]):
+                profile, = saved["layers"]["cef-pgo"]
+                if profile["run"] == run and profile["name"] == name.replace("state-", "part-", 1):
+                    layers["cef-pgo"] = [profile]
+                    return
+        raise ValueError("Missing matching CEF training checkpoint")
 
     def checkpoint(self, run, arch, previous, control, *, training_link=False):
         items = self.items(run)
@@ -412,6 +447,7 @@ def main():
         state = gh.checkpoint(origin, arch, previous, control, training_link=training_link)
         if state["commit"] != base or state["arch"] != arch:
             raise ValueError("Source or target changed since checkpoint")
+        gh.restore_profile_ref(state, env["GITHUB_REF_NAME"], control)
         if base != identity["commit"]:
             check_link_checkpoint(state, arch, training_link)
             if state["next"] == "rust-plain":

@@ -273,6 +273,37 @@ class Policy(unittest.TestCase):
             with patch.object(gh, "get", side_effect=[results, run | change]):
                 self.assertEqual(bool(gh.cached("main", "x86_64", "key", ["sdk"])), not change)
 
+    def test_recover_pgo_for_old_link_requires_matching_harness(self):
+        gh = pipeline.Artifacts("owner/repo")
+        info = {
+            "head_branch": "main", "head_sha": "previous", "event": "workflow_dispatch",
+            "head_repository": {"full_name": gh.repo}, "path": ".github/workflows/build.yml",
+        }
+        harness = {"name": "part-aarch64-1-2-0of1", "run": 5, "sha256": "harness"}
+        profile = {"name": "part-aarch64-1-3-0of1", "run": 5, "sha256": "profile"}
+        state = {
+            "arch": "aarch64", "snapshot": {"id": 9}, "next": "cef-sample",
+            "layers": {"program": [harness]},
+        }
+        saved = {
+            "arch": "aarch64", "snapshot": {"id": 9}, "commit": "previous",
+            "stage": "cef-pgo", "next": "use-shared",
+            "layers": {"program": [harness], "cef-pgo": [profile]},
+        }
+        items = {"state-aarch64-1-3-0of1": 10}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(gh, "get", return_value=info), \
+             patch.object(gh, "items", return_value=items), patch.object(
+                 gh, "download", side_effect=lambda i, m, path: path.write_text(json.dumps(saved))
+             ):
+            with self.assertRaisesRegex(ValueError, "Untrusted"):
+                gh.restore_profile_ref(state, "other-branch", Path(tmp))
+            saved["layers"]["program"] = [harness | {"sha256": "different"}]
+            with self.assertRaisesRegex(ValueError, "matching"):
+                gh.restore_profile_ref(state, "main", Path(tmp))
+            saved["layers"]["program"] = [harness]
+            gh.restore_profile_ref(state, "main", Path(tmp))
+            self.assertEqual(state["layers"]["cef-pgo"], [profile])
+
     def test_resume_uses_latest_complete_architecture_checkpoint(self):
         gh = pipeline.Artifacts("owner/repo")
         items = {
@@ -586,6 +617,8 @@ class Handoff(unittest.TestCase):
                     retries.add(stage)
                 if stage.endswith("-sample") and instrument:
                     (control / "instrument").touch()
+                if stage in ("cef-sample", "cef-instrument"):
+                    self.assertIn("cef-pgo", restored)
                 if stage.endswith("-compile"):
                     shard = stage.replace("-compile", "-shard")
                     self.assertEqual(sum(r.startswith(shard + ":") for r in restored), 7)
