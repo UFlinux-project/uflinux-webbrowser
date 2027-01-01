@@ -134,8 +134,16 @@ def link(data, root, context, workers, deadline):
         if re.fullmatch("[0-9a-f]{64}", obj.name) and obj.is_file() and obj.stat().st_size
     )
     expected = len(data["jobs"])
-    if count < expected:
-        raise ValueError(f"Incomplete ThinLTO cache: {count} objects for {expected} jobs")
+    # Only a restored POWER graph can have new inputs from power_xnnpack.py.
+    # They did not exist on the workers. Require their exact keys below too.
+    added = 0
+    if "--target=powerpc64le-alpine-linux-musl" in data["common"]["args"]:
+        added = sum(
+            bool(re.fullmatch(r"obj/third_party/xnnpack/power-extra/[0-9]+\.o", job["args"][0]))
+            for job in data["jobs"]
+        )
+    if count < expected - added:
+        raise ValueError(f"Incomplete ThinLTO cache: {count} objects for {expected - added} jobs")
     checked = distribute(data, root, "backend", context, workers, deadline)
     if checked["pending"]:
         raise RuntimeError(f"ThinLTO link deadline reached: {checked}")

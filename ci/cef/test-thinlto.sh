@@ -85,6 +85,18 @@ for cpu in x86_64 aarch64 powerpc64le riscv64; do
     grep -q '"recompiled": 1,' /control/diagnostics/dtlto.json
     STEP="link" "${link[@]}"
     grep -q '"recompiled": 0,' /control/diagnostics/dtlto.json
+    if [[ $cpu == powerpc64le ]]; then
+        # A legacy POWER checkpoint has no backend for the new scalar inputs.
+        extra=obj/third_party/xnnpack/power-extra
+        mkdir -p "$extra"
+        echo 'int portable_kernel() {return 1;}' | "$CXX" --target="$CTARGET" -flto=thin -fPIC \
+            -fsplit-lto-unit -fwhole-program-vtables "${cpu_flags[@]}" -O2 -x c++ -c - -o "$extra/0.o"
+        echo "$extra/0.o" >>uf-link.rsp
+        STEP="link" "${link[@]}"
+        grep -q '"restored": 19,' /control/diagnostics/dtlto.json
+        grep -q '"recompiled": 1,' /control/diagnostics/dtlto.json
+        llvm-nm -C --defined-only libcef.so | grep -F ' T portable_kernel()'
+    fi
     PYTHONPATH=/repo/ci/cef python3 - "$cpu" <<'PY'
 import os, sys
 from pathlib import Path

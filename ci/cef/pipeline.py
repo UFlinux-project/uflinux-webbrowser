@@ -139,6 +139,7 @@ def check_resume_update(base, head, arch):
         "ci/cef/pipeline.py",
         "ci/cef/dtlto.py",
         "ci/cef/riscv-cpuinfo.sh",
+        "ci/cef/power_xnnpack.py",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
         "ci/cef/README.md",
@@ -514,11 +515,15 @@ def main():
         sp.run(["docker", "network", "disconnect", "bridge", "builder"], check=True)
     if stage == "generate-link":
         sp.run(docker + ["bash", "/repo/ci/cef/pgo-link.sh"], check=True)
-    if arch == "riscv64" and stage == "plain-link":
-        sp.run(docker + ["bash", "/repo/ci/cef/riscv-cpuinfo.sh", "link"], check=True)
+    fix = {
+        "riscv64": ["bash", "/repo/ci/cef/riscv-cpuinfo.sh"],
+        "ppc64le": ["python3", "/repo/ci/cef/power_xnnpack.py"],
+    }.get(arch)
+    if fix and stage == "plain-link":
+        sp.run(docker + fix + ["link"], check=True)
     execute(stage)
-    if arch == "riscv64" and stage == "prepare":
-        sp.run(docker + ["bash", "/repo/ci/cef/riscv-cpuinfo.sh", "prepare"], check=True)
+    if fix and stage == "prepare":
+        sp.run(docker + fix + ["prepare"], check=True)
     if stage.endswith("-sample") and (control / "instrument").exists():
         # No PMU on the runner. Instrument the already restored binary, then
         # train it in a fresh job, separate from both instrumentation and rewrite.

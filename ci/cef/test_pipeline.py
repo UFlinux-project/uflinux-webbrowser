@@ -14,6 +14,7 @@ from unittest.mock import patch
 import browser_sandbox
 import dtlto
 import pipeline
+import power_xnnpack
 import sdk
 import shards
 from verify import check_header
@@ -352,6 +353,21 @@ class Policy(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_header(header(62, valid), arch)
 
+    def test_power_xnnpack_uses_only_portable_groups(self):
+        gn = '} else {\n  xnnpack_deps = []\n}\nif (current_cpu == "riscv64") {\n'
+        for name in ("configs_riscv64", "enums_riscv64", "operators_riscv64",
+                     "configs_riscv64_standalone", "gemm_arch=rv64gcv-abi=lp64d"):
+            gn += (f'    source_set("{name}") {{\n      cflags = []\n'
+                   f'      sources = [ "src/src/{name}.c" ]\n    }}\n')
+        groups = power_xnnpack.portable_groups(gn)
+        self.assertEqual(len(groups), 3)
+        patched = power_xnnpack.prepare(gn, groups)
+        self.assertIn('":operators_riscv64"', patched)
+        self.assertNotIn('":configs_riscv64_standalone"', patched)
+        self.assertNotIn('":gemm_arch=', patched)
+        with self.assertRaisesRegex(ValueError, "flags"):
+            power_xnnpack.portable_groups(gn.replace("cflags = []", 'cflags = ["-march=rv64gc"]'))
+
     def test_distributor(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -473,7 +489,7 @@ class Handoff(unittest.TestCase):
         retries = set()
         attempts = {}
         training_updates = []
-        cpuinfo_steps = []
+        cross_steps = []
         training_link = arch == "x86_64"
         target = "use-link" if arch in pipeline.NATIVE else "plain-link"
         if training_link:
@@ -492,8 +508,10 @@ class Handoff(unittest.TestCase):
             elif cmd[-1] == "/repo/ci/cef/pgo-link.sh":
                 self.assertIn("generate-compile", restored)
                 training_updates.append(len(stages))
-            elif cmd[-2] == "/repo/ci/cef/riscv-cpuinfo.sh":
-                cpuinfo_steps.append(cmd[-1])
+            elif cmd[-2] in ("/repo/ci/cef/riscv-cpuinfo.sh", "/repo/ci/cef/power_xnnpack.py"):
+                expected_script = "power_xnnpack.py" if arch == "ppc64le" else "riscv-cpuinfo.sh"
+                self.assertEqual(Path(cmd[-2]).name, expected_script)
+                cross_steps.append(cmd[-1])
                 if cmd[-1] == "prepare":
                     self.assertEqual(stages[-1], "prepare")
                 else:
@@ -667,7 +685,7 @@ class Handoff(unittest.TestCase):
                     os.environ.update(PREVIOUS="", RESUME_RUN="11", GITHUB_RUN_ID="12")
             self.assertEqual(stages[-1], "package")
             self.assertEqual(
-                cpuinfo_steps, ["prepare", "link"] if arch == "riscv64" and not cached else []
+                cross_steps, ["prepare", "link"] if arch not in pipeline.NATIVE and not cached else []
             )
             self.assertEqual(training_updates, [i for i, s in enumerate(stages) if s == "generate-link"])
             expected = list(pipeline.stages(arch, cached=cached))
