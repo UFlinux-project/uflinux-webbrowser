@@ -24,5 +24,8 @@ source "$repo/ci/cef/stage.sh"
 if [[ $host == "$ARCH" ]]; then
     adduser -D smoke
     su smoke -c "dbus-run-session -- xvfb-run -a env UF_EXPECT_NATIVE_MEDIA=1 bash '$repo/ci/cef/smoke.sh' /usr/bin/webbrowser"
-    su smoke -c "dbus-run-session -- xvfb-run -a env LD_LIBRARY_PATH=/usr/lib/uflinux-webbrowser GDK_BACKEND=x11 '$repo/target/debug/examples/smoke' --pacing"
+    # CEF locates its helper and graphics libraries beside the executable.
+    # Run the test from the installed layout, with the same GTK settings.
+    install -m755 target/debug/examples/smoke /usr/lib/uflinux-webbrowser/smoke
+    su smoke -c "dbus-run-session -- xvfb-run -a env GDK_BACKEND=x11 GTK_A11Y=none /usr/lib/uflinux-webbrowser/smoke --pacing"
 fi

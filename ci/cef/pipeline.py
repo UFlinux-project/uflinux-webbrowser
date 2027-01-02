@@ -148,6 +148,7 @@ def check_resume_update(base, head, arch):
         "ci/cef/verify.py",
         "ci/cef/package.py",
         "ci/cef/smoke.sh",
+        "ci/cef/package.sh",
         "ci/cef/profile.sh",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
@@ -461,7 +462,8 @@ def main():
                 # Keep the original application, SDK and BOLT profile together.
                 sp.run(["git", "diff", "--quiet", base, identity["commit"], "--", ".",
                         ":!aports/uflinux-webbrowser/APKBUILD", ":!ci/cef/pipeline.py",
-                        ":!ci/cef/test_pipeline.py", ":!ci/cef/package.py", ":!ci/cef/smoke.sh"],
+                        ":!ci/cef/test_pipeline.py", ":!ci/cef/package.py", ":!ci/cef/smoke.sh",
+                        ":!ci/cef/package.sh"],
                        check=True)
             if state["next"] == "rust-plain":
                 # Never bypass a change to this target's link repair.
