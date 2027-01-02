@@ -141,10 +141,12 @@ def check_resume_update(base, head, arch):
         "patches/cef-pgo-shutdown.patch",
     }
     allowed = training | {
+        "aports/uflinux-webbrowser/APKBUILD",
         "ci/cef/pipeline.py",
         "ci/cef/dtlto.py",
         *("ci/cef/" + script for fixes in CROSS_FIXES.values() for _, script in fixes),
         "ci/cef/verify.py",
+        "ci/cef/package.py",
         "ci/cef/profile.sh",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
@@ -161,6 +163,10 @@ def check_link_checkpoint(state, arch, training_link):
     # A training fix still requires going back to the training link.
     if not training_link:
         completed = ("use-link", "cef-sample") if arch in NATIVE else ("plain-link", "rust-plain")
+        if arch in NATIVE and state["next"] == "rust-rewrite" and state["stage"] in (
+            "rust-train", "rust-sample"
+        ):
+            completed = (state["stage"], "rust-rewrite")
         if (state["stage"], state["next"]) == completed:
             for kind in stages(arch)[state["next"]][0]:
                 if len(state["layers"].get(kind, [])) != 1:
@@ -450,6 +456,12 @@ def main():
         gh.restore_profile_ref(state, env["GITHUB_REF_NAME"], control)
         if base != identity["commit"]:
             check_link_checkpoint(state, arch, training_link)
+            if state["next"] == "rust-rewrite":
+                # Keep the original application, SDK and BOLT profile together.
+                sp.run(["git", "diff", "--quiet", base, identity["commit"], "--", ".",
+                        ":!aports/uflinux-webbrowser/APKBUILD", ":!ci/cef/pipeline.py",
+                        ":!ci/cef/test_pipeline.py", ":!ci/cef/package.py", ":!ci/cef/smoke.sh"],
+                       check=True)
             if state["next"] == "rust-plain":
                 # Never bypass a change to this target's link repair.
                 repairs = ["ci/cef/" + script for _, script in CROSS_FIXES[arch]]
@@ -534,8 +546,8 @@ def main():
             sp.run(docker + script + ["restore"], check=True)
             layer.unlink()
     if "sdk" in inputs and stage != "rust-harness" and not stage.startswith("cef-"):
-        # A completed cross SDK still carries its original verified manifest.
-        sdk_key = state["key"] if state and stage == "rust-plain" else key
+        # A completed SDK still carries its original verified manifest.
+        sdk_key = state["key"] if state and stage in ("rust-plain", "rust-rewrite") else key
         sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "verify", sdk_key, arch], check=True)
 
     deadline = int(env["DEADLINE"])

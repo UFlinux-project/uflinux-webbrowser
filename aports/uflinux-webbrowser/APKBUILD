@@ -7,7 +7,7 @@ url="https://github.com/UFlinux-project/uflinux-webbrowser"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="BSD-3-Clause AND LicenseRef-Chromium AND MPL-2.0 AND CC-BY-SA-3.0"
 provides="webbrowser=$pkgver-r$pkgrel uflinux-webbrowser-secret-service=1"
-depends="ca-certificates curl font-opensans icu-data-full mesa-dri-gallium so:libudev.so.1 xdg-utils"
+depends="ca-certificates curl font-opensans icu-data-full mesa-dri-gallium vulkan-loader so:libudev.so.1 xdg-utils"
 makedepends="gettext python3 desktop-file-utils"
 options="suid !check !strip" # CI runs cargo tests and installed-package desktop tests
 if [ "${UF_PREVIEW:-0}" = 1 ]; then
@@ -40,6 +40,8 @@ package() {
         install -m755 ci/preview/webbrowser "$pkgdir/usr/bin/webbrowser"
         cp -R "$sdk/licenses" "$dir/runtime/licenses"
     else
+        # Chromium's private loader would advertise the same SONAME as Alpine's.
+        rm -f "$dir/libvulkan.so.1"
         ln -s ../lib/uflinux-webbrowser/webbrowser "$pkgdir/usr/bin/webbrowser"
     fi
     make -C po install DESTDIR="$pkgdir"

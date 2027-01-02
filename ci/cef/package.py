@@ -34,6 +34,10 @@ def install(source, arch, directory):
         for name in fields.get(field, [])
     ):
         raise ValueError("The private runtime must not participate in system SONAME resolution")
+    if not preview and any(
+        name.startswith("so:libvulkan.so.1=") for name in fields.get("provides", [])
+    ):
+        raise ValueError("The browser must use the system Vulkan loader")
     # Install into an empty root so build dependencies cannot hide missing
     # package dependencies. Never execute target scripts in a foreign root.
     root = Path("/target")

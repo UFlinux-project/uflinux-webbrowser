@@ -527,6 +527,12 @@ class Handoff(unittest.TestCase):
             with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
                 self.simulate(Path(tmp), arch, relink=True)
 
+    def test_resume_native_package_with_original_sdk(self):
+        for instrument in (True, False):
+            with tempfile.TemporaryDirectory() as tmp:
+                self.simulate(Path(tmp), "aarch64", instrument=instrument, relink=True,
+                              after_link=True, package_retry=True)
+
     def test_resume_after_link_across_revisions(self):
         for arch in ("riscv64", "ppc64le", "aarch64", "x86_64"):
             with self.subTest(arch=arch), tempfile.TemporaryDirectory() as tmp:
@@ -544,6 +550,7 @@ class Handoff(unittest.TestCase):
         resume=False,
         relink=False,
         after_link=False,
+        package_retry=False,
     ):
         control = root / "control"
         (control / "diagnostics").mkdir(parents=True)
@@ -563,6 +570,8 @@ class Handoff(unittest.TestCase):
             target = "generate-link"
         if after_link:
             target = "cef-sample" if arch in pipeline.NATIVE else "rust-plain"
+        if package_retry:
+            target = "rust-rewrite"
         original_key = pipeline.fingerprint(Path.cwd(), image)
 
         def docker(cmd, check):
@@ -585,7 +594,7 @@ class Handoff(unittest.TestCase):
                     self.assertEqual(stages[-1], "prepare")
                 else:
                     self.assertIn("plain-compile", restored)
-            elif "verify" in cmd and after_link and arch not in pipeline.NATIVE:
+            elif "verify" in cmd and after_link and (arch not in pipeline.NATIVE or package_retry):
                 self.assertEqual(cmd[-2], original_key)
             elif "run" in cmd:
                 self.assertEqual(cmd[:4], ["docker", "exec", "builder", "env"])
