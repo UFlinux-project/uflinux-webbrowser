@@ -374,6 +374,21 @@ class Policy(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "inputs changed"):
                     pipeline.check_resume_update(base, head, "riscv64")
 
+    def test_runtime_update_keeps_only_final_sdk_and_tools(self):
+        state = dict(stage="rust-train", key="before", layers={
+            "sdk": [{}], "tools": [{}], "program": [{}], "rust-bolt": [{}]
+        })
+        pipeline.restart_rust(state)
+        self.assertEqual(state["next"], "rust-generate")
+        self.assertEqual(state["layers"], {"sdk": [{"sdk_key": "before"}], "tools": [{}]})
+        state.update(stage="rust-use", key="after")
+        pipeline.restart_rust(state)
+        self.assertEqual(state["layers"]["sdk"][0]["sdk_key"], "before")
+        for stage in ("generate-link", "rust-harness", "use-link"):
+            state.update(stage=stage)
+            with self.assertRaises(ValueError):
+                pipeline.restart_rust(state)
+
     def test_relink_requires_complete_workers_and_matching_phase(self):
         state = {
             "stage": "use-backend", "next": "use-link",
@@ -702,6 +717,7 @@ class Handoff(unittest.TestCase):
             patch.object(pipeline, "Artifacts", GitHub),
             patch.object(pipeline.sp, "run", docker),
             patch.object(pipeline, "check_resume_update", return_value=training_link),
+            patch.object(pipeline.sp, "check_output", return_value=b""),
             patch.object(pipeline, "original_fingerprint", return_value=original_key),
             patch.object(pipeline, "fingerprint", wraps=pipeline.fingerprint) as fingerprint,
             contextlib.redirect_stdout(io.StringIO()),

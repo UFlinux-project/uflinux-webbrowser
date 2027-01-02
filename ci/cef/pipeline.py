@@ -149,6 +149,7 @@ def check_resume_update(base, head, arch):
         "ci/cef/package.py",
         "ci/cef/smoke.sh",
         "ci/cef/package.sh",
+        "crates/browser-engine/src/runtime.rs",
         "ci/cef/profile.sh",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
@@ -189,6 +190,21 @@ def check_link_checkpoint(state, arch, training_link):
         }
         if workers != set(range(WORKERS)):
             raise ValueError("Missing ThinLTO backend workers")
+
+
+def restart_rust(state):
+    """Reuse only a completed native CEF SDK and tools after application changes."""
+    if state["stage"] != "cef-rewrite" and state["stage"] not in (
+        "rust-generate", "rust-pgo", "rust-use", "rust-sample", "rust-train"
+    ):
+        raise ValueError("Expected a completed native CEF SDK")
+    layers = state["layers"]
+    for kind in ("sdk", "tools"):
+        if len(layers.get(kind, [])) != 1:
+            raise ValueError(f"Missing Rust build input: {kind}")
+    layers["sdk"][0].setdefault("sdk_key", state["key"])
+    state["layers"] = {kind: layers[kind] for kind in ("sdk", "tools")}
+    state["next"] = "rust-generate"
 
 
 def original_fingerprint(base, toolchain):
@@ -457,7 +473,12 @@ def main():
             raise ValueError("Source or target changed since checkpoint")
         gh.restore_profile_ref(state, env["GITHUB_REF_NAME"], control)
         if base != identity["commit"]:
-            check_link_checkpoint(state, arch, training_link)
+            if (arch in NATIVE and not training_link and state["next"].startswith("rust-")
+                    and sp.check_output(["git", "diff", "--name-only", base, identity["commit"],
+                                         "--", "crates/browser-engine/src/runtime.rs"])):
+                restart_rust(state)
+            else:
+                check_link_checkpoint(state, arch, training_link)
             if state["next"] == "rust-rewrite":
                 # Keep the original application, SDK and BOLT profile together.
                 sp.run(["git", "diff", "--quiet", base, identity["commit"], "--", ".",
@@ -551,6 +572,7 @@ def main():
     if "sdk" in inputs and stage != "rust-harness" and not stage.startswith("cef-"):
         # A completed SDK still carries its original verified manifest.
         sdk_key = state["key"] if state and stage in ("rust-plain", "rust-rewrite") else key
+        sdk_key = layers["sdk"][0].get("sdk_key", sdk_key)
         sp.run(docker + ["python3", "/repo/ci/cef/sdk.py", "verify", sdk_key, arch], check=True)
 
     deadline = int(env["DEADLINE"])

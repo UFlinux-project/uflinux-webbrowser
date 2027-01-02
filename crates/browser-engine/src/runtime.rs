@@ -374,7 +374,13 @@ pub fn start(path: &Path, low: bool, v4l2: bool, software: bool) -> bool {
         ]);
     }
     if software {
-        argv.push("--disable-gpu".into());
+        // Use CPU paint directly. A fallback GPU process can still start
+        // SwiftShader and write shader data under the software sandbox.
+        argv.extend([
+            "--disable-gpu".into(),
+            "--disable-software-rasterizer".into(),
+            "--disable-gpu-shader-disk-cache".into(),
+        ]);
     } else {
         argv.push(format!(
             "--enable-features={}",
