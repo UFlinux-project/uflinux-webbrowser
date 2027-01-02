@@ -71,8 +71,16 @@ player.onload = async () => {
     document.title = 'unexpected-codec-shim';return;
   }
   const enabled = name !== 'embedded' && name !== 'excepted';
-  const hidden = getComputedStyle(document.querySelector('.uf-test-placement')).display === 'none';
   const blocked = await fetch('filter-test.txt',{cache:'no-store'}).then(()=>false,()=>true);
+  // CEF sends the stylesheet to the renderer asynchronously at load start.
+  // Wait for enabled rules, including in an unfocused app window.
+  const placement = document.querySelector('.uf-test-placement');
+  const isHidden = () => getComputedStyle(placement).display === 'none';
+  const deadline = performance.now() + 5000;
+  while (enabled && !isHidden() && performance.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  const hidden = isHidden();
   if (hidden!==enabled || blocked!==enabled) {
     document.title = 'filters-' + name + '-hidden-' + hidden + '-blocked-' + blocked;return;
   }

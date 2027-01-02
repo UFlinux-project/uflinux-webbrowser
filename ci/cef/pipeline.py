@@ -147,6 +147,7 @@ def check_resume_update(base, head, arch):
         *("ci/cef/" + script for fixes in CROSS_FIXES.values() for _, script in fixes),
         "ci/cef/verify.py",
         "ci/cef/package.py",
+        "ci/cef/smoke.sh",
         "ci/cef/profile.sh",
         "ci/cef/test_pipeline.py",
         "ci/cef/test-thinlto.sh",
